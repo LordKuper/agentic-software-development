@@ -92,3 +92,4 @@ responsibility:
 - 2026-11-30 — cleanup checkpoint 016542a6.
 - 2026-11-30 — cleanup: removed none; reverted none; verified n/a: no removals.
 - 2026-11-30 — retrospective.html written: one friction entry, one covered action and one systemic proposal; non-empty branch. Sprint assets prepared and validated.
+- 2026-11-30 — Release v14.14.0 prepared at 5943c9df; release suite 339/339 at that HEAD, exit 0, 37.0 s; PR publication accepted adaptively from user scope and plan evidence.

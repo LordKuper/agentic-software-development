@@ -182,3 +182,9 @@
 {"op":"close","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-11-30T10:39:38.464Z","end":"2026-11-30T10:39:59.832Z","outcome":"done","attrs":{}}
 {"op":"open","id":"retro#1","kind":"phase","parent":null,"start":"2026-11-30T10:40:07.642Z","attrs":{}}
 {"op":"close","id":"retro#1","kind":"phase","parent":null,"start":"2026-11-30T10:40:07.642Z","end":"2026-11-30T10:41:09.249Z","outcome":"done","attrs":{}}
+{"op":"open","id":"pr#1","kind":"phase","parent":null,"start":"2026-11-30T10:41:57.068Z","attrs":{}}
+{"op":"open","id":"release-suite","kind":"dispatch","parent":"pr#1","start":"2026-11-30T10:41:57.179Z","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","context_bytes":65609}}
+{"op":"open","id":"release-full","kind":"suite","parent":"release-suite","start":"2026-11-30T10:42:33.483Z","attrs":{"scope":"full"}}
+{"op":"close","id":"release-full","kind":"suite","parent":"release-suite","start":"2026-11-30T10:42:33.483Z","end":"2026-11-30T10:43:10.589Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"close","id":"release-suite","kind":"dispatch","parent":"pr#1","start":"2026-11-30T10:41:57.179Z","end":"2026-11-30T10:44:26.506Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","context_bytes":65609}}
+{"op":"close","id":"pr#1","kind":"phase","parent":null,"start":"2026-11-30T10:41:57.068Z","end":"2026-11-30T10:44:26.618Z","outcome":"done","attrs":{}}
