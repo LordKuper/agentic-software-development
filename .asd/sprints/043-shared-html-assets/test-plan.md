@@ -50,6 +50,13 @@ responsibility:
 - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
 - Line delta: tests +253/−21 (net 232); other +774/−291 (net 483)
 
+Review-fix checks (wave-1/iter-02):
+
+- Command: `node tests/run.js runtime-html-assets runtime-tools update`
+- Scope: impacted
+- Result: pass — 78/78, exit 0, 26,866 ms. Code, tests and stub paths were clean before and after. Capture `.asd/tmp/043-review-fix-tests-2-checks.runner.log`.
+- HEAD: `00a30b144e6c2941a061a347f5102585f8904aad`
+
 ## Defects
 
 | ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
