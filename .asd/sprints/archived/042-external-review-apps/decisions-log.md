@@ -24,3 +24,4 @@
 - 2026-11-27 — Release v14.13.1 prepared in fdd785ec; full suite 331/331, build and lint passed at that HEAD; PR publication authorized adaptively by the user's scope and plan evidence.
 - 2026-11-27 — PR #152 opened for v14.13.1; external review skip and its five unreviewed files disclosed in PR description.
 - 2026-11-27 — impl-test: full suite green (331/331), 0 added/0 removed tests
+- 2026-11-30 — Sprint closed and archived: PR #152 merged at 0eacbd93eaa49e4eae33c9e4e20db385c0146351; release v14.13.1 exists.
