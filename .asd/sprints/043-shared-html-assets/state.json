@@ -1,0 +1,27 @@
+{
+  "sprint_id": "043-shared-html-assets",
+  "branch": "sprint/043-shared-html-assets",
+  "phase": "audit",
+  "workflow": "lite",
+  "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
+  "mockup_format": "none",
+  "cleanup": true,
+  "user_gates": "adaptive",
+  "gate_decisions": [
+    { "gate": "workflow choice", "decision_actor": "user", "reason": "user selected lite", "evidence": "decisions-log.md: Workflow choice", "artifact_revision": "state.json@scope" },
+    { "gate": "approach choice", "decision_actor": "user", "reason": "user specified sprint snapshot and shared project assets with deterministic checks", "evidence": "decisions-log.md: HTML assets approach; research.md", "artifact_revision": "research.md@scope" },
+    { "gate": "scope", "decision_actor": "user", "reason": "user accepted scope and included retro A-3 and P-1", "evidence": "sprint.md: Acceptance; decisions-log.md: Scope accepted", "artifact_revision": "sprint.md@scope" }
+  ],
+  "task_routing": {},
+  "skipped_phases": [],
+  "reviews": {
+    "design": { "iteration": 0, "verdicts": {}, "latched": {} },
+    "impl": { "wave": 1, "waves": [ { "iteration": 0, "verdicts": {}, "iteration_heads": {}, "latched": {} } ] }
+  },
+  "created_at": "2026-11-30T07:47:03Z",
+  "updated_at": "2026-11-30T07:47:03Z",
+  "review_fixes_pending": null,
+  "test_defects_pending": null,
+  "pr": null,
+  "archived_at": null
+}

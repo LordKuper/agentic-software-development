@@ -1,0 +1,32 @@
+---
+responsibility:
+  owns: approved decisions for THIS sprint
+  excludes: cross-sprint/durable decisions, sprint state, review notes
+  delegates_to: docs/** + adr fold targets (durable design decisions), CHANGELOG.md (releases), .asd/project/stubs.md (standing open defects), .asd/project/retro-backlog.md (retro row dispositions), state.json (state), reviews/ (verdicts)
+---
+
+# Decisions Log
+
+## 2026-11-30 — Workflow choice
+
+- **Decision**: The user selected Lite.
+- **Rationale**: Explicit workflow selection.
+- **Affected docs**: state.json.
+
+## 2026-11-30 — HTML assets approach
+
+- **Decision**: The user specified a sprint-wide snapshot of design tokens and styles in the sprint mockups folder and exactly one live project-wide set shared by persistent HTML artifacts, enforced by deterministic checks. Existing HTML migrates when next changed.
+- **Rationale**: Preserve each sprint's visual baseline while keeping persistent documents consistent and avoiding duplicated inline styles.
+- **Affected docs**: research.md; sprint.md.
+
+## 2026-11-30 — Scope accepted
+
+- **Decision**: The user accepted the HTML assets scope and included retro rows 041-routerai-external-review#A-3 and #P-1 as AC-7 and AC-8.
+- **Rationale**: Explicit user selection; the rows cover state seed validation and measured suite cost reduction.
+- **Affected docs**: sprint.md; .asd/project/retro-backlog.md.
+
+## 2026-11-30 — Retro verification
+
+- **Decision**: At 6af62c277e444d67ad599c2482b3d0c31614ed71 both deferred rows remain relevant: tests/runtime-review.test.js exercises the template but does not validate each newly seeded state, and suite reduction has not been established for this sprint.
+- **Rationale**: F-3 records compact state rejection; P-1 records a 104-second suite against a 51-second historical median, requiring a fresh baseline.
+- **Affected docs**: sprint.md; .asd/project/retro-backlog.md.
