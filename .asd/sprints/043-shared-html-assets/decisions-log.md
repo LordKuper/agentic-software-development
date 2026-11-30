@@ -46,3 +46,5 @@ responsibility:
 - 2026-11-30 — route Task 1: escalated, dispatch HEAD a47ac6ba; risk: public contract, migration.
 - 2026-11-30 — AC-8 baseline at a47ac6ba in a clean non-nested detached worktree: `node tests/run.js` exit 0, 331/331, 41,909 ms; Node 24.22.3, Git 2.56.0.windows.4. An earlier nested-worktree run failed one draft-snapshot assertion (330/331, 50,262 ms); the same focused test passed in the external worktree. Full log: `.asd/tmp/043-baseline-external-suite.log`.
 - 2026-11-30 — Task 1 implemented in 38dd5e37; CLI smoke covered project/sprint preparation, approved projection, promotion, archive and undefined token; generated views synchronized and build passed.
+- 2026-11-30 — route Task 2: standard, dispatch HEAD f10132ff.
+- 2026-11-30 — Task 2 658fa45f: impacted areas 112/112; shared-generator regression proof `node tests/run.js runtime-tools --filter 'design-tokens rewrites only the reference rows'` fails 0/1 against a47ac6ba runtime (unsupported `--shared`), passes 1/1 on current runtime; legacy inline cases retained.

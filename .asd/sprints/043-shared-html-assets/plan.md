@@ -30,7 +30,7 @@ Migration fixture: `.asd/tmp/043-fixture/page.html` references a token CSS and a
 ### Task 2: Adapt affected contract tests
 Material risk: none
 Test-only: tests/*.test.js
-- [ ] Adapt existing HTML shell, generator, workflow and release contract assertions to Task 1 without weakening executable coverage.
+- [x] Adapt existing HTML shell, generator, workflow and release contract assertions to Task 1 without weakening executable coverage.
 
 ### Task 3: Validate newly seeded sprint state
 Material risk: change: workflow gate

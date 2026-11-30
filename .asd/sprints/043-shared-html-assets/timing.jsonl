@@ -15,3 +15,17 @@
 {"op":"open","id":"impl#1","kind":"phase","parent":null,"start":"2026-11-30T08:26:20.207Z","attrs":{}}
 {"op":"open","id":"task-1","kind":"dispatch","parent":"impl#1","start":"2026-11-30T08:26:55.961Z","attrs":{"agent":"asd-dev-escalated","tier":"escalated","model":"gpt-6.2-sol","impl_wave":"1","context_bytes":73969,"context_digest":"10cf095cb07088cca384fe2a6e7176b49df00d436122dffb6e1052d98e9970b6"}}
 {"op":"close","id":"task-1","kind":"dispatch","parent":"impl#1","start":"2026-11-30T08:26:55.961Z","end":"2026-11-30T08:39:26.414Z","outcome":"done","attrs":{"agent":"asd-dev-escalated","tier":"escalated","model":"gpt-6.2-sol","impl_wave":"1","context_bytes":73969,"context_digest":"10cf095cb07088cca384fe2a6e7176b49df00d436122dffb6e1052d98e9970b6"}}
+{"op":"open","id":"task-2","kind":"dispatch","parent":"impl#1","start":"2026-11-30T08:39:34.702Z","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","impl_wave":"2","context_bytes":66544,"context_digest":"93a4c716d9ad5372b9a39cc60a9cab3e4cdb217791be96ca6abeffa0189ac816"}}
+{"op":"open","id":"task-2-contracts","kind":"suite","parent":"task-2","start":"2026-11-30T08:40:21.022Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"task-2-contracts","kind":"suite","parent":"task-2","start":"2026-11-30T08:40:21.022Z","end":"2026-11-30T08:40:32.407Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"open","id":"task-2-template-current","kind":"suite","parent":"task-2","start":"2026-11-30T08:41:21.362Z","attrs":{"scope":"named"}}
+{"op":"close","id":"task-2-template-current","kind":"suite","parent":"task-2","start":"2026-11-30T08:41:21.362Z","end":"2026-11-30T08:41:36.066Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"task-2-template-current-final","kind":"suite","parent":"task-2","start":"2026-11-30T08:41:36.119Z","attrs":{"scope":"named"}}
+{"op":"close","id":"task-2-template-current-final","kind":"suite","parent":"task-2","start":"2026-11-30T08:41:36.119Z","end":"2026-11-30T08:41:36.680Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"task-2-template-old-runtime","kind":"suite","parent":"task-2","start":"2026-11-30T08:41:58.946Z","attrs":{"scope":"named"}}
+{"op":"close","id":"task-2-template-old-runtime","kind":"suite","parent":"task-2","start":"2026-11-30T08:41:58.946Z","end":"2026-11-30T08:41:59.127Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"task-2-template-regression","kind":"suite","parent":"task-2","start":"2026-11-30T08:42:12.515Z","attrs":{"scope":"named"}}
+{"op":"close","id":"task-2-template-regression","kind":"suite","parent":"task-2","start":"2026-11-30T08:42:12.515Z","end":"2026-11-30T08:42:12.769Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"task-2-contracts-final","kind":"suite","parent":"task-2","start":"2026-11-30T08:42:29.151Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"task-2-contracts-final","kind":"suite","parent":"task-2","start":"2026-11-30T08:42:29.151Z","end":"2026-11-30T08:42:39.446Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"task-2","kind":"dispatch","parent":"impl#1","start":"2026-11-30T08:39:34.702Z","end":"2026-11-30T08:43:23.542Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","impl_wave":"2","context_bytes":66544,"context_digest":"93a4c716d9ad5372b9a39cc60a9cab3e4cdb217791be96ca6abeffa0189ac816"}}
