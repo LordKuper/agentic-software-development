@@ -17,10 +17,12 @@ const legacyStyles = '<style>p { color: red; }</style>';
 function fixture() {
   const root = mkTempDir();
   const runtime = path.join(root, '.asd', 'runtime.js');
-  const runtimeSource = fs.readFileSync(path.join(REPO_ROOT, '.asd', 'runtime.js'), 'utf8');
-  writeFile(root, '.asd/runtime.js', runtimeSource);
-  for (const name of ['tokens', 'styles']) {
-    const relative = `.asd/templates/t_html-${name}.css`;
+  for (const relative of [
+    '.asd/runtime.js',
+    '.asd/skills/asd-design-system/html-assets.js',
+    '.asd/templates/t_html-tokens.css',
+    '.asd/templates/t_html-styles.css',
+  ]) {
     writeFile(root, relative, fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
   }
   const run = (mode, options = {}) => {
@@ -68,6 +70,11 @@ test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent
   write(mockup, page());
   success('bind', { sprint: SPRINT, html: mockup });
   assert.ok(read(mockup).includes('href="../html-assets/tokens.css"'));
+  write(`${sprintCss}/tokens.css`, `${snapshot[0]}\n:root { --colors-unapproved: red; }\n`);
+  write(`${sprintCss}/styles.css`, `${snapshot[1]}\np { color: var(--colors-unapproved); }\n`);
+  assert.ok(failure('check', { sprint: SPRINT }, /tokens differ from the prepared snapshot/).includes('tokens.css'));
+  write(`${sprintCss}/tokens.css`, snapshot[0]);
+  write(`${sprintCss}/styles.css`, snapshot[1]);
   write('docs/ux/DESIGN.md', design(UPDATED_COLOR));
   success('prepare');
   success('prepare', { sprint: SPRINT });
@@ -101,17 +108,20 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
   const tokenFile = `${PROJECT_ASSETS}/tokens.css`;
   const styleFile = `${PROJECT_ASSETS}/styles.css`;
   success('prepare');
-  write(html, page(`${links}<!-- <style>example</style> -->`, '<p title="Quoted > character">Preview</p>'));
+  write(html, page(`${links}<!-- <style>example</style> -->`, '<p title="Quoted > character">Preview</p><svg viewBox="0 0 1 1"><path d="M0 0 L1 1"/></svg>'));
   success('bind', { html });
   const valid = read(html);
   assert.strictEqual(success('check', { html }).checked, 1);
   for (const [source, diagnostic] of [
     [page(link('tokens')), /exactly one tokens link followed by one styles link/],
     [page(`${links}${link('styles')}`), /exactly one tokens link followed by one styles link/],
+    [valid.replace(/<head>([\s\S]*?)<\/head>/, '<head><noscript>$1</noscript></head>'), /stylesheet link must be active in the document head/],
+    [valid.replace(/<head>([\s\S]*?)<\/head>/, '<head><template>$1</template></head>'), /stylesheet link must be active in the document head/],
     [valid.replace('ux/html-assets/tokens.css', 'https://example.invalid/tokens.css'), /tokens stylesheet must link to/],
     [valid.replace('</head>', `${legacyStyles}</head>`), /<style> is outside/],
     [valid.replace('<p ', '<p style="color: red" '), /inline presentation attribute style/],
     [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
+    [valid.replace('<path ', '<path display="none" '), /inline presentation attribute display/],
   ]) {
     write(html, source);
     assert.ok(failure('check', { html }, diagnostic).includes('local-preview.html'));
@@ -132,6 +142,8 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
     assert.ok(failure('check', {}, diagnostic).includes('styles.css'));
   }
   write(styleFile, styles);
+  write(tokenFile, tokens.replace(':root {', ': root {'));
+  assert.ok(failure('check', {}, /must be defined on :root at offset/).includes('tokens.css'));
   write(tokenFile, `${tokens}\n:root { --cycle: var(--cycle); }\n`);
   failure('check', {}, /cyclic token --cycle/);
   write(tokenFile, tokens);
