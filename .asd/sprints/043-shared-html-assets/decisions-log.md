@@ -85,3 +85,4 @@ responsibility:
 - 2026-11-30 — impl fix for wave-1/iter-03: finding 1 addressed in 99a1afd0, tests 077a4c45 / e45de371; 80/80 targeted and build, lint, context, agnix passed; return to impl-test.
 - 2026-11-30 — route impl-test entry 5: standard, dispatch HEAD 30aa0cbe.
 - 2026-11-30 — impl-test: impacted set green (328/328), no new tests
+- 2026-11-30 — External review wave-1/iter-04 skipped via account-hold negative cache (cli=claude, model=sonnet); 26-file union retained in external.md; F-1.
