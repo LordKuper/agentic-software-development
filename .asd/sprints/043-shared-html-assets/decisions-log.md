@@ -58,3 +58,8 @@ responsibility:
 - 2026-11-30 — impl-test: defects D-1 to impl test-fix
 - 2026-11-30 — route test-fix D-1: standard, dispatch HEAD bc74ed08; risk change: HTML discovery parser.
 - 2026-11-30 — impl test-fix: D-1 fixed in 4a842260, defect row updated in 6cb7c2cd; build, lint, context and agnix passed; return to impl-test.
+- 2026-11-30 — route impl-test re-entry: standard, dispatch HEAD 1e8dfd3b.
+- 2026-11-30 — route suite revision: standard, dispatch HEAD b7f028f1.
+- 2026-11-30 — suite revision d1d667f6: full suite 335/335 before and after, 135791 ms to 119994 ms under variable host load; three revised checks 4648 ms to 1746 ms; update/migration execution retained and seeded-defect proofs recorded in test-plan.md.
+- 2026-11-30 — route impl-test suite gate: standard, dispatch HEAD d1d667f6.
+- 2026-11-30 — impl-test: impacted set green (326/326), suite revision complete

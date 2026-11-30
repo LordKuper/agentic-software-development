@@ -12,7 +12,7 @@ responsibility:
 | Entry | HEAD analysed | Scope |
 |---|---|---|
 | 1 | befbb23a | full change surface |
-| 2 | | delta since entry 1 |
+| 2 | 0a8b1689 | delta since entry 1 |
 
 ## Risk → check decisions
 
@@ -44,6 +44,7 @@ responsibility:
 - Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
 - Slowest tests (ms): branch fast-forward 5196, one-command commit 4101, HTML invalid links and tokens 2917, persist-review 2743, commit-check 2690, draft-snapshot manifest 2663, snapshot and promotion 2553, config-check 2394, memory-check 2183, full-files emit-manifest 2116. Full test names in the capture.
 - HEAD: `d1d667f6ebece54b1587bff3496f660d127f33cc`
+- Line delta: tests +241/−21 (net 220); other +651/−239 (net 412)
 
 ## Defects
 
