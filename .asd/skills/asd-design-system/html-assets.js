@@ -387,7 +387,7 @@ function checkAssetParents(root, file) {
   }
 }
 
-/** Restore the previous asset bytes if writing any member of the set fails. */
+/** Keep live assets intact during staging and retain backups if publication cannot be rolled back. */
 function writeAssetChanges(contents) {
   const changes = [];
   for (const [file, source] of contents) {
@@ -395,28 +395,48 @@ function writeAssetChanges(contents) {
     if (stat && !stat.isFile()) fail(`${file}: expected a regular asset file`);
     const previous = stat ? fs.readFileSync(file) : null;
     const bytes = Buffer.from(source, 'utf8');
-    if (!previous?.equals(bytes)) changes.push({ file, bytes, previous });
+    if (!previous?.equals(bytes)) changes.push({ file, bytes, previous, mode: stat?.mode });
   }
+  if (!changes.length) return;
 
-  const attempted = [];
+  const staging = fs.mkdtempSync(path.join(path.dirname(changes[0].file), '.asd-assets-'));
+  const staged = changes.map((change) => {
+    const replacement = path.join(staging, path.basename(change.file));
+    return { ...change, replacement, backup: `${replacement}.previous` };
+  });
+  const published = [];
+  let failure;
   try {
-    for (const change of changes) {
-      attempted.push(change);
-      fs.writeFileSync(change.file, change.bytes);
+    for (const { bytes, previous, mode, replacement, backup } of staged) {
+      const options = { flag: 'wx', mode };
+      fs.writeFileSync(replacement, bytes, options);
+      if (previous !== null) fs.writeFileSync(backup, previous, options);
+    }
+    for (const change of staged) {
+      fs.renameSync(change.replacement, change.file);
+      published.push(change);
     }
   } catch (error) {
     const failures = [];
-    for (const { file, previous } of attempted.reverse()) {
+    for (const { file, previous, backup } of published.reverse()) {
       try {
         if (previous === null) fs.rmSync(file, { force: true });
-        else if (!fs.existsSync(file) || !previous.equals(fs.readFileSync(file))) fs.writeFileSync(file, previous);
+        else fs.renameSync(backup, file);
       } catch (rollbackError) {
         failures.push(`${file}: ${rollbackError.message}`);
       }
     }
-    if (failures.length) throw new Error(`${error.message}\nAsset rollback failed:\n${failures.join('\n')}`, { cause: error });
-    throw error;
+    if (failures.length) throw new Error(`${error.message}\nAsset rollback failed. Recovery files remain in ${staging}:\n${failures.join('\n')}`, { cause: error });
+    failure = error;
   }
+  try {
+    fs.rmSync(staging, { recursive: true, force: true });
+  } catch (error) {
+    const message = `${staging}: cannot remove asset staging directory: ${error.message}`;
+    if (failure) throw new Error(`${failure.message}\n${message}`, { cause: failure });
+    throw new Error(message, { cause: error });
+  }
+  if (failure) throw failure;
 }
 
 function htmlAssetsCommand(flags, root, designLeaves) {
