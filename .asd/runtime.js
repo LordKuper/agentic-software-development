@@ -2989,7 +2989,7 @@ function designTokensCommand(flags) {
 }
 
 const HTML_ASSETS = ['tokens', 'styles'];
-const HTML_RAW_TEXT = new Set(['script', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
+const HTML_RAW_TEXT = new Set(['script', 'style', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
 const HTML_PRESENTATION_ATTRS = /^(?:style|bgcolor|background|align|valign|border|cellpadding|cellspacing|face|color|fill(?:-opacity|-rule)?|stroke(?:-[\w-]+)?|opacity|font-(?:family|size|weight|style))$/;
 const CSS_NAME = /(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-f]{1,6}(?:\r\n|[\t\n\f\r ])?|[^\n\r\f\da-f]))+/iy;
 
@@ -3000,25 +3000,35 @@ function htmlDesignLeaves(file) {
 }
 
 /** Source-controlled HTML uses ordinary tags and attributes. Keep comments and raw text out of link and style detection. */
-function htmlAssetLinks(source, file) {
+function htmlAssetLinks(source, file, linkedOnly) {
+  if (linkedOnly && !/data-asd-asset/i.test(source)) return [];
   const links = [];
+  let requiresAssets = !linkedOnly;
+  let issue;
+  const report = (message) => {
+    if (requiresAssets) fail(`${file}: ${message}`);
+    issue ??= message;
+  };
   let inHead = false;
   let templates = 0;
   const tag = /<(\/?)([a-z][\w:.-]*)(?=[\t\n\f\r />])/iy;
   const attr = /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'=<>`]+)))?/y;
   const tagEnd = /[\t\n\f\r ]*\/?>/y;
   const spaces = /[\t\n\f\r ]*/y;
-  for (let start = source.indexOf('<'); start !== -1; start = source.indexOf('<', start + 1)) {
+  tags: for (let start = source.indexOf('<'); start !== -1; start = source.indexOf('<', start + 1)) {
     if (source.startsWith('<!--', start)) {
       const end = source.indexOf('-->', start + 4);
-      if (end < 0) fail(`${file}: unterminated HTML comment`);
+      if (end < 0) {
+        report('unterminated HTML comment');
+        break;
+      }
       start = end + 2;
       continue;
     }
     if (source[start + 1] === '!' || source[start + 1] === '?') {
       const declaration = /^<!doctype[\t\n\f\r ]+html(?:[\t\n\f\r ][^<>]*)?>/i.exec(source.slice(start));
-      if (!declaration) fail(`${file}: unsupported HTML declaration at offset ${start}`);
-      start += declaration[0].length - 1;
+      if (declaration) start += declaration[0].length - 1;
+      else report(`unsupported HTML declaration at offset ${start}`);
       continue;
     }
     tag.lastIndex = start;
@@ -3034,9 +3044,17 @@ function htmlAssetLinks(source, file) {
       spaces.test(source);
       attr.lastIndex = spaces.lastIndex;
       const found = attr.exec(source);
-      if (!found || attr.lastIndex <= cursor) fail(`${file}: unsupported attribute syntax in <${name}> at offset ${cursor}`);
+      if (!found || attr.lastIndex <= cursor) {
+        report(`unsupported attribute syntax in <${name}> at offset ${cursor}`);
+        start = cursor;
+        continue tags;
+      }
       const key = found[1].toLowerCase();
-      if (attrs.has(key)) fail(`${file}: duplicate ${key} attribute on <${name}>`);
+      if (name === 'link' && !opening[1] && key === 'data-asd-asset') {
+        requiresAssets = true;
+        if (issue) report(issue);
+      }
+      if (attrs.has(key)) report(`duplicate ${key} attribute on <${name}>`);
       attrs.set(key, found[2] ?? found[3] ?? found[4] ?? '');
       cursor = attr.lastIndex;
     }
@@ -3044,28 +3062,33 @@ function htmlAssetLinks(source, file) {
     if (name === 'body') inHead = false;
     if (name === 'template') templates += opening[1] ? -1 : 1;
     if (!opening[1]) {
-      if (['style', 'base', 'plaintext'].includes(name)) fail(`${file}: <${name}> is outside the shared stylesheet contract`);
+      if (['style', 'base', 'plaintext'].includes(name)) report(`<${name}> is outside the shared stylesheet contract`);
       for (const key of attrs.keys()) {
-        if (HTML_PRESENTATION_ATTRS.test(key)) fail(`${file}: inline presentation attribute ${key} on <${name}>`);
+        if (HTML_PRESENTATION_ATTRS.test(key)) report(`inline presentation attribute ${key} on <${name}>`);
       }
       if (name === 'link') {
         const rel = (attrs.get('rel') ?? '').toLowerCase();
         const decodedRel = rel.replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, hex, dec) => String.fromCharCode(hex ? parseInt(hex, 16) : Number(dec)));
         if (attrs.has('data-asd-asset') || /(?:^|\s)stylesheet(?:$|\s)/.test(decodedRel) || rel.includes('&')) {
-          if (!inHead || templates) fail(`${file}: stylesheet link must be in the document head`);
-          if (rel !== 'stylesheet' || attrs.size !== 3 || !attrs.has('href') || !attrs.has('data-asd-asset')) fail(`${file}: unexpected stylesheet link or link attributes`);
+          if (!inHead || templates) report('stylesheet link must be in the document head');
+          if (rel !== 'stylesheet' || attrs.size !== 3 || !attrs.has('href') || !attrs.has('data-asd-asset')) report('unexpected stylesheet link or link attributes');
           links.push({ key: attrs.get('data-asd-asset'), href: attrs.get('href'), start, end: cursor });
         }
       }
+      if (name === 'plaintext') break;
       if (HTML_RAW_TEXT.has(name)) {
         const close = new RegExp(`</${name}[\\t\\n\\f\\r ]*>`, 'ig');
         close.lastIndex = cursor;
-        if (!close.test(source)) fail(`${file}: unclosed <${name}>`);
+        if (!close.test(source)) {
+          report(`unclosed <${name}>`);
+          break;
+        }
         cursor = close.lastIndex;
       }
     }
     start = cursor - 1;
   }
+  if (!requiresAssets) return [];
   if (links.length !== HTML_ASSETS.length || links.some(({ key }, i) => key !== HTML_ASSETS[i])) {
     fail(`${file}: expected exactly one tokens link followed by one styles link`);
   }
@@ -3284,8 +3307,8 @@ function htmlAssetsCommand(flags, root) {
   let checked = 0;
   for (const page of file ? [file] : htmlAssetPages(scope.root)) {
     const source = regularAssetSource(page);
-    if (!file && !/<link\b[^>]*\bdata-asd-asset\s*=/i.test(source)) continue;
-    const links = htmlAssetLinks(source, page);
+    const links = htmlAssetLinks(source, page, !file);
+    if (!links.length) continue;
     let rebound = source;
     for (const { key, href, start, end } of links.reverse()) {
       const expected = htmlStylesheetHref(page, scope.files[key]);
