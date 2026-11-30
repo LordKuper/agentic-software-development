@@ -48,3 +48,5 @@ responsibility:
 - 2026-11-30 — Task 1 implemented in 38dd5e37; CLI smoke covered project/sprint preparation, approved projection, promotion, archive and undefined token; generated views synchronized and build passed.
 - 2026-11-30 — route Task 2: standard, dispatch HEAD f10132ff.
 - 2026-11-30 — Task 2 658fa45f: impacted areas 112/112; shared-generator regression proof `node tests/run.js runtime-tools --filter 'design-tokens rewrites only the reference rows'` fails 0/1 against a47ac6ba runtime (unsupported `--shared`), passes 1/1 on current runtime; legacy inline cases retained.
+- 2026-11-30 — route Task 3: standard, dispatch HEAD eaa8bf4b; risk: workflow gate.
+- 2026-11-30 — Task 3 451a7a2e: review-state-check passed against the actual sprint state without changing its SHA-256; build, lint and context checks passed; release ledger synchronized.

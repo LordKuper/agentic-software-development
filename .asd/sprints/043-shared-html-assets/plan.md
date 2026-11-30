@@ -35,8 +35,8 @@ Test-only: tests/*.test.js
 ### Task 3: Validate newly seeded sprint state
 Material risk: change: workflow gate
 Reachability: scope writes the actual seeded state before advancing; its preflight reads that state using the same structural writer preconditions as `record-verdicts`, without mutating verdicts.
-- [ ] Reuse the verdict writer's read-only structural validation to check a newly seeded state before scope advances; report a clear failure and preserve state bytes.
-- [ ] Update the scope workflow and documented runtime contract for the preflight.
+- [x] Reuse the verdict writer's read-only structural validation to check a newly seeded state before scope advances; report a clear failure and preserve state bytes.
+- [x] Update the scope workflow and documented runtime contract for the preflight.
 
 ### Task 4: Adapt state contract tests
 Material risk: none
