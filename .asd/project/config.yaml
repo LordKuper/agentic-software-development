@@ -42,7 +42,7 @@ review:
   # session, Claude CLI wrapped in a Codex session), performed in parallel with
   # internal reviewers. Values: enabled | disabled
   # Wrapped-CLI availability confirmed: codex-cli 0.150.1 on PATH.
-  external_review: enabled
+  external_review: disabled
   codex_profile: ""
 
   # Maximum number of review iterations per severity level.
