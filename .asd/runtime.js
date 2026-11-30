@@ -2942,19 +2942,328 @@ function replaceMarkedRegion(html, marker, content, eol, file) {
   return `${html.slice(0, from + start.length)}${eol}${content}${eol}${html.slice(to)}`;
 }
 
-/** Rebuilds the token-reference rows and the `:root` CSS variables of `--html` from `--design`'s grouped tokens (top-level scalars such as `name` are metadata), touching only the two marked regions. */
+/** Rebuild token rows from DESIGN.md and retain the inline variable mode for legacy previews. */
 function designTokensCommand(flags) {
   if (typeof flags.design !== 'string' || typeof flags.html !== 'string') fail('--design <DESIGN.md> and --html <design-system.html> required');
-  const leaves = designLeaves(fs.readFileSync(flags.design, 'utf8'), flags.design).filter((leaf) => leaf.path.includes('.'));
-  if (leaves.length === 0) fail(`${flags.design}: front matter holds no tokens`);
+  const leaves = htmlDesignLeaves(flags.design);
   const html = fs.readFileSync(flags.html, 'utf8');
   const eol = html.includes('\r\n') ? '\r\n' : '\n';
   const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
   const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
   const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
-  const rebuilt = replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
+  const rebuilt = flags.shared ? withRows : replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
   fs.writeFileSync(flags.html, rebuilt, 'utf8');
   return { tokens: leaves.length };
+}
+
+const HTML_ASSETS = ['tokens', 'styles'];
+const HTML_RAW_TEXT = new Set(['script', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
+const HTML_PRESENTATION_ATTRS = /^(?:style|bgcolor|background|align|valign|border|cellpadding|cellspacing|face|color|fill(?:-opacity|-rule)?|stroke(?:-[\w-]+)?|opacity|font-(?:family|size|weight|style))$/;
+const CSS_NAME = /(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-f]{1,6}(?:\r\n|[\t\n\f\r ])?|[^\n\r\f\da-f]))+/iy;
+
+function htmlDesignLeaves(file) {
+  const leaves = designLeaves(fs.readFileSync(file, 'utf8'), file).filter((leaf) => leaf.path.includes('.'));
+  if (!leaves.length) fail(`${file}: front matter holds no tokens`);
+  return leaves;
+}
+
+/** Source-controlled HTML uses ordinary tags and attributes. Keep comments and raw text out of link and style detection. */
+function htmlAssetLinks(source, file) {
+  const links = [];
+  let inHead = false;
+  let templates = 0;
+  const tag = /<(\/?)([a-z][\w:.-]*)(?=[\t\n\f\r />])/iy;
+  const attr = /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'=<>`]+)))?/y;
+  const tagEnd = /[\t\n\f\r ]*\/?>/y;
+  const spaces = /[\t\n\f\r ]*/y;
+  for (let start = source.indexOf('<'); start !== -1; start = source.indexOf('<', start + 1)) {
+    if (source.startsWith('<!--', start)) {
+      const end = source.indexOf('-->', start + 4);
+      if (end < 0) fail(`${file}: unterminated HTML comment`);
+      start = end + 2;
+      continue;
+    }
+    if (source[start + 1] === '!' || source[start + 1] === '?') {
+      const declaration = /^<!doctype[\t\n\f\r ]+html(?:[\t\n\f\r ][^<>]*)?>/i.exec(source.slice(start));
+      if (!declaration) fail(`${file}: unsupported HTML declaration at offset ${start}`);
+      start += declaration[0].length - 1;
+      continue;
+    }
+    tag.lastIndex = start;
+    const opening = tag.exec(source);
+    if (!opening) continue;
+    const name = opening[2].toLowerCase();
+    const attrs = new Map();
+    let cursor = tag.lastIndex;
+    for (;;) {
+      tagEnd.lastIndex = cursor;
+      if (tagEnd.test(source)) { cursor = tagEnd.lastIndex; break; }
+      spaces.lastIndex = cursor;
+      spaces.test(source);
+      attr.lastIndex = spaces.lastIndex;
+      const found = attr.exec(source);
+      if (!found || attr.lastIndex <= cursor) fail(`${file}: unsupported attribute syntax in <${name}> at offset ${cursor}`);
+      const key = found[1].toLowerCase();
+      if (attrs.has(key)) fail(`${file}: duplicate ${key} attribute on <${name}>`);
+      attrs.set(key, found[2] ?? found[3] ?? found[4] ?? '');
+      cursor = attr.lastIndex;
+    }
+    if (name === 'head') inHead = !opening[1];
+    if (name === 'body') inHead = false;
+    if (name === 'template') templates += opening[1] ? -1 : 1;
+    if (!opening[1]) {
+      if (['style', 'base', 'plaintext'].includes(name)) fail(`${file}: <${name}> is outside the shared stylesheet contract`);
+      for (const key of attrs.keys()) {
+        if (HTML_PRESENTATION_ATTRS.test(key)) fail(`${file}: inline presentation attribute ${key} on <${name}>`);
+      }
+      if (name === 'link') {
+        const rel = (attrs.get('rel') ?? '').toLowerCase();
+        const decodedRel = rel.replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, hex, dec) => String.fromCharCode(hex ? parseInt(hex, 16) : Number(dec)));
+        if (attrs.has('data-asd-asset') || /(?:^|\s)stylesheet(?:$|\s)/.test(decodedRel) || rel.includes('&')) {
+          if (!inHead || templates) fail(`${file}: stylesheet link must be in the document head`);
+          if (rel !== 'stylesheet' || attrs.size !== 3 || !attrs.has('href') || !attrs.has('data-asd-asset')) fail(`${file}: unexpected stylesheet link or link attributes`);
+          links.push({ key: attrs.get('data-asd-asset'), href: attrs.get('href'), start, end: cursor });
+        }
+      }
+      if (HTML_RAW_TEXT.has(name)) {
+        const close = new RegExp(`</${name}[\\t\\n\\f\\r ]*>`, 'ig');
+        close.lastIndex = cursor;
+        if (!close.test(source)) fail(`${file}: unclosed <${name}>`);
+        cursor = close.lastIndex;
+      }
+    }
+    start = cursor - 1;
+  }
+  if (links.length !== HTML_ASSETS.length || links.some(({ key }, i) => key !== HTML_ASSETS[i])) {
+    fail(`${file}: expected exactly one tokens link followed by one styles link`);
+  }
+  return links;
+}
+
+function cssIdentifier(text) {
+  return text.replace(/\\(?:([\da-f]{1,6})(?:\r\n|[\t\n\f\r ])?|([^\r\n\f]))/gi, (_, hex, char) => {
+    if (!hex) return char;
+    const code = parseInt(hex, 16);
+    return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? '\ufffd' : String.fromCodePoint(code);
+  });
+}
+
+/** Tokenize strings, comments and CSS names so escaped names and nested var() fallbacks are checked too. */
+function cssAssetTokens(source, file) {
+  const parts = [];
+  const next = /[\t\n\f\r ]+|\/\*[\s\S]*?\*\/|"(?:[^"\\\r\n\f]|\\(?:\r\n|[\s\S]))*"|'(?:[^'\\\r\n\f]|\\(?:\r\n|[\s\S]))*'/y;
+  for (let i = 0; i < source.length;) {
+    next.lastIndex = i;
+    const matched = next.exec(source);
+    if (matched) {
+      if (/^["']/.test(matched[0])) parts.push({ text: matched[0], index: i });
+      i = next.lastIndex;
+      continue;
+    }
+    if (source.startsWith('/*', i) || /["'\u0000]/.test(source[i])) fail(`${file}: unsupported CSS token at offset ${i}`);
+    CSS_NAME.lastIndex = i;
+    const name = CSS_NAME.exec(source);
+    parts.push({ text: name ? cssIdentifier(name[0]) : source[i], index: i });
+    i = name ? CSS_NAME.lastIndex : i + 1;
+  }
+  return parts;
+}
+
+/** Find declarations and var() references, including nested fallback references. Asset sources use ordinary balanced CSS blocks. */
+function analyzeHtmlCss(source, file, tokens) {
+  const parts = cssAssetTokens(source, file);
+  const references = new Set();
+  const definitions = new Map();
+  const blocks = [];
+  let statement = 0;
+  let depth = 0;
+  for (const [i, { text, index }] of parts.entries()) {
+    const next = parts[i + 1]?.text;
+    if (text === '@' && ['import', 'property'].includes(next?.toLowerCase())) fail(`${file}: @${next} is outside the shared stylesheet contract`);
+    if (text.toLowerCase() === 'var' && next === '(') {
+      const name = parts[i + 2]?.text;
+      if (!name?.startsWith('--') || name.length < 3 || ![',', ')'].includes(parts[i + 3]?.text)) fail(`${file}: invalid var() at offset ${index}`);
+      references.add(name);
+    }
+    if (text === '(' || text === '[') depth += 1;
+    if (text === ')' || text === ']') depth -= 1;
+    if (depth < 0) fail(`${file}: unbalanced CSS at offset ${index}`);
+    if (depth) continue;
+    if (text === '{') {
+      blocks.push(parts.slice(statement, i).map((part) => part.text).join(''));
+      statement = i + 1;
+    }
+    if (text === '}' || text === ';') {
+      const name = parts[statement]?.text;
+      const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
+      if (tokens && declaration && !name.startsWith('--')) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
+      if (declaration && name.startsWith('--')) {
+        if (!tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
+        if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root`);
+        const scope = blocks.slice(0, -1).join(' ');
+        if (!definitions.has(scope)) definitions.set(scope, new Map());
+        const scoped = definitions.get(scope);
+        if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
+        const aliases = new Set();
+        for (let j = statement + 2; j < i; j += 1) {
+          if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
+        }
+        scoped.set(name, aliases);
+      }
+      statement = i + 1;
+    }
+    if (text === '}' && blocks.pop() === undefined) fail(`${file}: unbalanced CSS at offset ${index}`);
+  }
+  if (depth || blocks.length) fail(`${file}: unclosed CSS block or function`);
+  return { references, definitions };
+}
+
+function validateHtmlCss(tokens, styles, files) {
+  const design = analyzeHtmlCss(tokens, files.tokens, true);
+  const layout = analyzeHtmlCss(styles, files.styles, false);
+  const base = design.definitions.get('') ?? new Map();
+  for (const [file, references] of [[files.tokens, design.references], [files.styles, layout.references]]) {
+    for (const name of references) if (!base.has(name)) fail(`${file}: undefined token ${name} in ${files.tokens}`);
+  }
+  for (const [scope, overrides] of design.definitions) {
+    const declarations = new Map([...base, ...overrides]);
+    const visited = new Set();
+    const active = new Set();
+    const visit = (name) => {
+      if (active.has(name)) fail(`${files.tokens}: cyclic token ${name} in ${scope || ':root'}`);
+      if (visited.has(name)) return;
+      active.add(name);
+      for (const alias of declarations.get(name)) visit(alias);
+      active.delete(name);
+      visited.add(name);
+    };
+    for (const name of declarations.keys()) visit(name);
+  }
+}
+
+function htmlStylesheetHref(file, asset) {
+  return path.relative(path.dirname(file), asset).split(path.sep).map(encodeURIComponent).join('/');
+}
+
+function htmlAssetFiles(directory) {
+  return Object.fromEntries(HTML_ASSETS.map((key) => [key, path.join(directory, `${key}.css`)]));
+}
+
+function regularAssetSource(file) {
+  const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+  if (!stat?.isFile()) fail(`${file}: expected a regular asset file`);
+  return fs.readFileSync(file, 'utf8');
+}
+
+/** Match a moved sprint directory as well as the active layout. */
+function htmlScope(root, sprint) {
+  if (!sprint) return { root: path.join(root, 'docs'), files: htmlAssetFiles(path.join(root, 'docs', 'ux', 'html-assets')) };
+  const directory = path.resolve(sprint);
+  const relative = path.relative(root, directory).split(path.sep).join('/');
+  if (!/^\.asd\/sprints\/(?:archived\/)?\d{3}-[a-z\d-]+$/.test(relative)) fail(`${sprint}: expected a sprint directory under .asd/sprints`);
+  return { root: directory, files: htmlAssetFiles(path.join(directory, 'design', 'mockups', 'html-assets')) };
+}
+
+function htmlAssetPages(directory) {
+  const entries = fs.existsSync(directory) ? fs.readdirSync(directory, { withFileTypes: true }) : [];
+  return entries.sort((a, b) => a.name.localeCompare(b.name, 'en')).flatMap((entry) => {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory() && entry.name !== 'reviews') return htmlAssetPages(file);
+    return entry.isFile() && /\.html$/i.test(entry.name) && !/\.dc\.html$/i.test(entry.name) ? [file] : [];
+  });
+}
+
+function htmlPreviewRules(leaves) {
+  const typography = new Map([['fontFamily', 'font-family'], ['fontSize', 'font-size'], ['fontWeight', 'font-weight'], ['lineHeight', 'line-height'], ['letterSpacing', 'letter-spacing']]);
+  return leaves.flatMap((leaf) => {
+    const names = leaf.path.split('.');
+    const property = names[0] === 'colors' ? 'background' : names[0] === 'spacing' ? 'height' : names[0] === 'typography' ? typography.get(names.pop()) : null;
+    if (!property) return [];
+    return `[data-asd-preview="${names.join('.')}"] { ${property}: var(${designVarName(leaf.path)}); }`;
+  });
+}
+
+function htmlAssetContent(projectStyles, design, tokenBase = fs.readFileSync(path.join(__dirname, 'templates', 't_html-tokens.css'), 'utf8')) {
+  const leaves = design ? htmlDesignLeaves(design) : [];
+  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, design)};`);
+  const tokenEol = tokenBase.includes('\r\n') ? '\r\n' : '\n';
+  const styleEol = projectStyles.includes('\r\n') ? '\r\n' : '\n';
+  const tokens = replaceMarkedRegion(tokenBase, (side) => `/* asd:product:${side} */`, declarations.length ? [':root {', ...declarations, '}'].join(tokenEol) : '', tokenEol, 'shared tokens');
+  const styles = replaceMarkedRegion(projectStyles, (side) => `/* asd:previews:${side} */`, htmlPreviewRules(leaves).join(styleEol), styleEol, 'shared styles');
+  return { tokens, styles };
+}
+
+function checkAssetParents(root, file) {
+  let directory = root;
+  for (const part of path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean)) {
+    directory = path.join(directory, part);
+    const stat = fs.lstatSync(directory, { throwIfNoEntry: false });
+    if (stat && !stat.isDirectory()) fail(`${directory}: expected a regular directory`);
+  }
+}
+
+function htmlAssetsCommand(flags, root) {
+  if (!['prepare', 'bind', 'check'].includes(flags.mode)) fail('html-assets requires --mode prepare|bind|check');
+  const scope = htmlScope(root, flags.sprint);
+  const project = htmlScope(root);
+  const file = flags.html ? path.resolve(flags.html) : null;
+  if (flags.sprint && /(?:^|[/\\])archived[/\\]/.test(path.relative(root, scope.root)) && flags.mode !== 'check') fail(`${scope.root}: archived snapshots are read-only`);
+  if (flags.design && (!flags.sprint || flags.mode !== 'prepare')) fail('--design requires sprint prepare mode');
+  checkAssetParents(root, scope.files.tokens);
+  if (file) {
+    const relative = path.relative(scope.root, file);
+    if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative) || !/\.html$/i.test(file) || /\.dc\.html$/i.test(file)) {
+      fail(`${file}: expected an authored HTML file under ${scope.root}`);
+    }
+    checkAssetParents(root, file);
+  }
+  if (flags.mode === 'bind' && !file) fail('html-assets bind requires --html <file>');
+  if (flags.mode === 'prepare') {
+    const existing = HTML_ASSETS.filter((key) => fs.lstatSync(scope.files[key], { throwIfNoEntry: false }));
+    if (existing.length === 1) fail(`${scope.root}: incomplete HTML asset pair`);
+    if (flags.sprint && existing.length && !flags.design) {
+      validateHtmlCss(regularAssetSource(scope.files.tokens), regularAssetSource(scope.files.styles), scope.files);
+      return { files: scope.files };
+    }
+    checkAssetParents(root, project.files.tokens);
+    const designFile = path.join(project.root, 'ux', 'DESIGN.md');
+    const design = flags.design || (fs.existsSync(designFile) ? designFile : null);
+    const existingStyles = existing.length ? scope.files.styles : project.files.styles;
+    const styles = fs.existsSync(existingStyles) ? regularAssetSource(existingStyles) : fs.readFileSync(path.join(__dirname, 'templates', 't_html-styles.css'), 'utf8');
+    const snapshotBase = flags.sprint && existing.length ? regularAssetSource(scope.files.tokens) : undefined;
+    const generated = htmlAssetContent(styles, design, snapshotBase);
+    validateHtmlCss(generated.tokens, generated.styles, scope.files);
+    fs.mkdirSync(path.dirname(scope.files.tokens), { recursive: true });
+    for (const key of HTML_ASSETS) {
+      if (existing.includes(key) && regularAssetSource(scope.files[key]) === generated[key]) continue;
+      fs.writeFileSync(scope.files[key], generated[key], 'utf8');
+    }
+    return { files: scope.files };
+  }
+  const tokens = regularAssetSource(scope.files.tokens);
+  const styles = regularAssetSource(scope.files.styles);
+  validateHtmlCss(tokens, styles, scope.files);
+  if (!flags.sprint) {
+    const design = path.join(project.root, 'ux', 'DESIGN.md');
+    const expected = htmlAssetContent(styles, fs.existsSync(design) ? design : null);
+    const stale = tokens.replace(/\r\n/g, '\n') !== expected.tokens.replace(/\r\n/g, '\n') ? scope.files.tokens : styles !== expected.styles ? scope.files.styles : null;
+    if (stale) fail(`${stale}: shared asset is out of date; run html-assets --mode prepare`);
+  }
+  let checked = 0;
+  for (const page of file ? [file] : htmlAssetPages(scope.root)) {
+    const source = regularAssetSource(page);
+    if (!file && !/<link\b[^>]*\bdata-asd-asset\s*=/i.test(source)) continue;
+    const links = htmlAssetLinks(source, page);
+    let rebound = source;
+    for (const { key, href, start, end } of links.reverse()) {
+      const expected = htmlStylesheetHref(page, scope.files[key]);
+      if (flags.mode === 'bind') rebound = `${rebound.slice(0, start)}<link rel="stylesheet" href="${expected}" data-asd-asset="${key}">${rebound.slice(end)}`;
+      else if (href !== expected) fail(`${page}: ${key} stylesheet must link to ${expected}, found ${href}`);
+    }
+    if (source !== rebound) fs.writeFileSync(page, rebound, 'utf8');
+    checked += 1;
+  }
+  return { files: scope.files, checked };
 }
 
 /** The flags each command reads; `commit-check`, `attribution-check` and `memory-check` reject their own extras instead. */
@@ -2972,7 +3281,8 @@ const COMMAND_FLAGS = {
   'test-delta': ['base', 'commands'],
   'stubs-due': ['stubs', 'today'],
   'config-check': ['config'],
-  'design-tokens': ['design', 'html'],
+  'design-tokens': ['design', 'html', 'shared'],
+  'html-assets': ['mode', 'sprint', 'html', 'design'],
   'draft-snapshot': ['files', 'out', 'previous'],
   'review-waves': ['files', 'division', 'out', 'base', 'head', 'rename-map', 'single'],
   'wave-files': ['waves', 'wave', 'head', 'files', 'out', 'nul'],
@@ -3025,7 +3335,7 @@ async function main(argv) {
   if (command === 'timing' || command === 'timing-recover') return timingCommand(command, argv.slice(3));
   if (command === 'commit-check') return commitCheckCommand(argv.slice(3));
   if (command === 'attribution-check') return attributionCheckCommand(argv.slice(3));
-  const flags = parseFlagArgs(argv.slice(3), ['self-hosting', 'late', 'single', 'seed', 'bundles', 'green', 'scope-only', 'nul']);
+  const flags = parseFlagArgs(argv.slice(3), ['self-hosting', 'late', 'single', 'seed', 'bundles', 'green', 'scope-only', 'nul', 'shared']);
   if (Object.prototype.hasOwnProperty.call(COMMAND_FLAGS, command)) warnIgnoredFlags(command, flags);
   if (command === 'config-check') {
     const repoRoot = path.resolve(path.dirname(argv[1]), '..');
@@ -3100,6 +3410,10 @@ async function main(argv) {
     process.stdout.write(JSON.stringify(designTokensCommand(flags)) + '\n');
     return 0;
   }
+  if (command === 'html-assets') {
+    process.stdout.write(JSON.stringify(htmlAssetsCommand(flags, path.resolve(path.dirname(argv[1]), '..'))) + '\n');
+    return 0;
+  }
   if (command === 'draft-snapshot') {
     if (typeof flags.files !== 'string' || typeof flags.out !== 'string') fail('--files <path> and --out <iteration dir> required');
     process.stdout.write(draftSnapshot(readFileList(flags.files), flags.out, flags.previous).map((file) => `${file}\n`).join(''));
@@ -3171,7 +3485,7 @@ async function main(argv) {
     process.stdout.write(JSON.stringify({ checks }) + '\n');
     return checks === 'pass' || checks === 'none' ? 0 : 1;
   }
-  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
+  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
 }
 
 if (require.main === module) {

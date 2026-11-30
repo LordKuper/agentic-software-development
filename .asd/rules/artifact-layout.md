@@ -88,7 +88,12 @@ User-facing artifacts are HTML only. No parallel Markdown source. Exceptions:
 
 ## HTML shell wrapping (mandatory)
 
-Wrap each user-facing HTML artifact in `t_html-shell.html` using its fragment template. Emit a **self-contained single file** with inline shell styles and no sibling-file dependencies.
+Wrap each authored user-facing HTML artifact in `t_html-shell.html` using its fragment template. Keep content and metadata together; share theme tokens, typography, layout, components, responsive and print rules as local CSS.
+
+- **Project**: one live pair, `docs/ux/html-assets/{tokens,styles}.css`, used by all persistent HTML. Run `node .asd/runtime.js html-assets --mode prepare` before first use and after approved DESIGN.md changes. DESIGN.md supplies product tokens when present; the templates supply the document baseline. Update reusable rules in the live styles file outside the generated preview region.
+- **Sprint**: one snapshot at `<sprint>/design/mockups/html-assets/{tokens,styles}.css` for every sprint HTML, including the retrospective with mockups disabled. Add `--sprint <sprint>` to prepare, bind and check commands for that scope. Prepare lazily; with approved token deltas, prepare again using `--design <DESIGN.md with only approved deltas applied>` before affected HTML consumes them. Keep the projection in scratch. Re-prepare without that flag preserves the snapshot. Commit the regular files with their consumers; archive the whole sprint together.
+- **Bind and check**: after writing or moving an authored page, run `html-assets --mode bind --html <file>`, then `html-assets --mode check --html <file>` with the same scope. Bind fills or rebases the two marked stylesheet links. Check verifies the canonical ordered relative links and files, forbids inline styles/presentation and stylesheet imports, and checks token definitions, references, aliases and collisions. With no `--html`, recheck all linked authored pages in the scope after shared CSS or tokens change.
+- **Migration**: existing inline HTML opens as before. When touching one, move reusable styles to the applicable shared CSS, replace inline styles with classes and add the two shell links. Retain legacy closed artifacts as written. Provider-owned canvas HTML and remote artifacts follow their provider checks; authored local fallbacks follow this contract. Mermaid-injected styles are runtime output.
 
 **Placeholder fill** — creators compute and inline when writing:
 
@@ -106,6 +111,7 @@ Wrap each user-facing HTML artifact in `t_html-shell.html` using its fragment te
 | `{{TITLE}}` | doc title, e.g. `PRD — Sprint 001 · <slug>` or `ADRs — Sprint 001 · <slug>`; each ADR keeps its title in its own `<h2>`/chip |
 | `{{STATS}}` | draft PRD: `N stories · N AC · updated …`; persistent PRD: `N goals · N stories · N AC · N non-goals · updated …`; ADR: `N decisions · subsystems · updated …`; UX-spec: `N flows · N mockups`; Stack: `N langs · N frameworks · N components`; others: at least `updated …`. Per-ADR status and subsystem stay on that decision's chips |
 | `{{TOC_NAV}}` | full `<nav class="toc">…</nav>` (title + `<ol>` of `<section id>` links in fragment order with `<h2>` text) when the fragment has **3 or more** `<h2>` sections; empty string otherwise. `.layout:has(> nav.toc)` controls two-column layout. For `adr.html`, link each decision's `<h2 id="adr-{{N}}-title">` directly, one per `<article class="adr">`, omitting its `<h3>` subheadings |
+| `{{HTML_TOKENS_HREF}}`, `{{HTML_STYLES_HREF}}` | canonical relative stylesheet links filled by `html-assets --mode bind` |
 | `{{MERMAID_SCRIPT}}` | the mermaid CDN `<script src>` + init `<script>` tag pair when `{{CONTENT}}` contains a `.mermaid` diagram block; empty string when the fragment has no diagram |
 | `{{CONTENT}}` | fragment body (everything after the frontmatter comment) |
 | `{{GENERATED_BY}}` | `ASD workflow` |
@@ -113,7 +119,7 @@ Wrap each user-facing HTML artifact in `t_html-shell.html` using its fragment te
 
 **Badge omission**: omit the provenance badge when `PROVENANCE == original` (do not emit the `<span class="provenance-original">` block).
 
-**Fragment invariants**: fragment files in `.asd/templates/` (`t_prd.html` etc.) must NOT include `<html>`, `<head>`, `<body>`, `<style>`, `<script>` — content-only, rely on shell for chrome/styling. Duplicating shell chrome is a reviewer finding. Sole exception: `t_design-system.html`'s `<style>` holding only the `asd:vars` `:root` block, generator-owned (`design-system.md` §12 Regeneration).
+**Fragment invariants**: fragments contain content only. The shell owns `<html>`, `<head>`, `<body>`, scripts and stylesheet links. Shared CSS owns styles.
 
 ## Review verdict placeholder namespace
 

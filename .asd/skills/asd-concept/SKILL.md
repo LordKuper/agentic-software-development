@@ -65,6 +65,7 @@ Request user decision, four options (a brownfield candidate defaults D; the user
 ### Phase 4 — convergence (universal across variants)
 
 - Create mode only (`docs/product/concept.html` absent): write a skeleton per `t_concept.html` with placeholder sections first. Edit mode enters the loop against the existing file.
+- Prepare, bind and check the page per `artifact-layout.md` "HTML shell wrapping" before showing it.
 - Per section, per `core.md` "Incremental writing": draft, translate to `language.docs`, write it to disk, post the path and a short delta summary in `language.chat` (never the body, `language-policy.md`).
   - Apply `checkpoints.md`: lock in automatically only when adaptive authority/evidence covers this routine section; otherwise request **Lock in / Revise this section / Skip**.
   - Revise: collect feedback, rewrite in place, re-post. Skip: remove the section (heading and placeholder) from the file.
@@ -98,7 +99,7 @@ Request user decision, four options (a brownfield candidate defaults D; the user
 ## Outputs
 
 ```json
-["docs/product/concept.html (created, edited, or reverse-engineered)"]
+["docs/product/concept.html (created, edited, or reverse-engineered)", "docs/ux/html-assets/ (prepared as needed)"]
 ```
 
 ## Return
