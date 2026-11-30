@@ -69,3 +69,5 @@ responsibility:
 - 2026-11-30 — route review-fix wave-1/iter-01: escalated, dispatch HEAD 70485673; risk change: broad-reasoning, public contract. Advisor: a shipped module in `.asd/skills/asd-design-system/` is within the self-hosting allowlist; preserve CLI and avoid changing state.json schema for snapshot provenance.
 - 2026-11-30 — route review-fix tests wave-1/iter-01: standard, dispatch HEAD 137cdc85; production fixes 229fedf4 and release ledger synchronized.
 - 2026-11-30 — impl fix for wave-1/iter-01: findings 1–6 addressed in 229fedf4 and c5c619c5, test adaptations 7d5b80db / 28df5dea; 115/115 targeted, build, lint, context and agnix passed; return to impl-test.
+- 2026-11-30 — route impl-test entry 3: standard, dispatch HEAD 928f7dd9.
+- 2026-11-30 — impl-test: impacted set green (324/324), no new tests
