@@ -8,3 +8,7 @@
 {"op":"close","id":"audit-html","kind":"dispatch","parent":"audit#1","start":"2026-11-30T08:07:52.900Z","end":"2026-11-30T08:08:59.470Z","outcome":"done","attrs":{"role":"asd-scout"}}
 {"op":"close","id":"audit-tests","kind":"dispatch","parent":"audit#1","start":"2026-11-30T08:07:52.980Z","end":"2026-11-30T08:08:59.470Z","outcome":"done","attrs":{"role":"asd-scout"}}
 {"op":"close","id":"audit#1","kind":"phase","parent":null,"start":"2026-11-30T08:07:31.624Z","end":"2026-11-30T08:08:59.470Z","outcome":"done","attrs":{}}
+{"op":"open","id":"plan#1","kind":"phase","parent":null,"start":"2026-11-30T08:09:05.037Z","attrs":{}}
+{"op":"open","id":"plan-approval","kind":"user-wait","parent":"plan#1","start":"2026-11-30T08:12:06.858Z","attrs":{"gate":"plan"}}
+{"op":"close","id":"plan-approval","kind":"user-wait","parent":"plan#1","start":"2026-11-30T08:12:06.858Z","end":"2026-11-30T08:20:15.854Z","outcome":"done","attrs":{"gate":"plan"}}
+{"op":"close","id":"plan#1","kind":"phase","parent":null,"start":"2026-11-30T08:09:05.037Z","end":"2026-11-30T08:20:15.917Z","outcome":"done","attrs":{}}

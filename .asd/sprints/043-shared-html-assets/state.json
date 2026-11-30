@@ -1,7 +1,7 @@
 {
   "sprint_id": "043-shared-html-assets",
   "branch": "sprint/043-shared-html-assets",
-  "phase": "plan",
+  "phase": "impl",
   "workflow": "lite",
   "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
   "mockup_format": "none",
@@ -11,7 +11,8 @@
     { "gate": "workflow choice", "decision_actor": "user", "reason": "user selected lite", "evidence": "decisions-log.md: Workflow choice", "artifact_revision": "state.json@scope" },
     { "gate": "approach choice", "decision_actor": "user", "reason": "user specified sprint snapshot and shared project assets with deterministic checks", "evidence": "decisions-log.md: HTML assets approach; research.md", "artifact_revision": "research.md@scope" },
     { "gate": "scope", "decision_actor": "user", "reason": "user accepted scope and included retro A-3 and P-1", "evidence": "sprint.md: Acceptance; decisions-log.md: Scope accepted", "artifact_revision": "sprint.md@scope" },
-    { "gate": "audit", "decision_actor": "orchestrator", "reason": "affected rules, runtime, templates, tests and persistent docs checked", "evidence": "audit.md", "artifact_revision": "audit.md@audit" }
+    { "gate": "audit", "decision_actor": "orchestrator", "reason": "affected rules, runtime, templates, tests and persistent docs checked", "evidence": "audit.md", "artifact_revision": "audit.md@audit" },
+    { "gate": "plan", "decision_actor": "orchestrator", "reason": "user chose asset lifecycle and validation scope; technical plan addresses migration, callers and tests; sync build passed", "evidence": "plan.md; research.md; sync.js --check", "artifact_revision": "plan.md@plan" }
   ],
   "task_routing": {},
   "skipped_phases": [],

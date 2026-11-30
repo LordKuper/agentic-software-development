@@ -36,3 +36,9 @@ responsibility:
 - **Decision**: At 6af62c277e444d67ad599c2482b3d0c31614ed71 both deferred rows remain relevant: tests/runtime-review.test.js exercises the template but does not validate each newly seeded state, and suite reduction has not been established for this sprint.
 - **Rationale**: F-3 records compact state rejection; P-1 records a 104-second suite against a 51-second historical median, requiring a fresh baseline.
 - **Affected docs**: sprint.md; .asd/project/retro-backlog.md.
+
+## 2026-11-30 — Plan accepted
+
+- **Decision**: Accept plan.md adaptively and advance to implementation.
+- **Rationale**: The user specified the asset lifecycle and deterministic checks, existing migration compatibility is retained, the scanner must not silently narrow supported syntax, and sync build passed. Advisor recommended adaptive acceptance with those constraints and a single suite-revision owner.
+- **Affected docs**: plan.md; state.json.
