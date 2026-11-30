@@ -1687,13 +1687,48 @@ function inlineJson(value) {
 /** Checks a sprint state's `reviews` block is in the layout this file renders, then returns the writer persisting the caller-mutated `reviews` over that block alone. */
 function reviewsWriter(file, text, reviews) {
   const span = /\r?\n  "reviews": (\{[\s\S]*?\r?\n  \})/.exec(text);
-  if (!span || stable(JSON.parse(span[1])) !== stable(reviews)) fail(`${file} reviews block is not in the expected layout`);
+  const layoutError = `${file} reviews block is not in the expected layout`;
+  if (!span) fail(layoutError);
+  let block;
+  try {
+    block = JSON.parse(span[1]);
+  } catch (error) {
+    fail(`${layoutError}: ${error.message}`);
+  }
+  if (stable(block) !== stable(reviews)) fail(layoutError);
   return () => {
     const eol = text.includes('\r\n') ? '\r\n' : '\n';
     const rendered = ['{', ...Object.keys(reviews).map((name, index, names) => `    ${JSON.stringify(name)}: ${inlineJson(reviews[name])}${index < names.length - 1 ? ',' : ''}`), '  }'].join(eol);
     const start = span.index + span[0].length - span[1].length;
     fs.writeFileSync(file, text.slice(0, start) + rendered + text.slice(start + span[1].length), 'utf8');
   };
+}
+
+function readVerdictState(file) {
+  const text = fs.readFileSync(file, 'utf8');
+  let state;
+  try {
+    state = JSON.parse(text);
+  } catch (error) {
+    fail(`${file}: ${error.message}`);
+  }
+  return { state, writeReviews: reviewsWriter(file, text, state?.reviews) };
+}
+
+function verdictNode(file, reviews, phase) {
+  const impl = reviews?.impl;
+  const node = phase === 'design' ? reviews?.design : impl?.waves?.[impl.wave - 1];
+  if (!node || typeof node !== 'object' || Array.isArray(node)) fail(`${file} has no ${phase} review node${phase === 'impl' ? ' with waves (a legacy flat reviews.impl needs the wave-aware entry write first)' : ''}`);
+  return node;
+}
+
+function reviewStateCheck(flags) {
+  if (typeof flags.state !== 'string') fail('--state <path> required');
+  const { state } = readVerdictState(flags.state);
+  const { reviewers } = loadWorkflow(state.workflow ?? 'standard');
+  const phases = REVIEW_NODES.filter((phase) => reviewers[phase].length > 0);
+  phases.forEach((phase) => verdictNode(flags.state, state.reviews, phase));
+  return { phases };
 }
 
 /** Merges one iteration's reviewer verdicts into the design node or the current impl wave node of a sprint `state.json` and keeps `latched` in step: a bare `APPROVE` latches the iteration unless the key is already latched, any other value clears the key's latch. Only the `reviews` block is rewritten; bad input or an unexpected layout writes nothing. */
@@ -1703,11 +1738,8 @@ function recordVerdicts(flags) {
   if (!/^[1-9]\d*$/.test(flags.iteration)) fail('--iteration <positive integer> required');
   const iteration = Number(flags.iteration);
   const pairs = parseVerdictPairs(flags.verdict, reviewerKeys(flags.phase));
-  const text = fs.readFileSync(flags.state, 'utf8');
-  const { reviews } = JSON.parse(text);
-  const node = flags.phase === 'design' ? reviews && reviews.design : reviews && reviews.impl && reviews.impl.waves && reviews.impl.waves[reviews.impl.wave - 1];
-  if (!node || typeof node !== 'object') fail(`${flags.state} has no ${flags.phase} review node${flags.phase === 'impl' ? ' with waves (a legacy flat reviews.impl needs the wave-aware entry write first)' : ''}`);
-  const writeReviews = reviewsWriter(flags.state, text, reviews);
+  const { state, writeReviews } = readVerdictState(flags.state);
+  const node = verdictNode(flags.state, state.reviews, flags.phase);
   const key = `iter-${String(iteration).padStart(2, '0')}`;
   node.verdicts = { ...node.verdicts };
   node.verdicts[key] = { ...node.verdicts[key] };
@@ -3289,6 +3321,7 @@ const COMMAND_FLAGS = {
   'retro-candidates': ['sprints', 'backlog', 'self-hosting'],
   'scratch-dir': [],
   'rotate-decisions': ['sprint', 'to'],
+  'review-state-check': ['state'],
   'record-verdicts': ['state', 'phase', 'iteration', 'verdict'],
   'latch-refresh': ['state', 'sprint-dir'],
   'checklist-hits': ['checklist', 'sprint-dir'],
@@ -3440,6 +3473,10 @@ async function main(argv) {
     process.stdout.write(JSON.stringify(rotateDecisions(flags)) + '\n');
     return 0;
   }
+  if (command === 'review-state-check') {
+    process.stdout.write(JSON.stringify(reviewStateCheck(flags)) + '\n');
+    return 0;
+  }
   if (command === 'record-verdicts') {
     process.stdout.write(JSON.stringify(recordVerdicts(flags)) + '\n');
     return 0;
@@ -3485,7 +3522,7 @@ async function main(argv) {
     process.stdout.write(JSON.stringify({ checks }) + '\n');
     return checks === 'pass' || checks === 'none' ? 0 : 1;
   }
-  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
+  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, review-state-check, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
 }
 
 if (require.main === module) {
