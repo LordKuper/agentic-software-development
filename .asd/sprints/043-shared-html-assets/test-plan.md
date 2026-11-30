@@ -51,6 +51,13 @@ responsibility:
 - HEAD: `d1d667f6ebece54b1587bff3496f660d127f33cc`
 - Line delta: tests +241/−21 (net 220); other +651/−239 (net 412)
 
+Review-fix checks (wave-1/iter-01):
+
+- Command: `node tests/run.js runtime-html-assets runtime-tools contract-rules contract-workflows update`
+- Scope: impacted
+- Result: pass — 115/115, exit 0, 19,517 ms. Code, tests and stub paths were clean before and after. Capture `.asd/tmp/043-review-fix-tests-checks.runner.log`.
+- HEAD: `7d5b80db84b65576eb17304b6ae0417d45447229`
+
 ## Defects
 
 | ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
