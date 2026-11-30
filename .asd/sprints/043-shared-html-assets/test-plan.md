@@ -35,13 +35,15 @@ responsibility:
 
 ## Suite run
 
-- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
-- Scope: impacted
-- Scope evidence: the delta changes the HTML asset module, its tests and the release ledger. Repository search traced direct and indirect consumers to these 13 areas. The runner and agent-only contracts are unaffected, so the safety valve keeps the scoped run.
-- Result: pass — 328/328, exit 0, 49,508 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after. Strategy made no executable changes. Capture `.asd/tmp/043-test-entry-5-entry-5-existing.runner.log`.
+- Command: `node tests/run.js`
+- Scope: full
+- Scope evidence: reran every test after the release manifest version changed. Child Git discovered the current checkout and matched the expected commit. The commit and production, test and stub path cleanliness matched before and after the run.
+- Result: pass — 339/339, exit 0, 37,007 ms. Capture `.asd/tmp/043-release-suite-release-full.runner.log`.
 - Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
-- Slowest tests (ms): one-command commit 1553, branch fast-forward 1550, invalid HTML links and tokens 1383, agent-liveness returns 1143, commit-check 1104, agent-liveness stalls 1090, config-check 1077, snapshot and promotion 1071, full-files emit-manifest 1024 and draft-snapshot manifest 1004. Full names in the capture.
-- HEAD: `30aa0cbea3e3992324419c9fa2bb6b6c59ec02e5`
+- Slowest tests (ms): branch fast-forward 1352, agent-liveness returns 1102, invalid HTML links and tokens 1094, commit-check 1091, agent-liveness stalls 1053, one-command commit 999, snapshot and promotion 879, persist-review 801, config-check 782 and draft-snapshot manifest 771. Full names in the capture.
+- HEAD: `5943c9dfc288f64ce0c1be42cb15868aaea77765`
+- Prior terminal suite: `node tests/run.js` passed 339/339, exit 0, 106.9 s at `1eb88930e6a3966a6ce3f7589e008700d48ed2dc`. Capture `.asd/tmp/043-terminal-suite-full.runner.log`.
+- Prior entry 5 impacted run: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update` passed 328/328, exit 0, 49,508 ms at `30aa0cbea3e3992324419c9fa2bb6b6c59ec02e5`. The release ledger, HTML asset module and test changes were covered by these 13 areas. The clean pre-strategy run was reused for step 8. Slowest tests (ms): one-command commit 1553, branch fast-forward 1550, invalid HTML links and tokens 1383, agent-liveness returns 1143, commit-check 1104, agent-liveness stalls 1090, config-check 1077, snapshot and promotion 1071, full-files emit-manifest 1024 and draft-snapshot manifest 1004. Capture `.asd/tmp/043-test-entry-5-entry-5-existing.runner.log`.
 - Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
 - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
 - Line delta: tests +361/−21 (net 340); other +825/−291 (net 534)
