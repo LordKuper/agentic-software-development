@@ -63,3 +63,6 @@ responsibility:
 - 2026-11-30 — suite revision d1d667f6: full suite 335/335 before and after, 135791 ms to 119994 ms under variable host load; three revised checks 4648 ms to 1746 ms; update/migration execution retained and seeded-defect proofs recorded in test-plan.md.
 - 2026-11-30 — route impl-test suite gate: standard, dispatch HEAD d1d667f6.
 - 2026-11-30 — impl-test: impacted set green (326/326), suite revision complete
+- 2026-11-30 — impl-review wave-1/iter-01: interrupted initial combined dispatch because its manifest was emitted without `--self-hosting`; regenerated the manifest with that flag and dispatched a fresh reviewer before accepting any verdict.
+- 2026-11-30 — External review wave-1/iter-01 skipped after explicit account hold (cli=claude, model=sonnet); full 25-file scope retained in external.md for carryover; F-1.
+- 2026-11-30 — impl-review wave-1/iter-01: combined CONCERNS findings 1–6 route to impl review-fix; external availability skip recorded, no latch.

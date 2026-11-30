@@ -1,0 +1,1732 @@
+diff --git a/.asd/agents/asd-reviewer-quality.md b/.asd/agents/asd-reviewer-quality.md
+index 6eb8e761..c1d5ef71 100644
+--- a/.asd/agents/asd-reviewer-quality.md
++++ b/.asd/agents/asd-reviewer-quality.md
+@@ -23,7 +23,7 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
+  "optional": ["payload.diff", "payload.interrupted", "payload.inputs.decisions (contract checks)", "payload.inputs.contracts (stack constraints)", "payload.inputs.ux and payload.inputs.mockups (UI conformance)"],
+  "modes": {
+   "impl-review": {"when": "payload.phase is impl-review", "required": ["custom-coding-rules.md forbidden patterns and security policy, in payload.inputs.context", "payload.inputs.requirements", "<sprint>/plan.md (task-to-AC mapping)", "<sprint>/test-plan.md and its test-plan.entry-NN.md segments, in the manifest (artifact-layout.md 'Test plan'), with the manual-verification results recorded beneath its manual spec (asd-phase-impl-test.md step 10)", ".asd/project/stubs.md (stub resolution)", "persistent docs/ to check actuality against implementation"]},
+-  "self-hosting framework-templates carve-out": {"when": "impl-review, self_hosting enabled and every UI surface in scope is a .asd/templates/*.html file (asd-phase-impl-review.md step 5 UI-surface predicate); replaces payload.inputs.ux, no docs/ux input exists or applies", "required": ["design-system.md and ux-principles.md, named in payload.inputs (providers.md 'Role-scoped context' conditional grants)", "WCAG AA thresholds", "the diffed .asd/templates/t_*.html and t_html-shell.html files"]}}}
++  "self-hosting framework-templates carve-out": {"when": "impl-review, self_hosting enabled and every UI surface in scope is an ASD HTML or shared CSS template under .asd/templates/ (asd-phase-impl-review.md step 5 UI-surface predicate); replaces payload.inputs.ux, no docs/ux input exists or applies", "required": ["design-system.md and ux-principles.md, named in payload.inputs (providers.md 'Role-scoped context' conditional grants)", "WCAG AA thresholds", "the diffed HTML and shared CSS templates"]}}}
+ ```
+ 
+ ## Outputs
+@@ -125,7 +125,7 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
+ - responsibility frontmatter present; sections respect declared `owns` / `excludes`. PRD is scope-conditional (`t_prd.html`): a sprint draft (`SUBSYSTEM=sprint`) correctly omits Goals/Non-goals — never flag a draft for missing them; only the persistent per-subsystem doc requires Goals present (Non-goals stays optional there)
+ 
+ ### HTML shell wrapping [design-review, impl-review]
+-- every user-facing HTML artifact wrapped in `t_html-shell.html` (`artifact-layout.md`); all required placeholders filled (DOC_TYPE, SUBSYSTEM, SPRINT_ID where applicable, STATUS, UPDATED_AT, RESPONSIBILITY, PROVENANCE, TITLE, STATS, CONTENT); TOC_NAV/MERMAID_SCRIPT are conditional — correctly empty (nav omitted, no mermaid script) below the stated threshold is compliant, not a defect; a finding only when a placeholder is non-empty but wrong (e.g. TOC_NAV present for a <3-`<h2>` fragment, or a mermaid script emitted for a fragment with no `.mermaid` block) or when required-always placeholders are missing; no bare fragments committed; no duplicated `<html>`/`<head>`/`<style>`/mermaid `<script>`/TOC `<nav>` chrome hand-authored inside fragments — that chrome belongs solely to the shell (sole exception: `artifact-layout.md` "Fragment invariants")
++- Apply `artifact-layout.md` "HTML shell wrapping" to new or edited authored HTML: check required placeholders, conditional TOC_NAV/MERMAID_SCRIPT, and fragment boundaries. Check canonical links and shared-resource validation evidence for the affected scope.
+ 
+ ### Provenance [design-review, impl-review]
+ - `provenance` field correct (`original` default; `reverse-engineered` or `migrated` with `source`); provenance badge omitted when `original`
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index 4a47372d..3ce9394d 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -30,11 +30,11 @@
+   },
+   "canon_hashes": {
+     "agents/asd-external-review.md": "sha256:2e3a01bca1620a559cdb873d48eaee09d3896fd218a7c25ae78e119ab50a7e50",
+-    "skills/asd-concept/SKILL.md": "sha256:e1ce0b9add701a3fdc724e613743a45b817ac6cb3deca8296384636f79a35c3d",
+-    "skills/asd-design-system/SKILL.md": "sha256:394a6d21d36e45d7493e46870bda8f3f1a78113fd56321e16121ce31068cb5be",
++    "skills/asd-concept/SKILL.md": "sha256:ec474cb4eb658ce7ac2c12a7b1e866a5951ba5dc2d4021bb9ee008de5ac1b200",
++    "skills/asd-design-system/SKILL.md": "sha256:f26e7205dbe555c4d888888467ae28b44acaf86999979825ba9fc978bcb0bc08",
+     "skills/asd-init/SKILL.md": "sha256:e4efe1a859ddb68471db6f3d77a6dab9082fababef934cc26a1711867b594642",
+     "skills/asd-sprint/SKILL.md": "sha256:80549ff8c90a38155223be06d606e45f8993bac2c5cd1a5fe4725b337bd30cb1",
+-    "skills/asd-stack/SKILL.md": "sha256:f4bc5bc225b817de97d03dd82d4c9f9b6cd84b77ef7d16aed1321ed275474223",
++    "skills/asd-stack/SKILL.md": "sha256:8672b5523cf668daea55bc93cc21456ddc7a90734c3bae6c4daa48860f231730",
+     "skills/asd-sync/SKILL.md": "sha256:d895da12631220382c62e432a130f066c2834bc87399d1602d19113a3dd3f21a",
+     "skills/asd-update/SKILL.md": "sha256:0ea87279e88c92a93670701c331642b1a34aa997b17636a8660460e2caa4a7c4",
+     "skills/asd-phase-scope/SKILL.md": "sha256:3775e741d9eb99434f89a54050ed12c5eddc563c5e0d1db24846e071bc496f83",
+@@ -53,7 +53,7 @@
+     "agents/asd-tester.md": "sha256:052839c5cc23c723f19f657fa09c7c81c3d2682fa4d725f9854ee77b0fe3361b",
+     "skills/asd-phase-retro/SKILL.md": "sha256:b187bfb3a0fd229e695f17a2e78dba65f55c1439e89b1b13380b4893f4fa478d",
+     "agents/asd-reviewer-combined.md": "sha256:dd4298dbc4ac76a40c3b0b7c340257571114a9a114598681f7cd857159d40b22",
+-    "agents/asd-reviewer-quality.md": "sha256:f805978fdca9a150d49e9a5a0dcb5e6197f308f28298b4898684896df962c6b4",
++    "agents/asd-reviewer-quality.md": "sha256:555bc81c0291ff42aa43b276f491e1603cbf7153a577a1fb700d625727abb300",
+     "skills/asd-phase-cleanup/SKILL.md": "sha256:b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
+     "agents/asd-scout.md": "sha256:78589e30b959861873bdbc1c059d253b308eb6cb0115587d620333be3009860a",
+     "agents/asd-researcher.md": "sha256:ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5"
+@@ -61,12 +61,12 @@
+   "upstream_hashes": {
+     ".asd/agents/asd-external-review.md": "2e3a01bca1620a559cdb873d48eaee09d3896fd218a7c25ae78e119ab50a7e50",
+     ".asd/hooks/session-start.js": "553745d4ca9c651687d524730b61cb94eead940a31c31696579fc05a16d1fcb3",
+-    ".asd/rules/artifact-layout.md": "4a8c3004d88fbb0637253cbbd16f85fa1e58416d73aeacc2c7c9de6711e3eb45",
++    ".asd/rules/artifact-layout.md": "677d6a27c16082eaa1e7e1a5cc3c0a0ae23f69d6ed4eb2495d984fb3d22804e2",
+     ".asd/rules/checkpoints.md": "c0fc886b6c2b72704bcf660d7964f966f5302a2513ccb7536d5b6714ba4b7984",
+     ".asd/rules/code-style.md": "98639f2dfb9103a436f54a62fdda0156439787ecd9db1e910505d93f7ddb4e85",
+     ".asd/rules/core.md": "214bb5861b5cbbcbb109ef829fc0eec6c1c2ec5bc4598f4c29bce2cb433e1c0d",
+     ".asd/rules/design-principles.md": "2eda7cf86e0d1bcc8b9601aaa05088e20fd6e00b0dda7525859daeb846569798",
+-    ".asd/rules/design-system.md": "c48661ceb833778cf3310f5a4af01e2280e2fe2a921ebdb33967a12266b88fd6",
++    ".asd/rules/design-system.md": "bc13fc7b34b9bf9df99012de69fd85ea4404a52b012062f1c9f763e35816ea56",
+     ".asd/rules/external-review.md": "d136576f93b2ce97042791ecc886f75f69c0a137c31058ffd965b0580683d5a0",
+     ".asd/rules/git-strategy.md": "aff869777f438d6377e153efff2192b7177e41e2fd0ffbb0a9f0ccfd3d508f0f",
+     ".asd/rules/language-policy.md": "8621faf93f6b7fead18845adda2e92b207733d680dc8a343d3796ebaeece4dfe",
+@@ -74,8 +74,8 @@
+     ".asd/rules/review-policy.md": "b119b9ed63a16611f597be9cb2a02dc6103526d1bd7910d7d79cafce15c0cf41",
+     ".asd/rules/sprint-lifecycle.md": "26108aba95cf52925e27b2bd7c166674057d74fa785a22d89cecc760b59b803e",
+     ".asd/rules/ux-principles.md": "5fe5935f3c835fa6efda040249ebb2144cf2f830009598ea65ebfcc79a5a06da",
+-    ".asd/skills/asd-concept/SKILL.md": "e1ce0b9add701a3fdc724e613743a45b817ac6cb3deca8296384636f79a35c3d",
+-    ".asd/skills/asd-design-system/SKILL.md": "394a6d21d36e45d7493e46870bda8f3f1a78113fd56321e16121ce31068cb5be",
++    ".asd/skills/asd-concept/SKILL.md": "ec474cb4eb658ce7ac2c12a7b1e866a5951ba5dc2d4021bb9ee008de5ac1b200",
++    ".asd/skills/asd-design-system/SKILL.md": "f26e7205dbe555c4d888888467ae28b44acaf86999979825ba9fc978bcb0bc08",
+     ".asd/skills/asd-init/SKILL.md": "e4efe1a859ddb68471db6f3d77a6dab9082fababef934cc26a1711867b594642",
+     ".asd/skills/asd-phase-audit/SKILL.md": "2cac271a18c3fa6b2faebca394e66347013556f1a7500e66a7812322b4cf7b9f",
+     ".asd/skills/asd-phase-design-promote/SKILL.md": "4fe61838fc42af2c8a2d5eb4e3897af8d2cc25ac102a147f8165d1e45407c2a1",
+@@ -88,7 +88,7 @@
+     ".asd/skills/asd-phase-pr/SKILL.md": "de222f6e60d592cee840eb334dfdcd3d4d14e56d389aeb283c2af52587250fff",
+     ".asd/skills/asd-phase-scope/SKILL.md": "3775e741d9eb99434f89a54050ed12c5eddc563c5e0d1db24846e071bc496f83",
+     ".asd/skills/asd-sprint/SKILL.md": "80549ff8c90a38155223be06d606e45f8993bac2c5cd1a5fe4725b337bd30cb1",
+-    ".asd/skills/asd-stack/SKILL.md": "f4bc5bc225b817de97d03dd82d4c9f9b6cd84b77ef7d16aed1321ed275474223",
++    ".asd/skills/asd-stack/SKILL.md": "8672b5523cf668daea55bc93cc21456ddc7a90734c3bae6c4daa48860f231730",
+     ".asd/skills/asd-sync/SKILL.md": "d895da12631220382c62e432a130f066c2834bc87399d1602d19113a3dd3f21a",
+     ".asd/skills/asd-update/SKILL.md": "0ea87279e88c92a93670701c331642b1a34aa997b17636a8660460e2caa4a7c4",
+     ".asd/skills/asd-update/update.js": "819ae12986270acd468d49c48b61ad6df120cdbc892dfcc2fd421491aad12615",
+@@ -111,8 +111,8 @@
+     ".asd/templates/t_custom-design-rules.md": "32bea20a1464f1170e4cb7aab64005992de81b24a954fa9a0e6765045841bb86",
+     ".asd/templates/t_decisions-log.md": "3ed93b39a8e4846c487c5da86e52a84b631f534d0cb213ec87c74df310a179c6",
+     ".asd/templates/t_design-md-delta.yaml": "ed78209e1c68d65fa0b3d58fe2f50a8c3084a1cc2942587bb7a09fe015ddf14a",
+-    ".asd/templates/t_design-system.html": "d666b81eff65e1762f00a65d6e3651414a66d55a819f709d021cf0c2b9eab7cc",
+-    ".asd/templates/t_html-shell.html": "ec7a7bebb1000dfd139552613c9ae8c56341786afef6a4ce056afa9ca2362fe6",
++    ".asd/templates/t_design-system.html": "620b92e468e6f575f919470ba18d20e28be4a09f91fdac21a18644b79ea8d0a3",
++    ".asd/templates/t_html-shell.html": "61f7e0fb32b6c27372ffa8d1b270bf7f5395b311df5c90724f608d9cd9ed3f84",
+     ".asd/templates/t_manual-steps.md": "e199733b7d87674c573985497b345bd653129db5112713dc94afb47d4aab6c8c",
+     ".asd/templates/t_plan.md": "dcec36850b3f8c88e933b975edc2edca5868798c34a547bcb721c8a5e7cb4023",
+     ".asd/templates/t_pr-description.md": "d0d0de60d927e1f36a851ad7aacd7db3d97df0609b326ebcf26aaf21824b04cb",
+@@ -125,16 +125,16 @@
+     ".asd/templates/t_tech-reference.md": "e0b59a1f18d932a18d8677d7be1bc0392b553639b4cb8b588be9b1b664c229f5",
+     ".asd/templates/t_test-plan.md": "1ad857d002e3949eb9af0fea3d870a276bdde104a8447dc550ecbc03aaa11afa",
+     ".asd/templates/t_ux-spec.html": "717a94fe9faa9393d52af8d4ccc4aece80ec50ae158c541fabde8f32747611b0",
+-    ".asd/workflows/asd-phase-audit.md": "f0e165ca2f19bb61d32352760b872d08a2d3394cfa2fd42986347d00038edba1",
+-    ".asd/workflows/asd-phase-design-promote.md": "2bde51ca6ca97950b52403e5e8240f8bdcbe20615d875028bec7b935df29ce58",
+-    ".asd/workflows/asd-phase-design-review.md": "0a1f4e6f0d9d68f4fbc895c1b2af169dbe81e7f01f8174e111395264b2883ed1",
+-    ".asd/workflows/asd-phase-design.md": "ac3cd2c413bf3367bfbc2a78b29d2a374bc3d0bec4dc7f0ecfb19d40d81ff04b",
++    ".asd/workflows/asd-phase-audit.md": "411a4e53e98009171373a2f8a308e3120d269243819bd6ec717cb52ae042ff35",
++    ".asd/workflows/asd-phase-design-promote.md": "21d2d80eb2baf39117bcfc02c74dcd5a72c4cb9075897d5b08d7e82ae980e993",
++    ".asd/workflows/asd-phase-design-review.md": "3c7a5489491bf2c9cd534f728ce537d6ee5fb91fe6bbd05390e4cde4aaee2a80",
++    ".asd/workflows/asd-phase-design.md": "e6286e9de108873240622ea3973bebea9413817f1109d8c156597564d5db45e9",
+     ".asd/workflows/asd-phase-impl-review.md": "b4a8173211a8915e5800df98d59a478368e16f84193a95d12868bcabd229bbdc",
+     ".asd/workflows/asd-phase-impl-test.md": "5a72ac9bbed3d28728bac52b08caf5e76c531d972dfb2e1ce5e3b72f0c478deb",
+     ".asd/workflows/asd-phase-impl.md": "874f77ed8885d834b1419aa77f6043f6b14323d123ebb0f1e3db5823605f5248",
+     ".asd/workflows/asd-phase-plan.md": "84950eac415f35dd59c664fed34e94f6ef715193cea3eb2c81aa59463ac32218",
+     ".asd/workflows/asd-phase-pr.md": "715700a69685420645296b4a9de4c59835930d91416f923ae1d1de82da36f89f",
+-    ".asd/workflows/asd-phase-scope.md": "fc0ceb4689af0df07de7bb60330b51ed15af7a2b7ede97b783738221926db31a",
++    ".asd/workflows/asd-phase-scope.md": "c50a333bd6581daf61d56143692974dcd424194dbeea188cbd19cb7052aa1811",
+     ".asd/agents/asd-advisor.md": "479b748bdcc8702aa607b7e9d6f7fc038672f44b27f3521a63baaa1b626f70dc",
+     ".asd/agents/asd-reviewer-efficiency.md": "6c58f9da04de1a19f4cf71751a54461a1a62c5de248f2e142becf7a9b9626554",
+     ".asd/agents/asd-dev.md": "cd2d05182537fe4dfcebfa4ecaec011edf8ddee07f8687a98fe77bc29becfe59",
+@@ -142,12 +142,12 @@
+     ".asd/migrations/4.0.0.js": "d8b2a9e2a034751856152e751961175284d2d2c1e4488aedcbbd513495b310cb",
+     ".asd/migrations/5.0.0.js": "3b45b584892f205f0cdd2d69d120fd1bdfb66a9520146753f55daccca4bcce91",
+     ".asd/migrations/6.0.0.js": "56735b9cb41fe73419e701c4e2cd075fa3812579b5cd124b1f58f221d88f14e9",
+-    ".asd/runtime.js": "402e096d4c176014d7ec01f404cca502db9436de44ba545f362e04f90224f034",
++    ".asd/runtime.js": "9747ddf39898dfdf3aa1abbc6e1b2dd677de1fbefad4109a5073bae7e5b34bdf",
+     ".asd/templates/external-review/t_review-scope.json": "a17ee84e64cc6a693aaa30dacaef660c841b23a92331abf217ff64c8fc2d4951",
+     ".asd/templates/t_friction-log.md": "98c1ee13ba45291945be2ebabcbd7fc4c59a7069685341f64fc0c26bae31af67",
+     ".asd/templates/t_retrospective.html": "8f4ccf5daa8c029e28913473246a45187f1aa0a24603f9535610634e600f773c",
+     ".asd/skills/asd-phase-retro/SKILL.md": "b187bfb3a0fd229e695f17a2e78dba65f55c1439e89b1b13380b4893f4fa478d",
+-    ".asd/workflows/asd-phase-retro.md": "3cbb5c2661e4f622a7767147400789c8a28f410ff7e843e251aa2d779dbfbe84",
++    ".asd/workflows/asd-phase-retro.md": "d6a0e5841dceff49f741b716ccfcc5f264acf40137872098f537b2ad63240722",
+     ".asd/templates/t_subsystem.md": "1365a20aeb5847a1da23ac88d7a3d0153ba3a8b6a3abbf06b883a689d9ee2f5d",
+     ".asd/templates/t_subsystems.md": "54b1e273e9e74a57e08b43d1b671f880b7f682d9ec1bc4afb95a55d98b2531dd",
+     ".asd/migrations/9.0.0.js": "1a1da6ebd2576d92ed44ccde308969856f3aeaa7be152438137e94b43cd015b1",
+@@ -157,7 +157,7 @@
+     ".asd/workflows/standard.json": "9bb5fdf7d04029214ef892b59a4ff1ea6670fd614709e833d737a4a52460314c",
+     ".asd/rules/agent-protocol.md": "098529a3f7ae25febe06ca864be925b5ec579785c9723189181c7c7cb5952d2a",
+     ".asd/templates/t_research.md": "77b51f523f0df58bea8d6580f07f420c6b796037c02f0e6f9dfbda2846582daf",
+-    ".asd/agents/asd-reviewer-quality.md": "f805978fdca9a150d49e9a5a0dcb5e6197f308f28298b4898684896df962c6b4",
++    ".asd/agents/asd-reviewer-quality.md": "555bc81c0291ff42aa43b276f491e1603cbf7153a577a1fb700d625727abb300",
+     ".asd/migrations/14.0.0.js": "5c0ad4a19f5ed993b37938cba305425e6078e4abad5c3cdc11235602b0c6958c",
+     ".asd/skills/asd-phase-cleanup/SKILL.md": "b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
+     ".asd/workflows/asd-phase-cleanup.md": "305da9caa5b11cc669c49707afb49ce3c8eb36a83701d238bba4c577760ba4cc",
+@@ -166,6 +166,8 @@
+     ".asd/migrations/14.5.0.js": "983d48aeaf812e1ccc893cd358cf93b8d9563d041302a7e76fdcc75b703ad192",
+     ".asd/templates/t_reliability-checklist.md": "56fd2b8db735b987c78ae17d522ecd8f826501d180b05a342cf48d59bb608c7c",
+     ".asd/migrations/14.12.0.js": "6d63c38be089f25bf37ea6b64db37a85b8fbd09a253f805c7ea8c3da77384a4f",
+-    ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5"
++    ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
++    ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
++    ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64"
+   }
+ }
+diff --git a/.asd/rules/artifact-layout.md b/.asd/rules/artifact-layout.md
+index 0243a633..b590b157 100644
+--- a/.asd/rules/artifact-layout.md
++++ b/.asd/rules/artifact-layout.md
+@@ -88,7 +88,12 @@ User-facing artifacts are HTML only. No parallel Markdown source. Exceptions:
+ 
+ ## HTML shell wrapping (mandatory)
+ 
+-Wrap each user-facing HTML artifact in `t_html-shell.html` using its fragment template. Emit a **self-contained single file** with inline shell styles and no sibling-file dependencies.
++Wrap each authored user-facing HTML artifact in `t_html-shell.html` using its fragment template. Keep content and metadata together; share theme tokens, typography, layout, components, responsive and print rules as local CSS.
++
++- **Project**: one live pair, `docs/ux/html-assets/{tokens,styles}.css`, used by all persistent HTML. Run `node .asd/runtime.js html-assets --mode prepare` before first use and after approved DESIGN.md changes. DESIGN.md supplies product tokens when present; the templates supply the document baseline. Update reusable rules in the live styles file outside the generated preview region.
++- **Sprint**: one snapshot at `<sprint>/design/mockups/html-assets/{tokens,styles}.css` for every sprint HTML, including the retrospective with mockups disabled. Add `--sprint <sprint>` to prepare, bind and check commands for that scope. Prepare lazily; with approved token deltas, prepare again using `--design <DESIGN.md with only approved deltas applied>` before affected HTML consumes them. Keep the projection in scratch. Re-prepare without that flag preserves the snapshot. Commit the regular files with their consumers; archive the whole sprint together.
++- **Bind and check**: after writing or moving an authored page, run `html-assets --mode bind --html <file>`, then `html-assets --mode check --html <file>` with the same scope. Bind fills or rebases the two marked stylesheet links. Check verifies the canonical ordered relative links and files, forbids inline styles/presentation and stylesheet imports, and checks token definitions, references, aliases and collisions. With no `--html`, recheck all linked authored pages in the scope after shared CSS or tokens change.
++- **Migration**: existing inline HTML opens as before. When touching one, move reusable styles to the applicable shared CSS, replace inline styles with classes and add the two shell links. Retain legacy closed artifacts as written. Provider-owned canvas HTML and remote artifacts follow their provider checks; authored local fallbacks follow this contract. Mermaid-injected styles are runtime output.
+ 
+ **Placeholder fill** — creators compute and inline when writing:
+ 
+@@ -106,6 +111,7 @@ Wrap each user-facing HTML artifact in `t_html-shell.html` using its fragment te
+ | `{{TITLE}}` | doc title, e.g. `PRD — Sprint 001 · <slug>` or `ADRs — Sprint 001 · <slug>`; each ADR keeps its title in its own `<h2>`/chip |
+ | `{{STATS}}` | draft PRD: `N stories · N AC · updated …`; persistent PRD: `N goals · N stories · N AC · N non-goals · updated …`; ADR: `N decisions · subsystems · updated …`; UX-spec: `N flows · N mockups`; Stack: `N langs · N frameworks · N components`; others: at least `updated …`. Per-ADR status and subsystem stay on that decision's chips |
+ | `{{TOC_NAV}}` | full `<nav class="toc">…</nav>` (title + `<ol>` of `<section id>` links in fragment order with `<h2>` text) when the fragment has **3 or more** `<h2>` sections; empty string otherwise. `.layout:has(> nav.toc)` controls two-column layout. For `adr.html`, link each decision's `<h2 id="adr-{{N}}-title">` directly, one per `<article class="adr">`, omitting its `<h3>` subheadings |
++| `{{HTML_TOKENS_HREF}}`, `{{HTML_STYLES_HREF}}` | canonical relative stylesheet links filled by `html-assets --mode bind` |
+ | `{{MERMAID_SCRIPT}}` | the mermaid CDN `<script src>` + init `<script>` tag pair when `{{CONTENT}}` contains a `.mermaid` diagram block; empty string when the fragment has no diagram |
+ | `{{CONTENT}}` | fragment body (everything after the frontmatter comment) |
+ | `{{GENERATED_BY}}` | `ASD workflow` |
+@@ -113,7 +119,7 @@ Wrap each user-facing HTML artifact in `t_html-shell.html` using its fragment te
+ 
+ **Badge omission**: omit the provenance badge when `PROVENANCE == original` (do not emit the `<span class="provenance-original">` block).
+ 
+-**Fragment invariants**: fragment files in `.asd/templates/` (`t_prd.html` etc.) must NOT include `<html>`, `<head>`, `<body>`, `<style>`, `<script>` — content-only, rely on shell for chrome/styling. Duplicating shell chrome is a reviewer finding. Sole exception: `t_design-system.html`'s `<style>` holding only the `asd:vars` `:root` block, generator-owned (`design-system.md` §12 Regeneration).
++**Fragment invariants**: fragments contain content only. The shell owns `<html>`, `<head>`, `<body>`, scripts and stylesheet links. Shared CSS owns styles.
+ 
+ ## Review verdict placeholder namespace
+ 
+diff --git a/.asd/rules/design-system.md b/.asd/rules/design-system.md
+index dd6a1835..5837feb8 100644
+--- a/.asd/rules/design-system.md
++++ b/.asd/rules/design-system.md
+@@ -52,7 +52,7 @@ Reject if: one-off decoration, experimental, near-duplicate of existing, illustr
+ 
+ No raw hex / px / rem / font-family in UI code or local mockups. Always use token references. Exception: the DESIGN.md primitive layer. Figma bindings and token references follow §12.
+ 
+-**`self_hosting: enabled`, no DESIGN.md** (sole statement of this carve-out): `t_html-shell.html`'s whole `<style>` block is that template's own primitive layer, so §6 reaches only COLOR values outside its `:root`/`prefers-color-scheme` token blocks — consuming rules must use `var(--*)` for color, the token-block definitions themselves are never a finding. Raw px/rem/font-family in that block are exempt: the repo has no spacing/typography token layer for them to violate. Fragment templates (`t_adr.html` etc., no `<style>` of their own) stay fully subject to §6.
++**`self_hosting: enabled`, no DESIGN.md**: `t_html-tokens.css` owns the framework color primitives; consuming rules in `t_html-styles.css` use `var(--*)` for colors. The shared stylesheet has no spacing or typography token layer, so raw px/rem/font-family remain allowed there. HTML fragments stay fully subject to §6.
+ 
+ ### 7. Component States
+ 
+@@ -95,14 +95,14 @@ Scope: the design-system gate, `design-md-delta.yaml`, DESIGN.md / design-system
+ - **Precondition**: mockups require an accepted `DESIGN.md`, `design-system.html` and `accessibility.html`. If missing, halt authoring and establish the baseline via `/asd-design-system`. With the sprint design-system document disabled, use existing tokens. A needed delta requires enabling the sprint design-system document or narrowing the mockup to approved tokens.
+ - **Token decisions**: never use a missing, insufficient, new or changed token undecided. Put every such proposal into one decision under `checkpoints.md` (adaptive or strict), append each approved token to the sprint's `design-md-delta.yaml` before a mockup or code uses it. No separate unconditional token pause. Lite design-promote: a token the implementation added or changed passes the same decision before `DESIGN.md` is patched.
+ - **Delta prose**: `design-md-delta.yaml` carries a `prose` section of DESIGN.md Markdown text (Overview, Do's and Don'ts, …), applied at `design-promote` beside the token changes.
+-- **Mockups.** Mode `none` skips authoring. Otherwise author affected UI screens and applicable states (including empty, loading and error) at Lite scope or Standard design. Use `DESIGN.md` and approved delta tokens. Keep mockups in `<sprint>/design/mockups/` and give that folder to Dev and reviewers. UX specs may link to mockups. Promotion copies in-scope files to `docs/ux/mockups/` (decomposition: `mockups/<subsystem>/`), rewrites relative links as needed and preserves remote URLs.
++- **Mockups.** Mode `none` skips authoring. Otherwise author affected UI screens and applicable states (including empty, loading and error) at Lite scope or Standard design. Use `DESIGN.md` and approved delta tokens. Keep mockups in `<sprint>/design/mockups/` and give that folder to Dev and reviewers. UX specs may link to mockups. Promotion copies in-scope files to `docs/ux/mockups/` (decomposition: `mockups/<subsystem>/`), preserves remote URLs, and rebinds local HTML to the live resources per `artifact-layout.md` "HTML shell wrapping". Leave the snapshot pair in the sprint.
+   - `html`: write an interactive local `<screen>.html` per screen or state (`t_html-shell.html`).
+   - `claude_design`: with Claude Code's Artifact tool available, save one subfolder per canvas with `project/canvas.json` and `project/*.dc.html`, publish from those files under `checkpoints.md` "Gate inventory" and link each canvas from `mockups/index.md`. Otherwise use local HTML. In Lite, follow "Claude Design Lite publication and recovery".
+   - `figma`: use editable frames, matching linked component instances and variable/style bindings. Map a missing binding to a local variable or style where supported. Follow "Figma publication and recovery". Link the Design file in `mockups/index.md`. Each frame entry carries the frame URL, verified revision, screen/state, structure, component references and token references, including the applied token for each property without binding support. A successful Figma mockup needs only this local index.
+ - **Accessibility**: a ux-spec never carries a11y rules; project-wide `accessibility.html` owns them.
+ - **DESIGN.md spec**: fetch the latest Google Labs spec before editing when the cached one is stale; the fetch failing twice halts the step. The web is limited to that spec.
+ - **Tool bounds**: `designmd-install` runs once per session as a no-save install (`npm install --no-save`), never changing `package.json` or the lockfile; `designmd-lint`, `-diff`, `-export` per §10-§11; the `design.md` binary never inline.
+-- **Regeneration**: `design-system.html` is regenerated per §10 step 4 with color swatches, typography samples, spacing scale, component previews, UI composition preview and the full token reference. The token reference rows and the CSS variables are never hand-written: `node .asd/runtime.js design-tokens --design <DESIGN.md> --html <design-system.html>` rebuilds the regions between the `asd:tokens` (HTML comment) and `asd:vars` (CSS comment) markers from DESIGN.md, run by `design-promote` and `/asd-design-system` after the other sections are written.
++- **Regeneration**: `design-system.html` is regenerated per §10 step 4 with color swatches, typography samples, spacing scale, component previews, UI composition preview and the full token reference. Run `node .asd/runtime.js design-tokens --shared --design <DESIGN.md> --html <design-system.html>` for the token rows and prepare the live pair to regenerate variables and preview rules. The legacy command without `--shared` updates the old inline markers.
+ 
+ ### See also
+ 
+diff --git a/.asd/runtime.js b/.asd/runtime.js
+index 304c16af..ca7910da 100644
+--- a/.asd/runtime.js
++++ b/.asd/runtime.js
+@@ -1687,7 +1687,15 @@ function inlineJson(value) {
+ /** Checks a sprint state's `reviews` block is in the layout this file renders, then returns the writer persisting the caller-mutated `reviews` over that block alone. */
+ function reviewsWriter(file, text, reviews) {
+   const span = /\r?\n  "reviews": (\{[\s\S]*?\r?\n  \})/.exec(text);
+-  if (!span || stable(JSON.parse(span[1])) !== stable(reviews)) fail(`${file} reviews block is not in the expected layout`);
++  const layoutError = `${file} reviews block is not in the expected layout`;
++  if (!span) fail(layoutError);
++  let block;
++  try {
++    block = JSON.parse(span[1]);
++  } catch (error) {
++    fail(`${layoutError}: ${error.message}`);
++  }
++  if (stable(block) !== stable(reviews)) fail(layoutError);
+   return () => {
+     const eol = text.includes('\r\n') ? '\r\n' : '\n';
+     const rendered = ['{', ...Object.keys(reviews).map((name, index, names) => `    ${JSON.stringify(name)}: ${inlineJson(reviews[name])}${index < names.length - 1 ? ',' : ''}`), '  }'].join(eol);
+@@ -1696,6 +1704,33 @@ function reviewsWriter(file, text, reviews) {
+   };
+ }
+ 
++function readVerdictState(file) {
++  const text = fs.readFileSync(file, 'utf8');
++  let state;
++  try {
++    state = JSON.parse(text);
++  } catch (error) {
++    fail(`${file}: ${error.message}`);
++  }
++  return { state, writeReviews: reviewsWriter(file, text, state?.reviews) };
++}
++
++function verdictNode(file, reviews, phase) {
++  const impl = reviews?.impl;
++  const node = phase === 'design' ? reviews?.design : impl?.waves?.[impl.wave - 1];
++  if (!node || typeof node !== 'object' || Array.isArray(node)) fail(`${file} has no ${phase} review node${phase === 'impl' ? ' with waves (a legacy flat reviews.impl needs the wave-aware entry write first)' : ''}`);
++  return node;
++}
++
++function reviewStateCheck(flags) {
++  if (typeof flags.state !== 'string') fail('--state <path> required');
++  const { state } = readVerdictState(flags.state);
++  const { reviewers } = loadWorkflow(state.workflow ?? 'standard');
++  const phases = REVIEW_NODES.filter((phase) => reviewers[phase].length > 0);
++  phases.forEach((phase) => verdictNode(flags.state, state.reviews, phase));
++  return { phases };
++}
++
+ /** Merges one iteration's reviewer verdicts into the design node or the current impl wave node of a sprint `state.json` and keeps `latched` in step: a bare `APPROVE` latches the iteration unless the key is already latched, any other value clears the key's latch. Only the `reviews` block is rewritten; bad input or an unexpected layout writes nothing. */
+ function recordVerdicts(flags) {
+   if (typeof flags.state !== 'string' || typeof flags.verdict !== 'string') fail('--state <path> and --verdict <key=value[;key=value…]> required');
+@@ -1703,11 +1738,8 @@ function recordVerdicts(flags) {
+   if (!/^[1-9]\d*$/.test(flags.iteration)) fail('--iteration <positive integer> required');
+   const iteration = Number(flags.iteration);
+   const pairs = parseVerdictPairs(flags.verdict, reviewerKeys(flags.phase));
+-  const text = fs.readFileSync(flags.state, 'utf8');
+-  const { reviews } = JSON.parse(text);
+-  const node = flags.phase === 'design' ? reviews && reviews.design : reviews && reviews.impl && reviews.impl.waves && reviews.impl.waves[reviews.impl.wave - 1];
+-  if (!node || typeof node !== 'object') fail(`${flags.state} has no ${flags.phase} review node${flags.phase === 'impl' ? ' with waves (a legacy flat reviews.impl needs the wave-aware entry write first)' : ''}`);
+-  const writeReviews = reviewsWriter(flags.state, text, reviews);
++  const { state, writeReviews } = readVerdictState(flags.state);
++  const node = verdictNode(flags.state, state.reviews, flags.phase);
+   const key = `iter-${String(iteration).padStart(2, '0')}`;
+   node.verdicts = { ...node.verdicts };
+   node.verdicts[key] = { ...node.verdicts[key] };
+@@ -2942,21 +2974,353 @@ function replaceMarkedRegion(html, marker, content, eol, file) {
+   return `${html.slice(0, from + start.length)}${eol}${content}${eol}${html.slice(to)}`;
+ }
+ 
+-/** Rebuilds the token-reference rows and the `:root` CSS variables of `--html` from `--design`'s grouped tokens (top-level scalars such as `name` are metadata), touching only the two marked regions. */
++/** Rebuild token rows from DESIGN.md and retain the inline variable mode for legacy previews. */
+ function designTokensCommand(flags) {
+   if (typeof flags.design !== 'string' || typeof flags.html !== 'string') fail('--design <DESIGN.md> and --html <design-system.html> required');
+-  const leaves = designLeaves(fs.readFileSync(flags.design, 'utf8'), flags.design).filter((leaf) => leaf.path.includes('.'));
+-  if (leaves.length === 0) fail(`${flags.design}: front matter holds no tokens`);
++  const leaves = htmlDesignLeaves(flags.design);
+   const html = fs.readFileSync(flags.html, 'utf8');
+   const eol = html.includes('\r\n') ? '\r\n' : '\n';
+   const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
+   const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
+   const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
+-  const rebuilt = replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
++  const rebuilt = flags.shared ? withRows : replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
+   fs.writeFileSync(flags.html, rebuilt, 'utf8');
+   return { tokens: leaves.length };
+ }
+ 
++const HTML_ASSETS = ['tokens', 'styles'];
++const HTML_RAW_TEXT = new Set(['script', 'style', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
++const HTML_PRESENTATION_ATTRS = /^(?:style|bgcolor|background|align|valign|border|cellpadding|cellspacing|face|color|fill(?:-opacity|-rule)?|stroke(?:-[\w-]+)?|opacity|font-(?:family|size|weight|style))$/;
++const CSS_NAME = /(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-f]{1,6}(?:\r\n|[\t\n\f\r ])?|[^\n\r\f\da-f]))+/iy;
++
++function htmlDesignLeaves(file) {
++  const leaves = designLeaves(fs.readFileSync(file, 'utf8'), file).filter((leaf) => leaf.path.includes('.'));
++  if (!leaves.length) fail(`${file}: front matter holds no tokens`);
++  return leaves;
++}
++
++/** Source-controlled HTML uses ordinary tags and attributes. Keep comments and raw text out of link and style detection. */
++function htmlAssetLinks(source, file, linkedOnly) {
++  if (linkedOnly && !/data-asd-asset/i.test(source)) return [];
++  const links = [];
++  let requiresAssets = !linkedOnly;
++  let issue;
++  const report = (message) => {
++    if (requiresAssets) fail(`${file}: ${message}`);
++    issue ??= message;
++  };
++  let inHead = false;
++  let templates = 0;
++  const tag = /<(\/?)([a-z][\w:.-]*)(?=[\t\n\f\r />])/iy;
++  const attr = /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'=<>`]+)))?/y;
++  const tagEnd = /[\t\n\f\r ]*\/?>/y;
++  const spaces = /[\t\n\f\r ]*/y;
++  tags: for (let start = source.indexOf('<'); start !== -1; start = source.indexOf('<', start + 1)) {
++    if (source.startsWith('<!--', start)) {
++      const end = source.indexOf('-->', start + 4);
++      if (end < 0) {
++        report('unterminated HTML comment');
++        break;
++      }
++      start = end + 2;
++      continue;
++    }
++    if (source[start + 1] === '!' || source[start + 1] === '?') {
++      const declaration = /^<!doctype[\t\n\f\r ]+html(?:[\t\n\f\r ][^<>]*)?>/i.exec(source.slice(start));
++      if (declaration) start += declaration[0].length - 1;
++      else report(`unsupported HTML declaration at offset ${start}`);
++      continue;
++    }
++    tag.lastIndex = start;
++    const opening = tag.exec(source);
++    if (!opening) continue;
++    const name = opening[2].toLowerCase();
++    const attrs = new Map();
++    let cursor = tag.lastIndex;
++    for (;;) {
++      tagEnd.lastIndex = cursor;
++      if (tagEnd.test(source)) { cursor = tagEnd.lastIndex; break; }
++      spaces.lastIndex = cursor;
++      spaces.test(source);
++      attr.lastIndex = spaces.lastIndex;
++      const found = attr.exec(source);
++      if (!found || attr.lastIndex <= cursor) {
++        report(`unsupported attribute syntax in <${name}> at offset ${cursor}`);
++        start = cursor;
++        continue tags;
++      }
++      const key = found[1].toLowerCase();
++      if (name === 'link' && !opening[1] && key === 'data-asd-asset') {
++        requiresAssets = true;
++        if (issue) report(issue);
++      }
++      if (attrs.has(key)) report(`duplicate ${key} attribute on <${name}>`);
++      attrs.set(key, found[2] ?? found[3] ?? found[4] ?? '');
++      cursor = attr.lastIndex;
++    }
++    if (name === 'head') inHead = !opening[1];
++    if (name === 'body') inHead = false;
++    if (name === 'template') templates += opening[1] ? -1 : 1;
++    if (!opening[1]) {
++      if (['style', 'base', 'plaintext'].includes(name)) report(`<${name}> is outside the shared stylesheet contract`);
++      for (const key of attrs.keys()) {
++        if (HTML_PRESENTATION_ATTRS.test(key)) report(`inline presentation attribute ${key} on <${name}>`);
++      }
++      if (name === 'link') {
++        const rel = (attrs.get('rel') ?? '').toLowerCase();
++        const decodedRel = rel.replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, hex, dec) => String.fromCharCode(hex ? parseInt(hex, 16) : Number(dec)));
++        if (attrs.has('data-asd-asset') || /(?:^|\s)stylesheet(?:$|\s)/.test(decodedRel) || rel.includes('&')) {
++          if (!inHead || templates) report('stylesheet link must be in the document head');
++          if (rel !== 'stylesheet' || attrs.size !== 3 || !attrs.has('href') || !attrs.has('data-asd-asset')) report('unexpected stylesheet link or link attributes');
++          links.push({ key: attrs.get('data-asd-asset'), href: attrs.get('href'), start, end: cursor });
++        }
++      }
++      if (name === 'plaintext') break;
++      if (HTML_RAW_TEXT.has(name)) {
++        const close = new RegExp(`</${name}[\\t\\n\\f\\r ]*>`, 'ig');
++        close.lastIndex = cursor;
++        if (!close.test(source)) {
++          report(`unclosed <${name}>`);
++          break;
++        }
++        cursor = close.lastIndex;
++      }
++    }
++    start = cursor - 1;
++  }
++  if (!requiresAssets) return [];
++  if (links.length !== HTML_ASSETS.length || links.some(({ key }, i) => key !== HTML_ASSETS[i])) {
++    fail(`${file}: expected exactly one tokens link followed by one styles link`);
++  }
++  return links;
++}
++
++function cssIdentifier(text) {
++  return text.replace(/\\(?:([\da-f]{1,6})(?:\r\n|[\t\n\f\r ])?|([^\r\n\f]))/gi, (_, hex, char) => {
++    if (!hex) return char;
++    const code = parseInt(hex, 16);
++    return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? '\ufffd' : String.fromCodePoint(code);
++  });
++}
++
++/** Tokenize strings, comments and CSS names so escaped names and nested var() fallbacks are checked too. */
++function cssAssetTokens(source, file) {
++  const parts = [];
++  const next = /[\t\n\f\r ]+|\/\*[\s\S]*?\*\/|"(?:[^"\\\r\n\f]|\\(?:\r\n|[\s\S]))*"|'(?:[^'\\\r\n\f]|\\(?:\r\n|[\s\S]))*'/y;
++  for (let i = 0; i < source.length;) {
++    next.lastIndex = i;
++    const matched = next.exec(source);
++    if (matched) {
++      if (/^["']/.test(matched[0])) parts.push({ text: matched[0], index: i });
++      i = next.lastIndex;
++      continue;
++    }
++    if (source.startsWith('/*', i) || /["'\u0000]/.test(source[i])) fail(`${file}: unsupported CSS token at offset ${i}`);
++    CSS_NAME.lastIndex = i;
++    const name = CSS_NAME.exec(source);
++    parts.push({ text: name ? cssIdentifier(name[0]) : source[i], index: i });
++    i = name ? CSS_NAME.lastIndex : i + 1;
++  }
++  return parts;
++}
++
++/** Find declarations and var() references, including nested fallback references. Asset sources use ordinary balanced CSS blocks. */
++function analyzeHtmlCss(source, file, tokens) {
++  const parts = cssAssetTokens(source, file);
++  const references = new Set();
++  const definitions = new Map();
++  const blocks = [];
++  let statement = 0;
++  let depth = 0;
++  for (const [i, { text, index }] of parts.entries()) {
++    const next = parts[i + 1]?.text;
++    if (text === '@' && ['import', 'property'].includes(next?.toLowerCase())) fail(`${file}: @${next} is outside the shared stylesheet contract`);
++    if (text.toLowerCase() === 'var' && next === '(') {
++      const name = parts[i + 2]?.text;
++      if (!name?.startsWith('--') || name.length < 3 || ![',', ')'].includes(parts[i + 3]?.text)) fail(`${file}: invalid var() at offset ${index}`);
++      references.add(name);
++    }
++    if (text === '(' || text === '[') depth += 1;
++    if (text === ')' || text === ']') depth -= 1;
++    if (depth < 0) fail(`${file}: unbalanced CSS at offset ${index}`);
++    if (depth) continue;
++    if (text === '{') {
++      blocks.push(parts.slice(statement, i).map((part) => part.text).join(''));
++      statement = i + 1;
++    }
++    if (text === '}' || text === ';') {
++      const name = parts[statement]?.text;
++      const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
++      if (tokens && declaration && !name.startsWith('--')) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
++      if (declaration && name.startsWith('--')) {
++        if (!tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
++        if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root`);
++        const scope = blocks.slice(0, -1).join(' ');
++        if (!definitions.has(scope)) definitions.set(scope, new Map());
++        const scoped = definitions.get(scope);
++        if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
++        const aliases = new Set();
++        for (let j = statement + 2; j < i; j += 1) {
++          if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
++        }
++        scoped.set(name, aliases);
++      }
++      statement = i + 1;
++    }
++    if (text === '}' && blocks.pop() === undefined) fail(`${file}: unbalanced CSS at offset ${index}`);
++  }
++  if (depth || blocks.length) fail(`${file}: unclosed CSS block or function`);
++  return { references, definitions };
++}
++
++function validateHtmlCss(tokens, styles, files) {
++  const design = analyzeHtmlCss(tokens, files.tokens, true);
++  const layout = analyzeHtmlCss(styles, files.styles, false);
++  const base = design.definitions.get('') ?? new Map();
++  for (const [file, references] of [[files.tokens, design.references], [files.styles, layout.references]]) {
++    for (const name of references) if (!base.has(name)) fail(`${file}: undefined token ${name} in ${files.tokens}`);
++  }
++  for (const [scope, overrides] of design.definitions) {
++    const declarations = new Map([...base, ...overrides]);
++    const visited = new Set();
++    const active = new Set();
++    const visit = (name) => {
++      if (active.has(name)) fail(`${files.tokens}: cyclic token ${name} in ${scope || ':root'}`);
++      if (visited.has(name)) return;
++      active.add(name);
++      for (const alias of declarations.get(name)) visit(alias);
++      active.delete(name);
++      visited.add(name);
++    };
++    for (const name of declarations.keys()) visit(name);
++  }
++}
++
++function htmlStylesheetHref(file, asset) {
++  return path.relative(path.dirname(file), asset).split(path.sep).map(encodeURIComponent).join('/');
++}
++
++function htmlAssetFiles(directory) {
++  return Object.fromEntries(HTML_ASSETS.map((key) => [key, path.join(directory, `${key}.css`)]));
++}
++
++function regularAssetSource(file) {
++  const stat = fs.lstatSync(file, { throwIfNoEntry: false });
++  if (!stat?.isFile()) fail(`${file}: expected a regular asset file`);
++  return fs.readFileSync(file, 'utf8');
++}
++
++/** Match a moved sprint directory as well as the active layout. */
++function htmlScope(root, sprint) {
++  if (!sprint) return { root: path.join(root, 'docs'), files: htmlAssetFiles(path.join(root, 'docs', 'ux', 'html-assets')) };
++  const directory = path.resolve(sprint);
++  const relative = path.relative(root, directory).split(path.sep).join('/');
++  if (!/^\.asd\/sprints\/(?:archived\/)?\d{3}-[a-z\d-]+$/.test(relative)) fail(`${sprint}: expected a sprint directory under .asd/sprints`);
++  return { root: directory, files: htmlAssetFiles(path.join(directory, 'design', 'mockups', 'html-assets')) };
++}
++
++function htmlAssetPages(directory) {
++  const entries = fs.existsSync(directory) ? fs.readdirSync(directory, { withFileTypes: true }) : [];
++  return entries.sort((a, b) => a.name.localeCompare(b.name, 'en')).flatMap((entry) => {
++    const file = path.join(directory, entry.name);
++    if (entry.isDirectory() && entry.name !== 'reviews') return htmlAssetPages(file);
++    return entry.isFile() && /\.html$/i.test(entry.name) && !/\.dc\.html$/i.test(entry.name) ? [file] : [];
++  });
++}
++
++function htmlPreviewRules(leaves) {
++  const typography = new Map([['fontFamily', 'font-family'], ['fontSize', 'font-size'], ['fontWeight', 'font-weight'], ['lineHeight', 'line-height'], ['letterSpacing', 'letter-spacing']]);
++  return leaves.flatMap((leaf) => {
++    const names = leaf.path.split('.');
++    const property = names[0] === 'colors' ? 'background' : names[0] === 'spacing' ? 'height' : names[0] === 'typography' ? typography.get(names.pop()) : null;
++    if (!property) return [];
++    return `[data-asd-preview="${names.join('.')}"] { ${property}: var(${designVarName(leaf.path)}); }`;
++  });
++}
++
++function htmlAssetContent(projectStyles, design, tokenBase = fs.readFileSync(path.join(__dirname, 'templates', 't_html-tokens.css'), 'utf8')) {
++  const leaves = design ? htmlDesignLeaves(design) : [];
++  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, design)};`);
++  const tokenEol = tokenBase.includes('\r\n') ? '\r\n' : '\n';
++  const styleEol = projectStyles.includes('\r\n') ? '\r\n' : '\n';
++  const tokens = replaceMarkedRegion(tokenBase, (side) => `/* asd:product:${side} */`, declarations.length ? [':root {', ...declarations, '}'].join(tokenEol) : '', tokenEol, 'shared tokens');
++  const styles = replaceMarkedRegion(projectStyles, (side) => `/* asd:previews:${side} */`, htmlPreviewRules(leaves).join(styleEol), styleEol, 'shared styles');
++  return { tokens, styles };
++}
++
++function checkAssetParents(root, file) {
++  let directory = root;
++  for (const part of path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean)) {
++    directory = path.join(directory, part);
++    const stat = fs.lstatSync(directory, { throwIfNoEntry: false });
++    if (stat && !stat.isDirectory()) fail(`${directory}: expected a regular directory`);
++  }
++}
++
++function htmlAssetsCommand(flags, root) {
++  if (!['prepare', 'bind', 'check'].includes(flags.mode)) fail('html-assets requires --mode prepare|bind|check');
++  const scope = htmlScope(root, flags.sprint);
++  const project = htmlScope(root);
++  const file = flags.html ? path.resolve(flags.html) : null;
++  if (flags.sprint && /(?:^|[/\\])archived[/\\]/.test(path.relative(root, scope.root)) && flags.mode !== 'check') fail(`${scope.root}: archived snapshots are read-only`);
++  if (flags.design && (!flags.sprint || flags.mode !== 'prepare')) fail('--design requires sprint prepare mode');
++  checkAssetParents(root, scope.files.tokens);
++  if (file) {
++    const relative = path.relative(scope.root, file);
++    if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative) || !/\.html$/i.test(file) || /\.dc\.html$/i.test(file)) {
++      fail(`${file}: expected an authored HTML file under ${scope.root}`);
++    }
++    checkAssetParents(root, file);
++  }
++  if (flags.mode === 'bind' && !file) fail('html-assets bind requires --html <file>');
++  if (flags.mode === 'prepare') {
++    const existing = HTML_ASSETS.filter((key) => fs.lstatSync(scope.files[key], { throwIfNoEntry: false }));
++    if (existing.length === 1) fail(`${scope.root}: incomplete HTML asset pair`);
++    if (flags.sprint && existing.length && !flags.design) {
++      validateHtmlCss(regularAssetSource(scope.files.tokens), regularAssetSource(scope.files.styles), scope.files);
++      return { files: scope.files };
++    }
++    checkAssetParents(root, project.files.tokens);
++    const designFile = path.join(project.root, 'ux', 'DESIGN.md');
++    const design = flags.design || (fs.existsSync(designFile) ? designFile : null);
++    const existingStyles = existing.length ? scope.files.styles : project.files.styles;
++    const styles = fs.existsSync(existingStyles) ? regularAssetSource(existingStyles) : fs.readFileSync(path.join(__dirname, 'templates', 't_html-styles.css'), 'utf8');
++    const snapshotBase = flags.sprint && existing.length ? regularAssetSource(scope.files.tokens) : undefined;
++    const generated = htmlAssetContent(styles, design, snapshotBase);
++    validateHtmlCss(generated.tokens, generated.styles, scope.files);
++    fs.mkdirSync(path.dirname(scope.files.tokens), { recursive: true });
++    for (const key of HTML_ASSETS) {
++      if (existing.includes(key) && regularAssetSource(scope.files[key]) === generated[key]) continue;
++      fs.writeFileSync(scope.files[key], generated[key], 'utf8');
++    }
++    return { files: scope.files };
++  }
++  const tokens = regularAssetSource(scope.files.tokens);
++  const styles = regularAssetSource(scope.files.styles);
++  validateHtmlCss(tokens, styles, scope.files);
++  if (!flags.sprint) {
++    const design = path.join(project.root, 'ux', 'DESIGN.md');
++    const expected = htmlAssetContent(styles, fs.existsSync(design) ? design : null);
++    const stale = tokens.replace(/\r\n/g, '\n') !== expected.tokens.replace(/\r\n/g, '\n') ? scope.files.tokens : styles !== expected.styles ? scope.files.styles : null;
++    if (stale) fail(`${stale}: shared asset is out of date; run html-assets --mode prepare`);
++  }
++  let checked = 0;
++  for (const page of file ? [file] : htmlAssetPages(scope.root)) {
++    const source = regularAssetSource(page);
++    const links = htmlAssetLinks(source, page, !file);
++    if (!links.length) continue;
++    let rebound = source;
++    for (const { key, href, start, end } of links.reverse()) {
++      const expected = htmlStylesheetHref(page, scope.files[key]);
++      if (flags.mode === 'bind') rebound = `${rebound.slice(0, start)}<link rel="stylesheet" href="${expected}" data-asd-asset="${key}">${rebound.slice(end)}`;
++      else if (href !== expected) fail(`${page}: ${key} stylesheet must link to ${expected}, found ${href}`);
++    }
++    if (source !== rebound) fs.writeFileSync(page, rebound, 'utf8');
++    checked += 1;
++  }
++  return { files: scope.files, checked };
++}
++
+ /** The flags each command reads; `commit-check`, `attribution-check` and `memory-check` reject their own extras instead. */
+ const COMMAND_FLAGS = {
+   'manifest-digest': ['manifest'],
+@@ -2972,13 +3336,15 @@ const COMMAND_FLAGS = {
+   'test-delta': ['base', 'commands'],
+   'stubs-due': ['stubs', 'today'],
+   'config-check': ['config'],
+-  'design-tokens': ['design', 'html'],
++  'design-tokens': ['design', 'html', 'shared'],
++  'html-assets': ['mode', 'sprint', 'html', 'design'],
+   'draft-snapshot': ['files', 'out', 'previous'],
+   'review-waves': ['files', 'division', 'out', 'base', 'head', 'rename-map', 'single'],
+   'wave-files': ['waves', 'wave', 'head', 'files', 'out', 'nul'],
+   'retro-candidates': ['sprints', 'backlog', 'self-hosting'],
+   'scratch-dir': [],
+   'rotate-decisions': ['sprint', 'to'],
++  'review-state-check': ['state'],
+   'record-verdicts': ['state', 'phase', 'iteration', 'verdict'],
+   'latch-refresh': ['state', 'sprint-dir'],
+   'checklist-hits': ['checklist', 'sprint-dir'],
+@@ -3025,7 +3391,7 @@ async function main(argv) {
+   if (command === 'timing' || command === 'timing-recover') return timingCommand(command, argv.slice(3));
+   if (command === 'commit-check') return commitCheckCommand(argv.slice(3));
+   if (command === 'attribution-check') return attributionCheckCommand(argv.slice(3));
+-  const flags = parseFlagArgs(argv.slice(3), ['self-hosting', 'late', 'single', 'seed', 'bundles', 'green', 'scope-only', 'nul']);
++  const flags = parseFlagArgs(argv.slice(3), ['self-hosting', 'late', 'single', 'seed', 'bundles', 'green', 'scope-only', 'nul', 'shared']);
+   if (Object.prototype.hasOwnProperty.call(COMMAND_FLAGS, command)) warnIgnoredFlags(command, flags);
+   if (command === 'config-check') {
+     const repoRoot = path.resolve(path.dirname(argv[1]), '..');
+@@ -3100,6 +3466,10 @@ async function main(argv) {
+     process.stdout.write(JSON.stringify(designTokensCommand(flags)) + '\n');
+     return 0;
+   }
++  if (command === 'html-assets') {
++    process.stdout.write(JSON.stringify(htmlAssetsCommand(flags, path.resolve(path.dirname(argv[1]), '..'))) + '\n');
++    return 0;
++  }
+   if (command === 'draft-snapshot') {
+     if (typeof flags.files !== 'string' || typeof flags.out !== 'string') fail('--files <path> and --out <iteration dir> required');
+     process.stdout.write(draftSnapshot(readFileList(flags.files), flags.out, flags.previous).map((file) => `${file}\n`).join(''));
+@@ -3126,6 +3496,10 @@ async function main(argv) {
+     process.stdout.write(JSON.stringify(rotateDecisions(flags)) + '\n');
+     return 0;
+   }
++  if (command === 'review-state-check') {
++    process.stdout.write(JSON.stringify(reviewStateCheck(flags)) + '\n');
++    return 0;
++  }
+   if (command === 'record-verdicts') {
+     process.stdout.write(JSON.stringify(recordVerdicts(flags)) + '\n');
+     return 0;
+@@ -3171,7 +3545,7 @@ async function main(argv) {
+     process.stdout.write(JSON.stringify({ checks }) + '\n');
+     return checks === 'pass' || checks === 'none' ? 0 : 1;
+   }
+-  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
++  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, review-state-check, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
+ }
+ 
+ if (require.main === module) {
+diff --git a/.asd/skills/asd-concept/SKILL.md b/.asd/skills/asd-concept/SKILL.md
+index 67110abe..6a954a96 100644
+--- a/.asd/skills/asd-concept/SKILL.md
++++ b/.asd/skills/asd-concept/SKILL.md
+@@ -65,6 +65,7 @@ Request user decision, four options (a brownfield candidate defaults D; the user
+ ### Phase 4 — convergence (universal across variants)
+ 
+ - Create mode only (`docs/product/concept.html` absent): write a skeleton per `t_concept.html` with placeholder sections first. Edit mode enters the loop against the existing file.
++- Prepare, bind and check the page per `artifact-layout.md` "HTML shell wrapping" before showing it.
+ - Per section, per `core.md` "Incremental writing": draft, translate to `language.docs`, write it to disk, post the path and a short delta summary in `language.chat` (never the body, `language-policy.md`).
+   - Apply `checkpoints.md`: lock in automatically only when adaptive authority/evidence covers this routine section; otherwise request **Lock in / Revise this section / Skip**.
+   - Revise: collect feedback, rewrite in place, re-post. Skip: remove the section (heading and placeholder) from the file.
+@@ -98,7 +99,7 @@ Request user decision, four options (a brownfield candidate defaults D; the user
+ ## Outputs
+ 
+ ```json
+-["docs/product/concept.html (created, edited, or reverse-engineered)"]
++["docs/product/concept.html (created, edited, or reverse-engineered)", "docs/ux/html-assets/ (prepared as needed)"]
+ ```
+ 
+ ## Return
+diff --git a/.asd/skills/asd-design-system/SKILL.md b/.asd/skills/asd-design-system/SKILL.md
+index 8906b05d..a14295ab 100644
+--- a/.asd/skills/asd-design-system/SKILL.md
++++ b/.asd/skills/asd-design-system/SKILL.md
+@@ -72,11 +72,12 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
+ 
+ ### Phase 5 — design-system.html regeneration
+ 
+-- Render and write `docs/ux/design-system.html` per `t_design-system.html` from the approved DESIGN.md now (only the artifact-level `accept` waits for Phase 7), wrapped in `t_html-shell.html` (DOC_TYPE=Design-system, SUBSYSTEM=project), as `design-system.md` §12 "Regeneration" states. Then run `node .asd/runtime.js design-tokens --design docs/ux/DESIGN.md --html docs/ux/design-system.html`, which rebuilds the token reference rows and CSS variables between the template's markers.
++- Render `docs/ux/design-system.html` per `t_design-system.html` from the approved DESIGN.md (DOC_TYPE=Design-system, SUBSYSTEM=project). Regenerate its token rows and prepare the live styles per `design-system.md` §12 "Regeneration"; bind and check the page and all linked project pages per `artifact-layout.md` "HTML shell wrapping".
+ 
+ ### Phase 6 — accessibility baseline
+ 
+ - Create mode only (`docs/ux/accessibility.html` absent): write a skeleton wrapped in `t_html-shell.html` (DOC_TYPE=Accessibility, SUBSYSTEM=project) with placeholder sections first.
++- Bind and check the page whenever it is written, per `artifact-layout.md` "HTML shell wrapping".
+ - Sections: visual (contrast, color-blind, motion), motor (target size, keyboard), cognitive (language, predictability), auditory (captions, transcripts), platform (focus order, ARIA, screen reader).
+ - Per section, per `core.md` "Incremental writing": draft, translate to `language.docs`, write to disk, post the path and delta summary as in Phase 4; material accessibility direction stays hard, otherwise request **Lock in / Revise this section**.
+ 
+@@ -101,7 +102,7 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
+ - must: render EVERY user-decision/input request (question text, header, option labels and descriptions, multi-field labels and hints), control options included, in `language.chat` (`language-policy.md` "User-decision options").
+ - never: author accessibility rules without checking the concept's target users
+ - must: bind token authoring and review by `design-system.md`; UX shaping by `ux-principles.md`
+-- must: regenerate design-system.html from the approved DESIGN.md within this session before Phase 7's `accept` — never stale, token rows and CSS variables only via `design-tokens` (Phase 5); orthogonal to the in-sprint cadence (`design-system.md` §10)
++- must: regenerate design-system.html and the live design token CSS from the approved DESIGN.md before Phase 7's `accept` (Phase 5); orthogonal to the in-sprint cadence (`design-system.md` §10)
+ - must: reach a clean `designmd-lint` (`design-system.md` §11) before Phase 5 and before Phase 7's `accept`; section writes are not gated on it; a warning exclusion needs user approval and recorded rationale
+ - must: give every component listed in DESIGN.md a live preview in design-system.html
+ - never: mix the multi-field and options request shapes in one request.
+@@ -115,7 +116,7 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
+ ## Outputs
+ 
+ ```json
+-["docs/ux/DESIGN.md (created, edited, or reverse-engineered)", "docs/ux/design-system.html (regenerated from DESIGN.md)", "docs/ux/accessibility.html (created or edited)"]
++["docs/ux/DESIGN.md (created, edited, or reverse-engineered)", "docs/ux/design-system.html (regenerated from DESIGN.md)", "docs/ux/accessibility.html (created or edited)", "docs/ux/html-assets/ (live styles and tokens)"]
+ ```
+ 
+ ## Return
+diff --git a/.asd/skills/asd-stack/SKILL.md b/.asd/skills/asd-stack/SKILL.md
+index 821b006e..5ca580b3 100644
+--- a/.asd/skills/asd-stack/SKILL.md
++++ b/.asd/skills/asd-stack/SKILL.md
+@@ -66,6 +66,7 @@ Read `concept.html` first (vision, target users, value prop, declared constraint
+ ### Phase 4 — convergence (universal across variants)
+ 
+ - Create mode only (file absent): write a skeleton per `t_stack.html` with placeholder sections first. Edit mode enters the loop against the existing file.
++- Prepare, bind and check the page per `artifact-layout.md` "HTML shell wrapping" before showing it.
+ - Delegate verification of current versions and flag lagging or leading choices. Draft each section per `core.md` "Incremental writing".
+   - Apply `checkpoints.md`: an adaptive pass only for already-authorized factual content; new or material stack direction stays a hard decision. Otherwise request **Lock in / Revise this section / Skip**.
+   - Revise: collect feedback, rewrite in place, re-post. Skip: remove the section (heading and placeholder) from the file.
+@@ -111,7 +112,7 @@ Per technology create or update `docs/architecture/tech-reference/<tech>-<versio
+ ## Outputs
+ 
+ ```json
+-["docs/architecture/stack.html (created, edited, or reverse-engineered)", "docs/architecture/tech-reference/<tech>-<version>.md for every chosen tech"]
++["docs/architecture/stack.html (created, edited, or reverse-engineered)", "docs/architecture/tech-reference/<tech>-<version>.md for every chosen tech", "docs/ux/html-assets/ (prepared as needed)"]
+ ```
+ 
+ ## Return
+diff --git a/.asd/templates/t_design-system.html b/.asd/templates/t_design-system.html
+index e490f2ed..1a3d092b 100644
+--- a/.asd/templates/t_design-system.html
++++ b/.asd/templates/t_design-system.html
+@@ -10,7 +10,7 @@ responsibility:
+   <p class="lede">One swatch per color token.</p>
+   <div class="swatch-grid">
+     <div class="swatch">
+-      <div class="chip-color" style="background: {{hex}};"></div>
++      <div class="chip-color" data-asd-preview="{{token.path}}"></div>
+       <code>{{token.path}}</code><br>
+       <small>{{hex}}</small>
+     </div>
+@@ -21,7 +21,7 @@ responsibility:
+   <h2>Typography</h2>
+   <p class="lede">Each token rendered with its actual font, size, weight, line-height.</p>
+   <div class="type-samples">
+-    <div style="font-family: {{family}}; font-size: {{size}}; font-weight: {{weight}}; line-height: {{lh}};">
++    <div data-asd-preview="{{token.path}}">
+       Sample text — <code>{{token.path}}</code>
+     </div>
+   </div>
+@@ -31,7 +31,7 @@ responsibility:
+   <h2>Spacing</h2>
+   <p class="lede">Visual scale of spacing tokens.</p>
+   <div class="spacing-scale">
+-    <div title="{{token.path}}" style="height: {{value}};"></div>
++    <div title="{{token.path}}" data-asd-preview="{{token.path}}"></div>
+   </div>
+ </section>
+ 
+@@ -53,11 +53,11 @@ responsibility:
+   <h2>UI composition preview</h2>
+   <p class="lede">Generic window/panel composed from design-system tokens to evaluate overall design perception. Mandatory.</p>
+   <article class="component-preview">
+-    <div class="preview" style="padding: 0;">
+-      <div style="padding: 12px 16px; background: var(--code-bg); border-bottom: 1px solid var(--border);">
++    <div class="preview ui-panel-preview">
++      <div class="ui-panel-preview-header">
+         <strong>Sample panel title</strong>
+       </div>
+-      <div style="padding: 16px;">
++      <div class="ui-panel-preview-body">
+         <h3>Heading sample</h3>
+         <p>Paragraph text sample to show typography in body context.</p>
+         <p><label>Field label <input type="text" placeholder="input"></label></p>
+@@ -94,14 +94,6 @@ responsibility:
+   </table>
+ </section>
+ 
+-<style>
+-/* asd:vars:start */
+-:root {
+-  --{{token-path-with-dashes}}: {{value}};
+-}
+-/* asd:vars:end */
+-</style>
+-
+ <section id="dos-and-donts">
+   <h2>Do's and Don'ts (optional)</h2>
+   <div class="consequences">
+diff --git a/.asd/templates/t_html-shell.html b/.asd/templates/t_html-shell.html
+index 591b1108..8e833d83 100644
+--- a/.asd/templates/t_html-shell.html
++++ b/.asd/templates/t_html-shell.html
+@@ -19,173 +19,8 @@ responsibility:
+   <meta name="provenance" content="{{PROVENANCE}}">
+   <meta name="source" content="{{SOURCE}}">
+   <title>{{TITLE}}</title>
+-  <style>
+-    :root {
+-      --fg: #1a1c1e; --bg: #fff; --muted: #5b6770; --accent: #0066cc;
+-      --code-bg: #f4f6f8; --border: #d0d7de; --max: 1040px;
+-      --card-bg: #fafbfc;
+-      --ok: #1a7f37; --warn: #b35900; --danger: #cf222e; --info: #0969da; --neutral: #5b6770;
+-      --ok-tint: rgba(31,136,61,0.07); --danger-tint: rgba(207,34,46,0.06);
+-      --chip-must-bg: #ffebe9; --chip-must-fg: #cf222e;
+-      --chip-should-bg: #fff5e1; --chip-should-fg: #9a6700;
+-      --chip-may-bg: #ddf4ff; --chip-may-fg: #0969da;
+-    }
+-    @media (prefers-color-scheme: dark) {
+-      :root {
+-        --fg: #e6e6e6; --bg: #0e1116; --muted: #9aa4ad; --code-bg: #161b22; --border: #30363d;
+-        --card-bg: #161b22;
+-        --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --danger: #f85149; --info: #79c0ff; --neutral: #8b949e;
+-        --ok-tint: rgba(63,185,80,0.12); --danger-tint: rgba(248,81,73,0.10);
+-        --chip-must-bg: #3b1416; --chip-must-fg: #ff7b72;
+-        --chip-should-bg: #2d2410; --chip-should-fg: #e3b341;
+-        --chip-may-bg: #0d2538; --chip-may-fg: #58a6ff;
+-      }
+-    }
+-    html, body { margin: 0; padding: 0; }
+-    * { box-sizing: border-box; }
+-    body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+-    .layout { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
+-    .layout:has(> nav.toc) { grid-template-columns: 260px minmax(0, 1fr); }
+-    nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 16px 12px; border-right: 1px solid var(--border); font-size: 0.85rem; }
+-    nav.toc .toc-title { font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.04em; }
+-    nav.toc ol { list-style: none; margin: 0; padding: 0; }
+-    nav.toc li { margin: 2px 0; }
+-    nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: 3px 6px; border-radius: 4px; }
+-    nav.toc a:hover { background: var(--code-bg); color: var(--accent); }
+-    @media (max-width: 880px) { nav.toc { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); } }
+-    @media print { nav.toc { display: none; } }
+-    .content { min-width: 0; }
+-    header, main, footer { max-width: var(--max); margin: 0 auto; padding: 16px 24px; }
+-    header { border-bottom: 1px solid var(--border); }
+-    header h1 { margin: 4px 0 8px; font-size: 1.9rem; }
+-    .badges span { display: inline-block; padding: 2px 8px; margin-right: 6px; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); background: var(--bg); }
+-    .badges .provenance-reverse-engineered, .badges .provenance-migrated { color: var(--warn); border-color: var(--warn); }
+-    .badges .status-draft       { color: var(--neutral); border-color: var(--neutral); }
+-    .badges .status-in-review   { color: var(--warn);    border-color: var(--warn); }
+-    .badges .status-approved    { color: var(--ok);      border-color: var(--ok); }
+-    .badges .status-locked      { color: var(--info);    border-color: var(--info); }
+-    .stats { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+-    .stats .chip { display: inline-block; padding: 1px 8px; margin-right: 6px; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--border); }
+-    @media (max-width: 880px) {
+-      .layout, .layout:has(> nav.toc) { grid-template-columns: 1fr; }
+-    }
+-    h2, h3, h4 { line-height: 1.25; margin-top: 1.6em; }
+-    h2 { border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+-    a { color: var(--accent); }
+-    code, pre { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; }
+-    code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+-    pre { background: var(--code-bg); padding: 12px; border-radius: 6px; overflow-x: auto; }
+-    pre code { background: none; padding: 0; }
+-    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+-    th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+-    th { background: var(--code-bg); position: sticky; top: 0; z-index: 1; }
+-    tbody tr:nth-child(even) td { background: var(--card-bg); }
+-    blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 14px; color: var(--muted); }
+-    .mermaid { background: var(--bg); text-align: center; margin: 16px 0; }
+-    footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 32px; }
+-
+-    /* fragment-shared utilities */
+-    .lede { font-size: 1.08rem; color: var(--fg); }
+-    section.hero { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; }
+-    section.callout { border-left: 4px solid var(--border); padding: 8px 14px; background: var(--card-bg); border-radius: 4px; }
+-    section.callout.warn { border-left-color: var(--warn); }
+-    section.callout.warn h2::before { content: "⊘ "; color: var(--warn); }
+-
+-    ol.goal-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+-    ol.goal-grid li { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; display: flex; gap: 10px; }
+-    ol.goal-grid .num { flex: 0 0 auto; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+-    ol.goal-grid p { margin: 0; }
+-
+-    details.role-group { border: 1px solid var(--border); border-radius: 6px; margin: 8px 0; background: var(--card-bg); }
+-    details.role-group > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; }
+-    details.role-group > summary .count { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--border); font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+-    details.role-group ul.stories { margin: 0; padding: 4px 16px 12px 28px; }
+-    ul.stories li { margin: 4px 0; }
+-    ul.stories b { color: var(--accent); font-weight: 600; }
+-
+-    table.ac-table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+-    .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.78rem; border: 1px solid var(--border); }
+-    .chip.area { background: var(--code-bg); color: var(--muted); }
+-    .chip.prio-must   { background: var(--chip-must-bg);   color: var(--chip-must-fg); border-color: var(--chip-must-fg); }
+-    .chip.prio-should { background: var(--chip-should-bg); color: var(--chip-should-fg); border-color: var(--chip-should-fg); }
+-    .chip.prio-may    { background: var(--chip-may-bg);    color: var(--chip-may-fg); border-color: var(--chip-may-fg); }
+-
+-    ul.non-goals { margin: 0; padding-left: 22px; }
+-    ul.non-goals li::marker { content: "⊘  "; color: var(--warn); }
+-
+-    /* definition-list pattern: Purpose / Entry / Exit / Notes */
+-    dl.def-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; }
+-    dl.def-list dt { font-weight: 600; color: var(--muted); }
+-    dl.def-list dd { margin: 0; }
+-
+-    /* ADR */
+-    .adr { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 18px 0; background: var(--card-bg); }
+-    .adr > .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+-    .adr h2 { margin-top: 0.4em; border-bottom: none; font-size: 1.3rem; }
+-    .adr h3 { margin-top: 1.1em; border-bottom: none; font-size: 1.15rem; }
+-    .status-chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.78rem; border: 1px solid var(--border); }
+-    .status-proposed   { color: var(--warn);    border-color: var(--warn); }
+-    .status-accepted   { color: var(--ok);      border-color: var(--ok); }
+-    .consequences { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+-    .consequences .pros, .consequences .cons { padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); }
+-    .consequences .pros { background: var(--ok-tint); border-left: 3px solid var(--ok); }
+-    .consequences .cons { background: var(--danger-tint); border-left: 3px solid var(--danger); }
+-    .consequences h4 { margin: 0 0 4px; font-size: 1rem; color: var(--muted); }
+-    .consequences ul { margin: 0; padding-left: 20px; }
+-    @media (max-width: 720px) { .consequences { grid-template-columns: 1fr; } }
+-    ul.alt-list li { margin: 4px 0; }
+-    ul.alt-list li strong { color: var(--fg); }
+-
+-    /* UX-spec screen references */
+-    article.mockup { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 18px 0; background: var(--card-bg); }
+-    article.mockup > h3 { margin-top: 0; }
+-    .screen-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 10px; font-size: 0.92rem; }
+-    .screen-meta b { color: var(--muted); font-weight: 600; }
+-
+-    /* Concept */
+-    .pillar-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+-    .pillar-grid li { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; }
+-    .pillar-grid li strong { display: block; margin-bottom: 4px; color: var(--accent); }
+-    .anti-pillar-grid li { border-left-color: var(--danger); }
+-    .anti-pillar-grid li strong { color: var(--danger); }
+-    ul.user-segments { list-style: none; padding: 0; }
+-    ul.user-segments li { padding: 8px 12px; margin: 6px 0; border-left: 3px solid var(--accent); background: var(--card-bg); border-radius: 4px; }
+-    ul.user-segments li b { color: var(--accent); }
+-    ul.metrics li { margin: 4px 0; }
+-    ul.metrics li .target { float: right; color: var(--ok); font-variant-numeric: tabular-nums; }
+-
+-    /* Stack */
+-    table.tech-table .ver { font-variant-numeric: tabular-nums; color: var(--muted); }
+-    .principle-list { list-style: none; padding: 0; }
+-    .principle-list li { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--info); border-radius: 6px; padding: 8px 12px; margin: 6px 0; }
+-    .principle-list li strong { color: var(--info); }
+-
+-    /* Accessibility */
+-    section.a11y-domain { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; margin: 14px 0; }
+-    section.a11y-domain h2 { border-bottom: 1px dashed var(--border); }
+-    .limitation { background: var(--chip-should-bg); border-left: 3px solid var(--warn); padding: 8px 12px; margin: 6px 0; border-radius: 4px; }
+-    .limitation b { color: var(--warn); }
+-
+-    /* Design system */
+-    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+-    .swatch { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+-    .swatch .chip-color { height: 80px; border-radius: 4px; border: 1px solid var(--border); }
+-    .swatch code { font-size: 0.78rem; }
+-    .swatch small { color: var(--muted); }
+-    .spacing-scale { display: flex; align-items: flex-end; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card-bg); }
+-    .spacing-scale > div { background: var(--accent); width: 24px; border-radius: 2px 2px 0 0; }
+-    article.component-preview { border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 14px 0; background: var(--card-bg); }
+-    .preview { padding: 16px; border: 1px dashed var(--border); border-radius: 6px; background: var(--bg); }
+-
+-    @media print {
+-      .layout, .layout:has(> nav.toc) { grid-template-columns: 1fr; }
+-      a { color: inherit; text-decoration: none; }
+-      footer { page-break-before: always; }
+-      details.role-group[open] > summary { list-style: none; }
+-      details.role-group { break-inside: avoid; }
+-      tr, li { break-inside: avoid; }
+-    }
+-  </style>
++  <link rel="stylesheet" href="{{HTML_TOKENS_HREF}}" data-asd-asset="tokens">
++  <link rel="stylesheet" href="{{HTML_STYLES_HREF}}" data-asd-asset="styles">
+   {{MERMAID_SCRIPT}}
+ </head>
+ <body>
+diff --git a/.asd/templates/t_html-styles.css b/.asd/templates/t_html-styles.css
+new file mode 100644
+index 00000000..e7b007ae
+--- /dev/null
++++ b/.asd/templates/t_html-styles.css
+@@ -0,0 +1,158 @@
++/*
++responsibility:
++  owns: default shared document styles and the generated preview region
++  excludes: token definitions, document content
++  delegates_to: t_html-tokens.css (tokens), t_html-shell.html (markup)
++*/
++
++html, body { margin: 0; padding: 0; }
++* { box-sizing: border-box; }
++body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
++.layout { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
++.layout:has(> nav.toc) { grid-template-columns: 260px minmax(0, 1fr); }
++nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 16px 12px; border-right: 1px solid var(--border); font-size: 0.85rem; }
++nav.toc .toc-title { font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.04em; }
++nav.toc ol { list-style: none; margin: 0; padding: 0; }
++nav.toc li { margin: 2px 0; }
++nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: 3px 6px; border-radius: 4px; }
++nav.toc a:hover { background: var(--code-bg); color: var(--accent); }
++@media (max-width: 880px) { nav.toc { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); } }
++@media print { nav.toc { display: none; } }
++.content { min-width: 0; }
++header, main, footer { max-width: var(--max); margin: 0 auto; padding: 16px 24px; }
++header { border-bottom: 1px solid var(--border); }
++header h1 { margin: 4px 0 8px; font-size: 1.9rem; }
++.badges span { display: inline-block; padding: 2px 8px; margin-right: 6px; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); background: var(--bg); }
++.badges .provenance-reverse-engineered, .badges .provenance-migrated { color: var(--warn); border-color: var(--warn); }
++.badges .status-draft       { color: var(--neutral); border-color: var(--neutral); }
++.badges .status-in-review   { color: var(--warn);    border-color: var(--warn); }
++.badges .status-approved    { color: var(--ok);      border-color: var(--ok); }
++.badges .status-locked      { color: var(--info);    border-color: var(--info); }
++.stats { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
++.stats .chip { display: inline-block; padding: 1px 8px; margin-right: 6px; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--border); }
++@media (max-width: 880px) {
++  .layout, .layout:has(> nav.toc) { grid-template-columns: 1fr; }
++}
++h2, h3, h4 { line-height: 1.25; margin-top: 1.6em; }
++h2 { border-bottom: 1px solid var(--border); padding-bottom: 4px; }
++a { color: var(--accent); }
++code, pre { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; }
++code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
++pre { background: var(--code-bg); padding: 12px; border-radius: 6px; overflow-x: auto; }
++pre code { background: none; padding: 0; }
++table { border-collapse: collapse; width: 100%; margin: 12px 0; }
++th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
++th { background: var(--code-bg); position: sticky; top: 0; z-index: 1; }
++tbody tr:nth-child(even) td { background: var(--card-bg); }
++blockquote { border-left: 3px solid var(--accent); margin: 0; padding: 4px 14px; color: var(--muted); }
++.mermaid { background: var(--bg); text-align: center; margin: 16px 0; }
++footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 32px; }
++
++/* fragment-shared utilities */
++.lede { font-size: 1.08rem; color: var(--fg); }
++section.hero { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; }
++section.callout { border-left: 4px solid var(--border); padding: 8px 14px; background: var(--card-bg); border-radius: 4px; }
++section.callout.warn { border-left-color: var(--warn); }
++section.callout.warn h2::before { content: "⊘ "; color: var(--warn); }
++
++ol.goal-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
++ol.goal-grid li { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; display: flex; gap: 10px; }
++ol.goal-grid .num { flex: 0 0 auto; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
++ol.goal-grid p { margin: 0; }
++
++details.role-group { border: 1px solid var(--border); border-radius: 6px; margin: 8px 0; background: var(--card-bg); }
++details.role-group > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; }
++details.role-group > summary .count { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--border); font-weight: 400; font-size: 0.8rem; color: var(--muted); }
++details.role-group ul.stories { margin: 0; padding: 4px 16px 12px 28px; }
++ul.stories li { margin: 4px 0; }
++ul.stories b { color: var(--accent); font-weight: 600; }
++
++table.ac-table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
++.chip { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.78rem; border: 1px solid var(--border); }
++.chip.area { background: var(--code-bg); color: var(--muted); }
++.chip.prio-must   { background: var(--chip-must-bg);   color: var(--chip-must-fg); border-color: var(--chip-must-fg); }
++.chip.prio-should { background: var(--chip-should-bg); color: var(--chip-should-fg); border-color: var(--chip-should-fg); }
++.chip.prio-may    { background: var(--chip-may-bg);    color: var(--chip-may-fg); border-color: var(--chip-may-fg); }
++
++ul.non-goals { margin: 0; padding-left: 22px; }
++ul.non-goals li::marker { content: "⊘  "; color: var(--warn); }
++
++/* definition-list pattern: Purpose / Entry / Exit / Notes */
++dl.def-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; }
++dl.def-list dt { font-weight: 600; color: var(--muted); }
++dl.def-list dd { margin: 0; }
++
++/* ADR */
++.adr { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 18px 0; background: var(--card-bg); }
++.adr > .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
++.adr h2 { margin-top: 0.4em; border-bottom: none; font-size: 1.3rem; }
++.adr h3 { margin-top: 1.1em; border-bottom: none; font-size: 1.15rem; }
++.status-chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.78rem; border: 1px solid var(--border); }
++.status-proposed   { color: var(--warn);    border-color: var(--warn); }
++.status-accepted   { color: var(--ok);      border-color: var(--ok); }
++.consequences { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
++.consequences .pros, .consequences .cons { padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); }
++.consequences .pros { background: var(--ok-tint); border-left: 3px solid var(--ok); }
++.consequences .cons { background: var(--danger-tint); border-left: 3px solid var(--danger); }
++.consequences h4 { margin: 0 0 4px; font-size: 1rem; color: var(--muted); }
++.consequences ul { margin: 0; padding-left: 20px; }
++@media (max-width: 720px) { .consequences { grid-template-columns: 1fr; } }
++ul.alt-list li { margin: 4px 0; }
++ul.alt-list li strong { color: var(--fg); }
++
++/* UX-spec screen references */
++article.mockup { border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 18px 0; background: var(--card-bg); }
++article.mockup > h3 { margin-top: 0; }
++.screen-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0 10px; font-size: 0.92rem; }
++.screen-meta b { color: var(--muted); font-weight: 600; }
++
++/* Concept */
++.pillar-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
++.pillar-grid li { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; }
++.pillar-grid li strong { display: block; margin-bottom: 4px; color: var(--accent); }
++.anti-pillar-grid li { border-left-color: var(--danger); }
++.anti-pillar-grid li strong { color: var(--danger); }
++ul.user-segments { list-style: none; padding: 0; }
++ul.user-segments li { padding: 8px 12px; margin: 6px 0; border-left: 3px solid var(--accent); background: var(--card-bg); border-radius: 4px; }
++ul.user-segments li b { color: var(--accent); }
++ul.metrics li { margin: 4px 0; }
++ul.metrics li .target { float: right; color: var(--ok); font-variant-numeric: tabular-nums; }
++
++/* Stack */
++table.tech-table .ver { font-variant-numeric: tabular-nums; color: var(--muted); }
++.principle-list { list-style: none; padding: 0; }
++.principle-list li { background: var(--card-bg); border: 1px solid var(--border); border-left: 3px solid var(--info); border-radius: 6px; padding: 8px 12px; margin: 6px 0; }
++.principle-list li strong { color: var(--info); }
++
++/* Accessibility */
++section.a11y-domain { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; margin: 14px 0; }
++section.a11y-domain h2 { border-bottom: 1px dashed var(--border); }
++.limitation { background: var(--chip-should-bg); border-left: 3px solid var(--warn); padding: 8px 12px; margin: 6px 0; border-radius: 4px; }
++.limitation b { color: var(--warn); }
++
++/* Design system */
++.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
++.swatch { background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
++.swatch .chip-color { height: 80px; border-radius: 4px; border: 1px solid var(--border); }
++.swatch code { font-size: 0.78rem; }
++.swatch small { color: var(--muted); }
++.spacing-scale { display: flex; align-items: flex-end; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card-bg); }
++.spacing-scale > div { background: var(--accent); width: 24px; border-radius: 2px 2px 0 0; }
++article.component-preview { border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 14px 0; background: var(--card-bg); }
++.preview { padding: 16px; border: 1px dashed var(--border); border-radius: 6px; background: var(--bg); }
++
++@media print {
++  .layout, .layout:has(> nav.toc) { grid-template-columns: 1fr; }
++  a { color: inherit; text-decoration: none; }
++  footer { page-break-before: always; }
++  details.role-group[open] > summary { list-style: none; }
++  details.role-group { break-inside: avoid; }
++  tr, li { break-inside: avoid; }
++}
++
++.ui-panel-preview { padding: 0; }
++.ui-panel-preview-header { padding: 12px 16px; background: var(--code-bg); border-bottom: 1px solid var(--border); }
++.ui-panel-preview-body { padding: 16px; }
++
++/* asd:previews:start */
++/* asd:previews:end */
+diff --git a/.asd/templates/t_html-tokens.css b/.asd/templates/t_html-tokens.css
+new file mode 100644
+index 00000000..4983937c
+--- /dev/null
++++ b/.asd/templates/t_html-tokens.css
+@@ -0,0 +1,31 @@
++/*
++responsibility:
++  owns: default design tokens shared by ASD HTML artifacts
++  excludes: product design tokens, layout and component styles
++  delegates_to: DESIGN.md (product tokens), t_html-styles.css (styles)
++*/
++
++:root {
++  --fg: #1a1c1e; --bg: #fff; --muted: #5b6770; --accent: #0066cc;
++  --code-bg: #f4f6f8; --border: #d0d7de; --max: 1040px;
++  --card-bg: #fafbfc;
++  --ok: #1a7f37; --warn: #b35900; --danger: #cf222e; --info: #0969da; --neutral: #5b6770;
++  --ok-tint: rgba(31,136,61,0.07); --danger-tint: rgba(207,34,46,0.06);
++  --chip-must-bg: #ffebe9; --chip-must-fg: #cf222e;
++  --chip-should-bg: #fff5e1; --chip-should-fg: #9a6700;
++  --chip-may-bg: #ddf4ff; --chip-may-fg: #0969da;
++}
++
++/* asd:product:start */
++/* asd:product:end */
++@media (prefers-color-scheme: dark) {
++  :root {
++    --fg: #e6e6e6; --bg: #0e1116; --muted: #9aa4ad; --code-bg: #161b22; --border: #30363d;
++    --card-bg: #161b22;
++    --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --danger: #f85149; --info: #79c0ff; --neutral: #8b949e;
++    --ok-tint: rgba(63,185,80,0.12); --danger-tint: rgba(248,81,73,0.10);
++    --chip-must-bg: #3b1416; --chip-must-fg: #ff7b72;
++    --chip-should-bg: #2d2410; --chip-should-fg: #e3b341;
++    --chip-may-bg: #0d2538; --chip-may-fg: #58a6ff;
++  }
++}
+diff --git a/.asd/workflows/asd-phase-audit.md b/.asd/workflows/asd-phase-audit.md
+index c9221828..d15de132 100644
+--- a/.asd/workflows/asd-phase-audit.md
++++ b/.asd/workflows/asd-phase-audit.md
+@@ -32,6 +32,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for read-only scan summaries
+ - **Contradictions**: a canonical ASD document is a persistent doc at its `artifact-layout.md` path-map location, and under `self_hosting` also a `.asd/rules/` doc. Canonical beats non-canonical, no gate. A sprint criterion deliberately changing a canonical document is a planned change, not a contradiction. Canonical vs canonical, or no canonical side, is a user decision (step 3b). `audit.md` "Contradictions" records each with both sources and the winner or the user's answer.
+ - **Criterion check**: check every `AC-N` for deliverability as stated — the host, runtime and contract facts it relies on hold — and for consistency with every other criterion. An undeliverable or conflicting criterion is a "Contradictions" entry with no canonical side.
+ - Material product/domain ambiguity is identified only with evidence, each marked as resolvable from a source or settled only by authority or preference.
++- Prepare, bind and check any HTML draft written here per `artifact-layout.md` "HTML shell wrapping".
+ - An absent optional section in `audit.md` (`t_audit.md`) means an empty finding set for that check — the check ran and found nothing — never that the check was skipped. An optional section with no findings is omitted entirely, never a placeholder row signalling "none". A check that could not run at all is a failure (step 3c), not a silently-omitted section.
+ - Output `audit.md` — findings (touched areas, existing docs/code, gaps, risks) plus **Documentation migration plan** listing found external docs to promote into ASD format. Where sprint scope directly overlaps found content, the orchestrator may pre-formulate reverse-engineered/migrated drafts in `<sprint>/design/` (prd.html / adr.html) — **only for documents whose frozen `documents.*` flag is enabled**; a disabled document's finding stays migration-plan text — with `provenance` + `source` frontmatter; these flow through design and design-review like any draft. Migration items not covered by drafts wait for design-promote.
+ - **Subsystem registry** (decomposition enabled; `artifact-layout.md` "Subsystem registry"): read `docs/architecture/subsystems.md` and each touched subsystem's `<id>.md` to locate the code in scope. When the registry is absent, propose it — per subsystem: id, purpose, key paths — from an existing C4 registry under `docs/architecture/c4/` (likec4 model or mermaid `subsystems.yaml`), else from code, and write the registry and the `<id>.md` of each subsystem only once confirmed (step 3a). Migrating from a mermaid `subsystems.yaml` with `project.diagram_tool: mermaid`, that write also carries its diagram — the confirmed subsystems and their relations — into the registry's `## Diagram` (`t_subsystems.md`). A registered subsystem without its `<id>.md` gets it backfilled, no gate (nothing is added).
+diff --git a/.asd/workflows/asd-phase-design-promote.md b/.asd/workflows/asd-phase-design-promote.md
+index 99cada06..49e7d87c 100644
+--- a/.asd/workflows/asd-phase-design-promote.md
++++ b/.asd/workflows/asd-phase-design-promote.md
+@@ -20,13 +20,13 @@ Owner: inline orchestrator; dispatches none.
+ 2. Compute decomposition and migration targets. Under `checkpoints.md`, execute an already approved/in-bounds decomposition adaptively with evidence [GATE adaptive: decomposition]; a new subsystem or material boundary is hard and waits for the user [GATE hard: new subsystem]. Record the decision before mutation.
+ 3. For an approved new or a changed subsystem, write it to `docs/architecture/subsystems.md` and its `<id>.md` and create its folders (`sprint-lifecycle.md` "Design-promote phase"; `artifact-layout.md` "Subsystem registry").
+ 3a. **Mockup publication** — check the index and publication records using `providers.md` "Conditional grants". Reconcile `figma` entries and await required recovery. Resolve deferred `claude_design` publication in `lite`. Carry the verified links or local previews into step 4.
+-4. Promote in-scope persistent docs per `sprint-lifecycle.md` "Design-promote phase" step 4. `lite` uses its `## Inputs` and, with `design_system` enabled, runs `asd-phase-design.md` step 7 before the UX write. Observe its hard gates ("Workflows"). When promoting the design system, on Windows run `designmd-install` once per session before patching `DESIGN.md` (tokens and `prose`). Regenerate `design-system.html` with `node .asd/runtime.js design-tokens --design docs/ux/DESIGN.md --html docs/ux/design-system.html` (`design-system.md` §12 "Regeneration"). Copy the mockups prepared at step 3a with their links per §12 "Mockups", independently of UX-spec. Approve any persistent doc deletion or rename before `git rm`/`git mv` and update content and inbound links before step 5 [GATE hard: doc deletion] [GATE adaptive: doc rename].
++4. Promote in-scope persistent docs per `sprint-lifecycle.md` "Design-promote phase" step 4. `lite` uses its `## Inputs` and, with `design_system` enabled, runs `asd-phase-design.md` step 7 before the UX write. Observe its hard gates ("Workflows"). When promoting the design system, on Windows run `designmd-install` once per session before patching `DESIGN.md` (tokens and `prose`). Regenerate `design-system.html` per `design-system.md` §12. Copy the mockups prepared at step 3a per §12, independently of UX-spec. Fold approved reusable styles into the live project stylesheet and prepare the live pair after accepted DESIGN.md changes. Rebind each promoted or updated authored HTML page to that pair and validate the pages and linked project consumers per `artifact-layout.md` "HTML shell wrapping". Approve any persistent doc deletion or rename before `git rm`/`git mv` and update content and inbound links before step 5 [GATE hard: doc deletion] [GATE adaptive: doc rename].
+ 5. Append artifact records and update `state.json` inline. `lite`: commit the promoted docs (`git-strategy.md` "Commits"). Post a non-blocking summary; exit per `## Exit`.
+ 
+ ## Exit
+ 
+ ```json
+-{"writes": ["persistent docs per enabled document", "docs/ux/mockups/ (in-scope mockups)", "docs/architecture/subsystems.md, <id>.md and folders (step 3)", "mockup publication recovery: sprint decisions log and <sprint>/design/mockups/index.md (step 3a)", "state.json", "artifact records", "lite: promoted-docs commit"], "next": [{"if": "standard", "next": "plan"}, {"if": "lite", "next": "cleanup"}]}
++{"writes": ["persistent docs per enabled document", "docs/ux/html-assets/ (live pair)", "docs/ux/mockups/ (in-scope mockups)", "docs/architecture/subsystems.md, <id>.md and folders (step 3)", "mockup publication recovery: sprint decisions log and <sprint>/design/mockups/index.md (step 3a)", "state.json", "artifact records", "lite: promoted-docs commit"], "next": [{"if": "standard", "next": "plan"}, {"if": "lite", "next": "cleanup"}]}
+ ```
+ 
+ ## Return
+diff --git a/.asd/workflows/asd-phase-design-review.md b/.asd/workflows/asd-phase-design-review.md
+index 41e0d44a..b7c3a73f 100644
+--- a/.asd/workflows/asd-phase-design-review.md
++++ b/.asd/workflows/asd-phase-design-review.md
+@@ -20,7 +20,7 @@ Owner: inline orchestrator; dispatches reviewers (combined, External Review), a
+ 2. **No-op path** — a design-block collapse (`sprint-lifecycle.md` "Design/design-review/design-promote collapse") never reaches this phase; this defensive fallback covers an empty intersected scope on a direct re-dispatch: write inline (mechanical, no gate, `sprint-lifecycle.md` "No-op phase rule"): set `phase=design-review`, append `"design-review"` to `state.json.skipped_phases`, append decisions-log "design-review skipped (no in-scope drafts)"; emit phase COMPLETED; skip remaining steps.
+ 3. Read `.asd/project/config.yaml`; `self_hosting: enabled` adds `--self-hosting` to step 7's `emit-manifest`.
+ 3a. When `review.external_review=enabled`, run `node .asd/runtime.js external-preflight --input <path>` before External Review dispatch or diff assembly. Supply the host, profile, command overrides and cache path per `external-review.md` "Detection and negative cache". Pass the ready result to the wrapper unchanged. On non-ready, use step 7's scope-only `files[]` for the availability skip. Record provider failures with `external-record-failure` per that rule.
+-4. **Inline** — Refresh the in-scope draft list using step 1's procedure. Once recovery and enumeration are complete, set phase and increment the review iteration.
++4. **Inline** — Refresh the in-scope draft list using step 1's procedure. Include the shared snapshot pair whenever authored HTML in the list links it, including with mockups disabled. Validate linked drafts after every shared-asset or page edit per `artifact-layout.md` "HTML shell wrapping". Once recovery and enumeration are complete, set phase and increment the review iteration.
+ 5. Compute severity floor for current iteration per `review-policy.md` cumulative-budget algorithm (uses `reviews.design.iteration`).
+ 6. Create folder `<sprint>/reviews/design/iter-NN/` if absent.
+ 7. **Parallel dispatch** per `review-policy.md` "Clean-context review iteration":
+diff --git a/.asd/workflows/asd-phase-design.md b/.asd/workflows/asd-phase-design.md
+index 4f357188..769f2362 100644
+--- a/.asd/workflows/asd-phase-design.md
++++ b/.asd/workflows/asd-phase-design.md
+@@ -43,6 +43,7 @@ Owner: inline orchestrator; runs `asd-design-system`; dispatches `asd-researcher
+ - Drafts cover the whole sprint scope in `<sprint>/design/`, one artifact per enabled document only — a disabled document produces no draft, no gate, no dependency on it.
+ - Read `research.md` first and delegate residual research and solution design per `design-principles.md` §11 before drafting the affected sections.
+ - Integrate an existing draft, preserving `provenance` + `source` when present, and write the draft in `language.docs`.
++- Prepare, bind and check authored HTML and refresh its shared snapshot for approved deltas per `artifact-layout.md` "HTML shell wrapping" before showing it. After snapshot changes, check all linked sprint pages.
+ - **Authoring** (`core.md` "Incremental writing"; steps 6, 8, 9): write the template's skeleton to the draft path, then per section draft → write → delta summary in `language.chat` (`language-policy.md` "Write-then-review-accept: chat-language self-sufficiency") → `Lock in` or `Revise this section`, on `Lock in` appending the decisions-log line "`<draft path>` § `<section>` locked"; after the last section, one artifact-level `accept`, on which append a decisions-log entry ("`<draft path>` accepted") and a `gate_decisions` entry (`gate: <document> accept`, `decision_actor: user`). Re-entry: a section is locked in only with its lock line, never re-asked; a section holding content and no `{{` placeholder but no lock line resumes at its pending `Lock in` or `Revise this section`; a draft with every section locked in and no `gate_decisions` entry resumes at the accept.
+ - Acceptance criteria are atomic, one assertion each; every story cross-references its ACs and every AC its story, none without a story. A requirement dropped, or two sources in conflict, is a user decision before the draft carries either.
+ - `design-md-delta.yaml` holds proposed DESIGN.md token changes, each approved at the step 7 token gate, and a `prose` section of DESIGN.md Markdown text changes (`design-system.md` §12 "Delta prose").
+diff --git a/.asd/workflows/asd-phase-retro.md b/.asd/workflows/asd-phase-retro.md
+index e9e4313e..a8343db3 100644
+--- a/.asd/workflows/asd-phase-retro.md
++++ b/.asd/workflows/asd-phase-retro.md
+@@ -32,6 +32,7 @@ Owner: inline orchestrator; dispatches none.
+      3. **Draft** — each surviving finding gets `Guardrail`, one imperative line stating the prohibition or requirement, and `Home`, finalizing the candidate (a changed home re-runs Coverage (item 2 above)): a check (the rule below), `custom-coding-rules.md`, `custom-design-rules.md`, `custom-common-rules.md`, `.asd/project/reliability-checklist.md` (a new reviewer check: path-glob Trigger, Check, Severity, Source), `.claude/agent-memory/<agent>/` (Claude-only), a `.asd/rules/` doc when `self_hosting` is enabled, or `upstream ASD: <framework path>` when it is not — a framework proposal, never applied locally, published at step 7 and shown at the next scope without a disposition (`asd-phase-scope.md` "Retro intake"); the path is the `.asd/` file the guardrail would land in, read from the consumer's own `.asd/` copy. A guardrail a command's exit can decide takes a check as Home: a `commands.yaml` `checks` entry (`asd-phase-impl.md` step 9) in a consumer project, a `.asd/runtime.js` validator or `tests/` assertion under `self_hosting` (a consumer's framework proposal stays `upstream ASD:`); a prose home only when no check can decide it.
+ 5. **Empty-log branch** — record "no friction recorded", skip step 3 and step 4's remediation class only; the systemic class is still derived and run through the findings order. Never invent friction entries; never mutate sprint state to reach this branch. Fragment shape per `t_retrospective.html`'s empty-log comment.
+ 6. Write `<sprint>/retrospective.html` in `language.docs`: `t_retrospective.html` wrapped per `artifact-layout.md` "HTML shell wrapping", `{{DOC_TYPE}}`=`Retrospective`, `{{STATUS}}`=`final`, every other placeholder computed per its "Placeholder fill" table; nothing in it is promoted to a persistent doc or the retro backlog (`asd-phase-scope.md` "Retro intake"). A section with no rows is its heading and one paragraph, no `<table>` (`t_retrospective.html`). Every Actions and Systemic proposals `<tr>` carries its retro row id (`sprint-lifecycle.md` "Retro row ids"). The duration section, kept on both branches, holds the summary table, the slow set and the user waits, each slow op or avoidable wait naming its cause and linking its `P-N` or `A-N` row; "No timing data" without a ledger.
++6a. Prepare, bind and check the retrospective against the sprint snapshot per `artifact-layout.md` "HTML shell wrapping".
+ 7. **Publish upstream rows** — only when `self_hosting` is not `enabled` and config `upstream_issues` is not `disabled` (absent = `enabled`, read live); else skip. Candidates: step 6's Actions and Systemic proposals rows with Acts on `asd`, `covered by:` rows excluded. `gh auth status` failing skips every row. Per row, in sequence:
+    1. Render the title and body in English at write time from the row's `language.docs` text (`language-policy.md` "Matrix": ASD-repo issue row). Write the body to `.asd/tmp/`, nothing else, in this order: first line `<!-- asd-retro-finding v1 -->`; `**Guardrail**:`; `**Root cause**:` (an `A-N` row) or `**Expected saving**:` (a `P-N` row); `**Home**:` (the row's framework path); `**Provider**:` (`claude-code` | `codex`, the running host); `**ASD version**:` (`asd_version` of `.asd/release-manifest.json`).
+    2. Check the body holds nothing from the consumer project: sprint or row id, project/product/company name, a path outside `.asd/`, code, data, secret — read in the English text 7.1 rendered. A row not statable framework-only is skipped.
+@@ -43,7 +44,7 @@ Owner: inline orchestrator; dispatches none.
+ ## Exit
+ 
+ ```json
+-{"writes": ["<sprint>/retrospective.html (both branches)", "state.json (phase=retro)", ".asd/project/reliability-checklist.md (`Last hit` stamps, step 4)", "decisions-log.md", "GitHub issues on the ASD repo, one per published upstream row (step 7; consumer only)", ".asd/tmp/ issue bodies"], "next": [{"if": "complete", "next": "pr"}]}
++{"writes": ["<sprint>/retrospective.html (both branches)", "<sprint>/design/mockups/html-assets/ (when the snapshot is absent)", "state.json (phase=retro)", ".asd/project/reliability-checklist.md (`Last hit` stamps, step 4)", "decisions-log.md", "GitHub issues on the ASD repo, one per published upstream row (step 7; consumer only)", ".asd/tmp/ issue bodies"], "next": [{"if": "complete", "next": "pr"}]}
+ ```
+ 
+ ## Return
+diff --git a/.asd/workflows/asd-phase-scope.md b/.asd/workflows/asd-phase-scope.md
+index 5ff468a0..f78f82a4 100644
+--- a/.asd/workflows/asd-phase-scope.md
++++ b/.asd/workflows/asd-phase-scope.md
+@@ -19,13 +19,14 @@ Owner: inline orchestrator; dispatches `asd-researcher` and consults `asd-adviso
+ 1. Read config and existing active/legacy archived sprints. Obtain raw scope when absent, fast-forward the base branch (`git-strategy.md` "Branch"), require a clean tree, create the sprint branch, run the closure write below when `asd-sprint` passed a merged-unclosed sprint, then create the sprint folder and its timing ledger with the scope op (`node .asd/runtime.js timing --ledger <sprint>/timing.jsonl --create --open scope --kind phase`, `sprint-lifecycle.md` "Operation timing"). Request user decision on the sprint workflow, `standard` or `lite` (`sprint-lifecycle.md` "Workflows") [GATE hard: workflow choice]: never defaulted in either gate mode, asked only here; a scope re-run keeps the frozen value. The answer seeds `{{WORKFLOW}}`; step 2's seeding records it in `gate_decisions` and one decisions-log line.
+    **Closure write** (`sprint-lifecycle.md` "PR phase"):
+    - `git mv` the closing sprint folder into `.asd/sprints/archived/`; a legacy folder already there is written in place (`sprint-lifecycle.md` "Sprint immutability");
++   - if the moved sprint has a shared HTML asset directory, check its linked artifacts at the archived path per `artifact-layout.md` "HTML shell wrapping"; on failure reverse the move and report the check before closure writes;
+    - in its `state.json` write `pr.state="merged"`, `pr.merge_commit` (`gh pr view <pr.number> --json mergeCommit`; a null `pr` takes `pr.number` from the confirmed number `asd-sprint` carries and writes it too), `phase="done"`, `updated_at`, `archived_at`, and append a `gate_decisions` entry `gate: sprint-closure`, `decision_actor: orchestrator`, its evidence the merge commit; append one entry to its `decisions-log.md`, naming a continue choice `asd-sprint` carries (`decision_actor: user`, "Merged-unclosed");
+    - commit those paths as the new branch's first commit.
+ 
+-   **ASD update**, when `asd-sprint` carried the *update* choice, after the workflow choice: seed `state.json` with no placeholder left (`phase="scope"`, `workflow`, timestamps, step 3a's values, `mockup_format: "none"` until refinement, and `documents.audit` `false` for `off`, else `true` until step 3 re-freezes it) and `decisions-log.md`, recording the choice as in step 2; write `sprint.md` with the raw scope as Goal; run `asd-update` sprint-mediated (its SKILL "Sprint-mediated mode"); commit everything since the closure commit as one `chore(asd): update ASD <old> → <new>`; emit `FAILED` "ASD updated <old> → <new>; restart the session, then run /asd-sprint". A partial update (failed migration, declined `--force`) is reported, then request user decision [GATE hard: abort]: commit what landed and halt with that `FAILED`, or abort.
++   **ASD update**, when `asd-sprint` carried the *update* choice, after the workflow choice: seed `state.json` with no placeholder left (`phase="scope"`, `workflow`, timestamps, step 3a's values, `mockup_format: "none"` until refinement, and `documents.audit` `false` for `off`, else `true` until step 3 re-freezes it) and `decisions-log.md`, recording the choice as in step 2. Run step 2's state check, write `sprint.md` with the raw scope as Goal, then run `asd-update` sprint-mediated (its SKILL "Sprint-mediated mode"). Commit everything since the closure commit as one `chore(asd): update ASD <old> → <new>` and emit `FAILED` "ASD updated <old> → <new>; restart the session, then run /asd-sprint". A partial update (failed migration, declined `--force`) is reported, then request user decision [GATE hard: abort]: commit what landed and halt with that `FAILED`, or abort.
+ 
+    **Re-entry**: skip each sub-step already done — fast-forward, clean tree, branch, closure write, folder and ledger, workflow choice, state seed, Goal (it stands as the raw scope) — then continue at step 2.
+-2. Seed state and decisions log as in step 1; a carried ASD update choice takes a `gate_decisions` entry `gate: asd update`, `decision_actor: user`, and one decisions-log line. Then run staged solution design (`sprint-lifecycle.md` "Staged solution design") before any `AC-N` is written:
++2. Seed state and decisions log as in step 1; a carried ASD update choice takes a `gate_decisions` entry `gate: asd update`, `decision_actor: user`, and one decisions-log line. Run `node .asd/runtime.js review-state-check --state <sprint>/state.json` on the seeded file, including on re-entry. It checks the verdict writer's layout and the frozen workflow's review nodes without writing. On failure, correct the state using `t_state.json` while preserving recorded decisions, then recheck before continuing. Run staged solution design (`sprint-lifecycle.md` "Staged solution design") before any `AC-N` is written:
+    - (a) Interview the user per `core.md` "Request user decision", defining every framework term each question uses in one clause. Write the raw scope and answers to `<sprint>/research.md` Requirements (`t_research.md`), that section only.
+    - (b) Dispatch `asd-researcher` per `design-principles.md` §11 with the Requirements path and the raw scope's research question. Validate and write Findings and Approaches together to `research.md`. Web research unavailable → escalation consult, then request user decision: retry, skip or abort [GATE hard: abort]. On skip, log the user's choice and cause, delegate local-only solution design, then write `no web research: <cause>` as Findings alongside its Approaches.
+    - (c) Run the refinement interview. If answers invalidate the options, replace Requirements and clear stale Findings/Approaches in the same write, then repeat (b). Request user decision [GATE hard: approach choice]. Record the accepted option and refined requirements in the decisions log, then write them and the `Chosen` line to `research.md`.
+@@ -54,7 +55,7 @@ Owner: inline orchestrator; dispatches `asd-researcher` and consults `asd-adviso
+ 2b. **Scope-time settings change** — only when the drafted `sprint.md` carries a `Settings change: <key>=<value>[, …]` line (a key audit or design reads, e.g. `project.subsystem_decomposition`; `t_sprint.md`): before step 3a's freeze, record each key's current value, dispatch `asd-init` sprint-mediated mode with exactly the declared pairs (validated against the working-tree `t_config.yaml`) and commit `.asd/project/config.yaml` itself; `FAILED` → relay, halt. The pairs are shown at step 4's gate, which is their approval of record: a rejected or dropped line re-applies the recorded values the same way. A plan-declared settings change keeps its impl timing (`sprint-lifecycle.md` "Plan file format").
+ 3. Freeze effective `documents.audit` per `sprint-lifecycle.md` "Orchestration and adaptive gates".
+ 3a. Freeze `{{USER_GATES}}` per `checkpoints.md` "Gate policy"; `{{DOC_PRD}}`, `{{DOC_UX_SPEC}}`, `{{DOC_DESIGN_SYSTEM}}`, `{{DOC_ADR}}`, `{{DOC_C4}}` and `{{CLEANUP}}` per `sprint-lifecycle.md` "Document snapshot"; `{{MOCKUP_FORMAT}}` per its "Mockup format". At step 4 offer a `Settings change:` for any disabled doc, audit or mockups the drafted scope needs (step 2b then re-freeze), or narrow scope. Apply "Per-sprint document skip" only on hard approval [GATE hard: document skip].
+-3b. **`lite` mockups** — when the frozen format is other than `none`, delegate open solution design per `design-principles.md` §11, read `providers.md` "Conditional grants", author per `design-system.md` §12 "Mockups" and show the result at step 4. Standard authors at design.
++3b. **`lite` mockups** — when the frozen format is other than `none`, delegate open solution design per `design-principles.md` §11, read `providers.md` "Conditional grants", author per `design-system.md` §12 "Mockups" and show the result at step 4. Prepare, bind and check local HTML per `artifact-layout.md` "HTML shell wrapping" first. Standard authors at design.
+ 4. The initial scope is hard until it is explicitly accepted [GATE hard: scope], because it establishes authority for the adaptive policy. That gate offers to split unrelated strands, or `AC-N`s changing independent contracts, into consecutive sprints; a split-off part goes to `sprint.md` Out of scope plus one decisions-log line. It shows each disabled document step 3a found the scope needs, with that choice, and shows step 2a's `upstream: true` rows, its `closed` rows and its auto-closed issues (duplicate or resolved) with their evidence, no question, and puts its other rows and issues — project issues included, non-standard ones flagged [GATE hard: retro intake dispositions] — each open PR [GATE hard: open-PR disposition] and each due stub [GATE hard: accepted-debt renewal], as step 2a requires; it is not accepted while a row, issue, PR or stub put to the user lacks a choice. Afterwards record the accepted user decision and write step 2a's dispositions: rows to `.asd/project/retro-backlog.md` (created from `t_retro-backlog.md` at the first write); issues to GitHub, `-R <repo>` for an `[asd-retro]` issue and `-R <project>` for a project issue — include → the `AC-N` text ends `(issue #N)`; reject → `gh issue close <n> -R <repo|project> -r "not planned" -c <reason>` and `gh issue edit <n> -R <repo|project> --add-label wontfix`, the reason in English for an `[asd-retro]` issue and for any issue under `self_hosting`, else in `language.docs` (`language-policy.md` "Matrix": issue-comment rows); defer → `--add-label deferred`, left open; ensure and apply the resulting labels per step 2a, without separate confirmation — plus one decisions-log line `issue dispositions: #N include AC-K; #M reject; …`; a PR's choice runs as step 2a lists it (a close's reason as an issue's), one line `PR dispositions: #N merge; #M include AC-K; …`; a renewed stub's new date lands in `.asd/project/stubs.md`. A fully specified already-authorized outcome is recorded without inventing another decision.
+ 5. Exit per `## Exit`.
+ 
+diff --git a/AGENTS.md b/AGENTS.md
+index 38d1531f..9469a62b 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -45,7 +45,7 @@ ASD develops its own workflow infrastructure here with `self_hosting: enabled`.
+ ### Conventions
+ 
+ - Skill and agent definitions use fenced JSON frontmatter with `name`, specific `description` and provider config under `claude`/`codex`. Use model family aliases in canon. Generated task variants share the role body and grants.
+-- Place `t_*` templates in `.asd/templates/`. API contracts and other Complication Approval fold targets use the persistent doc that absorbs them. HTML artifacts share `t_html-shell.html`, with conditional sticky TOC and Mermaid script in a self-contained file.
++- Place `t_*` templates in `.asd/templates/`. API contracts and other Complication Approval fold targets use the persistent doc that absorbs them. HTML artifacts use `t_html-shell.html` and shared assets per `artifact-layout.md`, with conditional sticky TOC and Mermaid script.
+ - Write terse, imperative rules. `.asd/rules/code-style.md` also governs this framework's Node sources and tests.
+ 
+ ### Hard rules (in addition to the block's)
+diff --git a/README.md b/README.md
+index e04b60b7..96ec5c67 100644
+--- a/README.md
++++ b/README.md
+@@ -184,7 +184,7 @@ flowchart TD
+ 
+ | Phase | What happens |
+ |---|---|
+-| **scope** | Orchestrator refines your raw idea into a coherent sprint goal by staged solution design: requirements interview, research and solution options from `asd-researcher`, refinement interview, then the `approach choice` hard gate before any `AC-N`, recorded in `research.md`; runs retro intake, putting each open retro finding from the last archived sprint to you for an explicit include/reject/defer (framework-upstream rows are shown, not dispositioned); triages the project's own open GitHub issues in every project, each put to you for include/reject/defer, none auto-closed; lists each open PR for a merge/include/close/defer choice, none by default, and each due accepted-debt stub (`stubs-due`) for renewal or an `AC-N`; under self-hosting also the ASD repo's open `[asd-retro]` issues (rewriting a non-English marker issue to English in place first) — duplicates and already-resolved ones are closed with evidence, the rest go to you; triage labels are automatic and a single authorisation covers planned rewrites and closes; creates the sprint branch and folder |
++| **scope** | Orchestrator refines your raw idea into a coherent sprint goal by staged solution design: requirements interview, research and solution options from `asd-researcher`, refinement interview, then the `approach choice` hard gate before any `AC-N`, recorded in `research.md`; runs retro intake, putting each open retro finding from the last archived sprint to you for an explicit include/reject/defer (framework-upstream rows are shown, not dispositioned); triages the project's own open GitHub issues in every project, each put to you for include/reject/defer, none auto-closed; lists each open PR for a merge/include/close/defer choice, none by default, and each due accepted-debt stub (`stubs-due`) for renewal or an `AC-N`; under self-hosting also the ASD repo's open `[asd-retro]` issues (rewriting a non-English marker issue to English in place first) — duplicates and already-resolved ones are closed with evidence, the rest go to you; triage labels are automatic and a single authorisation covers planned rewrites and closes; creates the sprint branch and folder and checks that the seeded state can accept review verdicts |
+ | **audit** | Orchestrator reads every existing doc bearing on the touched areas, plus the code; a canonical ASD doc wins a contradiction, an unsettled one is your hard decision; identify gaps, risks and stubs to resolve. Before declaring a missing check or bound, search tests for the concern's identifiers and cite the result. |
+ | **design** | Orchestrator produces enabled document drafts and standalone UI mockups, with section lock-in and artifact acceptance where applicable |
+ | **design-review** | 1 combined internal reviewer (Quality and Efficiency rubrics in one pass) plus External Review iterate to APPROVE |
+@@ -354,6 +354,12 @@ Figma needs a connected remote integration and edit access to a Design file you
+ 
+ ---
+ 
++## Shared HTML styles
++
++Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy under `design/mockups/html-assets/` so the snapshot still works after archival. Promotion binds local HTML to the live project pair. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens.
++
++New and updated HTML use the shared assets. Existing inline documents remain readable and migrate at their next edit. Run `node .asd/runtime.js html-assets --mode prepare`, then `--mode bind --html <file>` and `--mode check --html <file>` with the same command. Add `--sprint <directory>` for sprint HTML. After updating a shared CSS file, run check without `--html` to check all linked pages in that scope. See the [HTML artifact contract](.asd/rules/artifact-layout.md#html-shell-wrapping-mandatory) for the lifecycle and validation details.
++
+ ## Folder structure
+ 
+ After `/asd-init`, your project looks like:
+@@ -364,10 +370,10 @@ your-project/
+ │   ├── release-manifest.json        # schema/asd version, managed-path list, model-family table; drives /asd-update + sync.js
+ │   ├── sync-state.json              # last-written digests for managed-block / JSON-merge targets (committed)
+ │   ├── sync.js                      # generator: canon -> .claude/ + .codex/ + .agents/skills/ (--check / --apply)
+-│   ├── runtime.js                   # deterministic helper: config completeness (`config-check`), task-cost routing, external-review preflight, per-reviewer coverage-manifest emission (`--base/--head` writes the manifest's `.diff` patch, one file per distinct list and range, and authorizes compact `pureRename` rows on renames with identical content and mode; `--rename-map <json>` (a plan's declared map) collapses each hunk that only applies its substitutions to one line per file, and every whole-file deletion collapses to one line naming the path and deleted line count, `review-waves` sizing only the remainder; `--test-plan` adds `test-plan.md` to Quality's and Combined's impl-review lists; `--full-files <path> --full-base <sha>` adds External Review's carried-over files, diffed over that base — in design-review, without `--full-base`, left out of the snapshot diff and read whole; `--checklist <path>` adds the reliability-checklist items whose trigger matches the reviewer's files to its rules and `--base-ref <ref>` reads its rubric from that git ref; `--reviewer external` emits External Review's scope manifest plus its own `.diff`, with the same path exclusions; `--scope-only` returns the file list without writing either artifact; `--reviewer combined` composes the single-pass combined reviewer manifest from the Quality/Efficiency rubrics), coverage-ledger validation, manifest digests, impl-test defect-stalemate comparison (multi-`## Defects`-section fail-closed), review-wave measurement and division (`review-waves`: lines, files and diff bytes against thresholds, recorded in `waves.json`; `--single` fixes one wave for `lite`) and a wave's iteration-1 list at current paths (`wave-files --nul` keeps Git's NUL-delimited paths intact), agent-memory content check on the staged diff (`memory-check`), the pre-commit header-length, trailer-placement and memory check the one-command commit form runs, requiring each named path to have staged changes and no unstaged changes, including both sides of a rename (`commit-check --message-file <file> -- <paths>`, or `--subject "<header>"` for a trailer-less commit; with `git.ai_attribution: disabled` also rejecting a Claude or Codex `Co-authored-by:` trailer), the sprint-start attribution check (`attribution-check`, run by `/asd-sprint` on the sprint branch after scope and at resume, a tracked settings file committed as `chore(sprint): reset AI attribution`, an untracked or ignored one edited but never staged: silent unless `git.ai_attribution: disabled`, else it resets re-enabling `attribution`/`includeCoAuthoredBy` entries in the project `.claude/settings.json` and `settings.local.json`, splicing only the changed keys in place and never writing a file or `.claude/` directory that is a symlink or junction, leaving a file with uncommitted changes (`-- <file>`) untouched while it processes the other, one line per fix, and prints a Codex hint where `.codex/` exists; it also puts a missing or different `attribution` of `.claude/settings.json` to `{"commit": "", "pr": ""}` (one line per change) and records it in `.asd/sync-state.json`; sync's merge carries the same value and drops it again under `enabled` only while `.asd/sync-state.json` records sync or the check as its writer, a value already there before either changed it staying the user's), impl-test entry closing (`impl-test-close`, filling `HEAD analysed`, appending the decisions-log line and refusing an `Added tests` row with no `Gap proof`; `--green --base <ref>` also records `Line delta` in `Suite run` and refuses a surplus of added test lines with no `Allowance`; repairable row failures return the file, check and cause for the tester to repair), the test-versus-other line delta (`test-delta --base <ref>`, counting the `test_paths` globs), due accepted-debt stubs (`stubs-due --stubs <path> [--today YYYY-MM-DD]`), context-size ceilings (`context-check`, listing each bundle or file over its ceiling in `.asd/project/context-ceilings.json`, and each present project rules file or reliability checklist with no ceiling (`ceiling: null`); `--seed [--bundles]` writes the file, or adds only its missing keys to an existing one), the `design-system.html` token tables and CSS variables rebuilt from `DESIGN.md` (`design-tokens --design <DESIGN.md> --html <design-system.html>`), design-review iteration draft snapshots (`draft-snapshot`, copying draft content under the iteration dir; `--snapshot <prev iter dir>` diffs against it from iteration 2; pass the iteration directory itself to `--snapshot` and `--previous`; a missing draft copy produces an addition patch, and an empty patch for a nonempty delta is a refusal), retro candidate discovery (`retro-candidates`, consumer `asd` rows tagged `upstream`, a section with no table read as zero rows), every reviewer/External return persisted to its review file plus findings JSON (`persist-review`; `--floor <severity>` applies External Review's severity floor in code and records the dropped count; numeric finding IDs are normalized before duplicate and reference checks; the reviewer memory baseline checks newly introduced content before either artifact is written), the scratch directory (`scratch-dir`, creates and prints `.asd/tmp/`), decisions-log rotation into the next `decisions-log.NNN.md` segment on a phase change outside the impl cycle (`rotate-decisions --sprint <dir> --to <phase>`), a review iteration's verdicts and APPROVE latches recorded in `state.json` (`record-verdicts --state <state.json> --phase design|impl --iteration <N> --verdict "<key>=<value>[;…]"`), one rule-doc section by heading (`section --file <path> --heading <text>`), a role's per-phase context bundle from the `providers.md` grant table (`context --role <agent|orchestrator> --phase <phase> --out <file>`, passed to every dispatch as `inputs.context`; `--base-ref <ref>` reads the review-policy, external-review and checklist-template refs from that git ref), a fix round's stale APPROVE latches cleared (`latch-refresh --state <state.json> --sprint-dir <sprint>`), reliability-checklist `Last hit` stamps and removal candidates (`checklist-hits --checklist <path> --sprint-dir <sprint>`), subagent stall detection (`agent-liveness --agents <id,…> --interval 300 [--budget-min <n>] [--returns <json>]`, an id whose reviewer return file passes the `persist-review` checks counting as done) and the operation-timing ledger (`timing` appends open/close records, merging repeated `--attrs` flags and splitting on semicolons or commas that introduce another assignment, filling a dispatch open's missing `tier`/`model`, appending nothing for a close of a never-opened id or an open of an id the ledger already holds, never gating and warning on stderr on a write failure; `timing-recover` closes stale open records after an interruption; `timing-summary` prints the per-kind totals, the slow set, the user waits, the dispatch `context_bytes` and the `suite_full` run time against its baseline for retro)
++│   ├── runtime.js                   # deterministic helper: config completeness (`config-check`), task-cost routing, external-review preflight, per-reviewer coverage-manifest emission (`--base/--head` writes the manifest's `.diff` patch, one file per distinct list and range, and authorizes compact `pureRename` rows on renames with identical content and mode; `--rename-map <json>` (a plan's declared map) collapses each hunk that only applies its substitutions to one line per file, and every whole-file deletion collapses to one line naming the path and deleted line count, `review-waves` sizing only the remainder; `--test-plan` adds `test-plan.md` to Quality's and Combined's impl-review lists; `--full-files <path> --full-base <sha>` adds External Review's carried-over files, diffed over that base — in design-review, without `--full-base`, left out of the snapshot diff and read whole; `--checklist <path>` adds the reliability-checklist items whose trigger matches the reviewer's files to its rules and `--base-ref <ref>` reads its rubric from that git ref; `--reviewer external` emits External Review's scope manifest plus its own `.diff`, with the same path exclusions; `--scope-only` returns the file list without writing either artifact; `--reviewer combined` composes the single-pass combined reviewer manifest from the Quality/Efficiency rubrics), coverage-ledger validation, manifest digests, impl-test defect-stalemate comparison (multi-`## Defects`-section fail-closed), review-wave measurement and division (`review-waves`: lines, files and diff bytes against thresholds, recorded in `waves.json`; `--single` fixes one wave for `lite`) and a wave's iteration-1 list at current paths (`wave-files --nul` keeps Git's NUL-delimited paths intact), agent-memory content check on the staged diff (`memory-check`), the pre-commit header-length, trailer-placement and memory check the one-command commit form runs, requiring each named path to have staged changes and no unstaged changes, including both sides of a rename (`commit-check --message-file <file> -- <paths>`, or `--subject "<header>"` for a trailer-less commit; with `git.ai_attribution: disabled` also rejecting a Claude or Codex `Co-authored-by:` trailer), the sprint-start attribution check (`attribution-check`, run by `/asd-sprint` on the sprint branch after scope and at resume, a tracked settings file committed as `chore(sprint): reset AI attribution`, an untracked or ignored one edited but never staged: silent unless `git.ai_attribution: disabled`, else it resets re-enabling `attribution`/`includeCoAuthoredBy` entries in the project `.claude/settings.json` and `settings.local.json`, splicing only the changed keys in place and never writing a file or `.claude/` directory that is a symlink or junction, leaving a file with uncommitted changes (`-- <file>`) untouched while it processes the other, one line per fix, and prints a Codex hint where `.codex/` exists; it also puts a missing or different `attribution` of `.claude/settings.json` to `{"commit": "", "pr": ""}` (one line per change) and records it in `.asd/sync-state.json`; sync's merge carries the same value and drops it again under `enabled` only while `.asd/sync-state.json` records sync or the check as its writer, a value already there before either changed it staying the user's), impl-test entry closing (`impl-test-close`, filling `HEAD analysed`, appending the decisions-log line and refusing an `Added tests` row with no `Gap proof`; `--green --base <ref>` also records `Line delta` in `Suite run` and refuses a surplus of added test lines with no `Allowance`; repairable row failures return the file, check and cause for the tester to repair), the test-versus-other line delta (`test-delta --base <ref>`, counting the `test_paths` globs), due accepted-debt stubs (`stubs-due --stubs <path> [--today YYYY-MM-DD]`), context-size ceilings (`context-check`, listing each bundle or file over its ceiling in `.asd/project/context-ceilings.json`, and each present project rules file or reliability checklist with no ceiling (`ceiling: null`); `--seed [--bundles]` writes the file, or adds only its missing keys to an existing one), `design-tokens` rebuilds the `design-system.html` token table; `html-assets` prepares, binds and checks local shared CSS, design-review iteration draft snapshots (`draft-snapshot`, copying draft content under the iteration dir; `--snapshot <prev iter dir>` diffs against it from iteration 2; pass the iteration directory itself to `--snapshot` and `--previous`; a missing draft copy produces an addition patch, and an empty patch for a nonempty delta is a refusal), retro candidate discovery (`retro-candidates`, consumer `asd` rows tagged `upstream`, a section with no table read as zero rows), every reviewer/External return persisted to its review file plus findings JSON (`persist-review`; `--floor <severity>` applies External Review's severity floor in code and records the dropped count; numeric finding IDs are normalized before duplicate and reference checks; the reviewer memory baseline checks newly introduced content before either artifact is written), the scratch directory (`scratch-dir`, creates and prints `.asd/tmp/`), decisions-log rotation into the next `decisions-log.NNN.md` segment on a phase change outside the impl cycle (`rotate-decisions --sprint <dir> --to <phase>`), a review iteration's verdicts and APPROVE latches recorded in `state.json` (`record-verdicts --state <state.json> --phase design|impl --iteration <N> --verdict "<key>=<value>[;…]"`), read-only seeded state validation against the same verdict writer (`review-state-check --state <state.json>`), one rule-doc section by heading (`section --file <path> --heading <text>`), a role's per-phase context bundle from the `providers.md` grant table (`context --role <agent|orchestrator> --phase <phase> --out <file>`, passed to every dispatch as `inputs.context`; `--base-ref <ref>` reads the review-policy, external-review and checklist-template refs from that git ref), a fix round's stale APPROVE latches cleared (`latch-refresh --state <state.json> --sprint-dir <sprint>`), reliability-checklist `Last hit` stamps and removal candidates (`checklist-hits --checklist <path> --sprint-dir <sprint>`), subagent stall detection (`agent-liveness --agents <id,…> --interval 300 [--budget-min <n>] [--returns <json>]`, an id whose reviewer return file passes the `persist-review` checks counting as done) and the operation-timing ledger (`timing` appends open/close records, merging repeated `--attrs` flags and splitting on semicolons or commas that introduce another assignment, filling a dispatch open's missing `tier`/`model`, appending nothing for a close of a never-opened id or an open of an id the ledger already holds, never gating and warning on stderr on a write failure; `timing-recover` closes stale open records after an interruption; `timing-summary` prints the per-kind totals, the slow set, the user waits, the dispatch `context_bytes` and the `suite_full` run time against its baseline for retro)
+ │   ├── tmp/                         # scratch directory (`runtime.js scratch-dir`), self-ignoring via its own `.gitignore`; helper files and reviewer return files
+ │   ├── rules/                       # workflow rules (role/phase-scoped reads), incl. providers.md, agent-protocol.md
+-│   ├── templates/                   # artifact templates (t_*.html / .md / .yaml / .c4), incl. t_AGENTS.md / t_CLAUDE.md, t_reliability-checklist.md
++│   ├── templates/                   # artifact templates (t_*.html / .css / .md / .yaml / .c4), incl. t_AGENTS.md / t_CLAUDE.md, t_reliability-checklist.md
+ │   ├── agents/                      # 9 canonical agent specs plus declared tier variants (JSON frontmatter: claude{} + codex{} blocks)
+ │   ├── skills/                      # 19 canonical skill specs (SKILL.md)
+ │   ├── workflows/                   # 12 phase orchestration files, each with its agent-facing phase rules (referenced by path, not generated) + 2 workflow definitions (`standard.json`, `lite.json`, see "Workflows")
+@@ -411,6 +417,7 @@ your-project/
+ │   └── ux/
+ │       ├── DESIGN.md                # Google Labs format token source
+ │       ├── design-system.html       # rendered live preview
++│       ├── html-assets/             # live token and style CSS shared by persistent HTML
+ │       ├── accessibility.html
+ │       ├── mockups/                 # promoted from the sprint's design/mockups/
+ │       └── <subsystem>.html         # ux-spec per subsystem
+diff --git a/tests/runner.test.js b/tests/runner.test.js
+index 2280b376..5ac19a1a 100644
+--- a/tests/runner.test.js
++++ b/tests/runner.test.js
+@@ -4,11 +4,26 @@
+ 
+ const { assert, fs, path, execFileSync, spawnSync, REPO_ROOT, test, headingBody, mkTempDir } = require('./lib.js');
+ 
++function runnerFixture(areas) {
++  const dir = mkTempDir();
++  const runner = path.join(dir, 'run.js');
++  fs.copyFileSync(path.join(REPO_ROOT, 'tests', 'run.js'), runner);
++  fs.writeFileSync(path.join(dir, 'lib.js'), "const tests = [];\nmodule.exports = { tests, test: (name, fn) => tests.push({ name, fn }) };\n");
++  for (const [area, source] of Object.entries(areas)) {
++    fs.writeFileSync(path.join(dir, `${area}.test.js`), `const { test } = require('./lib.js');\n${source}\n`);
++  }
++  return runner;
++}
++
+ test('sprint-027 AC-9 (D9): the runner\'s --filter runs only tests whose name contains the fixed substring, prints the matched count, exits non-zero on zero or empty matches, and code-style.md section 17 names the flag - and an area argument loads only the file of that area and refuses an unknown one', () => {
+-  const fragment = 'sprint-026 AC-14 (D11): markdownSection returns';
++  const fragment = 'sample matching test';
++  const runner = runnerFixture({
++    sample: "test('sample matching test', () => {});\ntest('must be filtered out', () => { throw Error('unexpected test'); });",
++    other: "test('test in another area', () => {});",
++  });
+   const run = (...args) => {
+     try {
+-      return { status: 0, stdout: execFileSync(process.execPath, [path.join(REPO_ROOT, 'tests', 'run.js'), ...args], { encoding: 'utf8', stdio: 'pipe' }), stderr: '' };
++      return { status: 0, stdout: execFileSync(process.execPath, [runner, ...args], { encoding: 'utf8', stdio: 'pipe' }), stderr: '' };
+     } catch (error) {
+       return { status: error.status, stdout: String(error.stdout), stderr: String(error.stderr) };
+     }
+@@ -16,15 +31,15 @@ test('sprint-027 AC-9 (D9): the runner\'s --filter runs only tests whose name co
+   const hit = run('--filter', fragment);
+   const matched = 1;
+   assert.ok(hit.status === 0 && new RegExp(`: ${matched}/\\d+ tests matched`).test(hit.stdout) && hit.stdout.includes(`\n${matched}/${matched} passed`), `AC-9: a matching filter runs only the matched tests and prints the matched count. Got: ${JSON.stringify(hit)}`);
+-  const regex = run('--filter', 'sprint-026 AC-14 (D11): mark.ownSection');
++  const regex = run('--filter', 'sample match.ng test');
+   assert.ok(regex.status === 1 && /: 0\/\d+ tests matched/.test(regex.stdout), `D9: the filter is a fixed substring, not a regex. Got: ${JSON.stringify(regex)}`);
+   const none = run('--filter', 'no test carries this name fragment');
+   assert.ok(none.status === 1 && none.stderr.includes('no test name contains'), `AC-9: zero matches exit non-zero, or a mistyped fragment reads as a green run. Got: ${JSON.stringify(none)}`);
+   const empty = run('--filter', '');
+   assert.strictEqual(empty.status, 1, 'AC-9: an empty fragment matches everything, so it is refused rather than running the whole suite as a filtered run');
+-  const sameArea = run('runtime-timing', '--filter', fragment);
++  const sameArea = run('sample', '--filter', fragment);
+   assert.ok(sameArea.status === 0 && sameArea.stdout.includes(`\n${matched}/${matched} passed`), `AC-20: an area argument runs the tests of that area. Got: ${JSON.stringify(sameArea)}`);
+-  const otherArea = run('hooks', '--filter', fragment);
++  const otherArea = run('other', '--filter', fragment);
+   assert.ok(otherArea.status === 1 && otherArea.stderr.includes('no test name contains'), `AC-20: a test of another area is never loaded by an area argument. Got: ${JSON.stringify(otherArea)}`);
+   const unknown = run('no-such-area');
+   assert.ok(unknown.status === 1 && unknown.stderr.includes('unknown area no-such-area'), `AC-20: an unknown area exits non-zero and names itself, never reading as an empty green run. Got: ${JSON.stringify(unknown)}`);
+@@ -32,10 +47,9 @@ test('sprint-027 AC-9 (D9): the runner\'s --filter runs only tests whose name co
+ });
+ 
+ test('sprint-037 external 11: the runner fails a test that throws or rejects with null and passes one that returns, so a null reason never reads as success', () => {
+-  const dir = mkTempDir();
+-  fs.copyFileSync(path.join(REPO_ROOT, 'tests', 'run.js'), path.join(dir, 'run.js'));
+-  fs.writeFileSync(path.join(dir, 'lib.js'), "const tests = [];\nmodule.exports = { tests, test: (name, fn) => tests.push({ name, fn }) };\n");
+-  fs.writeFileSync(path.join(dir, 'sample.test.js'), "const { test } = require('./lib.js');\ntest('throws null', () => { throw null; });\ntest('rejects null', () => Promise.reject(null));\ntest('returns', () => undefined);\n");
+-  const outcome = spawnSync(process.execPath, [path.join(dir, 'run.js')], { encoding: 'utf8' });
++  const runner = runnerFixture({
++    sample: "test('throws null', () => { throw null; });\ntest('rejects null', () => Promise.reject(null));\ntest('returns', () => undefined);",
++  });
++  const outcome = spawnSync(process.execPath, [runner], { encoding: 'utf8' });
+   assert.ok(outcome.status === 1 && outcome.stderr.includes('FAIL - throws null') && outcome.stderr.includes('FAIL - rejects null') && outcome.stdout.includes('ok - returns') && outcome.stdout.includes('1/3 passed'), `a null throw is a failure. Got: ${JSON.stringify(outcome)}`);
+ });
+diff --git a/tests/runtime-html-assets.test.js b/tests/runtime-html-assets.test.js
+new file mode 100644
+index 00000000..522e5add
+--- /dev/null
++++ b/tests/runtime-html-assets.test.js
+@@ -0,0 +1,161 @@
++'use strict';
++
++const { assert, fs, path, REPO_ROOT, mkTempDir, spawnSync, test, writeFile } = require('./lib.js');
++
++const PROJECT_ASSETS = 'docs/ux/html-assets';
++const SPRINT = '.asd/sprints/999-html-fixture';
++const SPRINT_ASSETS = 'design/mockups/html-assets';
++const COLOR = '#112233';
++const UPDATED_COLOR = '#445566';
++const APPROVED_COLOR = '#778899';
++const design = (color) => `---\ncolors:\n  accent: "${color}"\n  linked: "{colors.accent}"\n---\n`;
++const link = (key, href = `${key}.css`) => `<link rel="stylesheet" href="${href}" data-asd-asset="${key}">`;
++const links = ['tokens', 'styles'].map((key) => link(key)).join('\n');
++const page = (head = links, body = '<p>Document.</p>') => `<!doctype html><html><head>${head}</head><body>${body}</body></html>\n`;
++const legacyStyles = '<style>p { color: red; }</style>';
++
++function fixture() {
++  const root = mkTempDir();
++  const runtime = path.join(root, '.asd', 'runtime.js');
++  const runtimeSource = fs.readFileSync(path.join(REPO_ROOT, '.asd', 'runtime.js'), 'utf8');
++  writeFile(root, '.asd/runtime.js', runtimeSource);
++  for (const name of ['tokens', 'styles']) {
++    const relative = `.asd/templates/t_html-${name}.css`;
++    writeFile(root, relative, fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
++  }
++  const run = (mode, options = {}) => {
++    const flags = Object.entries(options).flatMap(([name, value]) => [`--${name}`, value]);
++    return spawnSync(process.execPath, [runtime, 'html-assets', '--mode', mode, ...flags], { cwd: root, encoding: 'utf8', timeout: 10000 });
++  };
++  const success = (mode, options) => {
++    const result = run(mode, options);
++    assert.strictEqual(result.status, 0, `${mode} ${JSON.stringify(options)}: ${result.stderr || result.error}`);
++    return JSON.parse(result.stdout);
++  };
++  const failure = (mode, options, diagnostic) => {
++    const result = run(mode, options);
++    assert.strictEqual(result.status, 2, `${mode} ${JSON.stringify(options)} must reject ${diagnostic}, got ${result.stdout || result.error}`);
++    assert.match(result.stderr, diagnostic);
++    return result.stderr;
++  };
++  const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
++  const write = (relative, content) => writeFile(root, relative, content);
++  const readPair = (dir) => ['tokens', 'styles'].map((name) => read(`${dir}/${name}.css`));
++  return { root, run, success, failure, read, write, readPair };
++}
++
++test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair', () => {
++  const { root, success, failure, read, write, readPair } = fixture();
++  const retro = `${SPRINT}/retrospective.html`;
++  write(retro, page());
++  success('prepare', { sprint: SPRINT });
++  success('bind', { sprint: SPRINT, html: retro });
++  assert.strictEqual(success('check', { sprint: SPRINT }).checked, 1);
++  const sprintCss = `${SPRINT}/${SPRINT_ASSETS}`;
++  const defaultTokens = readPair(sprintCss)[0];
++  assert.match(defaultTokens, /--fg:/);
++
++  write('docs/ux/DESIGN.md', design(COLOR));
++  success('prepare');
++  assert.match(readPair(PROJECT_ASSETS)[0], /--colors-linked: var\(--colors-accent\)/);
++  assert.strictEqual(readPair(sprintCss)[0], defaultTokens);
++  write('approved-design.md', design(APPROVED_COLOR));
++  success('prepare', { sprint: SPRINT, design: 'approved-design.md' });
++  const snapshot = readPair(sprintCss);
++  assert.ok(snapshot[0].includes(APPROVED_COLOR));
++
++  const mockup = `${SPRINT}/design/mockups/nested/page.html`;
++  write(mockup, page());
++  success('bind', { sprint: SPRINT, html: mockup });
++  assert.ok(read(mockup).includes('href="../html-assets/tokens.css"'));
++  write('docs/ux/DESIGN.md', design(UPDATED_COLOR));
++  success('prepare');
++  success('prepare', { sprint: SPRINT });
++  assert.deepStrictEqual(readPair(sprintCss), snapshot);
++  assert.ok(readPair(PROJECT_ASSETS)[0].includes(UPDATED_COLOR));
++
++  const promoted = 'docs/ux/mockups/group/page.html';
++  const second = 'docs/product/concept.html';
++  for (const target of [promoted, second]) {
++    write(target, read(mockup));
++    failure('check', { html: target }, /stylesheet must link to/);
++    success('bind', { html: target });
++  }
++  assert.strictEqual(success('check').checked, 2);
++  assert.ok(read(promoted).includes('href="../../html-assets/tokens.css"'));
++  assert.ok(read(second).includes('href="../ux/html-assets/tokens.css"'));
++
++  const storedHtml = read(retro);
++  const archived = SPRINT.replace('/999-', '/archived/999-');
++  fs.mkdirSync(path.dirname(path.join(root, archived)), { recursive: true });
++  fs.renameSync(path.join(root, SPRINT), path.join(root, archived));
++  assert.strictEqual(success('check', { sprint: archived }).checked, 2);
++  assert.deepStrictEqual(readPair(`${archived}/${SPRINT_ASSETS}`), snapshot);
++  assert.strictEqual(read(`${archived}/retrospective.html`), storedHtml);
++  failure('prepare', { sprint: archived }, /archived snapshots are read-only/);
++});
++
++test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions', () => {
++  const { root, success, failure, read, write } = fixture();
++  const html = 'docs/local-preview.html';
++  const tokenFile = `${PROJECT_ASSETS}/tokens.css`;
++  const styleFile = `${PROJECT_ASSETS}/styles.css`;
++  success('prepare');
++  write(html, page(`${links}<!-- <style>example</style> -->`, '<p title="Quoted > character">Preview</p>'));
++  success('bind', { html });
++  const valid = read(html);
++  assert.strictEqual(success('check', { html }).checked, 1);
++  for (const [source, diagnostic] of [
++    [page(link('tokens')), /exactly one tokens link followed by one styles link/],
++    [page(`${links}${link('styles')}`), /exactly one tokens link followed by one styles link/],
++    [valid.replace('ux/html-assets/tokens.css', 'https://example.invalid/tokens.css'), /tokens stylesheet must link to/],
++    [valid.replace('</head>', `${legacyStyles}</head>`), /<style> is outside/],
++    [valid.replace('<p ', '<p style="color: red" '), /inline presentation attribute style/],
++    [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
++  ]) {
++    write(html, source);
++    assert.ok(failure('check', { html }, diagnostic).includes('local-preview.html'));
++  }
++
++  write(html, valid);
++  const styles = read(styleFile);
++  const tokens = read(tokenFile);
++  fs.renameSync(path.join(root, tokenFile), path.join(root, `${tokenFile}.saved`));
++  assert.ok(failure('check', {}, /expected a regular asset file/).includes('tokens.css'));
++  fs.renameSync(path.join(root, `${tokenFile}.saved`), path.join(root, tokenFile));
++  for (const [rule, diagnostic] of [
++    ['p { color: var(--fg, var(--missing)); }', /undefined token --missing/],
++    ['p { --fg: red; }', /--fg must be defined in the shared token stylesheet/],
++    ['@import "another.css";', /@import is outside/],
++  ]) {
++    write(styleFile, `${styles}\n${rule}\n`);
++    assert.ok(failure('check', {}, diagnostic).includes('styles.css'));
++  }
++  write(styleFile, styles);
++  write(tokenFile, `${tokens}\n:root { --cycle: var(--cycle); }\n`);
++  failure('check', {}, /cyclic token --cycle/);
++  write(tokenFile, tokens);
++  write('docs/ux/DESIGN.md', design(COLOR));
++  failure('check', {}, /shared asset is out of date/);
++  success('prepare');
++  write('docs/ux/DESIGN.md', '---\ncolors:\n  a-b: red\n  a:\n    b: blue\n---\n');
++  failure('prepare', {}, /duplicate definition of --colors-a-b/);
++});
++
++test('sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source', () => {
++  const { success, failure, read, write } = fixture();
++  const legacy = 'docs/legacy.html';
++  const provider = 'docs/ux/mockups/source.dc.html';
++  const migrated = 'docs/updated.html';
++  const legacySource = page(legacyStyles, `<!-- ${link('tokens')} --><p>Legacy content.</p>`);
++  success('prepare');
++  write(legacy, legacySource);
++  write(provider, page(`${links}${legacyStyles}`));
++  write(migrated, page(links, '<p>Legacy content.</p>'));
++  success('bind', { html: migrated });
++  assert.strictEqual(success('check').checked, 1);
++  assert.strictEqual(read(legacy), legacySource);
++  failure('check', { html: provider }, /expected an authored HTML file/);
++  write(migrated, read(migrated).replace('<head>', `<head>${legacyStyles}`));
++  assert.ok(failure('check', {}, /<style> is outside/).includes('updated.html'));
++});
+diff --git a/tests/runtime-review.test.js b/tests/runtime-review.test.js
+index 357657dd..066744cc 100644
+--- a/tests/runtime-review.test.js
++++ b/tests/runtime-review.test.js
+@@ -1588,6 +1588,34 @@ function recordVerdicts(statePath, phase, iteration, verdict) {
+   return runtimeCliResult(['record-verdicts', '--state', statePath, '--phase', phase, '--iteration', String(iteration), '--verdict', verdict]);
+ }
+ 
++test('sprint-043 AC-7: review-state-check accepts workflow seeds and refuses compact JSON without writing state', () => {
++  const statePath = path.join(mkTempDir(), 'state.json');
++  const check = () => runtimeCliResult(['review-state-check', '--state', statePath]);
++  for (const [workflow, phases] of [['lite', ['impl']], ['standard', ['design', 'impl']]]) {
++    const { reviewers } = runtime.loadWorkflow(workflow);
++    const seed = verdictStateText().replace('{{WORKFLOW}}', workflow);
++    fs.writeFileSync(statePath, seed, 'utf8');
++    assert.deepStrictEqual(check(), { status: 0, result: { phases } }, `${workflow} must check its frozen review phases`);
++    assert.strictEqual(fs.readFileSync(statePath, 'utf8'), seed, 'preflight must leave an accepted seed unchanged');
++
++    for (const phase of phases) {
++      const [reviewer] = reviewers[phase];
++      const outcome = recordVerdicts(statePath, phase, 1, `${reviewer}=APPROVE`);
++      assert.strictEqual(outcome.status, 0, outcome.stderr);
++      assert.deepStrictEqual(outcome.result.verdicts, { [reviewer]: 'APPROVE' });
++    }
++
++    const compact = JSON.stringify(JSON.parse(seed));
++    fs.writeFileSync(statePath, compact, 'utf8');
++    const rejected = check();
++    const [reviewer] = reviewers.impl;
++    assert.notStrictEqual(rejected.status, 0, 'the compact but valid JSON seed must fail preflight');
++    assert.match(rejected.stderr, /reviews block is not in the expected layout/);
++    assert.deepStrictEqual(rejected, recordVerdicts(statePath, 'impl', 1, `${reviewer}=APPROVE`));
++    assert.strictEqual(fs.readFileSync(statePath, 'utf8'), compact, 'preflight and verdict writing must leave a rejected seed unchanged');
++  }
++});
++
+ test('sprint-034 AC-14 (issue #118): record-verdicts merges an iteration into the design node, latches a bare APPROVE only for an unlatched key and keeps an existing latch\'s iteration, deletes the latch of any other value, and never latches an availability skip', () => {
+   const [combined, external] = [runtime.COMBINED_REVIEWER, runtime.EXTERNAL_REVIEWER];
+   const statePath = path.join(mkTempDir(), 'state.json');
+diff --git a/tests/runtime-timing.test.js b/tests/runtime-timing.test.js
+index a1d615d4..79b682d2 100644
+--- a/tests/runtime-timing.test.js
++++ b/tests/runtime-timing.test.js
+@@ -412,11 +412,18 @@ test('sprint-026 AC-14 (D11): every role of the grant table is an agent or the o
+   assert.deepStrictEqual(skillPhases.slice().sort(), ['concept', 'design-system', 'stack'], 'sanity: the standalone skills the orchestrator runs inline outside any workflow build their own bundle - each names the phase its grant row carries');
+   assert.deepStrictEqual(rows.map((row) => row.phase).filter((phase) => phase !== '*' && !workflowPhases.includes(phase) && !skillPhases.includes(phase)), [], 'a phase no workflow or standalone skill runs');
+   assert.deepStrictEqual(skillPhases.filter((phase) => !rows.some((row) => row.role === 'orchestrator' && row.phase === phase)), [], 'a standalone skill building an orchestrator bundle for a phase with no grant row fails its own context build');
++  const sources = new Map();
+   let pairs = 0;
+   for (const role of roles) {
+     for (const phase of grantPhases(role, rows, workflowPhases)) {
+       const refs = runtime.contextRefs(providers, role, phase);
+-      const files = Object.fromEntries(refs.map((ref) => ref.split('#')[0]).map((file) => [file, fs.existsSync(path.join(REPO_ROOT, file)) ? readRepoFile(file) : null]));
++      const files = Object.fromEntries(refs.map((ref) => {
++        const file = ref.split('#')[0];
++        if (!sources.has(file)) {
++          sources.set(file, fs.existsSync(path.join(REPO_ROOT, file)) ? readRepoFile(file) : null);
++        }
++        return [file, sources.get(file)];
++      }));
+       assert.ok(runtime.contextBundle(refs, files).length > 0, `${role} in ${phase}`);
+       pairs += 1;
+     }
+diff --git a/tests/runtime-tools.test.js b/tests/runtime-tools.test.js
+index f64842c5..6396486d 100644
+--- a/tests/runtime-tools.test.js
++++ b/tests/runtime-tools.test.js
+@@ -763,21 +763,31 @@ const DESIGN_FIXTURE = {
+   html: (eol) => ['<table><tbody>', '<!-- asd:tokens:start -->', 'stale row', '<!-- asd:tokens:end -->', '</tbody></table>', '<style>', '/* asd:vars:start */', ':root { --stale: 1; }', '/* asd:vars:end */', '</style>', '<p>keep me</p>', ''].join(eol),
+ };
+ 
+-test('sprint-033 AC-32: design-tokens rewrites only the two marked regions of design-system.html from the DESIGN.md front matter - token rows with a type chip, :root variables with references as var() - keeps the file\'s line endings, and a second run changes nothing', () => {
++test('sprint-033 AC-32, sprint-043 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence', () => {
+   const work = mkTempDir();
+   const designFile = path.join(work, 'DESIGN.md');
+   const htmlFile = path.join(work, 'design-system.html');
+   fs.writeFileSync(designFile, DESIGN_FIXTURE.md, 'utf8');
+   const rows = DESIGN_FIXTURE.tokens.map(([tokenPath, value, type]) => `      <tr><td><code>${tokenPath}</code></td><td>${value}</td><td><span class="chip area">${type}</span></td></tr>`);
+-  const expected = (eol) => DESIGN_FIXTURE.html(eol).replace('stale row', rows.join(eol)).replace(':root { --stale: 1; }', [':root {', ...DESIGN_FIXTURE.vars.map((declaration) => `  ${declaration}`), '}'].join(eol));
+-  for (const eol of ['\n', '\r\n']) {
+-    fs.writeFileSync(htmlFile, DESIGN_FIXTURE.html(eol), 'utf8');
+-    const run = () => runtimeCliResult(['design-tokens', '--design', designFile, '--html', htmlFile]);
+-    assert.deepStrictEqual(run(), { status: 0, result: { tokens: DESIGN_FIXTURE.tokens.length } }, 'the grouped tokens are counted, the top-level name is metadata');
+-    assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), expected(eol), `AC-32: both regions are rebuilt and every byte outside them, ${JSON.stringify(eol)} line endings included, is untouched`);
+-    const once = fs.readFileSync(htmlFile, 'utf8');
+-    run();
+-    assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), once, 'a second run is a no-op');
++  const sharedTemplate = canonText('.asd/templates/t_html-shell.html')
++    .replace('{{CONTENT}}', canonText('.asd/templates/t_design-system.html'));
++  for (const [label, flags, fixture, expected] of [
++    ['shared template', ['--shared'], (eol) => sharedTemplate.replace(/\r?\n/g, eol),
++      (html, eol) => html.replace(/<!-- asd:tokens:start -->[\s\S]*?<!-- asd:tokens:end -->/, ['<!-- asd:tokens:start -->', ...rows, '<!-- asd:tokens:end -->'].join(eol))],
++    ['legacy HTML', [], DESIGN_FIXTURE.html,
++      (html, eol) => html.replace('stale row', rows.join(eol)).replace(':root { --stale: 1; }', [':root {', ...DESIGN_FIXTURE.vars.map((declaration) => `  ${declaration}`), '}'].join(eol))],
++  ]) {
++    for (const eol of ['\n', '\r\n']) {
++      const html = fixture(eol);
++      fs.writeFileSync(htmlFile, html, 'utf8');
++      const run = () => runtimeCliResult(['design-tokens', '--design', designFile, '--html', htmlFile, ...flags]);
++      const result = { status: 0, result: { tokens: DESIGN_FIXTURE.tokens.length } };
++      assert.deepStrictEqual(run(), result, `${label}: grouped tokens are counted; the top-level name is metadata`);
++      const rebuilt = expected(html, eol);
++      assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), rebuilt, `${label}: every byte outside the marked regions, including line endings, is untouched`);
++      assert.deepStrictEqual(run(), result);
++      assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), rebuilt, `${label}: a second run changes nothing`);
++    }
+   }
+ });
+ 
