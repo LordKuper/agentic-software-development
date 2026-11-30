@@ -66,6 +66,7 @@ function designTokensCommand(flags, designLeaves) {
 const HTML_ASSETS = ['tokens', 'styles'];
 const HTML_RAW_TEXT = new Set(['script', 'style', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
 const HTML_HEAD_ELEMENTS = new Set(['base', 'basefont', 'bgsound', 'link', 'meta', 'title', 'style', 'script', 'template', 'noscript', 'noframes']);
+const HTML_PRESENTATION_ATTRS = /^(?:style|bgcolor|background|align|valign|border|cellpadding|cellspacing|face|color)$/;
 // SVG 2 presentation properties. Geometry attributes such as d, x and viewBox describe shape.
 const SVG_PRESENTATION_ATTRS = new Set([
   'alignment-baseline', 'baseline-shift', 'clip', 'clip-path', 'clip-rule', 'color-interpolation',
@@ -125,8 +126,9 @@ function htmlAssetLinks(source, file, linkedOnly) {
       if (declaration) {
         start += declaration[0].length - 1;
         scanned = start + 1;
+      } else {
+        report(`unsupported HTML declaration at offset ${start}`);
       }
-      else report(`unsupported HTML declaration at offset ${start}`);
       continue;
     }
     tag.lastIndex = start;
