@@ -25,6 +25,12 @@ responsibility:
 - **Rationale**: Explicit user selection; the rows cover state seed validation and measured suite cost reduction.
 - **Affected docs**: sprint.md; .asd/project/retro-backlog.md.
 
+## 2026-11-30 — Audit accepted
+
+- **Decision**: Advance to planning using audit.md.
+- **Rationale**: Canonical contracts and existing runtime and test coverage were checked; the requested contract changes are intentional, with no unresolved contradiction found.
+- **Affected docs**: audit.md.
+
 ## 2026-11-30 — Retro verification
 
 - **Decision**: At 6af62c277e444d67ad599c2482b3d0c31614ed71 both deferred rows remain relevant: tests/runtime-review.test.js exercises the template but does not validate each newly seeded state, and suite reduction has not been established for this sprint.
