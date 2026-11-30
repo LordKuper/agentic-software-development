@@ -1,0 +1,1127 @@
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index 3ce9394d..9a756157 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -61,12 +61,12 @@
+   "upstream_hashes": {
+     ".asd/agents/asd-external-review.md": "2e3a01bca1620a559cdb873d48eaee09d3896fd218a7c25ae78e119ab50a7e50",
+     ".asd/hooks/session-start.js": "553745d4ca9c651687d524730b61cb94eead940a31c31696579fc05a16d1fcb3",
+-    ".asd/rules/artifact-layout.md": "677d6a27c16082eaa1e7e1a5cc3c0a0ae23f69d6ed4eb2495d984fb3d22804e2",
++    ".asd/rules/artifact-layout.md": "699d8756285a60c5b7b44e456ba87fb6d51c5dad1718a7de41f5cf7bc6f9e5af",
+     ".asd/rules/checkpoints.md": "c0fc886b6c2b72704bcf660d7964f966f5302a2513ccb7536d5b6714ba4b7984",
+     ".asd/rules/code-style.md": "98639f2dfb9103a436f54a62fdda0156439787ecd9db1e910505d93f7ddb4e85",
+     ".asd/rules/core.md": "214bb5861b5cbbcbb109ef829fc0eec6c1c2ec5bc4598f4c29bce2cb433e1c0d",
+     ".asd/rules/design-principles.md": "2eda7cf86e0d1bcc8b9601aaa05088e20fd6e00b0dda7525859daeb846569798",
+-    ".asd/rules/design-system.md": "bc13fc7b34b9bf9df99012de69fd85ea4404a52b012062f1c9f763e35816ea56",
++    ".asd/rules/design-system.md": "d95a80b588d017c0dcdcbe788da8c816fc02c8d8add89d099befd74cd8fb7cca",
+     ".asd/rules/external-review.md": "d136576f93b2ce97042791ecc886f75f69c0a137c31058ffd965b0580683d5a0",
+     ".asd/rules/git-strategy.md": "aff869777f438d6377e153efff2192b7177e41e2fd0ffbb0a9f0ccfd3d508f0f",
+     ".asd/rules/language-policy.md": "8621faf93f6b7fead18845adda2e92b207733d680dc8a343d3796ebaeece4dfe",
+@@ -127,7 +127,7 @@
+     ".asd/templates/t_ux-spec.html": "717a94fe9faa9393d52af8d4ccc4aece80ec50ae158c541fabde8f32747611b0",
+     ".asd/workflows/asd-phase-audit.md": "411a4e53e98009171373a2f8a308e3120d269243819bd6ec717cb52ae042ff35",
+     ".asd/workflows/asd-phase-design-promote.md": "21d2d80eb2baf39117bcfc02c74dcd5a72c4cb9075897d5b08d7e82ae980e993",
+-    ".asd/workflows/asd-phase-design-review.md": "3c7a5489491bf2c9cd534f728ce537d6ee5fb91fe6bbd05390e4cde4aaee2a80",
++    ".asd/workflows/asd-phase-design-review.md": "cceb6a5b5f5261af764144dcb4aca75a5d3bfdff2e2d6053758dfb3d9825b62a",
+     ".asd/workflows/asd-phase-design.md": "e6286e9de108873240622ea3973bebea9413817f1109d8c156597564d5db45e9",
+     ".asd/workflows/asd-phase-impl-review.md": "b4a8173211a8915e5800df98d59a478368e16f84193a95d12868bcabd229bbdc",
+     ".asd/workflows/asd-phase-impl-test.md": "5a72ac9bbed3d28728bac52b08caf5e76c531d972dfb2e1ce5e3b72f0c478deb",
+@@ -142,7 +142,7 @@
+     ".asd/migrations/4.0.0.js": "d8b2a9e2a034751856152e751961175284d2d2c1e4488aedcbbd513495b310cb",
+     ".asd/migrations/5.0.0.js": "3b45b584892f205f0cdd2d69d120fd1bdfb66a9520146753f55daccca4bcce91",
+     ".asd/migrations/6.0.0.js": "56735b9cb41fe73419e701c4e2cd075fa3812579b5cd124b1f58f221d88f14e9",
+-    ".asd/runtime.js": "9747ddf39898dfdf3aa1abbc6e1b2dd677de1fbefad4109a5073bae7e5b34bdf",
++    ".asd/runtime.js": "eeea084a8f9bfd3d7ab739c7bc103837f1bbf3f764bc7b078c7d356a9a0df506",
+     ".asd/templates/external-review/t_review-scope.json": "a17ee84e64cc6a693aaa30dacaef660c841b23a92331abf217ff64c8fc2d4951",
+     ".asd/templates/t_friction-log.md": "98c1ee13ba45291945be2ebabcbd7fc4c59a7069685341f64fc0c26bae31af67",
+     ".asd/templates/t_retrospective.html": "8f4ccf5daa8c029e28913473246a45187f1aa0a24603f9535610634e600f773c",
+@@ -168,6 +168,7 @@
+     ".asd/migrations/14.12.0.js": "6d63c38be089f25bf37ea6b64db37a85b8fbd09a253f805c7ea8c3da77384a4f",
+     ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
+     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
+-    ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64"
++    ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
++    ".asd/skills/asd-design-system/html-assets.js": "473af564be45be8acb5b629e32e5dac7964257f350ee4a1d102334b56c6c853f"
+   }
+ }
+diff --git a/.asd/rules/artifact-layout.md b/.asd/rules/artifact-layout.md
+index b590b157..49e311d5 100644
+--- a/.asd/rules/artifact-layout.md
++++ b/.asd/rules/artifact-layout.md
+@@ -91,8 +91,8 @@ User-facing artifacts are HTML only. No parallel Markdown source. Exceptions:
+ Wrap each authored user-facing HTML artifact in `t_html-shell.html` using its fragment template. Keep content and metadata together; share theme tokens, typography, layout, components, responsive and print rules as local CSS.
+ 
+ - **Project**: one live pair, `docs/ux/html-assets/{tokens,styles}.css`, used by all persistent HTML. Run `node .asd/runtime.js html-assets --mode prepare` before first use and after approved DESIGN.md changes. DESIGN.md supplies product tokens when present; the templates supply the document baseline. Update reusable rules in the live styles file outside the generated preview region.
+-- **Sprint**: one snapshot at `<sprint>/design/mockups/html-assets/{tokens,styles}.css` for every sprint HTML, including the retrospective with mockups disabled. Add `--sprint <sprint>` to prepare, bind and check commands for that scope. Prepare lazily; with approved token deltas, prepare again using `--design <DESIGN.md with only approved deltas applied>` before affected HTML consumes them. Keep the projection in scratch. Re-prepare without that flag preserves the snapshot. Commit the regular files with their consumers; archive the whole sprint together.
+-- **Bind and check**: after writing or moving an authored page, run `html-assets --mode bind --html <file>`, then `html-assets --mode check --html <file>` with the same scope. Bind fills or rebases the two marked stylesheet links. Check verifies the canonical ordered relative links and files, forbids inline styles/presentation and stylesheet imports, and checks token definitions, references, aliases and collisions. With no `--html`, recheck all linked authored pages in the scope after shared CSS or tokens change.
++- **Sprint**: one snapshot at `<sprint>/design/mockups/html-assets/` (`tokens.css`, `styles.css`, generated `tokens.sha256`) for every sprint HTML, including the retrospective with mockups disabled. Add `--sprint <sprint>` to prepare, bind and check commands for that scope. Prepare lazily. With approved token deltas, prepare again using `--design <DESIGN.md with only approved deltas applied>` before affected HTML consumes them. Keep the projection in scratch. Re-prepare without that flag preserves the snapshot. The generated digest verifies the prepared tokens without reading the live DESIGN.md. Commit all three files with their consumers and archive the whole sprint together.
++- **Bind and check**: after writing or moving an authored page, run `html-assets --mode bind --html <file>`, then `html-assets --mode check --html <file>` with the same scope. Bind fills or rebases the two marked stylesheet links. Check requires those links to be active and ordered in the document head, with canonical relative targets. It rejects inline styling, SVG presentation attributes and stylesheet imports, and checks token definitions, references, aliases and collisions. With no `--html`, recheck all linked authored pages in the scope after shared CSS or tokens change.
+ - **Migration**: existing inline HTML opens as before. When touching one, move reusable styles to the applicable shared CSS, replace inline styles with classes and add the two shell links. Retain legacy closed artifacts as written. Provider-owned canvas HTML and remote artifacts follow their provider checks; authored local fallbacks follow this contract. Mermaid-injected styles are runtime output.
+ 
+ **Placeholder fill** — creators compute and inline when writing:
+diff --git a/.asd/rules/design-system.md b/.asd/rules/design-system.md
+index 5837feb8..7675060f 100644
+--- a/.asd/rules/design-system.md
++++ b/.asd/rules/design-system.md
+@@ -95,7 +95,7 @@ Scope: the design-system gate, `design-md-delta.yaml`, DESIGN.md / design-system
+ - **Precondition**: mockups require an accepted `DESIGN.md`, `design-system.html` and `accessibility.html`. If missing, halt authoring and establish the baseline via `/asd-design-system`. With the sprint design-system document disabled, use existing tokens. A needed delta requires enabling the sprint design-system document or narrowing the mockup to approved tokens.
+ - **Token decisions**: never use a missing, insufficient, new or changed token undecided. Put every such proposal into one decision under `checkpoints.md` (adaptive or strict), append each approved token to the sprint's `design-md-delta.yaml` before a mockup or code uses it. No separate unconditional token pause. Lite design-promote: a token the implementation added or changed passes the same decision before `DESIGN.md` is patched.
+ - **Delta prose**: `design-md-delta.yaml` carries a `prose` section of DESIGN.md Markdown text (Overview, Do's and Don'ts, …), applied at `design-promote` beside the token changes.
+-- **Mockups.** Mode `none` skips authoring. Otherwise author affected UI screens and applicable states (including empty, loading and error) at Lite scope or Standard design. Use `DESIGN.md` and approved delta tokens. Keep mockups in `<sprint>/design/mockups/` and give that folder to Dev and reviewers. UX specs may link to mockups. Promotion copies in-scope files to `docs/ux/mockups/` (decomposition: `mockups/<subsystem>/`), preserves remote URLs, and rebinds local HTML to the live resources per `artifact-layout.md` "HTML shell wrapping". Leave the snapshot pair in the sprint.
++- **Mockups.** Mode `none` skips authoring. Otherwise author affected UI screens and applicable states (including empty, loading and error) at Lite scope or Standard design. Use `DESIGN.md` and approved delta tokens. Keep mockups in `<sprint>/design/mockups/` and give that folder to Dev and reviewers. UX specs may link to mockups. Promotion copies in-scope files to `docs/ux/mockups/` (decomposition: `mockups/<subsystem>/`). Rebase other relative references against the promoted path and the targets' destinations as needed, and preserve remote URLs. Bind local HTML to the live resources and leave the snapshot in the sprint per `artifact-layout.md` "HTML shell wrapping".
+   - `html`: write an interactive local `<screen>.html` per screen or state (`t_html-shell.html`).
+   - `claude_design`: with Claude Code's Artifact tool available, save one subfolder per canvas with `project/canvas.json` and `project/*.dc.html`, publish from those files under `checkpoints.md` "Gate inventory" and link each canvas from `mockups/index.md`. Otherwise use local HTML. In Lite, follow "Claude Design Lite publication and recovery".
+   - `figma`: use editable frames, matching linked component instances and variable/style bindings. Map a missing binding to a local variable or style where supported. Follow "Figma publication and recovery". Link the Design file in `mockups/index.md`. Each frame entry carries the frame URL, verified revision, screen/state, structure, component references and token references, including the applied token for each property without binding support. A successful Figma mockup needs only this local index.
+diff --git a/.asd/runtime.js b/.asd/runtime.js
+index ca7910da..9b848f67 100644
+--- a/.asd/runtime.js
++++ b/.asd/runtime.js
+@@ -2759,13 +2759,6 @@ const DESIGN_KEY_LINE = /^([A-Za-z0-9_.-]+):(?: +(.*))?$/;
+ const CONFIG_KEY_LINE = /^([A-Za-z0-9_.-]+|"(?:[^"\\]|\\.)*"|'(?:[^']|'')*'):(?: +(.*))?$/;
+ const CONFIG_VALUES = / +# *([a-z][\w-]*(?: +\| +[a-z][\w-]*)+)(?: *;| *$)/;
+ const YAML_PLAIN_FORBIDDEN_START = /^[[{&*!|>%@`]/;
+-const DESIGN_CSS_UNSAFE = /[;{}<>]/;
+-const DESIGN_REFERENCE = /^\{([A-Za-z0-9_.-]+)\}$/;
+-const DESIGN_COLOR = /^#[0-9a-f]{3,8}$/i;
+-const DESIGN_DIMENSION = /^-?\d*\.?\d+(?:px|rem|em|%|pt|vh|vw|ch)$/i;
+-/** Marker comment form per region: HTML in the token table, CSS inside the vars `<style>` (an HTML comment there breaks the `:root` selector). */
+-const DESIGN_REGIONS = { tokens: (edge) => `<!-- asd:tokens:${edge} -->`, vars: (edge) => `/* asd:vars:${edge} */` };
+-
+ /** Reads one quoted or plain YAML scalar and rejects unsupported constructs. */
+ function yamlScalar(rest, where) {
+   if (/^["']/.test(rest)) {
+@@ -2941,386 +2934,6 @@ function configCheckCommand(flags, repoRoot) {
+   return { ok: missing.length === 0 && duplicates.size === 0 && invalid.length === 0, missing, duplicates: [...duplicates], invalid };
+ }
+ 
+-/** Token-reference `Type` chip for one leaf: reference, color, dimension, else typography (font family, weight, line height and other typographic scalars). */
+-function designTokenType(leaf) {
+-  if (DESIGN_REFERENCE.test(leaf.value)) return 'reference';
+-  if (DESIGN_COLOR.test(leaf.value)) return 'color';
+-  if (leaf.path.startsWith('typography.')) return 'typography';
+-  return DESIGN_DIMENSION.test(leaf.value) ? 'dimension' : 'typography';
+-}
+-
+-function escapeHtml(text) {
+-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+-}
+-
+-function designVarName(tokenPath) {
+-  return `--${tokenPath.replace(/\./g, '-')}`;
+-}
+-
+-function designCssValue(leaf, file) {
+-  const reference = DESIGN_REFERENCE.exec(leaf.value);
+-  const value = reference ? `var(${designVarName(reference[1])})` : leaf.value;
+-  if (DESIGN_CSS_UNSAFE.test(value)) fail(`${file}:${leaf.line}: value of ${leaf.path} holds a character unsafe in a CSS declaration`);
+-  return value;
+-}
+-
+-/** Text with the content between the `marker` start/end comments replaced by `content`; the markers must each appear exactly once, start first. */
+-function replaceMarkedRegion(html, marker, content, eol, file) {
+-  const start = marker('start');
+-  const end = marker('end');
+-  const from = html.indexOf(start);
+-  const to = html.indexOf(end);
+-  if (from === -1 || to === -1 || to < from || html.indexOf(start, from + 1) !== -1 || html.indexOf(end, to + 1) !== -1) fail(`${file}: needs exactly one ${start} ... ${end} marker pair`);
+-  return `${html.slice(0, from + start.length)}${eol}${content}${eol}${html.slice(to)}`;
+-}
+-
+-/** Rebuild token rows from DESIGN.md and retain the inline variable mode for legacy previews. */
+-function designTokensCommand(flags) {
+-  if (typeof flags.design !== 'string' || typeof flags.html !== 'string') fail('--design <DESIGN.md> and --html <design-system.html> required');
+-  const leaves = htmlDesignLeaves(flags.design);
+-  const html = fs.readFileSync(flags.html, 'utf8');
+-  const eol = html.includes('\r\n') ? '\r\n' : '\n';
+-  const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
+-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
+-  const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
+-  const rebuilt = flags.shared ? withRows : replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
+-  fs.writeFileSync(flags.html, rebuilt, 'utf8');
+-  return { tokens: leaves.length };
+-}
+-
+-const HTML_ASSETS = ['tokens', 'styles'];
+-const HTML_RAW_TEXT = new Set(['script', 'style', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
+-const HTML_PRESENTATION_ATTRS = /^(?:style|bgcolor|background|align|valign|border|cellpadding|cellspacing|face|color|fill(?:-opacity|-rule)?|stroke(?:-[\w-]+)?|opacity|font-(?:family|size|weight|style))$/;
+-const CSS_NAME = /(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-f]{1,6}(?:\r\n|[\t\n\f\r ])?|[^\n\r\f\da-f]))+/iy;
+-
+-function htmlDesignLeaves(file) {
+-  const leaves = designLeaves(fs.readFileSync(file, 'utf8'), file).filter((leaf) => leaf.path.includes('.'));
+-  if (!leaves.length) fail(`${file}: front matter holds no tokens`);
+-  return leaves;
+-}
+-
+-/** Source-controlled HTML uses ordinary tags and attributes. Keep comments and raw text out of link and style detection. */
+-function htmlAssetLinks(source, file, linkedOnly) {
+-  if (linkedOnly && !/data-asd-asset/i.test(source)) return [];
+-  const links = [];
+-  let requiresAssets = !linkedOnly;
+-  let issue;
+-  const report = (message) => {
+-    if (requiresAssets) fail(`${file}: ${message}`);
+-    issue ??= message;
+-  };
+-  let inHead = false;
+-  let templates = 0;
+-  const tag = /<(\/?)([a-z][\w:.-]*)(?=[\t\n\f\r />])/iy;
+-  const attr = /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'=<>`]+)))?/y;
+-  const tagEnd = /[\t\n\f\r ]*\/?>/y;
+-  const spaces = /[\t\n\f\r ]*/y;
+-  tags: for (let start = source.indexOf('<'); start !== -1; start = source.indexOf('<', start + 1)) {
+-    if (source.startsWith('<!--', start)) {
+-      const end = source.indexOf('-->', start + 4);
+-      if (end < 0) {
+-        report('unterminated HTML comment');
+-        break;
+-      }
+-      start = end + 2;
+-      continue;
+-    }
+-    if (source[start + 1] === '!' || source[start + 1] === '?') {
+-      const declaration = /^<!doctype[\t\n\f\r ]+html(?:[\t\n\f\r ][^<>]*)?>/i.exec(source.slice(start));
+-      if (declaration) start += declaration[0].length - 1;
+-      else report(`unsupported HTML declaration at offset ${start}`);
+-      continue;
+-    }
+-    tag.lastIndex = start;
+-    const opening = tag.exec(source);
+-    if (!opening) continue;
+-    const name = opening[2].toLowerCase();
+-    const attrs = new Map();
+-    let cursor = tag.lastIndex;
+-    for (;;) {
+-      tagEnd.lastIndex = cursor;
+-      if (tagEnd.test(source)) { cursor = tagEnd.lastIndex; break; }
+-      spaces.lastIndex = cursor;
+-      spaces.test(source);
+-      attr.lastIndex = spaces.lastIndex;
+-      const found = attr.exec(source);
+-      if (!found || attr.lastIndex <= cursor) {
+-        report(`unsupported attribute syntax in <${name}> at offset ${cursor}`);
+-        start = cursor;
+-        continue tags;
+-      }
+-      const key = found[1].toLowerCase();
+-      if (name === 'link' && !opening[1] && key === 'data-asd-asset') {
+-        requiresAssets = true;
+-        if (issue) report(issue);
+-      }
+-      if (attrs.has(key)) report(`duplicate ${key} attribute on <${name}>`);
+-      attrs.set(key, found[2] ?? found[3] ?? found[4] ?? '');
+-      cursor = attr.lastIndex;
+-    }
+-    if (name === 'head') inHead = !opening[1];
+-    if (name === 'body') inHead = false;
+-    if (name === 'template') templates += opening[1] ? -1 : 1;
+-    if (!opening[1]) {
+-      if (['style', 'base', 'plaintext'].includes(name)) report(`<${name}> is outside the shared stylesheet contract`);
+-      for (const key of attrs.keys()) {
+-        if (HTML_PRESENTATION_ATTRS.test(key)) report(`inline presentation attribute ${key} on <${name}>`);
+-      }
+-      if (name === 'link') {
+-        const rel = (attrs.get('rel') ?? '').toLowerCase();
+-        const decodedRel = rel.replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, hex, dec) => String.fromCharCode(hex ? parseInt(hex, 16) : Number(dec)));
+-        if (attrs.has('data-asd-asset') || /(?:^|\s)stylesheet(?:$|\s)/.test(decodedRel) || rel.includes('&')) {
+-          if (!inHead || templates) report('stylesheet link must be in the document head');
+-          if (rel !== 'stylesheet' || attrs.size !== 3 || !attrs.has('href') || !attrs.has('data-asd-asset')) report('unexpected stylesheet link or link attributes');
+-          links.push({ key: attrs.get('data-asd-asset'), href: attrs.get('href'), start, end: cursor });
+-        }
+-      }
+-      if (name === 'plaintext') break;
+-      if (HTML_RAW_TEXT.has(name)) {
+-        const close = new RegExp(`</${name}[\\t\\n\\f\\r ]*>`, 'ig');
+-        close.lastIndex = cursor;
+-        if (!close.test(source)) {
+-          report(`unclosed <${name}>`);
+-          break;
+-        }
+-        cursor = close.lastIndex;
+-      }
+-    }
+-    start = cursor - 1;
+-  }
+-  if (!requiresAssets) return [];
+-  if (links.length !== HTML_ASSETS.length || links.some(({ key }, i) => key !== HTML_ASSETS[i])) {
+-    fail(`${file}: expected exactly one tokens link followed by one styles link`);
+-  }
+-  return links;
+-}
+-
+-function cssIdentifier(text) {
+-  return text.replace(/\\(?:([\da-f]{1,6})(?:\r\n|[\t\n\f\r ])?|([^\r\n\f]))/gi, (_, hex, char) => {
+-    if (!hex) return char;
+-    const code = parseInt(hex, 16);
+-    return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? '\ufffd' : String.fromCodePoint(code);
+-  });
+-}
+-
+-/** Tokenize strings, comments and CSS names so escaped names and nested var() fallbacks are checked too. */
+-function cssAssetTokens(source, file) {
+-  const parts = [];
+-  const next = /[\t\n\f\r ]+|\/\*[\s\S]*?\*\/|"(?:[^"\\\r\n\f]|\\(?:\r\n|[\s\S]))*"|'(?:[^'\\\r\n\f]|\\(?:\r\n|[\s\S]))*'/y;
+-  for (let i = 0; i < source.length;) {
+-    next.lastIndex = i;
+-    const matched = next.exec(source);
+-    if (matched) {
+-      if (/^["']/.test(matched[0])) parts.push({ text: matched[0], index: i });
+-      i = next.lastIndex;
+-      continue;
+-    }
+-    if (source.startsWith('/*', i) || /["'\u0000]/.test(source[i])) fail(`${file}: unsupported CSS token at offset ${i}`);
+-    CSS_NAME.lastIndex = i;
+-    const name = CSS_NAME.exec(source);
+-    parts.push({ text: name ? cssIdentifier(name[0]) : source[i], index: i });
+-    i = name ? CSS_NAME.lastIndex : i + 1;
+-  }
+-  return parts;
+-}
+-
+-/** Find declarations and var() references, including nested fallback references. Asset sources use ordinary balanced CSS blocks. */
+-function analyzeHtmlCss(source, file, tokens) {
+-  const parts = cssAssetTokens(source, file);
+-  const references = new Set();
+-  const definitions = new Map();
+-  const blocks = [];
+-  let statement = 0;
+-  let depth = 0;
+-  for (const [i, { text, index }] of parts.entries()) {
+-    const next = parts[i + 1]?.text;
+-    if (text === '@' && ['import', 'property'].includes(next?.toLowerCase())) fail(`${file}: @${next} is outside the shared stylesheet contract`);
+-    if (text.toLowerCase() === 'var' && next === '(') {
+-      const name = parts[i + 2]?.text;
+-      if (!name?.startsWith('--') || name.length < 3 || ![',', ')'].includes(parts[i + 3]?.text)) fail(`${file}: invalid var() at offset ${index}`);
+-      references.add(name);
+-    }
+-    if (text === '(' || text === '[') depth += 1;
+-    if (text === ')' || text === ']') depth -= 1;
+-    if (depth < 0) fail(`${file}: unbalanced CSS at offset ${index}`);
+-    if (depth) continue;
+-    if (text === '{') {
+-      blocks.push(parts.slice(statement, i).map((part) => part.text).join(''));
+-      statement = i + 1;
+-    }
+-    if (text === '}' || text === ';') {
+-      const name = parts[statement]?.text;
+-      const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
+-      if (tokens && declaration && !name.startsWith('--')) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
+-      if (declaration && name.startsWith('--')) {
+-        if (!tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
+-        if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root`);
+-        const scope = blocks.slice(0, -1).join(' ');
+-        if (!definitions.has(scope)) definitions.set(scope, new Map());
+-        const scoped = definitions.get(scope);
+-        if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
+-        const aliases = new Set();
+-        for (let j = statement + 2; j < i; j += 1) {
+-          if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
+-        }
+-        scoped.set(name, aliases);
+-      }
+-      statement = i + 1;
+-    }
+-    if (text === '}' && blocks.pop() === undefined) fail(`${file}: unbalanced CSS at offset ${index}`);
+-  }
+-  if (depth || blocks.length) fail(`${file}: unclosed CSS block or function`);
+-  return { references, definitions };
+-}
+-
+-function validateHtmlCss(tokens, styles, files) {
+-  const design = analyzeHtmlCss(tokens, files.tokens, true);
+-  const layout = analyzeHtmlCss(styles, files.styles, false);
+-  const base = design.definitions.get('') ?? new Map();
+-  for (const [file, references] of [[files.tokens, design.references], [files.styles, layout.references]]) {
+-    for (const name of references) if (!base.has(name)) fail(`${file}: undefined token ${name} in ${files.tokens}`);
+-  }
+-  for (const [scope, overrides] of design.definitions) {
+-    const declarations = new Map([...base, ...overrides]);
+-    const visited = new Set();
+-    const active = new Set();
+-    const visit = (name) => {
+-      if (active.has(name)) fail(`${files.tokens}: cyclic token ${name} in ${scope || ':root'}`);
+-      if (visited.has(name)) return;
+-      active.add(name);
+-      for (const alias of declarations.get(name)) visit(alias);
+-      active.delete(name);
+-      visited.add(name);
+-    };
+-    for (const name of declarations.keys()) visit(name);
+-  }
+-}
+-
+-function htmlStylesheetHref(file, asset) {
+-  return path.relative(path.dirname(file), asset).split(path.sep).map(encodeURIComponent).join('/');
+-}
+-
+-function htmlAssetFiles(directory) {
+-  return Object.fromEntries(HTML_ASSETS.map((key) => [key, path.join(directory, `${key}.css`)]));
+-}
+-
+-function regularAssetSource(file) {
+-  const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+-  if (!stat?.isFile()) fail(`${file}: expected a regular asset file`);
+-  return fs.readFileSync(file, 'utf8');
+-}
+-
+-/** Match a moved sprint directory as well as the active layout. */
+-function htmlScope(root, sprint) {
+-  if (!sprint) return { root: path.join(root, 'docs'), files: htmlAssetFiles(path.join(root, 'docs', 'ux', 'html-assets')) };
+-  const directory = path.resolve(sprint);
+-  const relative = path.relative(root, directory).split(path.sep).join('/');
+-  if (!/^\.asd\/sprints\/(?:archived\/)?\d{3}-[a-z\d-]+$/.test(relative)) fail(`${sprint}: expected a sprint directory under .asd/sprints`);
+-  return { root: directory, files: htmlAssetFiles(path.join(directory, 'design', 'mockups', 'html-assets')) };
+-}
+-
+-function htmlAssetPages(directory) {
+-  const entries = fs.existsSync(directory) ? fs.readdirSync(directory, { withFileTypes: true }) : [];
+-  return entries.sort((a, b) => a.name.localeCompare(b.name, 'en')).flatMap((entry) => {
+-    const file = path.join(directory, entry.name);
+-    if (entry.isDirectory() && entry.name !== 'reviews') return htmlAssetPages(file);
+-    return entry.isFile() && /\.html$/i.test(entry.name) && !/\.dc\.html$/i.test(entry.name) ? [file] : [];
+-  });
+-}
+-
+-function htmlPreviewRules(leaves) {
+-  const typography = new Map([['fontFamily', 'font-family'], ['fontSize', 'font-size'], ['fontWeight', 'font-weight'], ['lineHeight', 'line-height'], ['letterSpacing', 'letter-spacing']]);
+-  return leaves.flatMap((leaf) => {
+-    const names = leaf.path.split('.');
+-    const property = names[0] === 'colors' ? 'background' : names[0] === 'spacing' ? 'height' : names[0] === 'typography' ? typography.get(names.pop()) : null;
+-    if (!property) return [];
+-    return `[data-asd-preview="${names.join('.')}"] { ${property}: var(${designVarName(leaf.path)}); }`;
+-  });
+-}
+-
+-function htmlAssetContent(projectStyles, design, tokenBase = fs.readFileSync(path.join(__dirname, 'templates', 't_html-tokens.css'), 'utf8')) {
+-  const leaves = design ? htmlDesignLeaves(design) : [];
+-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, design)};`);
+-  const tokenEol = tokenBase.includes('\r\n') ? '\r\n' : '\n';
+-  const styleEol = projectStyles.includes('\r\n') ? '\r\n' : '\n';
+-  const tokens = replaceMarkedRegion(tokenBase, (side) => `/* asd:product:${side} */`, declarations.length ? [':root {', ...declarations, '}'].join(tokenEol) : '', tokenEol, 'shared tokens');
+-  const styles = replaceMarkedRegion(projectStyles, (side) => `/* asd:previews:${side} */`, htmlPreviewRules(leaves).join(styleEol), styleEol, 'shared styles');
+-  return { tokens, styles };
+-}
+-
+-function checkAssetParents(root, file) {
+-  let directory = root;
+-  for (const part of path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean)) {
+-    directory = path.join(directory, part);
+-    const stat = fs.lstatSync(directory, { throwIfNoEntry: false });
+-    if (stat && !stat.isDirectory()) fail(`${directory}: expected a regular directory`);
+-  }
+-}
+-
+-function htmlAssetsCommand(flags, root) {
+-  if (!['prepare', 'bind', 'check'].includes(flags.mode)) fail('html-assets requires --mode prepare|bind|check');
+-  const scope = htmlScope(root, flags.sprint);
+-  const project = htmlScope(root);
+-  const file = flags.html ? path.resolve(flags.html) : null;
+-  if (flags.sprint && /(?:^|[/\\])archived[/\\]/.test(path.relative(root, scope.root)) && flags.mode !== 'check') fail(`${scope.root}: archived snapshots are read-only`);
+-  if (flags.design && (!flags.sprint || flags.mode !== 'prepare')) fail('--design requires sprint prepare mode');
+-  checkAssetParents(root, scope.files.tokens);
+-  if (file) {
+-    const relative = path.relative(scope.root, file);
+-    if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative) || !/\.html$/i.test(file) || /\.dc\.html$/i.test(file)) {
+-      fail(`${file}: expected an authored HTML file under ${scope.root}`);
+-    }
+-    checkAssetParents(root, file);
+-  }
+-  if (flags.mode === 'bind' && !file) fail('html-assets bind requires --html <file>');
+-  if (flags.mode === 'prepare') {
+-    const existing = HTML_ASSETS.filter((key) => fs.lstatSync(scope.files[key], { throwIfNoEntry: false }));
+-    if (existing.length === 1) fail(`${scope.root}: incomplete HTML asset pair`);
+-    if (flags.sprint && existing.length && !flags.design) {
+-      validateHtmlCss(regularAssetSource(scope.files.tokens), regularAssetSource(scope.files.styles), scope.files);
+-      return { files: scope.files };
+-    }
+-    checkAssetParents(root, project.files.tokens);
+-    const designFile = path.join(project.root, 'ux', 'DESIGN.md');
+-    const design = flags.design || (fs.existsSync(designFile) ? designFile : null);
+-    const existingStyles = existing.length ? scope.files.styles : project.files.styles;
+-    const styles = fs.existsSync(existingStyles) ? regularAssetSource(existingStyles) : fs.readFileSync(path.join(__dirname, 'templates', 't_html-styles.css'), 'utf8');
+-    const snapshotBase = flags.sprint && existing.length ? regularAssetSource(scope.files.tokens) : undefined;
+-    const generated = htmlAssetContent(styles, design, snapshotBase);
+-    validateHtmlCss(generated.tokens, generated.styles, scope.files);
+-    fs.mkdirSync(path.dirname(scope.files.tokens), { recursive: true });
+-    for (const key of HTML_ASSETS) {
+-      if (existing.includes(key) && regularAssetSource(scope.files[key]) === generated[key]) continue;
+-      fs.writeFileSync(scope.files[key], generated[key], 'utf8');
+-    }
+-    return { files: scope.files };
+-  }
+-  const tokens = regularAssetSource(scope.files.tokens);
+-  const styles = regularAssetSource(scope.files.styles);
+-  validateHtmlCss(tokens, styles, scope.files);
+-  if (!flags.sprint) {
+-    const design = path.join(project.root, 'ux', 'DESIGN.md');
+-    const expected = htmlAssetContent(styles, fs.existsSync(design) ? design : null);
+-    const stale = tokens.replace(/\r\n/g, '\n') !== expected.tokens.replace(/\r\n/g, '\n') ? scope.files.tokens : styles !== expected.styles ? scope.files.styles : null;
+-    if (stale) fail(`${stale}: shared asset is out of date; run html-assets --mode prepare`);
+-  }
+-  let checked = 0;
+-  for (const page of file ? [file] : htmlAssetPages(scope.root)) {
+-    const source = regularAssetSource(page);
+-    const links = htmlAssetLinks(source, page, !file);
+-    if (!links.length) continue;
+-    let rebound = source;
+-    for (const { key, href, start, end } of links.reverse()) {
+-      const expected = htmlStylesheetHref(page, scope.files[key]);
+-      if (flags.mode === 'bind') rebound = `${rebound.slice(0, start)}<link rel="stylesheet" href="${expected}" data-asd-asset="${key}">${rebound.slice(end)}`;
+-      else if (href !== expected) fail(`${page}: ${key} stylesheet must link to ${expected}, found ${href}`);
+-    }
+-    if (source !== rebound) fs.writeFileSync(page, rebound, 'utf8');
+-    checked += 1;
+-  }
+-  return { files: scope.files, checked };
+-}
+-
+ /** The flags each command reads; `commit-check`, `attribution-check` and `memory-check` reject their own extras instead. */
+ const COMMAND_FLAGS = {
+   'manifest-digest': ['manifest'],
+@@ -3463,11 +3076,13 @@ async function main(argv) {
+     return 0;
+   }
+   if (command === 'design-tokens') {
+-    process.stdout.write(JSON.stringify(designTokensCommand(flags)) + '\n');
++    const { designTokensCommand } = require('./skills/asd-design-system/html-assets.js');
++    process.stdout.write(JSON.stringify(designTokensCommand(flags, designLeaves)) + '\n');
+     return 0;
+   }
+   if (command === 'html-assets') {
+-    process.stdout.write(JSON.stringify(htmlAssetsCommand(flags, path.resolve(path.dirname(argv[1]), '..'))) + '\n');
++    const { htmlAssetsCommand } = require('./skills/asd-design-system/html-assets.js');
++    process.stdout.write(JSON.stringify(htmlAssetsCommand(flags, path.resolve(path.dirname(argv[1]), '..'), designLeaves)) + '\n');
+     return 0;
+   }
+   if (command === 'draft-snapshot') {
+diff --git a/.asd/skills/asd-design-system/html-assets.js b/.asd/skills/asd-design-system/html-assets.js
+new file mode 100644
+index 00000000..f4f2128d
+--- /dev/null
++++ b/.asd/skills/asd-design-system/html-assets.js
+@@ -0,0 +1,455 @@
++'use strict';
++
++const crypto = require('crypto');
++const fs = require('fs');
++const path = require('path');
++
++const TEMPLATES = path.join(__dirname, '..', '..', 'templates');
++const DESIGN_CSS_UNSAFE = /[;{}<>]/;
++const DESIGN_REFERENCE = /^\{([A-Za-z0-9_.-]+)\}$/;
++const DESIGN_COLOR = /^#[0-9a-f]{3,8}$/i;
++const DESIGN_DIMENSION = /^-?\d*\.?\d+(?:px|rem|em|%|pt|vh|vw|ch)$/i;
++/** Marker comment form per region: HTML in the token table, CSS inside the vars `<style>` (an HTML comment there breaks the `:root` selector). */
++const DESIGN_REGIONS = { tokens: (edge) => `<!-- asd:tokens:${edge} -->`, vars: (edge) => `/* asd:vars:${edge} */` };
++
++function fail(message) {
++  throw new Error(message);
++}
++
++/** Token-reference `Type` chip for one leaf: reference, color, dimension, else typography (font family, weight, line height and other typographic scalars). */
++function designTokenType(leaf) {
++  if (DESIGN_REFERENCE.test(leaf.value)) return 'reference';
++  if (DESIGN_COLOR.test(leaf.value)) return 'color';
++  if (leaf.path.startsWith('typography.')) return 'typography';
++  return DESIGN_DIMENSION.test(leaf.value) ? 'dimension' : 'typography';
++}
++
++function escapeHtml(text) {
++  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
++}
++
++function designVarName(tokenPath) {
++  return `--${tokenPath.replace(/\./g, '-')}`;
++}
++
++function designCssValue(leaf, file) {
++  const reference = DESIGN_REFERENCE.exec(leaf.value);
++  const value = reference ? `var(${designVarName(reference[1])})` : leaf.value;
++  if (DESIGN_CSS_UNSAFE.test(value)) fail(`${file}:${leaf.line}: value of ${leaf.path} holds a character unsafe in a CSS declaration`);
++  return value;
++}
++
++/** Text with the content between the `marker` start/end comments replaced by `content`; the markers must each appear exactly once, start first. */
++function replaceMarkedRegion(html, marker, content, eol, file) {
++  const start = marker('start');
++  const end = marker('end');
++  const from = html.indexOf(start);
++  const to = html.indexOf(end);
++  if (from === -1 || to === -1 || to < from || html.indexOf(start, from + 1) !== -1 || html.indexOf(end, to + 1) !== -1) fail(`${file}: needs exactly one ${start} ... ${end} marker pair`);
++  return `${html.slice(0, from + start.length)}${eol}${content}${eol}${html.slice(to)}`;
++}
++
++/** Rebuild token rows from DESIGN.md and retain the inline variable mode for legacy previews. */
++function designTokensCommand(flags, designLeaves) {
++  if (typeof flags.design !== 'string' || typeof flags.html !== 'string') fail('--design <DESIGN.md> and --html <design-system.html> required');
++  const leaves = htmlDesignLeaves(flags.design, designLeaves);
++  const html = fs.readFileSync(flags.html, 'utf8');
++  const eol = html.includes('\r\n') ? '\r\n' : '\n';
++  const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
++  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
++  const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
++  const rebuilt = flags.shared ? withRows : replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
++  fs.writeFileSync(flags.html, rebuilt, 'utf8');
++  return { tokens: leaves.length };
++}
++
++const HTML_ASSETS = ['tokens', 'styles'];
++const HTML_RAW_TEXT = new Set(['script', 'style', 'title', 'textarea', 'xmp', 'iframe', 'noembed', 'noframes']);
++const HTML_HEAD_ELEMENTS = new Set(['base', 'basefont', 'bgsound', 'link', 'meta', 'title', 'style', 'script', 'template', 'noscript', 'noframes']);
++const HTML_PRESENTATION_ATTRS = /^(?:style|bgcolor|background|align|valign|border|cellpadding|cellspacing|face|color)$/;
++// SVG 2 presentation properties. Geometry attributes such as d, x and viewBox describe shape.
++const SVG_PRESENTATION_ATTRS = new Set([
++  'alignment-baseline', 'baseline-shift', 'clip', 'clip-path', 'clip-rule', 'color-interpolation',
++  'color-interpolation-filters', 'color-rendering', 'cursor', 'direction', 'display', 'dominant-baseline',
++  'fill-opacity', 'fill-rule', 'filter', 'flood-color', 'flood-opacity', 'font-family', 'font-size',
++  'font-size-adjust', 'font-stretch', 'font-style', 'font-variant', 'font-weight', 'glyph-orientation-horizontal',
++  'glyph-orientation-vertical', 'image-rendering', 'letter-spacing', 'lighting-color', 'marker-end', 'marker-mid',
++  'marker-start', 'mask', 'mask-type', 'opacity', 'overflow', 'paint-order', 'pointer-events', 'shape-rendering',
++  'stop-color', 'stop-opacity', 'stroke', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap',
++  'stroke-linejoin', 'stroke-miterlimit', 'stroke-opacity', 'stroke-width', 'text-anchor', 'text-decoration',
++  'text-overflow', 'text-rendering', 'transform', 'transform-origin', 'gradienttransform', 'patterntransform',
++  'unicode-bidi', 'vector-effect', 'visibility', 'white-space', 'word-spacing', 'writing-mode',
++]);
++const SVG_ANIMATION_ELEMENTS = new Set(['animate', 'animatecolor', 'animatemotion', 'animatetransform', 'set', 'discard']);
++const CSS_NAME = /(?:[\w-]|[^\x00-\x7f]|\\(?:[\da-f]{1,6}(?:\r\n|[\t\n\f\r ])?|[^\n\r\f\da-f]))+/iy;
++
++function htmlDesignLeaves(file, designLeaves) {
++  const leaves = designLeaves(fs.readFileSync(file, 'utf8'), file).filter((leaf) => leaf.path.includes('.'));
++  if (!leaves.length) fail(`${file}: front matter holds no tokens`);
++  return leaves;
++}
++
++/** Source-controlled HTML uses ordinary tags and attributes. Keep comments and raw text out of link and style detection. */
++function htmlAssetLinks(source, file, linkedOnly) {
++  if (linkedOnly && !/data-asd-asset/i.test(source)) return [];
++  const links = [];
++  let requiresAssets = !linkedOnly;
++  let issue;
++  const report = (message) => {
++    if (requiresAssets) fail(`${file}: ${message}`);
++    issue ??= message;
++  };
++  let head = 'before';
++  let templates = 0;
++  let noscripts = 0;
++  let svg = 0;
++  let scanned = 0;
++  const tag = /<(\/?)([a-z][\w:.-]*)(?=[\t\n\f\r />])/iy;
++  const attr = /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'=<>`]+)))?/y;
++  const tagEnd = /[\t\n\f\r ]*\/?>/y;
++  const spaces = /[\t\n\f\r ]*/y;
++  tags: for (let start = source.indexOf('<'); start !== -1; start = source.indexOf('<', start + 1)) {
++    if (!templates && !noscripts && source.slice(scanned, start).trim()) head = 'closed';
++    scanned = start + 1;
++    if (source.startsWith('<!--', start)) {
++      const end = source.indexOf('-->', start + 4);
++      if (end < 0) {
++        report('unterminated HTML comment');
++        break;
++      }
++      start = end + 2;
++      scanned = end + 3;
++      continue;
++    }
++    if (source[start + 1] === '!' || source[start + 1] === '?') {
++      const declaration = /^<!doctype[\t\n\f\r ]+html(?:[\t\n\f\r ][^<>]*)?>/i.exec(source.slice(start));
++      if (declaration) {
++        start += declaration[0].length - 1;
++        scanned = start + 1;
++      } else {
++        report(`unsupported HTML declaration at offset ${start}`);
++      }
++      continue;
++    }
++    tag.lastIndex = start;
++    const opening = tag.exec(source);
++    if (!opening) continue;
++    const name = opening[2].toLowerCase();
++    const attrs = new Map();
++    let cursor = tag.lastIndex;
++    for (;;) {
++      tagEnd.lastIndex = cursor;
++      if (tagEnd.test(source)) { cursor = tagEnd.lastIndex; break; }
++      spaces.lastIndex = cursor;
++      spaces.test(source);
++      attr.lastIndex = spaces.lastIndex;
++      const found = attr.exec(source);
++      if (!found || attr.lastIndex <= cursor) {
++        report(`unsupported attribute syntax in <${name}> at offset ${cursor}`);
++        start = cursor;
++        continue tags;
++      }
++      const key = found[1].toLowerCase();
++      if (name === 'link' && !opening[1] && key === 'data-asd-asset') {
++        requiresAssets = true;
++        if (issue) report(issue);
++      }
++      if (attrs.has(key)) report(`duplicate ${key} attribute on <${name}>`);
++      attrs.set(key, found[2] ?? found[3] ?? found[4] ?? '');
++      cursor = attr.lastIndex;
++    }
++    const closing = Boolean(opening[1]);
++    const selfClosing = source[cursor - 2] === '/';
++    if (!templates && !noscripts) {
++      if (name === 'head' && !closing && head === 'before') head = 'open';
++      else if ((head === 'before' && name !== 'html') || (head === 'open' && !HTML_HEAD_ELEMENTS.has(name))) head = 'closed';
++    }
++    if (name === 'template') templates = Math.max(0, templates + (closing ? -1 : 1));
++    if (name === 'noscript') noscripts = Math.max(0, noscripts + (closing ? -1 : 1));
++    if (name === 'svg' && (closing || !selfClosing)) svg = Math.max(0, svg + (closing ? -1 : 1));
++    if (!closing) {
++      if (['style', 'base', 'plaintext'].includes(name)) report(`<${name}> is outside the shared stylesheet contract`);
++      for (const key of attrs.keys()) {
++        if (HTML_PRESENTATION_ATTRS.test(key) || ((svg || name === 'svg') && (SVG_PRESENTATION_ATTRS.has(key) || (key === 'fill' && !SVG_ANIMATION_ELEMENTS.has(name))))) {
++          report(`inline presentation attribute ${key} on <${name}>`);
++        }
++      }
++      if (name === 'link') {
++        const rel = (attrs.get('rel') ?? '').toLowerCase();
++        const decodedRel = rel.replace(/&#(?:x([0-9a-f]+)|(\d+));?/gi, (_, hex, dec) => String.fromCharCode(hex ? parseInt(hex, 16) : Number(dec)));
++        if (attrs.has('data-asd-asset') || /(?:^|\s)stylesheet(?:$|\s)/.test(decodedRel) || rel.includes('&')) {
++          if (head !== 'open' || templates || noscripts || svg) report('stylesheet link must be active in the document head');
++          if (rel !== 'stylesheet' || attrs.size !== 3 || !attrs.has('href') || !attrs.has('data-asd-asset')) report('unexpected stylesheet link or link attributes');
++          links.push({ key: attrs.get('data-asd-asset'), href: attrs.get('href'), start, end: cursor });
++        }
++      }
++      if (name === 'plaintext') break;
++      if (HTML_RAW_TEXT.has(name)) {
++        const close = new RegExp(`</${name}[\\t\\n\\f\\r ]*>`, 'ig');
++        close.lastIndex = cursor;
++        if (!close.test(source)) {
++          report(`unclosed <${name}>`);
++          break;
++        }
++        cursor = close.lastIndex;
++      }
++    }
++    start = cursor - 1;
++    scanned = cursor;
++  }
++  if (!requiresAssets) return [];
++  if (links.length !== HTML_ASSETS.length || links.some(({ key }, i) => key !== HTML_ASSETS[i])) {
++    fail(`${file}: expected exactly one tokens link followed by one styles link`);
++  }
++  return links;
++}
++
++function cssIdentifier(text) {
++  return text.replace(/\\(?:([\da-f]{1,6})(?:\r\n|[\t\n\f\r ])?|([^\r\n\f]))/gi, (_, hex, char) => {
++    if (!hex) return char;
++    const code = parseInt(hex, 16);
++    return code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? '\ufffd' : String.fromCodePoint(code);
++  });
++}
++
++/** Tokenize strings, comments and CSS names so escaped names and nested var() fallbacks are checked too. */
++function cssAssetTokens(source, file) {
++  const parts = [];
++  const next = /[\t\n\f\r ]+|\/\*[\s\S]*?\*\/|"(?:[^"\\\r\n\f]|\\(?:\r\n|[\s\S]))*"|'(?:[^'\\\r\n\f]|\\(?:\r\n|[\s\S]))*'/y;
++  for (let i = 0; i < source.length;) {
++    next.lastIndex = i;
++    const matched = next.exec(source);
++    if (matched) {
++      if (/^["']/.test(matched[0])) parts.push({ text: matched[0], index: i });
++      i = next.lastIndex;
++      continue;
++    }
++    if (source.startsWith('/*', i) || /["'\u0000]/.test(source[i])) fail(`${file}: unsupported CSS token at offset ${i}`);
++    CSS_NAME.lastIndex = i;
++    const name = CSS_NAME.exec(source);
++    parts.push({ text: name ? cssIdentifier(name[0]) : source[i], index: i });
++    i = name ? CSS_NAME.lastIndex : i + 1;
++  }
++  return parts;
++}
++
++/** Find declarations and var() references, including nested fallback references. Asset sources use ordinary balanced CSS blocks. */
++function analyzeHtmlCss(source, file, tokens) {
++  const parts = cssAssetTokens(source, file);
++  const references = new Set();
++  const definitions = new Map();
++  const blocks = [];
++  let statement = 0;
++  let depth = 0;
++  for (const [i, { text, index }] of parts.entries()) {
++    const next = parts[i + 1]?.text;
++    if (text === '@' && ['import', 'property'].includes(next?.toLowerCase())) fail(`${file}: @${next} is outside the shared stylesheet contract`);
++    if (text.toLowerCase() === 'var' && next === '(') {
++      const name = parts[i + 2]?.text;
++      if (!name?.startsWith('--') || name.length < 3 || ![',', ')'].includes(parts[i + 3]?.text)) fail(`${file}: invalid var() at offset ${index}`);
++      references.add(name);
++    }
++    if (text === '(' || text === '[') depth += 1;
++    if (text === ')' || text === ']') depth -= 1;
++    if (depth < 0) fail(`${file}: unbalanced CSS at offset ${index}`);
++    if (depth) continue;
++    if (text === '{') {
++      const header = parts.slice(statement, i);
++      const selector = header.map((part) => part.text).join('');
++      if (selector.toLowerCase() === ':root' && header.length === 2) {
++        const separator = source.slice(header[0].index + 1, header[1].index);
++        blocks.push(/^(?:\/\*[\s\S]*?\*\/)*$/.test(separator) ? ':root' : source.slice(header[0].index, index).trim());
++      } else {
++        blocks.push(selector);
++      }
++      statement = i + 1;
++    }
++    if (text === '}' || text === ';') {
++      const name = parts[statement]?.text;
++      const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
++      if (tokens && declaration && !name.startsWith('--')) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
++      if (declaration && name.startsWith('--')) {
++        if (!tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
++        if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root at offset ${parts[statement].index}`);
++        const scope = blocks.slice(0, -1).join(' ');
++        if (!definitions.has(scope)) definitions.set(scope, new Map());
++        const scoped = definitions.get(scope);
++        if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
++        const aliases = new Set();
++        for (let j = statement + 2; j < i; j += 1) {
++          if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
++        }
++        scoped.set(name, aliases);
++      }
++      statement = i + 1;
++    }
++    if (text === '}' && blocks.pop() === undefined) fail(`${file}: unbalanced CSS at offset ${index}`);
++  }
++  if (depth || blocks.length) fail(`${file}: unclosed CSS block or function`);
++  return { references, definitions };
++}
++
++function validateHtmlCss(tokens, styles, files) {
++  const design = analyzeHtmlCss(tokens, files.tokens, true);
++  const layout = analyzeHtmlCss(styles, files.styles, false);
++  const base = design.definitions.get('') ?? new Map();
++  for (const [file, references] of [[files.tokens, design.references], [files.styles, layout.references]]) {
++    for (const name of references) if (!base.has(name)) fail(`${file}: undefined token ${name} in ${files.tokens}`);
++  }
++  for (const [scope, overrides] of design.definitions) {
++    const declarations = new Map([...base, ...overrides]);
++    const visited = new Set();
++    const active = new Set();
++    const visit = (name) => {
++      if (active.has(name)) fail(`${files.tokens}: cyclic token ${name} in ${scope || ':root'}`);
++      if (visited.has(name)) return;
++      active.add(name);
++      for (const alias of declarations.get(name)) visit(alias);
++      active.delete(name);
++      visited.add(name);
++    };
++    for (const name of declarations.keys()) visit(name);
++  }
++}
++
++function htmlStylesheetHref(file, asset) {
++  return path.relative(path.dirname(file), asset).split(path.sep).map(encodeURIComponent).join('/');
++}
++
++function htmlAssetFiles(directory) {
++  return Object.fromEntries(HTML_ASSETS.map((key) => [key, path.join(directory, `${key}.css`)]));
++}
++
++function regularAssetSource(file) {
++  const stat = fs.lstatSync(file, { throwIfNoEntry: false });
++  if (!stat?.isFile()) fail(`${file}: expected a regular asset file`);
++  return fs.readFileSync(file, 'utf8');
++}
++
++/** Match a moved sprint directory as well as the active layout. */
++function htmlScope(root, sprint) {
++  if (!sprint) return { root: path.join(root, 'docs'), files: htmlAssetFiles(path.join(root, 'docs', 'ux', 'html-assets')) };
++  const directory = path.resolve(sprint);
++  const relative = path.relative(root, directory).split(path.sep).join('/');
++  if (!/^\.asd\/sprints\/(?:archived\/)?\d{3}-[a-z\d-]+$/.test(relative)) fail(`${sprint}: expected a sprint directory under .asd/sprints`);
++  const assets = path.join(directory, 'design', 'mockups', 'html-assets');
++  return { root: directory, files: htmlAssetFiles(assets), tokenDigest: path.join(assets, 'tokens.sha256') };
++}
++
++function snapshotTokenDigest(tokens) {
++  return crypto.createHash('sha256').update(tokens.replace(/\r\n/g, '\n')).digest('hex');
++}
++
++function readSnapshotTokens(scope) {
++  const tokens = regularAssetSource(scope.files.tokens);
++  if (regularAssetSource(scope.tokenDigest).trim() !== snapshotTokenDigest(tokens)) {
++    fail(`${scope.files.tokens}: tokens differ from the prepared snapshot (${scope.tokenDigest})`);
++  }
++  return tokens;
++}
++
++function htmlAssetPages(directory) {
++  const entries = fs.existsSync(directory) ? fs.readdirSync(directory, { withFileTypes: true }) : [];
++  return entries.sort((a, b) => a.name.localeCompare(b.name, 'en')).flatMap((entry) => {
++    const file = path.join(directory, entry.name);
++    if (entry.isDirectory() && entry.name !== 'reviews') return htmlAssetPages(file);
++    return entry.isFile() && /\.html$/i.test(entry.name) && !/\.dc\.html$/i.test(entry.name) ? [file] : [];
++  });
++}
++
++function htmlPreviewRules(leaves) {
++  const typography = new Map([['fontFamily', 'font-family'], ['fontSize', 'font-size'], ['fontWeight', 'font-weight'], ['lineHeight', 'line-height'], ['letterSpacing', 'letter-spacing']]);
++  return leaves.flatMap((leaf) => {
++    const names = leaf.path.split('.');
++    const property = names[0] === 'colors' ? 'background' : names[0] === 'spacing' ? 'height' : names[0] === 'typography' ? typography.get(names.pop()) : null;
++    if (!property) return [];
++    return `[data-asd-preview="${names.join('.')}"] { ${property}: var(${designVarName(leaf.path)}); }`;
++  });
++}
++
++function htmlAssetContent(projectStyles, design, designLeaves, tokenBase = fs.readFileSync(path.join(TEMPLATES, 't_html-tokens.css'), 'utf8')) {
++  const leaves = design ? htmlDesignLeaves(design, designLeaves) : [];
++  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, design)};`);
++  const tokenEol = tokenBase.includes('\r\n') ? '\r\n' : '\n';
++  const styleEol = projectStyles.includes('\r\n') ? '\r\n' : '\n';
++  const tokens = replaceMarkedRegion(tokenBase, (side) => `/* asd:product:${side} */`, declarations.length ? [':root {', ...declarations, '}'].join(tokenEol) : '', tokenEol, 'shared tokens');
++  const styles = replaceMarkedRegion(projectStyles, (side) => `/* asd:previews:${side} */`, htmlPreviewRules(leaves).join(styleEol), styleEol, 'shared styles');
++  return { tokens, styles };
++}
++
++function checkAssetParents(root, file) {
++  let directory = root;
++  for (const part of path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean)) {
++    directory = path.join(directory, part);
++    const stat = fs.lstatSync(directory, { throwIfNoEntry: false });
++    if (stat && !stat.isDirectory()) fail(`${directory}: expected a regular directory`);
++  }
++}
++
++function htmlAssetsCommand(flags, root, designLeaves) {
++  if (!['prepare', 'bind', 'check'].includes(flags.mode)) fail('html-assets requires --mode prepare|bind|check');
++  const scope = htmlScope(root, flags.sprint);
++  const project = htmlScope(root);
++  const file = flags.html ? path.resolve(flags.html) : null;
++  if (flags.sprint && /(?:^|[/\\])archived[/\\]/.test(path.relative(root, scope.root)) && flags.mode !== 'check') fail(`${scope.root}: archived snapshots are read-only`);
++  if (flags.design && (!flags.sprint || flags.mode !== 'prepare')) fail('--design requires sprint prepare mode');
++  checkAssetParents(root, scope.files.tokens);
++  if (file) {
++    const relative = path.relative(scope.root, file);
++    if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative) || !/\.html$/i.test(file) || /\.dc\.html$/i.test(file)) {
++      fail(`${file}: expected an authored HTML file under ${scope.root}`);
++    }
++    checkAssetParents(root, file);
++  }
++  if (flags.mode === 'bind' && !file) fail('html-assets bind requires --html <file>');
++  if (flags.mode === 'prepare') {
++    const existing = HTML_ASSETS.filter((key) => fs.lstatSync(scope.files[key], { throwIfNoEntry: false }));
++    if (existing.length === 1) fail(`${scope.root}: incomplete HTML asset pair`);
++    if (scope.tokenDigest && !existing.length && fs.lstatSync(scope.tokenDigest, { throwIfNoEntry: false })) fail(`${scope.root}: incomplete HTML asset snapshot`);
++    const snapshotBase = scope.tokenDigest && existing.length ? readSnapshotTokens(scope) : undefined;
++    if (flags.sprint && existing.length && !flags.design) {
++      validateHtmlCss(snapshotBase, regularAssetSource(scope.files.styles), scope.files);
++      return { files: scope.files };
++    }
++    checkAssetParents(root, project.files.tokens);
++    const designFile = path.join(project.root, 'ux', 'DESIGN.md');
++    const design = flags.design || (fs.existsSync(designFile) ? designFile : null);
++    const existingStyles = existing.length ? scope.files.styles : project.files.styles;
++    const styles = fs.existsSync(existingStyles) ? regularAssetSource(existingStyles) : fs.readFileSync(path.join(TEMPLATES, 't_html-styles.css'), 'utf8');
++    const generated = htmlAssetContent(styles, design, designLeaves, snapshotBase);
++    validateHtmlCss(generated.tokens, generated.styles, scope.files);
++    fs.mkdirSync(path.dirname(scope.files.tokens), { recursive: true });
++    for (const key of HTML_ASSETS) {
++      if (existing.includes(key) && regularAssetSource(scope.files[key]) === generated[key]) continue;
++      fs.writeFileSync(scope.files[key], generated[key], 'utf8');
++    }
++    if (scope.tokenDigest && generated.tokens !== snapshotBase) fs.writeFileSync(scope.tokenDigest, snapshotTokenDigest(generated.tokens) + '\n', 'utf8');
++    return { files: scope.files };
++  }
++  const tokens = scope.tokenDigest ? readSnapshotTokens(scope) : regularAssetSource(scope.files.tokens);
++  const styles = regularAssetSource(scope.files.styles);
++  validateHtmlCss(tokens, styles, scope.files);
++  if (!flags.sprint) {
++    const design = path.join(project.root, 'ux', 'DESIGN.md');
++    const expected = htmlAssetContent(styles, fs.existsSync(design) ? design : null, designLeaves);
++    const stale = tokens.replace(/\r\n/g, '\n') !== expected.tokens.replace(/\r\n/g, '\n') ? scope.files.tokens : styles !== expected.styles ? scope.files.styles : null;
++    if (stale) fail(`${stale}: shared asset is out of date; run html-assets --mode prepare`);
++  }
++  let checked = 0;
++  for (const page of file ? [file] : htmlAssetPages(scope.root)) {
++    const source = regularAssetSource(page);
++    const links = htmlAssetLinks(source, page, !file);
++    if (!links.length) continue;
++    let rebound = source;
++    for (const { key, href, start, end } of links.reverse()) {
++      const expected = htmlStylesheetHref(page, scope.files[key]);
++      if (flags.mode === 'bind') rebound = `${rebound.slice(0, start)}<link rel="stylesheet" href="${expected}" data-asd-asset="${key}">${rebound.slice(end)}`;
++      else if (href !== expected) fail(`${page}: ${key} stylesheet must link to ${expected}, found ${href}`);
++    }
++    if (source !== rebound) fs.writeFileSync(page, rebound, 'utf8');
++    checked += 1;
++  }
++  return { files: scope.files, checked };
++}
++
++module.exports = { designTokensCommand, htmlAssetsCommand };
+diff --git a/.asd/sprints/043-shared-html-assets/test-plan.entry-02.md b/.asd/sprints/043-shared-html-assets/test-plan.entry-02.md
+new file mode 100644
+index 00000000..aa1ef2d8
+--- /dev/null
++++ b/.asd/sprints/043-shared-html-assets/test-plan.entry-02.md
+@@ -0,0 +1,23 @@
++# Test plan — entry 2
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| Scope-wide legacy discovery (D-1, AC-4–AC-6) | A deferred violation can disappear when an actual marked link occurs later in the page. | existing CLI regression | add | Extend D-1's scope-wide test to catch authored inline CSS before the first marked link. Keep the comment-only legacy and provider cases. |
++| HTML and token validation (combined findings 1–3, 5) | The CLI can accept inactive stylesheet links, unapproved snapshot tokens, invalid token selectors or authored SVG styling. | existing CLI regressions | add | Extend the two affected contracts in `runtime-html-assets`. Keep valid structural SVG, live project changes and archive relocation in the same fixtures. |
++| Promotion rule (combined finding 4) | Moving a mockup can break references to moved assets. | rule comparison | none | The restored instruction to rebase ordinary relative references and preserve remote URLs governs the promotion author. No machine parses it. |
++| Shipped HTML module (combined finding 6) | An isolated consumer can lose the helper or a dependency during extraction. | existing CLI contracts | keep | Copy the shipped module to the isolated consumer. Run existing prepare, bind, check and shared and legacy token-generation contracts. |
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
++| `tests/runtime-html-assets.test.js:sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` (extended) | Seeded dropped early styling diagnostics with `node .asd/tmp/043-test-author-mutation.cjs deferred` → exit 0, matched 1, passed 1/1 before the new assertion. | Same isolated mutation and command invoked `node tests/run.js runtime-html-assets --filter 'AC-5/AC-6 D-1'` → exit 1, matched 1, failed `sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` because CSS preceding the marked link was accepted. Runs: 1. |
++| `tests/runtime-html-assets.test.js:sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair` (extended) | Isolated digest check bypass passed 1/1, exit 0, with only the module copy adapted in the original fixture. Capture `.asd/tmp/043-review-fix-tests-mutations.runner.log`. | Same mutation and `node tests/run.js runtime-html-assets --filter 'keeps a sprint snapshot independent'` → exit 1, matched 1, failed `sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair` when unapproved tokens were accepted. Runs: 1. |
++| `tests/runtime-html-assets.test.js:sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` (extended) | Three isolated mutations separately accepted links in noscript, treated `: root` as `:root`, or accepted SVG `display`. Each passed 1/1, exit 0, with only the module copy adapted in the original fixture. Same capture. | `node tests/run.js runtime-html-assets --filter 'rejects invalid local links'` → exit 1, matched 1, failed `sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` for each of the three mutations. Runs: 3. |
+diff --git a/.asd/sprints/043-shared-html-assets/test-plan.md b/.asd/sprints/043-shared-html-assets/test-plan.md
+index 6f974c48..b39a67cf 100644
+--- a/.asd/sprints/043-shared-html-assets/test-plan.md
++++ b/.asd/sprints/043-shared-html-assets/test-plan.md
+@@ -13,12 +13,15 @@ responsibility:
+ |---|---|---|
+ | 1 | befbb23a | full change surface |
+ | 2 | 0a8b1689 | delta since entry 1 |
++| 3 | 08c9f661 | delta since entry 2 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| Scope-wide legacy discovery (D-1, AC-4–AC-6) | A deferred violation can disappear when an actual marked link occurs later in the page. | existing CLI regression | add | Extend D-1's scope-wide test to catch authored inline CSS before the first marked link. Keep the comment-only legacy and provider cases. |
++| Active stylesheet links, snapshot provenance and CSS/SVG restrictions (findings 1–3, 5) | An inactive link or an unauthorized token or style can pass the check. | existing CLI contracts | keep | `runtime-html-assets` already exercises inactive links, digest mismatch, invalid token selectors and SVG styling. The review-fix mutations confirm the regressions in entry 2. |
++| Shared HTML module distribution (finding 6) | Extracted code can be missing in a consumer checkout or break the older generator modes. | existing CLI and release contracts | keep | The isolated consumer fixture runs the extracted module, `runtime-tools` checks shared and legacy token-generator modes, and `update` checks the upstream hash ledger. |
++| Promotion reference instructions (finding 4) | An ordinary relative reference can break when the artifact moves. | rule comparison | none | The restored author instruction rebases paths calling for it and preserves remote URLs. No machine parses that prose. |
+ 
+ ## Removed tests
+ 
+@@ -29,22 +32,19 @@ responsibility:
+ 
+ | Test | Gap proof | Regression proof |
+ |---|---|---|
+-| `tests/runtime-html-assets.test.js:sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` (extended) | Seeded dropped early styling diagnostics with `node .asd/tmp/043-test-author-mutation.cjs deferred` → exit 0, matched 1, passed 1/1 before the new assertion. | Same isolated mutation and command invoked `node tests/run.js runtime-html-assets --filter 'AC-5/AC-6 D-1'` → exit 1, matched 1, failed `sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` because CSS preceding the marked link was accepted. Runs: 1. |
+ 
+ ## Suite run
+ 
+-- Entry 2 pre-strategy command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+-- Entry 2 pre-strategy result: pass — 324/324, exit 0, 38,455 ms at `1e8dfd3b`. Capture `.asd/tmp/043-test-reentry-reentry-existing.runner.log`.
+-- Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
+-- Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
+-- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runner runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
++- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+ - Scope: impacted
+-- Scope evidence: the 13 pre-revision areas cover the HTML discovery fix, runtime CLI and ledger consumers. The revision changes only local test setup in `runner.test.js` and `runtime-timing.test.js`. The existing runtime-timing area covers the latter, and runner is added. Shared test infrastructure is unaffected, so the safety valve keeps the 14-area scoped run.
+-- Result: pass — 326/326, exit 0, 122,309 ms after suite revision. Child Git preflight passed. HEAD and clean code, test and stub paths were verified before and after. Capture `.asd/tmp/043-suite-gate-revision-impacted-gate.runner.log`.
++- Scope evidence: the extracted module is loaded only by the two HTML-related CLI commands. Repository searches also selected runtime, workflow, template and release ledger consumers. The runner and agent-only contracts have no affected consumers, so the safety valve keeps the 13-area run.
++- Result: pass — 324/324, exit 0, 89,345 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after, and strategy made no executable changes. Capture `.asd/tmp/043-test-entry-3-entry-3-existing.runner.log`.
+ - Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
+-- Slowest tests (ms): branch fast-forward 5196, one-command commit 4101, HTML invalid links and tokens 2917, persist-review 2743, commit-check 2690, draft-snapshot manifest 2663, snapshot and promotion 2553, config-check 2394, memory-check 2183, full-files emit-manifest 2116. Full test names in the capture.
+-- HEAD: `d1d667f6ebece54b1587bff3496f660d127f33cc`
+-- Line delta: tests +241/−21 (net 220); other +651/−239 (net 412)
++- Slowest tests (ms): config-check 2935, one-command commit 2907, branch fast-forward 2363, named Codex profiles 2286, invalid HTML links and tokens 2150, commit-check 2083, snapshot and promotion 1964, Windows preflight 1936, memory-check 1833 and timing command ledger 1719. Full test names in the capture.
++- HEAD: `928f7dd9f836f5e3fe558e24b6950dcd0d8ef43b`
++- Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
++- Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
++- Line delta: tests +253/−21 (net 232); other +774/−291 (net 483)
+ 
+ ## Defects
+ 
+diff --git a/.asd/workflows/asd-phase-design-review.md b/.asd/workflows/asd-phase-design-review.md
+index b7c3a73f..3dcd0a38 100644
+--- a/.asd/workflows/asd-phase-design-review.md
++++ b/.asd/workflows/asd-phase-design-review.md
+@@ -20,7 +20,7 @@ Owner: inline orchestrator; dispatches reviewers (combined, External Review), a
+ 2. **No-op path** — a design-block collapse (`sprint-lifecycle.md` "Design/design-review/design-promote collapse") never reaches this phase; this defensive fallback covers an empty intersected scope on a direct re-dispatch: write inline (mechanical, no gate, `sprint-lifecycle.md` "No-op phase rule"): set `phase=design-review`, append `"design-review"` to `state.json.skipped_phases`, append decisions-log "design-review skipped (no in-scope drafts)"; emit phase COMPLETED; skip remaining steps.
+ 3. Read `.asd/project/config.yaml`; `self_hosting: enabled` adds `--self-hosting` to step 7's `emit-manifest`.
+ 3a. When `review.external_review=enabled`, run `node .asd/runtime.js external-preflight --input <path>` before External Review dispatch or diff assembly. Supply the host, profile, command overrides and cache path per `external-review.md` "Detection and negative cache". Pass the ready result to the wrapper unchanged. On non-ready, use step 7's scope-only `files[]` for the availability skip. Record provider failures with `external-record-failure` per that rule.
+-4. **Inline** — Refresh the in-scope draft list using step 1's procedure. Include the shared snapshot pair whenever authored HTML in the list links it, including with mockups disabled. Validate linked drafts after every shared-asset or page edit per `artifact-layout.md` "HTML shell wrapping". Once recovery and enumeration are complete, set phase and increment the review iteration.
++4. **Inline** — Refresh the in-scope draft list using step 1's procedure. Include all files of the shared snapshot whenever authored HTML in the list links it, including with mockups disabled. Validate linked drafts after every shared-asset or page edit per `artifact-layout.md` "HTML shell wrapping". Once recovery and enumeration are complete, set phase and increment the review iteration.
+ 5. Compute severity floor for current iteration per `review-policy.md` cumulative-budget algorithm (uses `reviews.design.iteration`).
+ 6. Create folder `<sprint>/reviews/design/iter-NN/` if absent.
+ 7. **Parallel dispatch** per `review-policy.md` "Clean-context review iteration":
+diff --git a/README.md b/README.md
+index 96ec5c67..596ba974 100644
+--- a/README.md
++++ b/README.md
+@@ -356,7 +356,7 @@ Figma needs a connected remote integration and edit access to a Design file you
+ 
+ ## Shared HTML styles
+ 
+-Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy under `design/mockups/html-assets/` so the snapshot still works after archival. Promotion binds local HTML to the live project pair. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens.
++Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy and a digest of its prepared tokens under `design/mockups/html-assets/` so the snapshot can be checked after archival. Promotion binds local HTML to the live project pair and rebases other relative references as needed. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens.
+ 
+ New and updated HTML use the shared assets. Existing inline documents remain readable and migrate at their next edit. Run `node .asd/runtime.js html-assets --mode prepare`, then `--mode bind --html <file>` and `--mode check --html <file>` with the same command. Add `--sprint <directory>` for sprint HTML. After updating a shared CSS file, run check without `--html` to check all linked pages in that scope. See the [HTML artifact contract](.asd/rules/artifact-layout.md#html-shell-wrapping-mandatory) for the lifecycle and validation details.
+ 
+diff --git a/tests/runtime-html-assets.test.js b/tests/runtime-html-assets.test.js
+index 522e5add..de7cb7e0 100644
+--- a/tests/runtime-html-assets.test.js
++++ b/tests/runtime-html-assets.test.js
+@@ -17,10 +17,12 @@ const legacyStyles = '<style>p { color: red; }</style>';
+ function fixture() {
+   const root = mkTempDir();
+   const runtime = path.join(root, '.asd', 'runtime.js');
+-  const runtimeSource = fs.readFileSync(path.join(REPO_ROOT, '.asd', 'runtime.js'), 'utf8');
+-  writeFile(root, '.asd/runtime.js', runtimeSource);
+-  for (const name of ['tokens', 'styles']) {
+-    const relative = `.asd/templates/t_html-${name}.css`;
++  for (const relative of [
++    '.asd/runtime.js',
++    '.asd/skills/asd-design-system/html-assets.js',
++    '.asd/templates/t_html-tokens.css',
++    '.asd/templates/t_html-styles.css',
++  ]) {
+     writeFile(root, relative, fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
+   }
+   const run = (mode, options = {}) => {
+@@ -68,6 +70,11 @@ test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent
+   write(mockup, page());
+   success('bind', { sprint: SPRINT, html: mockup });
+   assert.ok(read(mockup).includes('href="../html-assets/tokens.css"'));
++  write(`${sprintCss}/tokens.css`, `${snapshot[0]}\n:root { --colors-unapproved: red; }\n`);
++  write(`${sprintCss}/styles.css`, `${snapshot[1]}\np { color: var(--colors-unapproved); }\n`);
++  assert.ok(failure('check', { sprint: SPRINT }, /tokens differ from the prepared snapshot/).includes('tokens.css'));
++  write(`${sprintCss}/tokens.css`, snapshot[0]);
++  write(`${sprintCss}/styles.css`, snapshot[1]);
+   write('docs/ux/DESIGN.md', design(UPDATED_COLOR));
+   success('prepare');
+   success('prepare', { sprint: SPRINT });
+@@ -101,17 +108,20 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
+   const tokenFile = `${PROJECT_ASSETS}/tokens.css`;
+   const styleFile = `${PROJECT_ASSETS}/styles.css`;
+   success('prepare');
+-  write(html, page(`${links}<!-- <style>example</style> -->`, '<p title="Quoted > character">Preview</p>'));
++  write(html, page(`${links}<!-- <style>example</style> -->`, '<p title="Quoted > character">Preview</p><svg viewBox="0 0 1 1"><path d="M0 0 L1 1"/></svg>'));
+   success('bind', { html });
+   const valid = read(html);
+   assert.strictEqual(success('check', { html }).checked, 1);
+   for (const [source, diagnostic] of [
+     [page(link('tokens')), /exactly one tokens link followed by one styles link/],
+     [page(`${links}${link('styles')}`), /exactly one tokens link followed by one styles link/],
++    [valid.replace(/<head>([\s\S]*?)<\/head>/, '<head><noscript>$1</noscript></head>'), /stylesheet link must be active in the document head/],
++    [valid.replace(/<head>([\s\S]*?)<\/head>/, '<head><template>$1</template></head>'), /stylesheet link must be active in the document head/],
+     [valid.replace('ux/html-assets/tokens.css', 'https://example.invalid/tokens.css'), /tokens stylesheet must link to/],
+     [valid.replace('</head>', `${legacyStyles}</head>`), /<style> is outside/],
+     [valid.replace('<p ', '<p style="color: red" '), /inline presentation attribute style/],
+     [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
++    [valid.replace('<path ', '<path display="none" '), /inline presentation attribute display/],
+   ]) {
+     write(html, source);
+     assert.ok(failure('check', { html }, diagnostic).includes('local-preview.html'));
+@@ -132,6 +142,8 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
+     assert.ok(failure('check', {}, diagnostic).includes('styles.css'));
+   }
+   write(styleFile, styles);
++  write(tokenFile, tokens.replace(':root {', ': root {'));
++  assert.ok(failure('check', {}, /must be defined on :root at offset/).includes('tokens.css'));
+   write(tokenFile, `${tokens}\n:root { --cycle: var(--cycle); }\n`);
+   failure('check', {}, /cyclic token --cycle/);
+   write(tokenFile, tokens);
