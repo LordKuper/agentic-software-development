@@ -74,3 +74,5 @@ responsibility:
 - 2026-11-30 — External review wave-1/iter-02 skipped via account-hold negative cache (cli=claude, model=sonnet); 26-file union retained in external.md for carryover; F-1.
 - 2026-11-30 — impl-review wave-1/iter-02: combined CONCERNS findings 1–2 route to impl review-fix; external availability skip recorded, no latch.
 - 2026-11-30 — route review-fix wave-1/iter-02: standard, dispatch HEAD aa727ce9; risk change: snapshot recovery, CSS parser.
+- 2026-11-30 — route review-fix tests wave-1/iter-02: standard, dispatch HEAD 723aa8f3; production fix 26b39bbb and ledger synchronized.
+- 2026-11-30 — impl fix for wave-1/iter-02: findings 1–2 addressed in 26b39bbb, tests 00a30b14 / 9af96148; 78/78 targeted and build, lint, context, agnix passed; return to impl-test.
