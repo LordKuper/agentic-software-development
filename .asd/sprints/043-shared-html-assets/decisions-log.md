@@ -53,3 +53,6 @@ responsibility:
 - 2026-11-30 — route Task 4: standard, dispatch HEAD 870e0b72.
 - 2026-11-30 — Task 4 414b9261: impacted areas 71/71; gap proof `git grep -n 'review-state-check' eaa8bf4b -- tests` found none; fail-first `node tests/run.js runtime-review --filter 'sprint-043 AC-7: review-state-check'` matched 1, failed 0/1 exit 1 against eaa8bf4b, passes current; compact valid JSON seeded violation exits 2 with unchanged SHA.
 - 2026-11-30 — Initial implementation assessment accepted adaptively: all plan Tasks complete; build, lint, context and agnix passed; no new stubs. AC-8 suite revision proceeds in impl-test.
+- 2026-11-30 — route impl-test strategy: standard, dispatch HEAD 0487faa5.
+- 2026-11-30 — route impl-test author: standard, dispatch HEAD 941543c8.
+- 2026-11-30 — impl-test: defects D-1 to impl test-fix
