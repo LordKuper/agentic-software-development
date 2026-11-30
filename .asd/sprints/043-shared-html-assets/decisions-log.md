@@ -66,3 +66,4 @@ responsibility:
 - 2026-11-30 — impl-review wave-1/iter-01: interrupted initial combined dispatch because its manifest was emitted without `--self-hosting`; regenerated the manifest with that flag and dispatched a fresh reviewer before accepting any verdict.
 - 2026-11-30 — External review wave-1/iter-01 skipped after explicit account hold (cli=claude, model=sonnet); full 25-file scope retained in external.md for carryover; F-1.
 - 2026-11-30 — impl-review wave-1/iter-01: combined CONCERNS findings 1–6 route to impl review-fix; external availability skip recorded, no latch.
+- 2026-11-30 — route review-fix wave-1/iter-01: escalated, dispatch HEAD 70485673; risk change: broad-reasoning, public contract. Advisor: a shipped module in `.asd/skills/asd-design-system/` is within the self-hosting allowlist; preserve CLI and avoid changing state.json schema for snapshot provenance.
