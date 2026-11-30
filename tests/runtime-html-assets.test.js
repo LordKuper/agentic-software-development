@@ -5,6 +5,7 @@ const { assert, fs, path, REPO_ROOT, mkTempDir, spawnSync, test, writeFile } = r
 const PROJECT_ASSETS = 'docs/ux/html-assets';
 const SPRINT = '.asd/sprints/999-html-fixture';
 const SPRINT_ASSETS = 'design/mockups/html-assets';
+const SNAPSHOT_FILES = ['tokens.css', 'styles.css', 'tokens.sha256'];
 const COLOR = '#112233';
 const UPDATED_COLOR = '#445566';
 const APPROVED_COLOR = '#778899';
@@ -25,17 +26,17 @@ function fixture() {
   ]) {
     writeFile(root, relative, fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
   }
-  const run = (mode, options = {}) => {
+  const run = (mode, options = {}, preload) => {
     const flags = Object.entries(options).flatMap(([name, value]) => [`--${name}`, value]);
-    return spawnSync(process.execPath, [runtime, 'html-assets', '--mode', mode, ...flags], { cwd: root, encoding: 'utf8', timeout: 10000 });
+    return spawnSync(process.execPath, [...(preload ? ['--require', preload] : []), runtime, 'html-assets', '--mode', mode, ...flags], { cwd: root, encoding: 'utf8', timeout: 10000 });
   };
   const success = (mode, options) => {
     const result = run(mode, options);
     assert.strictEqual(result.status, 0, `${mode} ${JSON.stringify(options)}: ${result.stderr || result.error}`);
     return JSON.parse(result.stdout);
   };
-  const failure = (mode, options, diagnostic) => {
-    const result = run(mode, options);
+  const failure = (mode, options, diagnostic, preload) => {
+    const result = run(mode, options, preload);
     assert.strictEqual(result.status, 2, `${mode} ${JSON.stringify(options)} must reject ${diagnostic}, got ${result.stdout || result.error}`);
     assert.match(result.stderr, diagnostic);
     return result.stderr;
@@ -44,6 +45,54 @@ function fixture() {
   const write = (relative, content) => writeFile(root, relative, content);
   const readPair = (dir) => ['tokens', 'styles'].map((name) => read(`${dir}/${name}.css`));
   return { root, run, success, failure, read, write, readPair };
+}
+
+/** Leave a partial digest on the first write and let rollback writes proceed. */
+function interruptDigestWrite() {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const write = fs.writeFileSync;
+  fs.writeFileSync = function (file, ...args) {
+    if (path.basename(file) !== 'tokens.sha256') return write(file, ...args);
+    fs.writeFileSync = write;
+    write(file, 'partial digest');
+    throw Object.assign(new Error('EBUSY: interrupted digest write'), { code: 'EBUSY' });
+  };
+}
+
+for (const refresh of [true, false]) {
+  test(`sprint-043 AC-1/AC-4: html-assets recovers a failed snapshot ${refresh ? 'refresh' : 'creation'}`, () => {
+    const { root, success, failure, read, write } = fixture();
+    const assets = path.join(root, SPRINT, SPRINT_ASSETS);
+    const files = SNAPSHOT_FILES.map((name) => path.join(assets, name));
+    const readSnapshot = () => files.map((file) => fs.readFileSync(file));
+    const sprint = { sprint: SPRINT };
+    const html = `${SPRINT}/retrospective.html`;
+    const approved = { ...sprint, design: 'approved-design.md' };
+    write(html, page());
+    write(approved.design, design(APPROVED_COLOR));
+    const preload = path.join(root, 'interrupt-digest.cjs');
+    write('interrupt-digest.cjs', `(${interruptDigestWrite.toString()})();\n`);
+
+    let before;
+    if (refresh) {
+      success('prepare', sprint);
+      success('bind', { ...sprint, html });
+      before = readSnapshot();
+    }
+    failure('prepare', approved, /EBUSY: interrupted digest write/, preload);
+    if (refresh) {
+      assert.deepStrictEqual(readSnapshot(), before, 'interrupted refresh restores all three files byte for byte');
+      assert.strictEqual(success('check', sprint).checked, 1);
+    } else {
+      assert.deepStrictEqual(files.filter((file) => fs.existsSync(file)), [], 'interrupted creation leaves no partial asset files');
+    }
+
+    success('prepare', approved);
+    if (!refresh) success('bind', { ...sprint, html });
+    assert.strictEqual(success('check', sprint).checked, 1);
+    assert.ok(read(`${SPRINT}/${SPRINT_ASSETS}/tokens.css`).includes(APPROVED_COLOR));
+  });
 }
 
 test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair', () => {
@@ -136,6 +185,7 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
   for (const [rule, diagnostic] of [
     ['p { color: var(--fg, var(--missing)); }', /undefined token --missing/],
     ['p { --fg: red; }', /--fg must be defined in the shared token stylesheet/],
+    ['.preview { --fg: { color: red; }; }', /--fg must be defined in the shared token stylesheet/],
     ['@import "another.css";', /@import is outside/],
   ]) {
     write(styleFile, `${styles}\n${rule}\n`);
