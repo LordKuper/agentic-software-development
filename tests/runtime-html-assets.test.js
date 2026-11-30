@@ -47,14 +47,13 @@ function fixture() {
   return { root, run, success, failure, read, write, readPair };
 }
 
-/** Leave a partial digest on the first write and let rollback writes proceed. */
+/** Every digest write leaves partial bytes, including any attempted write to restore it. */
 function interruptDigestWrite() {
   const fs = require('node:fs');
   const path = require('node:path');
   const write = fs.writeFileSync;
   fs.writeFileSync = function (file, ...args) {
     if (path.basename(file) !== 'tokens.sha256') return write(file, ...args);
-    fs.writeFileSync = write;
     write(file, 'partial digest');
     throw Object.assign(new Error('EBUSY: interrupted digest write'), { code: 'EBUSY' });
   };
@@ -90,6 +89,65 @@ for (const refresh of [true, false]) {
 
     success('prepare', approved);
     if (!refresh) success('bind', { ...sprint, html });
+    assert.strictEqual(success('check', sprint).checked, 1);
+    assert.ok(read(`${SPRINT}/${SPRINT_ASSETS}/tokens.css`).includes(APPROVED_COLOR));
+  });
+}
+
+/** Refuse digest publication after both CSS files changed, and optionally refuse token rollback. */
+function interruptDigestRename(assets, failRollback) {
+  const assert = require('node:assert/strict');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const rename = fs.renameSync;
+  const priorCss = ['tokens.css', 'styles.css'].map((name) => {
+    const file = path.join(assets, name);
+    return [file, fs.readFileSync(file)];
+  });
+  let publicationFailed = false;
+  fs.renameSync = function (source, target) {
+    if (path.basename(target) === 'tokens.sha256') {
+      for (const [file, previous] of priorCss) assert.notDeepStrictEqual(fs.readFileSync(file), previous);
+      publicationFailed = true;
+      throw Object.assign(new Error('EBUSY: interrupted digest publication'), { code: 'EBUSY' });
+    }
+    if (publicationFailed && failRollback && path.basename(target) === 'tokens.css') {
+      throw Object.assign(new Error('EBUSY: interrupted token rollback'), { code: 'EBUSY' });
+    }
+    return rename(source, target);
+  };
+}
+
+for (const failRollback of [false, true]) {
+  test(`sprint-043 AC-1/AC-4: html-assets ${failRollback ? 'preserves recovery files when rollback fails' : 'restores a snapshot after failed digest publication'}`, () => {
+    const { root, success, failure, read, write } = fixture();
+    const assets = path.join(root, SPRINT, SPRINT_ASSETS);
+    const files = SNAPSHOT_FILES.map((name) => path.join(assets, name));
+    const readSnapshot = () => files.map((file) => fs.readFileSync(file));
+    const sprint = { sprint: SPRINT };
+    const html = `${SPRINT}/retrospective.html`;
+    const approved = { ...sprint, design: 'approved-design.md' };
+    write(html, page());
+    write(approved.design, design(APPROVED_COLOR));
+    success('prepare', sprint);
+    success('bind', { ...sprint, html });
+    const before = readSnapshot();
+    const preload = path.join(root, 'interrupt-digest-rename.cjs');
+    write('interrupt-digest-rename.cjs', `(${interruptDigestRename.toString()})(${JSON.stringify(assets)}, ${failRollback});\n`);
+
+    const error = failure('prepare', approved, /EBUSY: interrupted digest publication/, preload);
+    if (failRollback) {
+      assert.match(error, /tokens\.css: EBUSY: interrupted token rollback/);
+      const retained = /Recovery files remain in ([^\r\n]+):\r?\n/.exec(error)?.[1];
+      assert.strictEqual(path.dirname(retained ?? ''), assets, 'the reported recovery path is in the snapshot directory');
+      const previousTokens = fs.readdirSync(retained).map((name) => path.join(retained, name)).find((file) => fs.readFileSync(file).equals(before[0]));
+      assert.ok(previousTokens, 'recovery directory retains the original token bytes');
+      assert.deepStrictEqual(readSnapshot().slice(1), before.slice(1));
+      fs.renameSync(previousTokens, files[0]);
+    }
+    assert.deepStrictEqual(readSnapshot(), before);
+    assert.strictEqual(success('check', sprint).checked, 1);
+    success('prepare', approved);
     assert.strictEqual(success('check', sprint).checked, 1);
     assert.ok(read(`${SPRINT}/${SPRINT_ASSETS}/tokens.css`).includes(APPROVED_COLOR));
   });
