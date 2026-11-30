@@ -156,4 +156,6 @@ test('sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping
   assert.strictEqual(success('check').checked, 1);
   assert.strictEqual(read(legacy), legacySource);
   failure('check', { html: provider }, /expected an authored HTML file/);
+  write(migrated, read(migrated).replace('<head>', `<head>${legacyStyles}`));
+  assert.ok(failure('check', {}, /<style> is outside/).includes('updated.html'));
 });
