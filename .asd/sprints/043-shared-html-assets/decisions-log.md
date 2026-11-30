@@ -56,3 +56,5 @@ responsibility:
 - 2026-11-30 — route impl-test strategy: standard, dispatch HEAD 0487faa5.
 - 2026-11-30 — route impl-test author: standard, dispatch HEAD 941543c8.
 - 2026-11-30 — impl-test: defects D-1 to impl test-fix
+- 2026-11-30 — route test-fix D-1: standard, dispatch HEAD bc74ed08; risk change: HTML discovery parser.
+- 2026-11-30 — impl test-fix: D-1 fixed in 4a842260, defect row updated in 6cb7c2cd; build, lint, context and agnix passed; return to impl-test.
