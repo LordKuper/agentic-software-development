@@ -78,3 +78,5 @@ responsibility:
 - 2026-11-30 — impl fix for wave-1/iter-02: findings 1–2 addressed in 26b39bbb, tests 00a30b14 / 9af96148; 78/78 targeted and build, lint, context, agnix passed; return to impl-test.
 - 2026-11-30 — route impl-test entry 4: standard, dispatch HEAD d1c4606d.
 - 2026-11-30 — impl-test: impacted set green (326/326), no new tests
+- 2026-11-30 — External review wave-1/iter-03 skipped via account-hold negative cache (cli=claude, model=sonnet); 26-file union retained in external.md; F-1.
+- 2026-11-30 — impl-review wave-1/iter-03: combined CONCERNS finding 1 routes to impl review-fix; external availability skip recorded, no latch.
