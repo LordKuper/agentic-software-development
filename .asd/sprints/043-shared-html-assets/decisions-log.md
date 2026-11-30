@@ -91,3 +91,4 @@ responsibility:
 - 2026-11-30 — design-promote skipped: no enabled persistent documents or mockups.
 - 2026-11-30 — cleanup checkpoint 016542a6.
 - 2026-11-30 — cleanup: removed none; reverted none; verified n/a: no removals.
+- 2026-11-30 — retrospective.html written: one friction entry, one covered action and one systemic proposal; non-empty branch. Sprint assets prepared and validated.

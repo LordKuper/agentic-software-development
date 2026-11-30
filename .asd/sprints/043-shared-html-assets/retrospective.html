@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+responsibility:
+  owns: html shell wrap for all asd user-facing html docs
+  excludes: doc content, doc-specific structure
+  delegates_to: fragment templates (t_prd, t_adr, t_ux-spec, t_concept, t_stack, t_design-system, t_accessibility, t_retrospective)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="Retrospective">
+  <meta name="subsystem" content="sprint">
+  <meta name="sprint-id" content="043-shared-html-assets">
+  <meta name="status" content="final">
+  <meta name="updated" content="2026-11-30">
+  <meta name="responsibility" content="retro-phase analysis of the sprint">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Retrospective — Sprint 043 · shared HTML assets</title>
+  <link rel="stylesheet" href="design/mockups/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="design/mockups/html-assets/styles.css" data-asd-asset="styles">
+  
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc"><div class="toc-title">Contents</div><ol><li><a href="#outcome">Outcome</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#actions">Actions</a></li><li><a href="#systemic-proposals">Systemic proposals</a></li><li><a href="#duration">Duration</a></li></ol></nav>
+    <div class="content">
+      <header>
+        <div class="badges">
+          <span>Retrospective</span>
+          <span>sprint</span>
+          <span class="status-final">final</span>
+          <!-- provenance badge omitted when provenance == original -->
+        </div>
+        <h1>Retrospective — Sprint 043 · shared HTML assets</h1>
+        <div class="stats">updated 2026-11-30</div>
+      </header>
+      <main><section id="outcome" class="hero"><h2>Outcome</h2><p class="lede">One friction entry analysed; one covered action and one systemic proposal.</p></section>
+<section id="analysis"><h2>Analysis</h2><table><thead><tr><th>Entry</th><th>Root cause</th><th>Scope</th></tr></thead><tbody><tr id="F-1"><td><a href="#F-1">F-1</a></td><td>The external provider account could not run the review.</td><td><span class="chip area">asd</span></td></tr></tbody></table></section>
+<section id="actions"><h2>Actions</h2><table><thead><tr><th>Addresses</th><th>Guardrail</th><th>Acts on</th><th>Home</th></tr></thead><tbody><tr id="A-1"><td><a href="#F-1">F-1</a></td><td>covered by: external-review.md Outcome contract retains unreviewed scope and carries it forward.</td><td><span class="chip area">asd</span></td><td><code>.asd/rules/external-review.md</code></td></tr></tbody></table></section>
+<section id="systemic-proposals"><h2>Systemic proposals</h2><table><thead><tr><th>Guardrail</th><th>Acts on</th><th>Home</th><th>Expected saving</th></tr></thead><tbody><tr id="P-1"><td>Measure and revise remaining full-suite costs while retaining executable update coverage.</td><td><span class="chip area">asd</span></td><td><code>tests/</code></td><td>Full-suite ledger reports 136s against 59s median; potential 77s requires confirmation under comparable load.</td></tr></tbody></table></section>
+<section id="duration"><h2>Duration</h2><h3>Summary</h3><table><thead><tr><th>Measure</th><th>Key</th><th>Time</th></tr></thead><tbody><tr><td>wall</td><td>—</td><td>10367</td></tr><tr><td>machine</td><td>—</td><td>8464</td></tr><tr><td>user-wait</td><td>—</td><td>1138</td></tr><tr><td>unaccounted</td><td>—</td><td>764</td></tr><tr><td>phase</td><td>scope</td><td>1205</td></tr><tr><td>phase</td><td>audit</td><td>88</td></tr><tr><td>phase</td><td>plan</td><td>671</td></tr><tr><td>phase</td><td>impl</td><td>3731</td></tr><tr><td>phase</td><td>impl-test</td><td>2459</td></tr><tr><td>phase</td><td>impl-review</td><td>1427</td></tr><tr><td>phase</td><td>cleanup</td><td>21</td></tr><tr><td>kind</td><td>user-wait</td><td>1138</td></tr><tr><td>kind</td><td>phase</td><td>9602</td></tr><tr><td>kind</td><td>dispatch</td><td>7198</td></tr><tr><td>kind</td><td>suite</td><td>1045</td></tr><tr><td>kind</td><td>external-review</td><td>323</td></tr><tr><td>kind</td><td>review-iteration</td><td>1427</td></tr><tr><td>agent/tier/model</td><td> /  / </td><td>133</td></tr><tr><td>agent/tier/model</td><td>asd-dev-escalated / escalated / gpt-6.2-sol</td><td>1106</td></tr><tr><td>agent/tier/model</td><td>asd-tester / standard / gpt-6.2-sol</td><td>3756</td></tr><tr><td>agent/tier/model</td><td>asd-dev / standard / gpt-6.2-sol</td><td>900</td></tr><tr><td>agent/tier/model</td><td>asd-reviewer-combined / standard / gpt-6.2-sol</td><td>1083</td></tr><tr><td>agent/tier/model</td><td>asd-external-review / standard / gpt-6-luna</td><td>323</td></tr><tr><td>agent/tier/model</td><td>asd-tester-runner / runner / gpt-6-luna</td><td>220</td></tr><tr><td>rework</td><td>reentries</td><td>4886</td></tr><tr><td>rework</td><td>iterations</td><td>0</td></tr><tr><td>rework</td><td>interrupted</td><td>385</td></tr><tr><td>baseline median</td><td>scope</td><td>1956</td></tr><tr><td>baseline median</td><td>audit</td><td>262</td></tr><tr><td>baseline median</td><td>plan</td><td>316</td></tr><tr><td>baseline median</td><td>impl</td><td>2529</td></tr><tr><td>baseline median</td><td>impl-test</td><td>1442</td></tr><tr><td>baseline median</td><td>impl-review</td><td>1587</td></tr><tr><td>baseline median</td><td>design-promote</td><td>11</td></tr><tr><td>baseline median</td><td>retro</td><td>116</td></tr><tr><td>baseline median</td><td>pr</td><td>125</td></tr><tr><td>baseline median</td><td>cleanup</td><td>28</td></tr></tbody></table><h3>Slow set</h3><table><thead><tr><th>Operation</th><th>Duration</th><th>Excess</th><th>Cause</th><th>Row</th></tr></thead><tbody><tr><td>task-1</td><td>750s</td><td>511s</td><td>Cross-cutting asset implementation</td><td>—</td></tr><tr><td>review-fix-1</td><td>355s</td><td>116s</td><td>Six validator and lifecycle findings</td><td>—</td></tr><tr><td>review-combined-retry</td><td>355s</td><td>115s</td><td>Fresh review after corrected manifest</td><td>—</td></tr><tr><td>review-combined-2</td><td>277s</td><td>37s</td><td>Review of validation and recovery changes</td><td>—</td></tr><tr><td>task-3</td><td>271s</td><td>31s</td><td>State preflight and workflow integration</td><td>—</td></tr></tbody></table><h3>User waits</h3><table><thead><tr><th>Wait</th><th>Duration</th><th>Avoidable</th><th>Cause</th><th>Row</th></tr></thead><tbody><tr><td>scope</td><td>649s</td><td>no</td><td>Scope choice or plan processing.</td><td>—</td></tr><tr><td>plan</td><td>489s</td><td>no</td><td>Scope choice or plan processing.</td><td>—</td></tr></tbody></table></section></main>
+      <footer>by ASD workflow | 2026-11-30 | sprint 043-shared-html-assets</footer>
+    </div>
+  </div>
+</body>
+</html>
