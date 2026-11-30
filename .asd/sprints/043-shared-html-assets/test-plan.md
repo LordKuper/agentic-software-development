@@ -53,8 +53,12 @@ responsibility:
 
 ## Suite revision
 
-- Release baseline: 331/331 tests in 41,909 ms at `a47ac6ba` in a clean detached worktree outside the main checkout (Node 24.22.3 and Git 2.56.0.windows.4). Record an immediate pre-revision green run and test line count before optimizing to isolate revision cost from new coverage.
+- Release baseline: 331/331 tests in 41,909 ms at `a47ac6ba` in a clean detached worktree outside the main checkout (Node 24.22.3 and Git 2.56.0.windows.4).
 - Prior nested-worktree run is excluded from the comparison because its draft-snapshot case failed only in that environment.
+- Before: `node tests/run.js` in the main checkout after child Git preflight at `b7f028f1` → 335/335, exit 0, 135,791 ms, 9,937 tracked test lines. Capture `.asd/tmp/043-suite-revision-revision-before.runner.log`.
+- After: same command and checkout with this suite revision → 335/335, exit 0, 119,994 ms, 9,958 tracked test lines. Capture `.asd/tmp/043-suite-revision-revision-after.runner.log`. Full wall time fell 15,797 ms in this pair of runs. The three directly affected checks took 4,648 → 1,746 ms combined; other test timings varied. The executable updater and migration tests all ran in both suites.
 
 | Area | State | Tests before → after | Seeded-defect proof |
 |---|---|---|---|
+| runner | done | 2 → 2 | The real CLI now runs against two minimal test areas. Load all areas regardless of the CLI argument → filter/area test 0/1, exit 1. Treat a null failure as a pass → null failure test 0/1, exit 1. Captures `.asd/tmp/043-suite-revision-revision-seed-area.runner.log` and `.asd/tmp/043-suite-revision-revision-seed-null.runner.log`. |
+| runtime-timing | done | 25 → 25 | The grant sweep reads each referenced source once (3,115 reads → 21) and still exercises every role-phase pair. Return an empty built context → grant sweep test 0/1, exit 1. Capture `.asd/tmp/043-suite-revision-revision-seed-grant.runner.log`. |
