@@ -22,9 +22,10 @@ Generate token CSS from the existing DESIGN.md reader, with a framework baseline
 Material risk: change: public contract
 Material risk: change: migration
 Reachability: authoring writes the snapshot and local links before artifact creation; design-promote reads the snapshot and rebinds promoted HTML to live assets after approved token changes; archival moves the entire sprint and its snapshot together.
-- [ ] Extract shared theme tokens and styles from `.asd/templates/t_html-shell.html`, including design-system preview styles; specify canonical live and sprint locations and ship the default inputs.
-- [ ] Extend `.asd/runtime.js` token generation and implement deterministic shared-asset preparation, binding and validation, preserving the legacy inline token generator mode; detect unsupported syntax and token name collisions.
-- [ ] Update canonical rules, authoring skills, workflow callers and templates for snapshot creation, promotion, changed-resource revalidation, archive stability, progressive migration and provider boundaries; update README, release metadata and migration guidance.
+Migration fixture: `.asd/tmp/043-fixture/page.html` references a token CSS and a shared CSS; `node .asd/runtime.js html-assets --check true --html .asd/tmp/043-fixture/page.html` exits 1 on the baseline because the check does not exist. The implemented check must accept the valid pair and reject an undeclared token, while legacy inline documents remain readable until updated. The exact final CLI can differ if its documented equivalent reproduces this check.
+- [x] Extract shared theme tokens and styles from `.asd/templates/t_html-shell.html`, including design-system preview styles; specify canonical live and sprint locations and ship the default inputs.
+- [x] Extend `.asd/runtime.js` token generation and implement deterministic shared-asset preparation, binding and validation, preserving the legacy inline token generator mode; detect unsupported syntax and token name collisions.
+- [x] Update canonical rules, authoring skills, workflow callers and templates for snapshot creation, promotion, changed-resource revalidation, archive stability, progressive migration and provider boundaries; update README, release metadata and migration guidance.
 
 ### Task 2: Adapt affected contract tests
 Material risk: none

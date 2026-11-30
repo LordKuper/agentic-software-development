@@ -45,7 +45,7 @@ ASD develops its own workflow infrastructure here with `self_hosting: enabled`. 
 ### Conventions
 
 - Skill and agent definitions use fenced JSON frontmatter with `name`, specific `description` and provider config under `claude`/`codex`. Use model family aliases in canon. Generated task variants share the role body and grants.
-- Place `t_*` templates in `.asd/templates/`. API contracts and other Complication Approval fold targets use the persistent doc that absorbs them. HTML artifacts share `t_html-shell.html`, with conditional sticky TOC and Mermaid script in a self-contained file.
+- Place `t_*` templates in `.asd/templates/`. API contracts and other Complication Approval fold targets use the persistent doc that absorbs them. HTML artifacts use `t_html-shell.html` and shared assets per `artifact-layout.md`, with conditional sticky TOC and Mermaid script.
 - Write terse, imperative rules. `.asd/rules/code-style.md` also governs this framework's Node sources and tests.
 
 ### Hard rules (in addition to the block's)

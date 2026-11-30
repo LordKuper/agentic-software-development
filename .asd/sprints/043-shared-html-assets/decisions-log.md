@@ -42,3 +42,7 @@ responsibility:
 - **Decision**: Accept plan.md adaptively and advance to implementation.
 - **Rationale**: The user specified the asset lifecycle and deterministic checks, existing migration compatibility is retained, the scanner must not silently narrow supported syntax, and sync build passed. Advisor recommended adaptive acceptance with those constraints and a single suite-revision owner.
 - **Affected docs**: plan.md; state.json.
+
+- 2026-11-30 — route Task 1: escalated, dispatch HEAD a47ac6ba; risk: public contract, migration.
+- 2026-11-30 — AC-8 baseline at a47ac6ba in a clean non-nested detached worktree: `node tests/run.js` exit 0, 331/331, 41,909 ms; Node 24.22.3, Git 2.56.0.windows.4. An earlier nested-worktree run failed one draft-snapshot assertion (330/331, 50,262 ms); the same focused test passed in the external worktree. Full log: `.asd/tmp/043-baseline-external-suite.log`.
+- 2026-11-30 — Task 1 implemented in 38dd5e37; CLI smoke covered project/sprint preparation, approved projection, promotion, archive and undefined token; generated views synchronized and build passed.
