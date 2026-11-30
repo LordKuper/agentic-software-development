@@ -76,3 +76,5 @@ responsibility:
 - 2026-11-30 — route review-fix wave-1/iter-02: standard, dispatch HEAD aa727ce9; risk change: snapshot recovery, CSS parser.
 - 2026-11-30 — route review-fix tests wave-1/iter-02: standard, dispatch HEAD 723aa8f3; production fix 26b39bbb and ledger synchronized.
 - 2026-11-30 — impl fix for wave-1/iter-02: findings 1–2 addressed in 26b39bbb, tests 00a30b14 / 9af96148; 78/78 targeted and build, lint, context, agnix passed; return to impl-test.
+- 2026-11-30 — route impl-test entry 4: standard, dispatch HEAD d1c4606d.
+- 2026-11-30 — impl-test: impacted set green (326/326), no new tests

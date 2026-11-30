@@ -14,7 +14,7 @@ responsibility:
 | 1 | befbb23a | full change surface |
 | 2 | 0a8b1689 | delta since entry 1 |
 | 3 | 08c9f661 | delta since entry 2 |
-| 4 | | delta since entry 3 |
+| 4 | aec41bfc | delta since entry 3 |
 
 ## Risk → check decisions
 
@@ -44,7 +44,7 @@ responsibility:
 - HEAD: `d1c4606da47eeeff223f79bd46b77c67a26bfb9b`
 - Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
 - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
-- Line delta: tests +253/−21 (net 232); other +774/−291 (net 483)
+- Line delta: tests +303/−21 (net 282); other +805/−291 (net 514)
 
 ## Defects
 
