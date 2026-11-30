@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/skills/asd-concept/SKILL.md. source_digest=sha256:e1ce0b9add701a3fdc724e613743a45b817ac6cb3deca8296384636f79a35c3d content_digest=sha256:f200f029a9ee4545fc48905cbf042c784080e627ed7d3f055c62d69b1057af16 asd_version=14.12.0 schema=1
+# ASD generated. Edit .asd/skills/asd-concept/SKILL.md. source_digest=sha256:ec474cb4eb658ce7ac2c12a7b1e866a5951ba5dc2d4021bb9ee008de5ac1b200 content_digest=sha256:b997d81903bac9998450b82827095d2ac034db5370919734cc9163d49e1d096d asd_version=14.13.1 schema=1
 name: asd-concept
 description: "Forms or edits the project concept document inline, branching by silent detection into one of four flows (no idea / vague idea / clear vision / brownfield extraction) and converging through a per-section lock-in loop. Use when the user runs /asd-concept, when asd-init detects a missing concept.html and suggests this skill, or when the user asks to define, draft, refine, edit, rewrite, or reverse-engineer the project concept, vision, target users, or value proposition."
 allowed-tools: "Read Write Edit Glob Grep Bash AskUserQuestion Task"
@@ -64,6 +64,7 @@ Request user decision, four options (a brownfield candidate defaults D; the user
 ### Phase 4 — convergence (universal across variants)
 
 - Create mode only (`docs/product/concept.html` absent): write a skeleton per `t_concept.html` with placeholder sections first. Edit mode enters the loop against the existing file.
+- Prepare, bind and check the page per `artifact-layout.md` "HTML shell wrapping" before showing it.
 - Per section, per `core.md` "Incremental writing": draft, translate to `language.docs`, write it to disk, post the path and a short delta summary in `language.chat` (never the body, `language-policy.md`).
   - Apply `checkpoints.md`: lock in automatically only when adaptive authority/evidence covers this routine section; otherwise request **Lock in / Revise this section / Skip**.
   - Revise: collect feedback, rewrite in place, re-post. Skip: remove the section (heading and placeholder) from the file.
@@ -97,7 +98,7 @@ Request user decision, four options (a brownfield candidate defaults D; the user
 ## Outputs
 
 ```json
-["docs/product/concept.html (created, edited, or reverse-engineered)"]
+["docs/product/concept.html (created, edited, or reverse-engineered)", "docs/ux/html-assets/ (prepared as needed)"]
 ```
 
 ## Return

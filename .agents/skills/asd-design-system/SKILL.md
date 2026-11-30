@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/skills/asd-design-system/SKILL.md. source_digest=sha256:394a6d21d36e45d7493e46870bda8f3f1a78113fd56321e16121ce31068cb5be content_digest=sha256:15b7d4d81c401b2205e22ad7bc2dabe9f07568756fac929e815df8875732b21f asd_version=14.12.0 schema=1
+# ASD generated. Edit .asd/skills/asd-design-system/SKILL.md. source_digest=sha256:f26e7205dbe555c4d888888467ae28b44acaf86999979825ba9fc978bcb0bc08 content_digest=sha256:edc1c047ea4f178193d08b97d5fe5d7f5cc81164e5a295eb3de888b2f591d303 asd_version=14.13.1 schema=1
 name: asd-design-system
 description: "Define or edit docs/ux/DESIGN.md, design-system.html and accessibility.html from scratch, constraints or existing code. Delegates design research, lints tokens and regenerates previews. Use on $asd-design-system, when referred by asd-init or design, or to define, revise or extract a design system, tokens or accessibility baseline."
 ---
@@ -70,11 +70,12 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
 
 ### Phase 5 — design-system.html regeneration
 
-- Render and write `docs/ux/design-system.html` per `t_design-system.html` from the approved DESIGN.md now (only the artifact-level `accept` waits for Phase 7), wrapped in `t_html-shell.html` (DOC_TYPE=Design-system, SUBSYSTEM=project), as `design-system.md` §12 "Regeneration" states. Then run `node .asd/runtime.js design-tokens --design docs/ux/DESIGN.md --html docs/ux/design-system.html`, which rebuilds the token reference rows and CSS variables between the template's markers.
+- Render `docs/ux/design-system.html` per `t_design-system.html` from the approved DESIGN.md (DOC_TYPE=Design-system, SUBSYSTEM=project). Regenerate its token rows and prepare the live styles per `design-system.md` §12 "Regeneration"; bind and check the page and all linked project pages per `artifact-layout.md` "HTML shell wrapping".
 
 ### Phase 6 — accessibility baseline
 
 - Create mode only (`docs/ux/accessibility.html` absent): write a skeleton wrapped in `t_html-shell.html` (DOC_TYPE=Accessibility, SUBSYSTEM=project) with placeholder sections first.
+- Bind and check the page whenever it is written, per `artifact-layout.md` "HTML shell wrapping".
 - Sections: visual (contrast, color-blind, motion), motor (target size, keyboard), cognitive (language, predictability), auditory (captions, transcripts), platform (focus order, ARIA, screen reader).
 - Per section, per `core.md` "Incremental writing": draft, translate to `language.docs`, write to disk, post the path and delta summary as in Phase 4; material accessibility direction stays hard, otherwise request **Lock in / Revise this section**.
 
@@ -99,7 +100,7 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
 - must: render EVERY user-decision/input request (question text, header, option labels and descriptions, multi-field labels and hints), control options included, in `language.chat` (`language-policy.md` "User-decision options").
 - never: author accessibility rules without checking the concept's target users
 - must: bind token authoring and review by `design-system.md`; UX shaping by `ux-principles.md`
-- must: regenerate design-system.html from the approved DESIGN.md within this session before Phase 7's `accept` — never stale, token rows and CSS variables only via `design-tokens` (Phase 5); orthogonal to the in-sprint cadence (`design-system.md` §10)
+- must: regenerate design-system.html and the live design token CSS from the approved DESIGN.md before Phase 7's `accept` (Phase 5); orthogonal to the in-sprint cadence (`design-system.md` §10)
 - must: reach a clean `designmd-lint` (`design-system.md` §11) before Phase 5 and before Phase 7's `accept`; section writes are not gated on it; a warning exclusion needs user approval and recorded rationale
 - must: give every component listed in DESIGN.md a live preview in design-system.html
 - never: mix the multi-field and options request shapes in one request.
@@ -113,7 +114,7 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
 ## Outputs
 
 ```json
-["docs/ux/DESIGN.md (created, edited, or reverse-engineered)", "docs/ux/design-system.html (regenerated from DESIGN.md)", "docs/ux/accessibility.html (created or edited)"]
+["docs/ux/DESIGN.md (created, edited, or reverse-engineered)", "docs/ux/design-system.html (regenerated from DESIGN.md)", "docs/ux/accessibility.html (created or edited)", "docs/ux/html-assets/ (live styles and tokens)"]
 ```
 
 ## Return

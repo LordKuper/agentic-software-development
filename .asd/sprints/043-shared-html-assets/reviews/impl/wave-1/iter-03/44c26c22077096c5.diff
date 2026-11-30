@@ -1,0 +1,293 @@
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index 9a756157..0e4180c8 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -169,6 +169,6 @@
+     ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
+     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
+     ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
+-    ".asd/skills/asd-design-system/html-assets.js": "473af564be45be8acb5b629e32e5dac7964257f350ee4a1d102334b56c6c853f"
++    ".asd/skills/asd-design-system/html-assets.js": "e9b637da207322abbb905c18b5d6a52e52b406e3c34232f9f3e822637b539234"
+   }
+ }
+diff --git a/.asd/skills/asd-design-system/html-assets.js b/.asd/skills/asd-design-system/html-assets.js
+index f4f2128d..b140ef51 100644
+--- a/.asd/skills/asd-design-system/html-assets.js
++++ b/.asd/skills/asd-design-system/html-assets.js
+@@ -252,8 +252,13 @@ function analyzeHtmlCss(source, file, tokens) {
+     if (text === '(' || text === '[') depth += 1;
+     if (text === ')' || text === ']') depth -= 1;
+     if (depth < 0) fail(`${file}: unbalanced CSS at offset ${index}`);
+-    if (depth) continue;
++    if (depth || (text !== '{' && text !== '}' && text !== ';')) continue;
++    const name = parts[statement]?.text;
++    const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
++    const customProperty = declaration && name.startsWith('--');
++    if (customProperty && !tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
+     if (text === '{') {
++      if (customProperty) fail(`${file}: unsupported brace value for ${name} at offset ${index}`);
+       const header = parts.slice(statement, i);
+       const selector = header.map((part) => part.text).join('');
+       if (selector.toLowerCase() === ':root' && header.length === 2) {
+@@ -263,26 +268,22 @@ function analyzeHtmlCss(source, file, tokens) {
+         blocks.push(selector);
+       }
+       statement = i + 1;
++      continue;
+     }
+-    if (text === '}' || text === ';') {
+-      const name = parts[statement]?.text;
+-      const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
+-      if (tokens && declaration && !name.startsWith('--')) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
+-      if (declaration && name.startsWith('--')) {
+-        if (!tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
+-        if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root at offset ${parts[statement].index}`);
+-        const scope = blocks.slice(0, -1).join(' ');
+-        if (!definitions.has(scope)) definitions.set(scope, new Map());
+-        const scoped = definitions.get(scope);
+-        if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
+-        const aliases = new Set();
+-        for (let j = statement + 2; j < i; j += 1) {
+-          if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
+-        }
+-        scoped.set(name, aliases);
++    if (tokens && declaration && !customProperty) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
++    if (customProperty) {
++      if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root at offset ${parts[statement].index}`);
++      const scope = blocks.slice(0, -1).join(' ');
++      if (!definitions.has(scope)) definitions.set(scope, new Map());
++      const scoped = definitions.get(scope);
++      if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
++      const aliases = new Set();
++      for (let j = statement + 2; j < i; j += 1) {
++        if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
+       }
+-      statement = i + 1;
++      scoped.set(name, aliases);
+     }
++    statement = i + 1;
+     if (text === '}' && blocks.pop() === undefined) fail(`${file}: unbalanced CSS at offset ${index}`);
+   }
+   if (depth || blocks.length) fail(`${file}: unclosed CSS block or function`);
+@@ -386,6 +387,38 @@ function checkAssetParents(root, file) {
+   }
+ }
+ 
++/** Restore the previous asset bytes if writing any member of the set fails. */
++function writeAssetChanges(contents) {
++  const changes = [];
++  for (const [file, source] of contents) {
++    const stat = fs.lstatSync(file, { throwIfNoEntry: false });
++    if (stat && !stat.isFile()) fail(`${file}: expected a regular asset file`);
++    const previous = stat ? fs.readFileSync(file) : null;
++    const bytes = Buffer.from(source, 'utf8');
++    if (!previous?.equals(bytes)) changes.push({ file, bytes, previous });
++  }
++
++  const attempted = [];
++  try {
++    for (const change of changes) {
++      attempted.push(change);
++      fs.writeFileSync(change.file, change.bytes);
++    }
++  } catch (error) {
++    const failures = [];
++    for (const { file, previous } of attempted.reverse()) {
++      try {
++        if (previous === null) fs.rmSync(file, { force: true });
++        else if (!fs.existsSync(file) || !previous.equals(fs.readFileSync(file))) fs.writeFileSync(file, previous);
++      } catch (rollbackError) {
++        failures.push(`${file}: ${rollbackError.message}`);
++      }
++    }
++    if (failures.length) throw new Error(`${error.message}\nAsset rollback failed:\n${failures.join('\n')}`, { cause: error });
++    throw error;
++  }
++}
++
+ function htmlAssetsCommand(flags, root, designLeaves) {
+   if (!['prepare', 'bind', 'check'].includes(flags.mode)) fail('html-assets requires --mode prepare|bind|check');
+   const scope = htmlScope(root, flags.sprint);
+@@ -419,11 +452,9 @@ function htmlAssetsCommand(flags, root, designLeaves) {
+     const generated = htmlAssetContent(styles, design, designLeaves, snapshotBase);
+     validateHtmlCss(generated.tokens, generated.styles, scope.files);
+     fs.mkdirSync(path.dirname(scope.files.tokens), { recursive: true });
+-    for (const key of HTML_ASSETS) {
+-      if (existing.includes(key) && regularAssetSource(scope.files[key]) === generated[key]) continue;
+-      fs.writeFileSync(scope.files[key], generated[key], 'utf8');
+-    }
+-    if (scope.tokenDigest && generated.tokens !== snapshotBase) fs.writeFileSync(scope.tokenDigest, snapshotTokenDigest(generated.tokens) + '\n', 'utf8');
++    const contents = HTML_ASSETS.map((key) => [scope.files[key], generated[key]]);
++    if (scope.tokenDigest && generated.tokens !== snapshotBase) contents.push([scope.tokenDigest, snapshotTokenDigest(generated.tokens) + '\n']);
++    writeAssetChanges(contents);
+     return { files: scope.files };
+   }
+   const tokens = scope.tokenDigest ? readSnapshotTokens(scope) : regularAssetSource(scope.files.tokens);
+diff --git a/.asd/sprints/043-shared-html-assets/test-plan.entry-03.md b/.asd/sprints/043-shared-html-assets/test-plan.entry-03.md
+new file mode 100644
+index 00000000..049c1132
+--- /dev/null
++++ b/.asd/sprints/043-shared-html-assets/test-plan.entry-03.md
+@@ -0,0 +1,23 @@
++# Test plan — entry 3
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| Active stylesheet links, snapshot provenance and CSS/SVG restrictions (findings 1–3, 5) | An inactive link or an unauthorized token or style can pass the check. | existing CLI contracts | keep | `runtime-html-assets` already exercises inactive links, digest mismatch, invalid token selectors and SVG styling. The review-fix mutations confirm the regressions in entry 2. |
++| Shared HTML module distribution (finding 6) | Extracted code can be missing in a consumer checkout or break the older generator modes. | existing CLI and release contracts | keep | The isolated consumer fixture runs the extracted module, `runtime-tools` checks shared and legacy token-generator modes, and `update` checks the upstream hash ledger. |
++| Promotion reference instructions (finding 4) | An ordinary relative reference can break when the artifact moves. | rule comparison | none | The restored author instruction rebases paths calling for it and preserves remote URLs. No machine parses that prose. |
++| Brace-valued styles (iter-02 finding 1) | A nested block in a custom property can conceal a shared token override. | existing CLI regression | add | Extend the invalid-styles contract with a brace-valued override. |
++| Interrupted snapshot writes (iter-02 finding 2) | A partial digest write can leave a new or refreshed snapshot unusable. | CLI fault injection | add | Inject one digest write failure that leaves partial bytes. Verify refresh restores the three prior files and creation leaves no partial files. Retry the same approved preparation in both cases. |
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
++| `tests/runtime-html-assets.test.js:sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` (extended) | The existing area passed 3/3 against pre-fix module `aa727ce9`. Capture `.asd/tmp/043-review-fix-tests-2-proof.runner.log`. | With the same pre-fix module, `node tests/run.js runtime-html-assets --filter 'rejects invalid local links'` → exit 1, failed 0/1 at `sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` when a brace-valued override was accepted. |
++| `tests/runtime-html-assets.test.js:sprint-043 AC-1/AC-4: html-assets recovers a failed snapshot refresh` and `sprint-043 AC-1/AC-4: html-assets recovers a failed snapshot creation` | The existing 3/3 cases at `aa727ce9` did not inject a file write failure. Same capture. | With the pre-fix module, `node tests/run.js runtime-html-assets --filter 'recovers a failed snapshot refresh'` and `node tests/run.js runtime-html-assets --filter 'recovers a failed snapshot creation'` each exit 1 and fail their one named test. Refresh changed prior bytes and first preparation left partial files. |
+diff --git a/.asd/sprints/043-shared-html-assets/test-plan.md b/.asd/sprints/043-shared-html-assets/test-plan.md
+index b39a67cf..99c5006a 100644
+--- a/.asd/sprints/043-shared-html-assets/test-plan.md
++++ b/.asd/sprints/043-shared-html-assets/test-plan.md
+@@ -14,14 +14,14 @@ responsibility:
+ | 1 | befbb23a | full change surface |
+ | 2 | 0a8b1689 | delta since entry 1 |
+ | 3 | 08c9f661 | delta since entry 2 |
++| 4 | aec41bfc | delta since entry 3 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| Active stylesheet links, snapshot provenance and CSS/SVG restrictions (findings 1–3, 5) | An inactive link or an unauthorized token or style can pass the check. | existing CLI contracts | keep | `runtime-html-assets` already exercises inactive links, digest mismatch, invalid token selectors and SVG styling. The review-fix mutations confirm the regressions in entry 2. |
+-| Shared HTML module distribution (finding 6) | Extracted code can be missing in a consumer checkout or break the older generator modes. | existing CLI and release contracts | keep | The isolated consumer fixture runs the extracted module, `runtime-tools` checks shared and legacy token-generator modes, and `update` checks the upstream hash ledger. |
+-| Promotion reference instructions (finding 4) | An ordinary relative reference can break when the artifact moves. | rule comparison | none | The restored author instruction rebases paths calling for it and preserves remote URLs. No machine parses that prose. |
++| Brace-valued CSS declarations (iter-02 finding 1) | A block value can conceal a token override in shared styles. | existing CLI regression | keep | The invalid-styles test rejects the override and passed at the checked revision. Entry 3 holds the pre-fix failure. |
++| Snapshot writes (iter-02 finding 2) | A failed digest write can leave a partially created or refreshed snapshot. | existing CLI fault injection | keep | The two recovery tests inject a partial digest write, check cleanup or exact prior bytes, and retry. Both passed at the checked revision. Entry 3 holds the pre-fix failures. |
+ 
+ ## Removed tests
+ 
+@@ -37,14 +37,14 @@ responsibility:
+ 
+ - Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+ - Scope: impacted
+-- Scope evidence: the extracted module is loaded only by the two HTML-related CLI commands. Repository searches also selected runtime, workflow, template and release ledger consumers. The runner and agent-only contracts have no affected consumers, so the safety valve keeps the 13-area run.
+-- Result: pass — 324/324, exit 0, 89,345 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after, and strategy made no executable changes. Capture `.asd/tmp/043-test-entry-3-entry-3-existing.runner.log`.
++- Scope evidence: the delta changes only the HTML asset module, its tests and the release ledger. Repository search traced direct and indirect consumers to these 13 areas. The existing runner and agent-only contracts are unaffected, so the safety valve keeps the scoped run.
++- Result: pass — 326/326, exit 0, 68,191 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after. Strategy made no executable changes. Capture `.asd/tmp/043-test-entry-4-entry-4-existing.runner.log`.
+ - Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
+-- Slowest tests (ms): config-check 2935, one-command commit 2907, branch fast-forward 2363, named Codex profiles 2286, invalid HTML links and tokens 2150, commit-check 2083, snapshot and promotion 1964, Windows preflight 1936, memory-check 1833 and timing command ledger 1719. Full test names in the capture.
+-- HEAD: `928f7dd9f836f5e3fe558e24b6950dcd0d8ef43b`
++- Slowest tests (ms): invalid HTML links and tokens 2796, branch fast-forward 2530, snapshot and promotion 2189, config-check 1986, emit-manifest ledger 1472, named Codex profiles 1335, agent-liveness returns 1279, context ceilings 1249, Windows preflight 1203 and one-command commit 1177. Full names in the capture.
++- HEAD: `d1c4606da47eeeff223f79bd46b77c67a26bfb9b`
+ - Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
+ - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
+-- Line delta: tests +253/−21 (net 232); other +774/−291 (net 483)
++- Line delta: tests +303/−21 (net 282); other +805/−291 (net 514)
+ 
+ ## Defects
+ 
+diff --git a/tests/runtime-html-assets.test.js b/tests/runtime-html-assets.test.js
+index de7cb7e0..c3fd50b1 100644
+--- a/tests/runtime-html-assets.test.js
++++ b/tests/runtime-html-assets.test.js
+@@ -5,6 +5,7 @@ const { assert, fs, path, REPO_ROOT, mkTempDir, spawnSync, test, writeFile } = r
+ const PROJECT_ASSETS = 'docs/ux/html-assets';
+ const SPRINT = '.asd/sprints/999-html-fixture';
+ const SPRINT_ASSETS = 'design/mockups/html-assets';
++const SNAPSHOT_FILES = ['tokens.css', 'styles.css', 'tokens.sha256'];
+ const COLOR = '#112233';
+ const UPDATED_COLOR = '#445566';
+ const APPROVED_COLOR = '#778899';
+@@ -25,17 +26,17 @@ function fixture() {
+   ]) {
+     writeFile(root, relative, fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
+   }
+-  const run = (mode, options = {}) => {
++  const run = (mode, options = {}, preload) => {
+     const flags = Object.entries(options).flatMap(([name, value]) => [`--${name}`, value]);
+-    return spawnSync(process.execPath, [runtime, 'html-assets', '--mode', mode, ...flags], { cwd: root, encoding: 'utf8', timeout: 10000 });
++    return spawnSync(process.execPath, [...(preload ? ['--require', preload] : []), runtime, 'html-assets', '--mode', mode, ...flags], { cwd: root, encoding: 'utf8', timeout: 10000 });
+   };
+   const success = (mode, options) => {
+     const result = run(mode, options);
+     assert.strictEqual(result.status, 0, `${mode} ${JSON.stringify(options)}: ${result.stderr || result.error}`);
+     return JSON.parse(result.stdout);
+   };
+-  const failure = (mode, options, diagnostic) => {
+-    const result = run(mode, options);
++  const failure = (mode, options, diagnostic, preload) => {
++    const result = run(mode, options, preload);
+     assert.strictEqual(result.status, 2, `${mode} ${JSON.stringify(options)} must reject ${diagnostic}, got ${result.stdout || result.error}`);
+     assert.match(result.stderr, diagnostic);
+     return result.stderr;
+@@ -46,6 +47,54 @@ function fixture() {
+   return { root, run, success, failure, read, write, readPair };
+ }
+ 
++/** Leave a partial digest on the first write and let rollback writes proceed. */
++function interruptDigestWrite() {
++  const fs = require('node:fs');
++  const path = require('node:path');
++  const write = fs.writeFileSync;
++  fs.writeFileSync = function (file, ...args) {
++    if (path.basename(file) !== 'tokens.sha256') return write(file, ...args);
++    fs.writeFileSync = write;
++    write(file, 'partial digest');
++    throw Object.assign(new Error('EBUSY: interrupted digest write'), { code: 'EBUSY' });
++  };
++}
++
++for (const refresh of [true, false]) {
++  test(`sprint-043 AC-1/AC-4: html-assets recovers a failed snapshot ${refresh ? 'refresh' : 'creation'}`, () => {
++    const { root, success, failure, read, write } = fixture();
++    const assets = path.join(root, SPRINT, SPRINT_ASSETS);
++    const files = SNAPSHOT_FILES.map((name) => path.join(assets, name));
++    const readSnapshot = () => files.map((file) => fs.readFileSync(file));
++    const sprint = { sprint: SPRINT };
++    const html = `${SPRINT}/retrospective.html`;
++    const approved = { ...sprint, design: 'approved-design.md' };
++    write(html, page());
++    write(approved.design, design(APPROVED_COLOR));
++    const preload = path.join(root, 'interrupt-digest.cjs');
++    write('interrupt-digest.cjs', `(${interruptDigestWrite.toString()})();\n`);
++
++    let before;
++    if (refresh) {
++      success('prepare', sprint);
++      success('bind', { ...sprint, html });
++      before = readSnapshot();
++    }
++    failure('prepare', approved, /EBUSY: interrupted digest write/, preload);
++    if (refresh) {
++      assert.deepStrictEqual(readSnapshot(), before, 'interrupted refresh restores all three files byte for byte');
++      assert.strictEqual(success('check', sprint).checked, 1);
++    } else {
++      assert.deepStrictEqual(files.filter((file) => fs.existsSync(file)), [], 'interrupted creation leaves no partial asset files');
++    }
++
++    success('prepare', approved);
++    if (!refresh) success('bind', { ...sprint, html });
++    assert.strictEqual(success('check', sprint).checked, 1);
++    assert.ok(read(`${SPRINT}/${SPRINT_ASSETS}/tokens.css`).includes(APPROVED_COLOR));
++  });
++}
++
+ test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair', () => {
+   const { root, success, failure, read, write, readPair } = fixture();
+   const retro = `${SPRINT}/retrospective.html`;
+@@ -136,6 +185,7 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
+   for (const [rule, diagnostic] of [
+     ['p { color: var(--fg, var(--missing)); }', /undefined token --missing/],
+     ['p { --fg: red; }', /--fg must be defined in the shared token stylesheet/],
++    ['.preview { --fg: { color: red; }; }', /--fg must be defined in the shared token stylesheet/],
+     ['@import "another.css";', /@import is outside/],
+   ]) {
+     write(styleFile, `${styles}\n${rule}\n`);

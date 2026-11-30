@@ -1687,13 +1687,48 @@ function inlineJson(value) {
 /** Checks a sprint state's `reviews` block is in the layout this file renders, then returns the writer persisting the caller-mutated `reviews` over that block alone. */
 function reviewsWriter(file, text, reviews) {
   const span = /\r?\n  "reviews": (\{[\s\S]*?\r?\n  \})/.exec(text);
-  if (!span || stable(JSON.parse(span[1])) !== stable(reviews)) fail(`${file} reviews block is not in the expected layout`);
+  const layoutError = `${file} reviews block is not in the expected layout`;
+  if (!span) fail(layoutError);
+  let block;
+  try {
+    block = JSON.parse(span[1]);
+  } catch (error) {
+    fail(`${layoutError}: ${error.message}`);
+  }
+  if (stable(block) !== stable(reviews)) fail(layoutError);
   return () => {
     const eol = text.includes('\r\n') ? '\r\n' : '\n';
     const rendered = ['{', ...Object.keys(reviews).map((name, index, names) => `    ${JSON.stringify(name)}: ${inlineJson(reviews[name])}${index < names.length - 1 ? ',' : ''}`), '  }'].join(eol);
     const start = span.index + span[0].length - span[1].length;
     fs.writeFileSync(file, text.slice(0, start) + rendered + text.slice(start + span[1].length), 'utf8');
   };
+}
+
+function readVerdictState(file) {
+  const text = fs.readFileSync(file, 'utf8');
+  let state;
+  try {
+    state = JSON.parse(text);
+  } catch (error) {
+    fail(`${file}: ${error.message}`);
+  }
+  return { state, writeReviews: reviewsWriter(file, text, state?.reviews) };
+}
+
+function verdictNode(file, reviews, phase) {
+  const impl = reviews?.impl;
+  const node = phase === 'design' ? reviews?.design : impl?.waves?.[impl.wave - 1];
+  if (!node || typeof node !== 'object' || Array.isArray(node)) fail(`${file} has no ${phase} review node${phase === 'impl' ? ' with waves (a legacy flat reviews.impl needs the wave-aware entry write first)' : ''}`);
+  return node;
+}
+
+function reviewStateCheck(flags) {
+  if (typeof flags.state !== 'string') fail('--state <path> required');
+  const { state } = readVerdictState(flags.state);
+  const { reviewers } = loadWorkflow(state.workflow ?? 'standard');
+  const phases = REVIEW_NODES.filter((phase) => reviewers[phase].length > 0);
+  phases.forEach((phase) => verdictNode(flags.state, state.reviews, phase));
+  return { phases };
 }
 
 /** Merges one iteration's reviewer verdicts into the design node or the current impl wave node of a sprint `state.json` and keeps `latched` in step: a bare `APPROVE` latches the iteration unless the key is already latched, any other value clears the key's latch. Only the `reviews` block is rewritten; bad input or an unexpected layout writes nothing. */
@@ -1703,11 +1738,8 @@ function recordVerdicts(flags) {
   if (!/^[1-9]\d*$/.test(flags.iteration)) fail('--iteration <positive integer> required');
   const iteration = Number(flags.iteration);
   const pairs = parseVerdictPairs(flags.verdict, reviewerKeys(flags.phase));
-  const text = fs.readFileSync(flags.state, 'utf8');
-  const { reviews } = JSON.parse(text);
-  const node = flags.phase === 'design' ? reviews && reviews.design : reviews && reviews.impl && reviews.impl.waves && reviews.impl.waves[reviews.impl.wave - 1];
-  if (!node || typeof node !== 'object') fail(`${flags.state} has no ${flags.phase} review node${flags.phase === 'impl' ? ' with waves (a legacy flat reviews.impl needs the wave-aware entry write first)' : ''}`);
-  const writeReviews = reviewsWriter(flags.state, text, reviews);
+  const { state, writeReviews } = readVerdictState(flags.state);
+  const node = verdictNode(flags.state, state.reviews, flags.phase);
   const key = `iter-${String(iteration).padStart(2, '0')}`;
   node.verdicts = { ...node.verdicts };
   node.verdicts[key] = { ...node.verdicts[key] };
@@ -2727,13 +2759,6 @@ const DESIGN_KEY_LINE = /^([A-Za-z0-9_.-]+):(?: +(.*))?$/;
 const CONFIG_KEY_LINE = /^([A-Za-z0-9_.-]+|"(?:[^"\\]|\\.)*"|'(?:[^']|'')*'):(?: +(.*))?$/;
 const CONFIG_VALUES = / +# *([a-z][\w-]*(?: +\| +[a-z][\w-]*)+)(?: *;| *$)/;
 const YAML_PLAIN_FORBIDDEN_START = /^[[{&*!|>%@`]/;
-const DESIGN_CSS_UNSAFE = /[;{}<>]/;
-const DESIGN_REFERENCE = /^\{([A-Za-z0-9_.-]+)\}$/;
-const DESIGN_COLOR = /^#[0-9a-f]{3,8}$/i;
-const DESIGN_DIMENSION = /^-?\d*\.?\d+(?:px|rem|em|%|pt|vh|vw|ch)$/i;
-/** Marker comment form per region: HTML in the token table, CSS inside the vars `<style>` (an HTML comment there breaks the `:root` selector). */
-const DESIGN_REGIONS = { tokens: (edge) => `<!-- asd:tokens:${edge} -->`, vars: (edge) => `/* asd:vars:${edge} */` };
-
 /** Reads one quoted or plain YAML scalar and rejects unsupported constructs. */
 function yamlScalar(rest, where) {
   if (/^["']/.test(rest)) {
@@ -2909,54 +2934,6 @@ function configCheckCommand(flags, repoRoot) {
   return { ok: missing.length === 0 && duplicates.size === 0 && invalid.length === 0, missing, duplicates: [...duplicates], invalid };
 }
 
-/** Token-reference `Type` chip for one leaf: reference, color, dimension, else typography (font family, weight, line height and other typographic scalars). */
-function designTokenType(leaf) {
-  if (DESIGN_REFERENCE.test(leaf.value)) return 'reference';
-  if (DESIGN_COLOR.test(leaf.value)) return 'color';
-  if (leaf.path.startsWith('typography.')) return 'typography';
-  return DESIGN_DIMENSION.test(leaf.value) ? 'dimension' : 'typography';
-}
-
-function escapeHtml(text) {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function designVarName(tokenPath) {
-  return `--${tokenPath.replace(/\./g, '-')}`;
-}
-
-function designCssValue(leaf, file) {
-  const reference = DESIGN_REFERENCE.exec(leaf.value);
-  const value = reference ? `var(${designVarName(reference[1])})` : leaf.value;
-  if (DESIGN_CSS_UNSAFE.test(value)) fail(`${file}:${leaf.line}: value of ${leaf.path} holds a character unsafe in a CSS declaration`);
-  return value;
-}
-
-/** Text with the content between the `marker` start/end comments replaced by `content`; the markers must each appear exactly once, start first. */
-function replaceMarkedRegion(html, marker, content, eol, file) {
-  const start = marker('start');
-  const end = marker('end');
-  const from = html.indexOf(start);
-  const to = html.indexOf(end);
-  if (from === -1 || to === -1 || to < from || html.indexOf(start, from + 1) !== -1 || html.indexOf(end, to + 1) !== -1) fail(`${file}: needs exactly one ${start} ... ${end} marker pair`);
-  return `${html.slice(0, from + start.length)}${eol}${content}${eol}${html.slice(to)}`;
-}
-
-/** Rebuilds the token-reference rows and the `:root` CSS variables of `--html` from `--design`'s grouped tokens (top-level scalars such as `name` are metadata), touching only the two marked regions. */
-function designTokensCommand(flags) {
-  if (typeof flags.design !== 'string' || typeof flags.html !== 'string') fail('--design <DESIGN.md> and --html <design-system.html> required');
-  const leaves = designLeaves(fs.readFileSync(flags.design, 'utf8'), flags.design).filter((leaf) => leaf.path.includes('.'));
-  if (leaves.length === 0) fail(`${flags.design}: front matter holds no tokens`);
-  const html = fs.readFileSync(flags.html, 'utf8');
-  const eol = html.includes('\r\n') ? '\r\n' : '\n';
-  const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
-  const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
-  const rebuilt = replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
-  fs.writeFileSync(flags.html, rebuilt, 'utf8');
-  return { tokens: leaves.length };
-}
-
 /** The flags each command reads; `commit-check`, `attribution-check` and `memory-check` reject their own extras instead. */
 const COMMAND_FLAGS = {
   'manifest-digest': ['manifest'],
@@ -2972,13 +2949,15 @@ const COMMAND_FLAGS = {
   'test-delta': ['base', 'commands'],
   'stubs-due': ['stubs', 'today'],
   'config-check': ['config'],
-  'design-tokens': ['design', 'html'],
+  'design-tokens': ['design', 'html', 'shared'],
+  'html-assets': ['mode', 'sprint', 'html', 'design'],
   'draft-snapshot': ['files', 'out', 'previous'],
   'review-waves': ['files', 'division', 'out', 'base', 'head', 'rename-map', 'single'],
   'wave-files': ['waves', 'wave', 'head', 'files', 'out', 'nul'],
   'retro-candidates': ['sprints', 'backlog', 'self-hosting'],
   'scratch-dir': [],
   'rotate-decisions': ['sprint', 'to'],
+  'review-state-check': ['state'],
   'record-verdicts': ['state', 'phase', 'iteration', 'verdict'],
   'latch-refresh': ['state', 'sprint-dir'],
   'checklist-hits': ['checklist', 'sprint-dir'],
@@ -3025,7 +3004,7 @@ async function main(argv) {
   if (command === 'timing' || command === 'timing-recover') return timingCommand(command, argv.slice(3));
   if (command === 'commit-check') return commitCheckCommand(argv.slice(3));
   if (command === 'attribution-check') return attributionCheckCommand(argv.slice(3));
-  const flags = parseFlagArgs(argv.slice(3), ['self-hosting', 'late', 'single', 'seed', 'bundles', 'green', 'scope-only', 'nul']);
+  const flags = parseFlagArgs(argv.slice(3), ['self-hosting', 'late', 'single', 'seed', 'bundles', 'green', 'scope-only', 'nul', 'shared']);
   if (Object.prototype.hasOwnProperty.call(COMMAND_FLAGS, command)) warnIgnoredFlags(command, flags);
   if (command === 'config-check') {
     const repoRoot = path.resolve(path.dirname(argv[1]), '..');
@@ -3097,7 +3076,13 @@ async function main(argv) {
     return 0;
   }
   if (command === 'design-tokens') {
-    process.stdout.write(JSON.stringify(designTokensCommand(flags)) + '\n');
+    const { designTokensCommand } = require('./skills/asd-design-system/html-assets.js');
+    process.stdout.write(JSON.stringify(designTokensCommand(flags, designLeaves)) + '\n');
+    return 0;
+  }
+  if (command === 'html-assets') {
+    const { htmlAssetsCommand } = require('./skills/asd-design-system/html-assets.js');
+    process.stdout.write(JSON.stringify(htmlAssetsCommand(flags, path.resolve(path.dirname(argv[1]), '..'), designLeaves)) + '\n');
     return 0;
   }
   if (command === 'draft-snapshot') {
@@ -3124,6 +3109,10 @@ async function main(argv) {
   }
   if (command === 'rotate-decisions') {
     process.stdout.write(JSON.stringify(rotateDecisions(flags)) + '\n');
+    return 0;
+  }
+  if (command === 'review-state-check') {
+    process.stdout.write(JSON.stringify(reviewStateCheck(flags)) + '\n');
     return 0;
   }
   if (command === 'record-verdicts') {
@@ -3171,7 +3160,7 @@ async function main(argv) {
     process.stdout.write(JSON.stringify({ checks }) + '\n');
     return checks === 'pass' || checks === 'none' ? 0 : 1;
   }
-  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
+  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, review-state-check, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
 }
 
 if (require.main === module) {

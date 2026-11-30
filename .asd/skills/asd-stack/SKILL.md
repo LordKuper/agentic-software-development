@@ -66,6 +66,7 @@ Read `concept.html` first (vision, target users, value prop, declared constraint
 ### Phase 4 — convergence (universal across variants)
 
 - Create mode only (file absent): write a skeleton per `t_stack.html` with placeholder sections first. Edit mode enters the loop against the existing file.
+- Prepare, bind and check the page per `artifact-layout.md` "HTML shell wrapping" before showing it.
 - Delegate verification of current versions and flag lagging or leading choices. Draft each section per `core.md` "Incremental writing".
   - Apply `checkpoints.md`: an adaptive pass only for already-authorized factual content; new or material stack direction stays a hard decision. Otherwise request **Lock in / Revise this section / Skip**.
   - Revise: collect feedback, rewrite in place, re-post. Skip: remove the section (heading and placeholder) from the file.
@@ -111,7 +112,7 @@ Per technology create or update `docs/architecture/tech-reference/<tech>-<versio
 ## Outputs
 
 ```json
-["docs/architecture/stack.html (created, edited, or reverse-engineered)", "docs/architecture/tech-reference/<tech>-<version>.md for every chosen tech"]
+["docs/architecture/stack.html (created, edited, or reverse-engineered)", "docs/architecture/tech-reference/<tech>-<version>.md for every chosen tech", "docs/ux/html-assets/ (prepared as needed)"]
 ```
 
 ## Return

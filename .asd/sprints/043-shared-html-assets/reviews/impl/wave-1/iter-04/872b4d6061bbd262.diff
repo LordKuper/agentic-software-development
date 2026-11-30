@@ -1,0 +1,236 @@
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index 0e4180c8..6c4b66d1 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -169,6 +169,6 @@
+     ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
+     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
+     ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
+-    ".asd/skills/asd-design-system/html-assets.js": "e9b637da207322abbb905c18b5d6a52e52b406e3c34232f9f3e822637b539234"
++    ".asd/skills/asd-design-system/html-assets.js": "af2694847330059fc8e8821d5e89d9be63f53c1cbfaa4a38e6deacd1d10aa65c"
+   }
+ }
+diff --git a/.asd/skills/asd-design-system/html-assets.js b/.asd/skills/asd-design-system/html-assets.js
+index b140ef51..1544a47f 100644
+--- a/.asd/skills/asd-design-system/html-assets.js
++++ b/.asd/skills/asd-design-system/html-assets.js
+@@ -387,7 +387,7 @@ function checkAssetParents(root, file) {
+   }
+ }
+ 
+-/** Restore the previous asset bytes if writing any member of the set fails. */
++/** Keep live assets intact during staging and retain backups if publication cannot be rolled back. */
+ function writeAssetChanges(contents) {
+   const changes = [];
+   for (const [file, source] of contents) {
+@@ -395,28 +395,48 @@ function writeAssetChanges(contents) {
+     if (stat && !stat.isFile()) fail(`${file}: expected a regular asset file`);
+     const previous = stat ? fs.readFileSync(file) : null;
+     const bytes = Buffer.from(source, 'utf8');
+-    if (!previous?.equals(bytes)) changes.push({ file, bytes, previous });
++    if (!previous?.equals(bytes)) changes.push({ file, bytes, previous, mode: stat?.mode });
+   }
++  if (!changes.length) return;
+ 
+-  const attempted = [];
++  const staging = fs.mkdtempSync(path.join(path.dirname(changes[0].file), '.asd-assets-'));
++  const staged = changes.map((change) => {
++    const replacement = path.join(staging, path.basename(change.file));
++    return { ...change, replacement, backup: `${replacement}.previous` };
++  });
++  const published = [];
++  let failure;
+   try {
+-    for (const change of changes) {
+-      attempted.push(change);
+-      fs.writeFileSync(change.file, change.bytes);
++    for (const { bytes, previous, mode, replacement, backup } of staged) {
++      const options = { flag: 'wx', mode };
++      fs.writeFileSync(replacement, bytes, options);
++      if (previous !== null) fs.writeFileSync(backup, previous, options);
++    }
++    for (const change of staged) {
++      fs.renameSync(change.replacement, change.file);
++      published.push(change);
+     }
+   } catch (error) {
+     const failures = [];
+-    for (const { file, previous } of attempted.reverse()) {
++    for (const { file, previous, backup } of published.reverse()) {
+       try {
+         if (previous === null) fs.rmSync(file, { force: true });
+-        else if (!fs.existsSync(file) || !previous.equals(fs.readFileSync(file))) fs.writeFileSync(file, previous);
++        else fs.renameSync(backup, file);
+       } catch (rollbackError) {
+         failures.push(`${file}: ${rollbackError.message}`);
+       }
+     }
+-    if (failures.length) throw new Error(`${error.message}\nAsset rollback failed:\n${failures.join('\n')}`, { cause: error });
+-    throw error;
++    if (failures.length) throw new Error(`${error.message}\nAsset rollback failed. Recovery files remain in ${staging}:\n${failures.join('\n')}`, { cause: error });
++    failure = error;
++  }
++  try {
++    fs.rmSync(staging, { recursive: true, force: true });
++  } catch (error) {
++    const message = `${staging}: cannot remove asset staging directory: ${error.message}`;
++    if (failure) throw new Error(`${failure.message}\n${message}`, { cause: failure });
++    throw new Error(message, { cause: error });
+   }
++  if (failure) throw failure;
+ }
+ 
+ function htmlAssetsCommand(flags, root, designLeaves) {
+diff --git a/.asd/sprints/043-shared-html-assets/test-plan.entry-04.md b/.asd/sprints/043-shared-html-assets/test-plan.entry-04.md
+new file mode 100644
+index 00000000..5da96da4
+--- /dev/null
++++ b/.asd/sprints/043-shared-html-assets/test-plan.entry-04.md
+@@ -0,0 +1,21 @@
++# Test plan — entry 4
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| Brace-valued CSS declarations (iter-02 finding 1) | A block value can conceal a token override in shared styles. | existing CLI regression | keep | The invalid-styles test rejects the override and passed at the checked revision. Entry 3 holds the pre-fix failure. |
++| Snapshot writes (iter-02 finding 2) | A failed digest write can leave a partially created or refreshed snapshot. | existing CLI fault injection | keep | The two recovery tests inject a partial digest write, check cleanup or exact prior bytes, and retry. Both passed at the checked revision. Entry 3 holds the pre-fix failures. |
++| Snapshot staging and publication (iter-03 finding 1) | A fault that persists during recovery can corrupt the live digest, and a failed publication can strand prior asset bytes. | CLI fault injection | add | Keep the partial-write fault active through recovery. Reject digest publication after both CSS replacements, test restoration and retry, and verify the reported backup when a rollback rename also fails. |
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
++| `tests/runtime-html-assets.test.js:sprint-043 AC-1/AC-4: html-assets recovers a failed snapshot refresh` (extended) | Existing tests passed 5/5 against pre-fix module `e12e012b`. The original digest fault cleared on first write. Capture `.asd/tmp/043-review-fix-tests-3-proof.runner.log`. | On `e12e012b`, `node tests/run.js runtime-html-assets --filter 'recovers a failed snapshot refresh'` → exit 1, failed 0/1 at `sprint-043 AC-1/AC-4: html-assets recovers a failed snapshot refresh` when the persistent fault left altered digest bytes. The existing creation check with the same stronger fault passed 1/1 at baseline and remains a compatibility control. |
++| `tests/runtime-html-assets.test.js:sprint-043 AC-1/AC-4: html-assets restores a snapshot after failed digest publication` and `sprint-043 AC-1/AC-4: html-assets preserves recovery files when rollback fails` | Existing 5/5 cases at `e12e012b` did not inject rename errors. Same capture. | `node tests/run.js runtime-html-assets --filter 'restores a snapshot after failed digest publication'` and `node tests/run.js runtime-html-assets --filter 'preserves recovery files when rollback fails'` each matched one test and exited 1 at `e12e012b`, where prepare returned success without publishing by rename. The same named tests each exited 1 on the fixed module with a separate mutation that skips rollback or discards the recovery path and backup. |
+diff --git a/.asd/sprints/043-shared-html-assets/test-plan.md b/.asd/sprints/043-shared-html-assets/test-plan.md
+index 99c5006a..976e24fb 100644
+--- a/.asd/sprints/043-shared-html-assets/test-plan.md
++++ b/.asd/sprints/043-shared-html-assets/test-plan.md
+@@ -15,13 +15,13 @@ responsibility:
+ | 2 | 0a8b1689 | delta since entry 1 |
+ | 3 | 08c9f661 | delta since entry 2 |
+ | 4 | aec41bfc | delta since entry 3 |
++| 5 | 2b353540 | delta since entry 4 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| Brace-valued CSS declarations (iter-02 finding 1) | A block value can conceal a token override in shared styles. | existing CLI regression | keep | The invalid-styles test rejects the override and passed at the checked revision. Entry 3 holds the pre-fix failure. |
+-| Snapshot writes (iter-02 finding 2) | A failed digest write can leave a partially created or refreshed snapshot. | existing CLI fault injection | keep | The two recovery tests inject a partial digest write, check cleanup or exact prior bytes, and retry. Both passed at the checked revision. Entry 3 holds the pre-fix failures. |
++| Snapshot staging and publication (iter-03 finding 1) | Persistent write or rename failure can corrupt the live snapshot or strand recovery files. | existing CLI fault injection | keep | The current tests cover persistent staging failure, restoration after digest publication fails, and preservation of prior bytes when rollback fails. Entry 4 holds the pre-fix failures. |
+ 
+ ## Removed tests
+ 
+@@ -37,14 +37,14 @@ responsibility:
+ 
+ - Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+ - Scope: impacted
+-- Scope evidence: the delta changes only the HTML asset module, its tests and the release ledger. Repository search traced direct and indirect consumers to these 13 areas. The existing runner and agent-only contracts are unaffected, so the safety valve keeps the scoped run.
+-- Result: pass — 326/326, exit 0, 68,191 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after. Strategy made no executable changes. Capture `.asd/tmp/043-test-entry-4-entry-4-existing.runner.log`.
++- Scope evidence: the delta changes the HTML asset module, its tests and the release ledger. Repository search traced direct and indirect consumers to these 13 areas. The runner and agent-only contracts are unaffected, so the safety valve keeps the scoped run.
++- Result: pass — 328/328, exit 0, 49,508 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after. Strategy made no executable changes. Capture `.asd/tmp/043-test-entry-5-entry-5-existing.runner.log`.
+ - Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
+-- Slowest tests (ms): invalid HTML links and tokens 2796, branch fast-forward 2530, snapshot and promotion 2189, config-check 1986, emit-manifest ledger 1472, named Codex profiles 1335, agent-liveness returns 1279, context ceilings 1249, Windows preflight 1203 and one-command commit 1177. Full names in the capture.
+-- HEAD: `d1c4606da47eeeff223f79bd46b77c67a26bfb9b`
++- Slowest tests (ms): one-command commit 1553, branch fast-forward 1550, invalid HTML links and tokens 1383, agent-liveness returns 1143, commit-check 1104, agent-liveness stalls 1090, config-check 1077, snapshot and promotion 1071, full-files emit-manifest 1024 and draft-snapshot manifest 1004. Full names in the capture.
++- HEAD: `30aa0cbea3e3992324419c9fa2bb6b6c59ec02e5`
+ - Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
+ - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
+-- Line delta: tests +303/−21 (net 282); other +805/−291 (net 514)
++- Line delta: tests +361/−21 (net 340); other +825/−291 (net 534)
+ 
+ ## Defects
+ 
+diff --git a/tests/runtime-html-assets.test.js b/tests/runtime-html-assets.test.js
+index c3fd50b1..2ef8abe6 100644
+--- a/tests/runtime-html-assets.test.js
++++ b/tests/runtime-html-assets.test.js
+@@ -47,14 +47,13 @@ function fixture() {
+   return { root, run, success, failure, read, write, readPair };
+ }
+ 
+-/** Leave a partial digest on the first write and let rollback writes proceed. */
++/** Every digest write leaves partial bytes, including any attempted write to restore it. */
+ function interruptDigestWrite() {
+   const fs = require('node:fs');
+   const path = require('node:path');
+   const write = fs.writeFileSync;
+   fs.writeFileSync = function (file, ...args) {
+     if (path.basename(file) !== 'tokens.sha256') return write(file, ...args);
+-    fs.writeFileSync = write;
+     write(file, 'partial digest');
+     throw Object.assign(new Error('EBUSY: interrupted digest write'), { code: 'EBUSY' });
+   };
+@@ -95,6 +94,65 @@ for (const refresh of [true, false]) {
+   });
+ }
+ 
++/** Refuse digest publication after both CSS files changed, and optionally refuse token rollback. */
++function interruptDigestRename(assets, failRollback) {
++  const assert = require('node:assert/strict');
++  const fs = require('node:fs');
++  const path = require('node:path');
++  const rename = fs.renameSync;
++  const priorCss = ['tokens.css', 'styles.css'].map((name) => {
++    const file = path.join(assets, name);
++    return [file, fs.readFileSync(file)];
++  });
++  let publicationFailed = false;
++  fs.renameSync = function (source, target) {
++    if (path.basename(target) === 'tokens.sha256') {
++      for (const [file, previous] of priorCss) assert.notDeepStrictEqual(fs.readFileSync(file), previous);
++      publicationFailed = true;
++      throw Object.assign(new Error('EBUSY: interrupted digest publication'), { code: 'EBUSY' });
++    }
++    if (publicationFailed && failRollback && path.basename(target) === 'tokens.css') {
++      throw Object.assign(new Error('EBUSY: interrupted token rollback'), { code: 'EBUSY' });
++    }
++    return rename(source, target);
++  };
++}
++
++for (const failRollback of [false, true]) {
++  test(`sprint-043 AC-1/AC-4: html-assets ${failRollback ? 'preserves recovery files when rollback fails' : 'restores a snapshot after failed digest publication'}`, () => {
++    const { root, success, failure, read, write } = fixture();
++    const assets = path.join(root, SPRINT, SPRINT_ASSETS);
++    const files = SNAPSHOT_FILES.map((name) => path.join(assets, name));
++    const readSnapshot = () => files.map((file) => fs.readFileSync(file));
++    const sprint = { sprint: SPRINT };
++    const html = `${SPRINT}/retrospective.html`;
++    const approved = { ...sprint, design: 'approved-design.md' };
++    write(html, page());
++    write(approved.design, design(APPROVED_COLOR));
++    success('prepare', sprint);
++    success('bind', { ...sprint, html });
++    const before = readSnapshot();
++    const preload = path.join(root, 'interrupt-digest-rename.cjs');
++    write('interrupt-digest-rename.cjs', `(${interruptDigestRename.toString()})(${JSON.stringify(assets)}, ${failRollback});\n`);
++
++    const error = failure('prepare', approved, /EBUSY: interrupted digest publication/, preload);
++    if (failRollback) {
++      assert.match(error, /tokens\.css: EBUSY: interrupted token rollback/);
++      const retained = /Recovery files remain in ([^\r\n]+):\r?\n/.exec(error)?.[1];
++      assert.strictEqual(path.dirname(retained ?? ''), assets, 'the reported recovery path is in the snapshot directory');
++      const previousTokens = fs.readdirSync(retained).map((name) => path.join(retained, name)).find((file) => fs.readFileSync(file).equals(before[0]));
++      assert.ok(previousTokens, 'recovery directory retains the original token bytes');
++      assert.deepStrictEqual(readSnapshot().slice(1), before.slice(1));
++      fs.renameSync(previousTokens, files[0]);
++    }
++    assert.deepStrictEqual(readSnapshot(), before);
++    assert.strictEqual(success('check', sprint).checked, 1);
++    success('prepare', approved);
++    assert.strictEqual(success('check', sprint).checked, 1);
++    assert.ok(read(`${SPRINT}/${SPRINT_ASSETS}/tokens.css`).includes(APPROVED_COLOR));
++  });
++}
++
+ test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair', () => {
+   const { root, success, failure, read, write, readPair } = fixture();
+   const retro = `${SPRINT}/retrospective.html`;

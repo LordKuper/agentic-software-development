@@ -72,11 +72,12 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
 
 ### Phase 5 — design-system.html regeneration
 
-- Render and write `docs/ux/design-system.html` per `t_design-system.html` from the approved DESIGN.md now (only the artifact-level `accept` waits for Phase 7), wrapped in `t_html-shell.html` (DOC_TYPE=Design-system, SUBSYSTEM=project), as `design-system.md` §12 "Regeneration" states. Then run `node .asd/runtime.js design-tokens --design docs/ux/DESIGN.md --html docs/ux/design-system.html`, which rebuilds the token reference rows and CSS variables between the template's markers.
+- Render `docs/ux/design-system.html` per `t_design-system.html` from the approved DESIGN.md (DOC_TYPE=Design-system, SUBSYSTEM=project). Regenerate its token rows and prepare the live styles per `design-system.md` §12 "Regeneration"; bind and check the page and all linked project pages per `artifact-layout.md` "HTML shell wrapping".
 
 ### Phase 6 — accessibility baseline
 
 - Create mode only (`docs/ux/accessibility.html` absent): write a skeleton wrapped in `t_html-shell.html` (DOC_TYPE=Accessibility, SUBSYSTEM=project) with placeholder sections first.
+- Bind and check the page whenever it is written, per `artifact-layout.md` "HTML shell wrapping".
 - Sections: visual (contrast, color-blind, motion), motor (target size, keyboard), cognitive (language, predictability), auditory (captions, transcripts), platform (focus order, ARIA, screen reader).
 - Per section, per `core.md` "Incremental writing": draft, translate to `language.docs`, write to disk, post the path and delta summary as in Phase 4; material accessibility direction stays hard, otherwise request **Lock in / Revise this section**.
 
@@ -101,7 +102,7 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
 - must: render EVERY user-decision/input request (question text, header, option labels and descriptions, multi-field labels and hints), control options included, in `language.chat` (`language-policy.md` "User-decision options").
 - never: author accessibility rules without checking the concept's target users
 - must: bind token authoring and review by `design-system.md`; UX shaping by `ux-principles.md`
-- must: regenerate design-system.html from the approved DESIGN.md within this session before Phase 7's `accept` — never stale, token rows and CSS variables only via `design-tokens` (Phase 5); orthogonal to the in-sprint cadence (`design-system.md` §10)
+- must: regenerate design-system.html and the live design token CSS from the approved DESIGN.md before Phase 7's `accept` (Phase 5); orthogonal to the in-sprint cadence (`design-system.md` §10)
 - must: reach a clean `designmd-lint` (`design-system.md` §11) before Phase 5 and before Phase 7's `accept`; section writes are not gated on it; a warning exclusion needs user approval and recorded rationale
 - must: give every component listed in DESIGN.md a live preview in design-system.html
 - never: mix the multi-field and options request shapes in one request.
@@ -115,7 +116,7 @@ Sections: colors, typography, spacing, radii/borders, shadows/elevation, motion/
 ## Outputs
 
 ```json
-["docs/ux/DESIGN.md (created, edited, or reverse-engineered)", "docs/ux/design-system.html (regenerated from DESIGN.md)", "docs/ux/accessibility.html (created or edited)"]
+["docs/ux/DESIGN.md (created, edited, or reverse-engineered)", "docs/ux/design-system.html (regenerated from DESIGN.md)", "docs/ux/accessibility.html (created or edited)", "docs/ux/html-assets/ (live styles and tokens)"]
 ```
 
 ## Return

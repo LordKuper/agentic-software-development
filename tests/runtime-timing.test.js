@@ -412,11 +412,18 @@ test('sprint-026 AC-14 (D11): every role of the grant table is an agent or the o
   assert.deepStrictEqual(skillPhases.slice().sort(), ['concept', 'design-system', 'stack'], 'sanity: the standalone skills the orchestrator runs inline outside any workflow build their own bundle - each names the phase its grant row carries');
   assert.deepStrictEqual(rows.map((row) => row.phase).filter((phase) => phase !== '*' && !workflowPhases.includes(phase) && !skillPhases.includes(phase)), [], 'a phase no workflow or standalone skill runs');
   assert.deepStrictEqual(skillPhases.filter((phase) => !rows.some((row) => row.role === 'orchestrator' && row.phase === phase)), [], 'a standalone skill building an orchestrator bundle for a phase with no grant row fails its own context build');
+  const sources = new Map();
   let pairs = 0;
   for (const role of roles) {
     for (const phase of grantPhases(role, rows, workflowPhases)) {
       const refs = runtime.contextRefs(providers, role, phase);
-      const files = Object.fromEntries(refs.map((ref) => ref.split('#')[0]).map((file) => [file, fs.existsSync(path.join(REPO_ROOT, file)) ? readRepoFile(file) : null]));
+      const files = Object.fromEntries(refs.map((ref) => {
+        const file = ref.split('#')[0];
+        if (!sources.has(file)) {
+          sources.set(file, fs.existsSync(path.join(REPO_ROOT, file)) ? readRepoFile(file) : null);
+        }
+        return [file, sources.get(file)];
+      }));
       assert.ok(runtime.contextBundle(refs, files).length > 0, `${role} in ${phase}`);
       pairs += 1;
     }

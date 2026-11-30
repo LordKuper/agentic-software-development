@@ -2,6 +2,18 @@
 
 All notable consumer-facing changes to ASD. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). Newest first.
 
+## v14.14.0
+
+### Added
+
+- Share project HTML styles and tokens while keeping a separate snapshot for each sprint; validate asset links, token references and snapshot integrity deterministically.
+- Check newly seeded sprint state against review-verdict writer requirements before scope advances.
+
+### Changed
+
+- Migrate existing inline HTML progressively when edited. Promoted documents use the live project assets; archived sprint artifacts retain their own snapshot.
+- Reduce repeated setup in test-runner and context-grant checks while retaining executable update and migration coverage.
+
 ## v14.13.1
 
 ### Fixed

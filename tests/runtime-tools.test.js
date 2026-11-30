@@ -763,21 +763,31 @@ const DESIGN_FIXTURE = {
   html: (eol) => ['<table><tbody>', '<!-- asd:tokens:start -->', 'stale row', '<!-- asd:tokens:end -->', '</tbody></table>', '<style>', '/* asd:vars:start */', ':root { --stale: 1; }', '/* asd:vars:end */', '</style>', '<p>keep me</p>', ''].join(eol),
 };
 
-test('sprint-033 AC-32: design-tokens rewrites only the two marked regions of design-system.html from the DESIGN.md front matter - token rows with a type chip, :root variables with references as var() - keeps the file\'s line endings, and a second run changes nothing', () => {
+test('sprint-033 AC-32, sprint-043 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence', () => {
   const work = mkTempDir();
   const designFile = path.join(work, 'DESIGN.md');
   const htmlFile = path.join(work, 'design-system.html');
   fs.writeFileSync(designFile, DESIGN_FIXTURE.md, 'utf8');
   const rows = DESIGN_FIXTURE.tokens.map(([tokenPath, value, type]) => `      <tr><td><code>${tokenPath}</code></td><td>${value}</td><td><span class="chip area">${type}</span></td></tr>`);
-  const expected = (eol) => DESIGN_FIXTURE.html(eol).replace('stale row', rows.join(eol)).replace(':root { --stale: 1; }', [':root {', ...DESIGN_FIXTURE.vars.map((declaration) => `  ${declaration}`), '}'].join(eol));
-  for (const eol of ['\n', '\r\n']) {
-    fs.writeFileSync(htmlFile, DESIGN_FIXTURE.html(eol), 'utf8');
-    const run = () => runtimeCliResult(['design-tokens', '--design', designFile, '--html', htmlFile]);
-    assert.deepStrictEqual(run(), { status: 0, result: { tokens: DESIGN_FIXTURE.tokens.length } }, 'the grouped tokens are counted, the top-level name is metadata');
-    assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), expected(eol), `AC-32: both regions are rebuilt and every byte outside them, ${JSON.stringify(eol)} line endings included, is untouched`);
-    const once = fs.readFileSync(htmlFile, 'utf8');
-    run();
-    assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), once, 'a second run is a no-op');
+  const sharedTemplate = canonText('.asd/templates/t_html-shell.html')
+    .replace('{{CONTENT}}', canonText('.asd/templates/t_design-system.html'));
+  for (const [label, flags, fixture, expected] of [
+    ['shared template', ['--shared'], (eol) => sharedTemplate.replace(/\r?\n/g, eol),
+      (html, eol) => html.replace(/<!-- asd:tokens:start -->[\s\S]*?<!-- asd:tokens:end -->/, ['<!-- asd:tokens:start -->', ...rows, '<!-- asd:tokens:end -->'].join(eol))],
+    ['legacy HTML', [], DESIGN_FIXTURE.html,
+      (html, eol) => html.replace('stale row', rows.join(eol)).replace(':root { --stale: 1; }', [':root {', ...DESIGN_FIXTURE.vars.map((declaration) => `  ${declaration}`), '}'].join(eol))],
+  ]) {
+    for (const eol of ['\n', '\r\n']) {
+      const html = fixture(eol);
+      fs.writeFileSync(htmlFile, html, 'utf8');
+      const run = () => runtimeCliResult(['design-tokens', '--design', designFile, '--html', htmlFile, ...flags]);
+      const result = { status: 0, result: { tokens: DESIGN_FIXTURE.tokens.length } };
+      assert.deepStrictEqual(run(), result, `${label}: grouped tokens are counted; the top-level name is metadata`);
+      const rebuilt = expected(html, eol);
+      assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), rebuilt, `${label}: every byte outside the marked regions, including line endings, is untouched`);
+      assert.deepStrictEqual(run(), result);
+      assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), rebuilt, `${label}: a second run changes nothing`);
+    }
   }
 });
 

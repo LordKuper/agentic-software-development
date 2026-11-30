@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/skills/asd-stack/SKILL.md. source_digest=sha256:f4bc5bc225b817de97d03dd82d4c9f9b6cd84b77ef7d16aed1321ed275474223 content_digest=sha256:8c5101d463f235ea30b2697b93b2e734106c966957f9e15e67e6b1915f553c73 asd_version=14.12.0 schema=1
+# ASD generated. Edit .asd/skills/asd-stack/SKILL.md. source_digest=sha256:8672b5523cf668daea55bc93cc21456ddc7a90734c3bae6c4daa48860f231730 content_digest=sha256:70bf914244cb0b7d46ea64d8ff4eef59453d0c1588829a772d34d0224fd2b581 asd_version=14.13.1 schema=1
 name: asd-stack
 description: "Define or edit docs/architecture/stack.html from a clean slate, constraints, a chosen stack or an existing codebase. Delegates version research and solution options, and maintains a tech reference per chosen technology. Use on /asd-stack, when referred by asd-init or asd-concept, or for a stack definition, refresh or extraction."
 allowed-tools: "Read Write Edit Glob Grep Task AskUserQuestion Bash(node .asd/runtime.js:*)"
@@ -65,6 +65,7 @@ Read `concept.html` first (vision, target users, value prop, declared constraint
 ### Phase 4 — convergence (universal across variants)
 
 - Create mode only (file absent): write a skeleton per `t_stack.html` with placeholder sections first. Edit mode enters the loop against the existing file.
+- Prepare, bind and check the page per `artifact-layout.md` "HTML shell wrapping" before showing it.
 - Delegate verification of current versions and flag lagging or leading choices. Draft each section per `core.md` "Incremental writing".
   - Apply `checkpoints.md`: an adaptive pass only for already-authorized factual content; new or material stack direction stays a hard decision. Otherwise request **Lock in / Revise this section / Skip**.
   - Revise: collect feedback, rewrite in place, re-post. Skip: remove the section (heading and placeholder) from the file.
@@ -110,7 +111,7 @@ Per technology create or update `docs/architecture/tech-reference/<tech>-<versio
 ## Outputs
 
 ```json
-["docs/architecture/stack.html (created, edited, or reverse-engineered)", "docs/architecture/tech-reference/<tech>-<version>.md for every chosen tech"]
+["docs/architecture/stack.html (created, edited, or reverse-engineered)", "docs/architecture/tech-reference/<tech>-<version>.md for every chosen tech", "docs/ux/html-assets/ (prepared as needed)"]
 ```
 
 ## Return

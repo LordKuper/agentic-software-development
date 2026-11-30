@@ -1588,6 +1588,34 @@ function recordVerdicts(statePath, phase, iteration, verdict) {
   return runtimeCliResult(['record-verdicts', '--state', statePath, '--phase', phase, '--iteration', String(iteration), '--verdict', verdict]);
 }
 
+test('sprint-043 AC-7: review-state-check accepts workflow seeds and refuses compact JSON without writing state', () => {
+  const statePath = path.join(mkTempDir(), 'state.json');
+  const check = () => runtimeCliResult(['review-state-check', '--state', statePath]);
+  for (const [workflow, phases] of [['lite', ['impl']], ['standard', ['design', 'impl']]]) {
+    const { reviewers } = runtime.loadWorkflow(workflow);
+    const seed = verdictStateText().replace('{{WORKFLOW}}', workflow);
+    fs.writeFileSync(statePath, seed, 'utf8');
+    assert.deepStrictEqual(check(), { status: 0, result: { phases } }, `${workflow} must check its frozen review phases`);
+    assert.strictEqual(fs.readFileSync(statePath, 'utf8'), seed, 'preflight must leave an accepted seed unchanged');
+
+    for (const phase of phases) {
+      const [reviewer] = reviewers[phase];
+      const outcome = recordVerdicts(statePath, phase, 1, `${reviewer}=APPROVE`);
+      assert.strictEqual(outcome.status, 0, outcome.stderr);
+      assert.deepStrictEqual(outcome.result.verdicts, { [reviewer]: 'APPROVE' });
+    }
+
+    const compact = JSON.stringify(JSON.parse(seed));
+    fs.writeFileSync(statePath, compact, 'utf8');
+    const rejected = check();
+    const [reviewer] = reviewers.impl;
+    assert.notStrictEqual(rejected.status, 0, 'the compact but valid JSON seed must fail preflight');
+    assert.match(rejected.stderr, /reviews block is not in the expected layout/);
+    assert.deepStrictEqual(rejected, recordVerdicts(statePath, 'impl', 1, `${reviewer}=APPROVE`));
+    assert.strictEqual(fs.readFileSync(statePath, 'utf8'), compact, 'preflight and verdict writing must leave a rejected seed unchanged');
+  }
+});
+
 test('sprint-034 AC-14 (issue #118): record-verdicts merges an iteration into the design node, latches a bare APPROVE only for an unlatched key and keeps an existing latch\'s iteration, deletes the latch of any other value, and never latches an availability skip', () => {
   const [combined, external] = [runtime.COMBINED_REVIEWER, runtime.EXTERNAL_REVIEWER];
   const statePath = path.join(mkTempDir(), 'state.json');
