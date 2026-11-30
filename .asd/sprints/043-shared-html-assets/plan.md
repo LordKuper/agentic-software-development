@@ -41,7 +41,7 @@ Reachability: scope writes the actual seeded state before advancing; its preflig
 ### Task 4: Adapt state contract tests
 Material risk: none
 Test-only: tests/*.test.js
-- [ ] Adapt existing runtime and workflow callers for Task 3 while preserving assertions and coverage.
+- [x] Adapt existing runtime and workflow callers for Task 3 while preserving assertions and coverage.
 
 AC-8 suite revision → impl-test: the Tester captures a same-environment full-suite baseline before the first suite optimization, then owns the revision, seeded-defect proofs and comparable before/after results. Task 4 preserves existing callers and update coverage for that revision.
 

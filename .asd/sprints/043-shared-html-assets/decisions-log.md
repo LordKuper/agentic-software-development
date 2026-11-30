@@ -50,3 +50,5 @@ responsibility:
 - 2026-11-30 — Task 2 658fa45f: impacted areas 112/112; shared-generator regression proof `node tests/run.js runtime-tools --filter 'design-tokens rewrites only the reference rows'` fails 0/1 against a47ac6ba runtime (unsupported `--shared`), passes 1/1 on current runtime; legacy inline cases retained.
 - 2026-11-30 — route Task 3: standard, dispatch HEAD eaa8bf4b; risk: workflow gate.
 - 2026-11-30 — Task 3 451a7a2e: review-state-check passed against the actual sprint state without changing its SHA-256; build, lint and context checks passed; release ledger synchronized.
+- 2026-11-30 — route Task 4: standard, dispatch HEAD 870e0b72.
+- 2026-11-30 — Task 4 414b9261: impacted areas 71/71; gap proof `git grep -n 'review-state-check' eaa8bf4b -- tests` found none; fail-first `node tests/run.js runtime-review --filter 'sprint-043 AC-7: review-state-check'` matched 1, failed 0/1 exit 1 against eaa8bf4b, passes current; compact valid JSON seeded violation exits 2 with unchanged SHA.
