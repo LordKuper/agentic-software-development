@@ -1,0 +1,159 @@
+'use strict';
+
+const { assert, fs, path, REPO_ROOT, mkTempDir, spawnSync, test, writeFile } = require('./lib.js');
+
+const PROJECT_ASSETS = 'docs/ux/html-assets';
+const SPRINT = '.asd/sprints/999-html-fixture';
+const SPRINT_ASSETS = 'design/mockups/html-assets';
+const COLOR = '#112233';
+const UPDATED_COLOR = '#445566';
+const APPROVED_COLOR = '#778899';
+const design = (color) => `---\ncolors:\n  accent: "${color}"\n  linked: "{colors.accent}"\n---\n`;
+const link = (key, href = `${key}.css`) => `<link rel="stylesheet" href="${href}" data-asd-asset="${key}">`;
+const links = ['tokens', 'styles'].map((key) => link(key)).join('\n');
+const page = (head = links, body = '<p>Document.</p>') => `<!doctype html><html><head>${head}</head><body>${body}</body></html>\n`;
+const legacyStyles = '<style>p { color: red; }</style>';
+
+function fixture() {
+  const root = mkTempDir();
+  const runtime = path.join(root, '.asd', 'runtime.js');
+  const runtimeSource = fs.readFileSync(path.join(REPO_ROOT, '.asd', 'runtime.js'), 'utf8');
+  writeFile(root, '.asd/runtime.js', runtimeSource);
+  for (const name of ['tokens', 'styles']) {
+    const relative = `.asd/templates/t_html-${name}.css`;
+    writeFile(root, relative, fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
+  }
+  const run = (mode, options = {}) => {
+    const flags = Object.entries(options).flatMap(([name, value]) => [`--${name}`, value]);
+    return spawnSync(process.execPath, [runtime, 'html-assets', '--mode', mode, ...flags], { cwd: root, encoding: 'utf8', timeout: 10000 });
+  };
+  const success = (mode, options) => {
+    const result = run(mode, options);
+    assert.strictEqual(result.status, 0, `${mode} ${JSON.stringify(options)}: ${result.stderr || result.error}`);
+    return JSON.parse(result.stdout);
+  };
+  const failure = (mode, options, diagnostic) => {
+    const result = run(mode, options);
+    assert.strictEqual(result.status, 2, `${mode} ${JSON.stringify(options)} must reject ${diagnostic}, got ${result.stdout || result.error}`);
+    assert.match(result.stderr, diagnostic);
+    return result.stderr;
+  };
+  const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
+  const write = (relative, content) => writeFile(root, relative, content);
+  const readPair = (dir) => ['tokens', 'styles'].map((name) => read(`${dir}/${name}.css`));
+  return { root, run, success, failure, read, write, readPair };
+}
+
+test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair', () => {
+  const { root, success, failure, read, write, readPair } = fixture();
+  const retro = `${SPRINT}/retrospective.html`;
+  write(retro, page());
+  success('prepare', { sprint: SPRINT });
+  success('bind', { sprint: SPRINT, html: retro });
+  assert.strictEqual(success('check', { sprint: SPRINT }).checked, 1);
+  const sprintCss = `${SPRINT}/${SPRINT_ASSETS}`;
+  const defaultTokens = readPair(sprintCss)[0];
+  assert.match(defaultTokens, /--fg:/);
+
+  write('docs/ux/DESIGN.md', design(COLOR));
+  success('prepare');
+  assert.match(readPair(PROJECT_ASSETS)[0], /--colors-linked: var\(--colors-accent\)/);
+  assert.strictEqual(readPair(sprintCss)[0], defaultTokens);
+  write('approved-design.md', design(APPROVED_COLOR));
+  success('prepare', { sprint: SPRINT, design: 'approved-design.md' });
+  const snapshot = readPair(sprintCss);
+  assert.ok(snapshot[0].includes(APPROVED_COLOR));
+
+  const mockup = `${SPRINT}/design/mockups/nested/page.html`;
+  write(mockup, page());
+  success('bind', { sprint: SPRINT, html: mockup });
+  assert.ok(read(mockup).includes('href="../html-assets/tokens.css"'));
+  write('docs/ux/DESIGN.md', design(UPDATED_COLOR));
+  success('prepare');
+  success('prepare', { sprint: SPRINT });
+  assert.deepStrictEqual(readPair(sprintCss), snapshot);
+  assert.ok(readPair(PROJECT_ASSETS)[0].includes(UPDATED_COLOR));
+
+  const promoted = 'docs/ux/mockups/group/page.html';
+  const second = 'docs/product/concept.html';
+  for (const target of [promoted, second]) {
+    write(target, read(mockup));
+    failure('check', { html: target }, /stylesheet must link to/);
+    success('bind', { html: target });
+  }
+  assert.strictEqual(success('check').checked, 2);
+  assert.ok(read(promoted).includes('href="../../html-assets/tokens.css"'));
+  assert.ok(read(second).includes('href="../ux/html-assets/tokens.css"'));
+
+  const storedHtml = read(retro);
+  const archived = SPRINT.replace('/999-', '/archived/999-');
+  fs.mkdirSync(path.dirname(path.join(root, archived)), { recursive: true });
+  fs.renameSync(path.join(root, SPRINT), path.join(root, archived));
+  assert.strictEqual(success('check', { sprint: archived }).checked, 2);
+  assert.deepStrictEqual(readPair(`${archived}/${SPRINT_ASSETS}`), snapshot);
+  assert.strictEqual(read(`${archived}/retrospective.html`), storedHtml);
+  failure('prepare', { sprint: archived }, /archived snapshots are read-only/);
+});
+
+test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions', () => {
+  const { root, success, failure, read, write } = fixture();
+  const html = 'docs/local-preview.html';
+  const tokenFile = `${PROJECT_ASSETS}/tokens.css`;
+  const styleFile = `${PROJECT_ASSETS}/styles.css`;
+  success('prepare');
+  write(html, page(`${links}<!-- <style>example</style> -->`, '<p title="Quoted > character">Preview</p>'));
+  success('bind', { html });
+  const valid = read(html);
+  assert.strictEqual(success('check', { html }).checked, 1);
+  for (const [source, diagnostic] of [
+    [page(link('tokens')), /exactly one tokens link followed by one styles link/],
+    [page(`${links}${link('styles')}`), /exactly one tokens link followed by one styles link/],
+    [valid.replace('ux/html-assets/tokens.css', 'https://example.invalid/tokens.css'), /tokens stylesheet must link to/],
+    [valid.replace('</head>', `${legacyStyles}</head>`), /<style> is outside/],
+    [valid.replace('<p ', '<p style="color: red" '), /inline presentation attribute style/],
+    [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
+  ]) {
+    write(html, source);
+    assert.ok(failure('check', { html }, diagnostic).includes('local-preview.html'));
+  }
+
+  write(html, valid);
+  const styles = read(styleFile);
+  const tokens = read(tokenFile);
+  fs.renameSync(path.join(root, tokenFile), path.join(root, `${tokenFile}.saved`));
+  assert.ok(failure('check', {}, /expected a regular asset file/).includes('tokens.css'));
+  fs.renameSync(path.join(root, `${tokenFile}.saved`), path.join(root, tokenFile));
+  for (const [rule, diagnostic] of [
+    ['p { color: var(--fg, var(--missing)); }', /undefined token --missing/],
+    ['p { --fg: red; }', /--fg must be defined in the shared token stylesheet/],
+    ['@import "another.css";', /@import is outside/],
+  ]) {
+    write(styleFile, `${styles}\n${rule}\n`);
+    assert.ok(failure('check', {}, diagnostic).includes('styles.css'));
+  }
+  write(styleFile, styles);
+  write(tokenFile, `${tokens}\n:root { --cycle: var(--cycle); }\n`);
+  failure('check', {}, /cyclic token --cycle/);
+  write(tokenFile, tokens);
+  write('docs/ux/DESIGN.md', design(COLOR));
+  failure('check', {}, /shared asset is out of date/);
+  success('prepare');
+  write('docs/ux/DESIGN.md', '---\ncolors:\n  a-b: red\n  a:\n    b: blue\n---\n');
+  failure('prepare', {}, /duplicate definition of --colors-a-b/);
+});
+
+test('sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source', () => {
+  const { success, failure, read, write } = fixture();
+  const legacy = 'docs/legacy.html';
+  const provider = 'docs/ux/mockups/source.dc.html';
+  const migrated = 'docs/updated.html';
+  const legacySource = page(legacyStyles, `<!-- ${link('tokens')} --><p>Legacy content.</p>`);
+  success('prepare');
+  write(legacy, legacySource);
+  write(provider, page(`${links}${legacyStyles}`));
+  write(migrated, page(links, '<p>Legacy content.</p>'));
+  success('bind', { html: migrated });
+  assert.strictEqual(success('check').checked, 1);
+  assert.strictEqual(read(legacy), legacySource);
+  failure('check', { html: provider }, /expected an authored HTML file/);
+});

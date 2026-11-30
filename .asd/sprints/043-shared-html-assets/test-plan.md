@@ -34,13 +34,22 @@ responsibility:
 
 | Test | Gap proof | Regression proof |
 |---|---|---|
+| `tests/runtime-html-assets.test.js:sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair` | `git grep -n 'html-assets' 941543c8 -- tests` returned no matches. The existing generator tests did not exercise asset preparation, binding or relocation. | Mutation regenerated an existing sprint snapshot from live DESIGN.md. `node .asd/tmp/043-test-author-mutation.cjs snapshot` ran `node tests/run.js runtime-html-assets --filter 'keeps a sprint snapshot independent'` in an isolated copy → exit 1, matched 1, failed `sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair` on snapshot bytes. Runs: 1. |
+| `tests/runtime-html-assets.test.js:sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` | Same search. No existing test invoked `html-assets check`, including shared CSS changes that invalidate linked consumers. | Mutation omitted undefined token rejection. `node .asd/tmp/043-test-author-mutation.cjs undefined` ran `node tests/run.js runtime-html-assets --filter 'rejects invalid local links'` in an isolated copy → exit 1, matched 1, failed `sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` when the seeded undefined fallback passed validation. Unmutated test passed 1/1 and confirmed validator exit 2 for each seeded invalid case. Runs: 1. |
+| `tests/runtime-html-assets.test.js:sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` | Same search. Existing legacy generator-mode coverage does not exercise a scope scan with legacy and migrated consumers. | Fail-first vs D-1: `node tests/run.js runtime-html-assets --filter 'AC-5/AC-6 D-1'` → exit 1, matched 1, failed `sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` on the legacy page's inline `<style>`. Runs: 1. |
 
 ## Suite run
 
 - Pre-strategy command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
 - Pre-strategy scope evidence: searches over runtime invocation, changed templates and workflows, release manifest and migrated updater contracts selected these 12 areas. Runner and agent-only contract areas have no affected consumers in this pass.
 - Pre-strategy result: pass — 321/321, exit 0, 42,844 ms at `0487faa5c226c7fa8dc4a6b44058df15d8669f5a`. Capture `.asd/tmp/043-test-strategy-strategy-existing.runner.log`.
-- Suite gate pending. Re-evaluate the safety valve after authoring. `runtime.js` changes are localized to the new CLI handlers and shared verdict-state helpers, with no current evidence of a runner-wide change.
+- Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
+- Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
+- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+- Scope: impacted
+- Scope evidence: the new HTML asset area and the 12 pre-strategy areas cover the changed CLI handlers and shared verdict-state helpers. The runner and agent-only contract areas have no affected consumers. No suite-wide runner change.
+- Result: fail — 323/324 passed, exit 1, 38,194 ms. Sole failure `sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source`. Capture `.asd/tmp/043-test-author-author-impacted-final.runner.log`.
+- HEAD:
 
 ## Defects
 
