@@ -252,8 +252,13 @@ function analyzeHtmlCss(source, file, tokens) {
     if (text === '(' || text === '[') depth += 1;
     if (text === ')' || text === ']') depth -= 1;
     if (depth < 0) fail(`${file}: unbalanced CSS at offset ${index}`);
-    if (depth) continue;
+    if (depth || (text !== '{' && text !== '}' && text !== ';')) continue;
+    const name = parts[statement]?.text;
+    const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
+    const customProperty = declaration && name.startsWith('--');
+    if (customProperty && !tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
     if (text === '{') {
+      if (customProperty) fail(`${file}: unsupported brace value for ${name} at offset ${index}`);
       const header = parts.slice(statement, i);
       const selector = header.map((part) => part.text).join('');
       if (selector.toLowerCase() === ':root' && header.length === 2) {
@@ -263,26 +268,22 @@ function analyzeHtmlCss(source, file, tokens) {
         blocks.push(selector);
       }
       statement = i + 1;
+      continue;
     }
-    if (text === '}' || text === ';') {
-      const name = parts[statement]?.text;
-      const declaration = statement < i && /^(?:--.+|[\w-]+)$/.test(name) && parts[statement + 1]?.text === ':';
-      if (tokens && declaration && !name.startsWith('--')) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
-      if (declaration && name.startsWith('--')) {
-        if (!tokens) fail(`${file}: ${name} must be defined in the shared token stylesheet`);
-        if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root at offset ${parts[statement].index}`);
-        const scope = blocks.slice(0, -1).join(' ');
-        if (!definitions.has(scope)) definitions.set(scope, new Map());
-        const scoped = definitions.get(scope);
-        if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
-        const aliases = new Set();
-        for (let j = statement + 2; j < i; j += 1) {
-          if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
-        }
-        scoped.set(name, aliases);
+    if (tokens && declaration && !customProperty) fail(`${file}: ${name} belongs in the shared styles stylesheet`);
+    if (customProperty) {
+      if (blocks.at(-1) !== ':root') fail(`${file}: ${name} must be defined on :root at offset ${parts[statement].index}`);
+      const scope = blocks.slice(0, -1).join(' ');
+      if (!definitions.has(scope)) definitions.set(scope, new Map());
+      const scoped = definitions.get(scope);
+      if (scoped.has(name)) fail(`${file}: duplicate definition of ${name} in ${scope || ':root'}`);
+      const aliases = new Set();
+      for (let j = statement + 2; j < i; j += 1) {
+        if (parts[j].text.toLowerCase() === 'var' && parts[j + 1]?.text === '(') aliases.add(parts[j + 2].text);
       }
-      statement = i + 1;
+      scoped.set(name, aliases);
     }
+    statement = i + 1;
     if (text === '}' && blocks.pop() === undefined) fail(`${file}: unbalanced CSS at offset ${index}`);
   }
   if (depth || blocks.length) fail(`${file}: unclosed CSS block or function`);
@@ -386,6 +387,38 @@ function checkAssetParents(root, file) {
   }
 }
 
+/** Restore the previous asset bytes if writing any member of the set fails. */
+function writeAssetChanges(contents) {
+  const changes = [];
+  for (const [file, source] of contents) {
+    const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+    if (stat && !stat.isFile()) fail(`${file}: expected a regular asset file`);
+    const previous = stat ? fs.readFileSync(file) : null;
+    const bytes = Buffer.from(source, 'utf8');
+    if (!previous?.equals(bytes)) changes.push({ file, bytes, previous });
+  }
+
+  const attempted = [];
+  try {
+    for (const change of changes) {
+      attempted.push(change);
+      fs.writeFileSync(change.file, change.bytes);
+    }
+  } catch (error) {
+    const failures = [];
+    for (const { file, previous } of attempted.reverse()) {
+      try {
+        if (previous === null) fs.rmSync(file, { force: true });
+        else if (!fs.existsSync(file) || !previous.equals(fs.readFileSync(file))) fs.writeFileSync(file, previous);
+      } catch (rollbackError) {
+        failures.push(`${file}: ${rollbackError.message}`);
+      }
+    }
+    if (failures.length) throw new Error(`${error.message}\nAsset rollback failed:\n${failures.join('\n')}`, { cause: error });
+    throw error;
+  }
+}
+
 function htmlAssetsCommand(flags, root, designLeaves) {
   if (!['prepare', 'bind', 'check'].includes(flags.mode)) fail('html-assets requires --mode prepare|bind|check');
   const scope = htmlScope(root, flags.sprint);
@@ -419,11 +452,9 @@ function htmlAssetsCommand(flags, root, designLeaves) {
     const generated = htmlAssetContent(styles, design, designLeaves, snapshotBase);
     validateHtmlCss(generated.tokens, generated.styles, scope.files);
     fs.mkdirSync(path.dirname(scope.files.tokens), { recursive: true });
-    for (const key of HTML_ASSETS) {
-      if (existing.includes(key) && regularAssetSource(scope.files[key]) === generated[key]) continue;
-      fs.writeFileSync(scope.files[key], generated[key], 'utf8');
-    }
-    if (scope.tokenDigest && generated.tokens !== snapshotBase) fs.writeFileSync(scope.tokenDigest, snapshotTokenDigest(generated.tokens) + '\n', 'utf8');
+    const contents = HTML_ASSETS.map((key) => [scope.files[key], generated[key]]);
+    if (scope.tokenDigest && generated.tokens !== snapshotBase) contents.push([scope.tokenDigest, snapshotTokenDigest(generated.tokens) + '\n']);
+    writeAssetChanges(contents);
     return { files: scope.files };
   }
   const tokens = scope.tokenDigest ? readSnapshotTokens(scope) : regularAssetSource(scope.files.tokens);
