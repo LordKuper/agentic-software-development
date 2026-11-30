@@ -67,3 +67,5 @@ responsibility:
 - 2026-11-30 — External review wave-1/iter-01 skipped after explicit account hold (cli=claude, model=sonnet); full 25-file scope retained in external.md for carryover; F-1.
 - 2026-11-30 — impl-review wave-1/iter-01: combined CONCERNS findings 1–6 route to impl review-fix; external availability skip recorded, no latch.
 - 2026-11-30 — route review-fix wave-1/iter-01: escalated, dispatch HEAD 70485673; risk change: broad-reasoning, public contract. Advisor: a shipped module in `.asd/skills/asd-design-system/` is within the self-hosting allowlist; preserve CLI and avoid changing state.json schema for snapshot provenance.
+- 2026-11-30 — route review-fix tests wave-1/iter-01: standard, dispatch HEAD 137cdc85; production fixes 229fedf4 and release ledger synchronized.
+- 2026-11-30 — impl fix for wave-1/iter-01: findings 1–6 addressed in 229fedf4 and c5c619c5, test adaptations 7d5b80db / 28df5dea; 115/115 targeted, build, lint, context and agnix passed; return to impl-test.
