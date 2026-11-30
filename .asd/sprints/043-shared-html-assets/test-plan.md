@@ -13,15 +13,15 @@ responsibility:
 |---|---|---|
 | 1 | befbb23a | full change surface |
 | 2 | 0a8b1689 | delta since entry 1 |
+| 3 | | delta since entry 2 |
 
 ## Risk → check decisions
 
 | Change | Material risk | Chosen check | Decision | Reason |
 |---|---|---|---|---|
-| Scope-wide legacy discovery (D-1, AC-4–AC-6) | A deferred violation can disappear when an actual marked link occurs later in the page. | existing CLI regression | add | Extend D-1's scope-wide test to catch authored inline CSS before the first marked link. Keep the comment-only legacy and provider cases. |
-| HTML and token validation (combined findings 1–3, 5) | The CLI can accept inactive stylesheet links, unapproved snapshot tokens, invalid token selectors or authored SVG styling. | existing CLI regressions | add | Extend the two affected contracts in `runtime-html-assets`. Keep valid structural SVG, live project changes and archive relocation in the same fixtures. |
-| Promotion rule (combined finding 4) | Moving a mockup can break references to moved assets. | rule comparison | none | The restored instruction to rebase ordinary relative references and preserve remote URLs governs the promotion author. No machine parses it. |
-| Shipped HTML module (combined finding 6) | An isolated consumer can lose the helper or a dependency during extraction. | existing CLI contracts | keep | Copy the shipped module to the isolated consumer. Run existing prepare, bind, check and shared and legacy token-generation contracts. |
+| Active stylesheet links, snapshot provenance and CSS/SVG restrictions (findings 1–3, 5) | An inactive link or an unauthorized token or style can pass the check. | existing CLI contracts | keep | `runtime-html-assets` already exercises inactive links, digest mismatch, invalid token selectors and SVG styling. The review-fix mutations confirm the regressions in entry 2. |
+| Shared HTML module distribution (finding 6) | Extracted code can be missing in a consumer checkout or break the older generator modes. | existing CLI and release contracts | keep | The isolated consumer fixture runs the extracted module, `runtime-tools` checks shared and legacy token-generator modes, and `update` checks the upstream hash ledger. |
+| Promotion reference instructions (finding 4) | An ordinary relative reference can break when the artifact moves. | rule comparison | none | The restored author instruction rebases paths calling for it and preserves remote URLs. No machine parses that prose. |
 
 ## Removed tests
 
@@ -32,31 +32,19 @@ responsibility:
 
 | Test | Gap proof | Regression proof |
 |---|---|---|
-| `tests/runtime-html-assets.test.js:sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` (extended) | Seeded dropped early styling diagnostics with `node .asd/tmp/043-test-author-mutation.cjs deferred` → exit 0, matched 1, passed 1/1 before the new assertion. | Same isolated mutation and command invoked `node tests/run.js runtime-html-assets --filter 'AC-5/AC-6 D-1'` → exit 1, matched 1, failed `sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source` because CSS preceding the marked link was accepted. Runs: 1. |
-| `tests/runtime-html-assets.test.js:sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair` (extended) | Isolated digest check bypass passed 1/1, exit 0, with only the module copy adapted in the original fixture. Capture `.asd/tmp/043-review-fix-tests-mutations.runner.log`. | Same mutation and `node tests/run.js runtime-html-assets --filter 'keeps a sprint snapshot independent'` → exit 1, matched 1, failed `sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair` when unapproved tokens were accepted. Runs: 1. |
-| `tests/runtime-html-assets.test.js:sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` (extended) | Three isolated mutations separately accepted links in noscript, treated `: root` as `:root`, or accepted SVG `display`. Each passed 1/1, exit 0, with only the module copy adapted in the original fixture. Same capture. | `node tests/run.js runtime-html-assets --filter 'rejects invalid local links'` → exit 1, matched 1, failed `sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions` for each of the three mutations. Runs: 3. |
 
 ## Suite run
 
-- Entry 2 pre-strategy command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
-- Entry 2 pre-strategy result: pass — 324/324, exit 0, 38,455 ms at `1e8dfd3b`. Capture `.asd/tmp/043-test-reentry-reentry-existing.runner.log`.
+- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+- Scope: impacted
+- Scope evidence: the extracted module is loaded only by the two HTML-related CLI commands. Repository searches also selected runtime, workflow, template and release ledger consumers. The runner and agent-only contracts have no affected consumers, so the safety valve keeps the 13-area run.
+- Result: pass — 324/324, exit 0, 89,345 ms. The pre-strategy run satisfies step 8 by reuse. Relevant production, test and stub paths were clean at the same SHA before and after, and strategy made no executable changes. Capture `.asd/tmp/043-test-entry-3-entry-3-existing.runner.log`.
+- Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
+- Slowest tests (ms): config-check 2935, one-command commit 2907, branch fast-forward 2363, named Codex profiles 2286, invalid HTML links and tokens 2150, commit-check 2083, snapshot and promotion 1964, Windows preflight 1936, memory-check 1833 and timing command ledger 1719. Full test names in the capture.
+- HEAD: `928f7dd9f836f5e3fe558e24b6950dcd0d8ef43b`
 - Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
 - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
-- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runner runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
-- Scope: impacted
-- Scope evidence: the 13 pre-revision areas cover the HTML discovery fix, runtime CLI and ledger consumers. The revision changes only local test setup in `runner.test.js` and `runtime-timing.test.js`. The existing runtime-timing area covers the latter, and runner is added. Shared test infrastructure is unaffected, so the safety valve keeps the 14-area scoped run.
-- Result: pass — 326/326, exit 0, 122,309 ms after suite revision. Child Git preflight passed. HEAD and clean code, test and stub paths were verified before and after. Capture `.asd/tmp/043-suite-gate-revision-impacted-gate.runner.log`.
-- Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
-- Slowest tests (ms): branch fast-forward 5196, one-command commit 4101, HTML invalid links and tokens 2917, persist-review 2743, commit-check 2690, draft-snapshot manifest 2663, snapshot and promotion 2553, config-check 2394, memory-check 2183, full-files emit-manifest 2116. Full test names in the capture.
-- HEAD: `d1d667f6ebece54b1587bff3496f660d127f33cc`
 - Line delta: tests +241/−21 (net 220); other +651/−239 (net 412)
-
-Review-fix checks (wave-1/iter-01):
-
-- Command: `node tests/run.js runtime-html-assets runtime-tools contract-rules contract-workflows update`
-- Scope: impacted
-- Result: pass — 115/115, exit 0, 19,517 ms. Code, tests and stub paths were clean before and after. Capture `.asd/tmp/043-review-fix-tests-checks.runner.log`.
-- HEAD: `7d5b80db84b65576eb17304b6ae0417d45447229`
 
 ## Defects
 
