@@ -37,13 +37,13 @@ responsibility:
 - Entry 2 pre-strategy result: pass — 324/324, exit 0, 38,455 ms at `1e8dfd3b`. Capture `.asd/tmp/043-test-reentry-reentry-existing.runner.log`.
 - Browser smoke: `node .asd/tmp/043-test-author-smoke.cjs` → pass, exit 0, Chrome 158.0.8127.37 headless on `file:` URLs with DevTools media emulation. The promoted page used the updated swatch `rgb(68, 85, 102)` in both themes. The archived snapshot retained `rgb(17, 34, 51)` and the expected dark text `rgb(230, 230, 230)`. The sprint page before relocation used the same swatch and the expected light text `rgb(26, 28, 30)`. Capture `.asd/tmp/043-test-author-browser.runner.log`.
 - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
-- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
+- Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runner runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
 - Scope: impacted
-- Scope evidence: the D-1 delta is confined to internal HTML discovery under `html-assets`, its test and the release ledger. These 13 areas cover the runtime CLI and ledger consumers. The runner and agent-only contract areas have no affected consumers. The safety valve keeps the scoped run.
-- Result: pass — 324/324, exit 0, 38,393 ms. D-1 passed with the new early-diagnostics assertion. Capture `.asd/tmp/043-test-reentry-reentry-gate.runner.log`.
+- Scope evidence: the 13 pre-revision areas cover the HTML discovery fix, runtime CLI and ledger consumers. The revision changes only local test setup in `runner.test.js` and `runtime-timing.test.js`. The existing runtime-timing area covers the latter, and runner is added. Shared test infrastructure is unaffected, so the safety valve keeps the 14-area scoped run.
+- Result: pass — 326/326, exit 0, 122,309 ms after suite revision. Child Git preflight passed. HEAD and clean code, test and stub paths were verified before and after. Capture `.asd/tmp/043-suite-gate-revision-impacted-gate.runner.log`.
 - Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
-- Slowest tests (ms): branch fast-forward 1510, one-command commit 1300, agent-liveness returns 1128, agent-liveness stall transcript 1071, HTML invalid links and tokens 869, snapshot and promotion 859, draft-snapshot manifest 859, config-check 858, full-files emit-manifest 846, persist-review 807. Full test names in the capture.
-- HEAD: `1d212dd8de394198bee35a8c16838a7caf5e4f5d`
+- Slowest tests (ms): branch fast-forward 5196, one-command commit 4101, HTML invalid links and tokens 2917, persist-review 2743, commit-check 2690, draft-snapshot manifest 2663, snapshot and promotion 2553, config-check 2394, memory-check 2183, full-files emit-manifest 2116. Full test names in the capture.
+- HEAD: `d1d667f6ebece54b1587bff3496f660d127f33cc`
 
 ## Defects
 
