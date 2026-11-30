@@ -39,9 +39,11 @@ responsibility:
 - Provider boundary: existing provider recovery contracts stayed green. The new local-source fixture uses `*.dc.html` for an editable canvas and a separate authored `.html` fallback. These checks exercise local behavior and the Figma publication workflow contract.
 - Command: `node tests/run.js contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update`
 - Scope: impacted
-- Scope evidence: the new HTML asset area and the 12 pre-strategy areas cover the changed CLI handlers and shared verdict-state helpers. The runner and agent-only contract areas have no affected consumers. No suite-wide runner change.
-- Result: fail — 323/324 passed, exit 1, 38,194 ms. Sole failure `sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source`. Capture `.asd/tmp/043-test-author-author-impacted-final.runner.log`.
-- HEAD:
+- Scope evidence: the D-1 delta is confined to internal HTML discovery under `html-assets`, its test and the release ledger. These 13 areas cover the runtime CLI and ledger consumers. The runner and agent-only contract areas have no affected consumers. The safety valve keeps the scoped run.
+- Result: pass — 324/324, exit 0, 38,393 ms. D-1 passed with the new early-diagnostics assertion. Capture `.asd/tmp/043-test-reentry-reentry-gate.runner.log`.
+- Lint / build: pass (`git diff --cached --check`, `node .asd/sync.js --check`).
+- Slowest tests (ms): branch fast-forward 1510, one-command commit 1300, agent-liveness returns 1128, agent-liveness stall transcript 1071, HTML invalid links and tokens 869, snapshot and promotion 859, draft-snapshot manifest 859, config-check 858, full-files emit-manifest 846, persist-review 807. Full test names in the capture.
+- HEAD: `1d212dd8de394198bee35a8c16838a7caf5e4f5d`
 
 ## Defects
 
