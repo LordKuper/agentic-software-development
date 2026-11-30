@@ -1,7 +1,7 @@
 {
   "sprint_id": "043-shared-html-assets",
   "branch": "sprint/043-shared-html-assets",
-  "phase": "impl-review",
+  "phase": "design-promote",
   "workflow": "lite",
   "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
   "mockup_format": "none",
@@ -13,7 +13,8 @@
     { "gate": "scope", "decision_actor": "user", "reason": "user accepted scope and included retro A-3 and P-1", "evidence": "sprint.md: Acceptance; decisions-log.md: Scope accepted", "artifact_revision": "sprint.md@scope" },
     { "gate": "audit", "decision_actor": "orchestrator", "reason": "affected rules, runtime, templates, tests and persistent docs checked", "evidence": "audit.md", "artifact_revision": "audit.md@audit" },
     { "gate": "plan", "decision_actor": "orchestrator", "reason": "user chose asset lifecycle and validation scope; technical plan addresses migration, callers and tests; sync build passed", "evidence": "plan.md; research.md; sync.js --check", "artifact_revision": "plan.md@plan" },
-    { "gate": "initial impl assessment", "decision_actor": "orchestrator", "reason": "planned tasks complete; build, lint, context and agnix pass; suite revision remains assigned to impl-test", "evidence": "plan.md; commits 38dd5e37, 658fa45f, 451a7a2e, 414b9261", "artifact_revision": "plan.md@impl" }
+    { "gate": "initial impl assessment", "decision_actor": "orchestrator", "reason": "planned tasks complete; build, lint, context and agnix pass; suite revision remains assigned to impl-test", "evidence": "plan.md; commits 38dd5e37, 658fa45f, 451a7a2e, 414b9261", "artifact_revision": "plan.md@impl" },
+    { "gate": "impl-review green handoff", "decision_actor": "orchestrator", "reason": "combined approved; external unavailable; full suite green", "evidence": "reviews/impl/wave-1/iter-04; full suite 339/339 at 1eb88930", "artifact_revision": "test-plan.md@terminal-green" }
   ],
   "task_routing": { "Task 1": { "execution": "agent", "tier": "escalated", "reason": "risk:migration", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "Task 3": { "execution": "agent", "tier": "standard", "reason": "risk:workflow gate", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "test-fix D-1": { "execution": "agent", "tier": "standard", "reason": "risk:HTML discovery parser", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-01": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-02": { "execution": "agent", "tier": "standard", "reason": "risk:snapshot recovery", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-03": { "execution": "agent", "tier": "standard", "reason": "risk:snapshot recovery", "raise_effort": false, "resolved_model": "gpt-6.2-sol" } },
   "skipped_phases": [],

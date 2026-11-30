@@ -86,3 +86,5 @@ responsibility:
 - 2026-11-30 — route impl-test entry 5: standard, dispatch HEAD 30aa0cbe.
 - 2026-11-30 — impl-test: impacted set green (328/328), no new tests
 - 2026-11-30 — External review wave-1/iter-04 skipped via account-hold negative cache (cli=claude, model=sonnet); 26-file union retained in external.md; F-1.
+- 2026-11-30 — route impl-review terminal suite: runner, dispatch HEAD 1eb88930.
+- 2026-11-30 — impl-review DoD: combined APPROVE at wave-1/iter-04; external unavailable (F-1); terminal full suite 339/339 at 1eb88930, exit 0, 106.9 s.
