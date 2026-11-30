@@ -73,3 +73,4 @@ responsibility:
 - 2026-11-30 — impl-test: impacted set green (324/324), no new tests
 - 2026-11-30 — External review wave-1/iter-02 skipped via account-hold negative cache (cli=claude, model=sonnet); 26-file union retained in external.md for carryover; F-1.
 - 2026-11-30 — impl-review wave-1/iter-02: combined CONCERNS findings 1–2 route to impl review-fix; external availability skip recorded, no latch.
+- 2026-11-30 — route review-fix wave-1/iter-02: standard, dispatch HEAD aa727ce9; risk change: snapshot recovery, CSS parser.
