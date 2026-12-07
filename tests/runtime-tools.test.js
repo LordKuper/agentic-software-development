@@ -793,6 +793,30 @@ test('sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-token
   }
 });
 
+test('sprint-044 AC-4: legacy design-tokens rejects projected typography collisions before writing HTML', () => {
+  const work = mkTempDir();
+  const designFile = path.join(work, 'DESIGN.md');
+  const htmlFile = path.join(work, 'design-system.html');
+  const html = DESIGN_FIXTURE.html('\r\n');
+  const run = () => runtimeCliResult(['design-tokens', '--design', designFile, '--html', htmlFile]);
+  const component = '  button:\n    typography: "{typography.body}"';
+  const collision = '  button-typography:\n    fontSize: 12px';
+  for (const siblings of [[collision, component], [component, collision]]) {
+    fs.writeFileSync(designFile, DESIGN_FIXTURE.md.replace(component, siblings.join('\n')), 'utf8');
+    fs.writeFileSync(htmlFile, html, 'utf8');
+    const failed = run();
+    assert.strictEqual(failed.status, 2);
+    assert.match(failed.stderr, /duplicate definition of --components-button-typography-fontSize/);
+    assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), html);
+  }
+
+  const scalar = '  button:\n    typography:\n      fontSize: 14px';
+  fs.writeFileSync(designFile, DESIGN_FIXTURE.md.replace(component, [collision, scalar].join('\n')), 'utf8');
+  assert.strictEqual(run().status, 0);
+  const rebuilt = fs.readFileSync(htmlFile, 'utf8');
+  assert.match(rebuilt, /--components-button-typography-fontSize: 12px;\r\n  --components-button-typography-fontSize: 14px;/);
+});
+
 test('sprint-033 AC-32: design-tokens fails naming the line on YAML beyond nested maps of scalars, and names the marker pair or the empty front matter it cannot work with, writing nothing', () => {
   const work = mkTempDir();
   const designFile = path.join(work, 'DESIGN.md');
