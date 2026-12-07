@@ -62,3 +62,17 @@
 {"op":"close","id":"review-combined-1-retry","kind":"dispatch","parent":"impl-review#1","start":"2026-12-07T14:13:42.096Z","end":"2026-12-07T14:16:12.913Z","outcome":"done","attrs":{"agent":"asd-reviewer-combined","wave":"1","iteration":"1","tier":"standard","model":"sol"}}
 {"op":"close","id":"review-1","kind":"review-iteration","parent":"impl-review#1","start":"2026-12-07T14:11:29.639Z","end":"2026-12-07T14:16:46.964Z","outcome":"done","attrs":{"wave":"1","iteration":"1"}}
 {"op":"close","id":"impl-review#1","kind":"phase","parent":null,"start":"2026-12-07T14:09:18.983Z","end":"2026-12-07T14:16:47.079Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-fix#1","kind":"phase","parent":null,"start":"2026-12-07T14:17:12.644Z","attrs":{}}
+{"op":"open","id":"review-fix-1","kind":"dispatch","parent":"impl-fix#1","start":"2026-12-07T14:17:12.704Z","attrs":{"agent":"asd-dev","tier":"standard","model":"sol"}}
+{"op":"close","id":"review-fix-1","kind":"dispatch","parent":"impl-fix#1","start":"2026-12-07T14:17:12.704Z","end":"2026-12-07T14:18:52.692Z","outcome":"done","attrs":{"agent":"asd-dev","tier":"standard","model":"sol"}}
+{"op":"close","id":"impl-fix#1","kind":"phase","parent":null,"start":"2026-12-07T14:17:12.644Z","end":"2026-12-07T14:19:24.880Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-test#2","kind":"phase","parent":null,"start":"2026-12-07T14:19:28.820Z","attrs":{}}
+{"op":"open","id":"impl-test-entry2","kind":"dispatch","parent":"impl-test#2","start":"2026-12-07T14:19:28.871Z","attrs":{"agent":"asd-tester","tier":"standard","model":"sol"}}
+{"op":"open","id":"entry2-pre","kind":"suite","parent":"impl-test-entry2","start":"2026-12-07T14:20:31.821Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"entry2-pre","kind":"suite","parent":"impl-test-entry2","start":"2026-12-07T14:20:31.821Z","end":"2026-12-07T14:20:46.317Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"open","id":"entry2-fail-first","kind":"suite","parent":"impl-test-entry2","start":"2026-12-07T14:21:33.342Z","attrs":{"scope":"named"}}
+{"op":"close","id":"entry2-fail-first","kind":"suite","parent":"impl-test-entry2","start":"2026-12-07T14:21:33.342Z","end":"2026-12-07T14:21:33.595Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"entry2-gate","kind":"suite","parent":"impl-test-entry2","start":"2026-12-07T14:22:20.682Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"entry2-gate","kind":"suite","parent":"impl-test-entry2","start":"2026-12-07T14:22:20.682Z","end":"2026-12-07T14:22:39.967Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"impl-test-entry2","kind":"dispatch","parent":"impl-test#2","start":"2026-12-07T14:19:28.871Z","end":"2026-12-07T14:23:15.201Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol"}}
+{"op":"close","id":"impl-test#2","kind":"phase","parent":null,"start":"2026-12-07T14:19:28.820Z","end":"2026-12-07T14:23:21.653Z","outcome":"done","attrs":{}}

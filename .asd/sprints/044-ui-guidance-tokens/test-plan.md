@@ -12,7 +12,7 @@ responsibility:
 | Entry | HEAD analysed | Scope |
 |---|---|---|
 | 1 | 1b52fd33 | full change surface |
-| 2 | | delta since entry 1 |
+| 2 | 170302aa | delta since entry 1 |
 
 ## Risk → check decisions
 
@@ -43,6 +43,7 @@ responsibility:
 - Lint / build: pass. `git diff --cached --check` exited 0 and `node .asd/sync.js --check` reported 80 current views.
 - Slowest tests: base branch refresh and divergence (1524 ms), invalid HTML links/styles/tokens (1189 ms), named-path commits (1093 ms), independent HTML snapshots and promotion (908 ms), named-path commit check (715 ms), staged memory check (678 ms), invalid composite typography aliases (620 ms), checks-wait CLI (611 ms), invalid legacy token preview inputs (559 ms), creator dispatch recovery (492 ms). The capture retains exact runner names.
 - HEAD: `4b33d917ed482e3617903eb319769bd5f3c299df`
+- Line delta: tests +120/−11 (net 109); other +55/−14 (net 41)
 
 ## Defects
 
