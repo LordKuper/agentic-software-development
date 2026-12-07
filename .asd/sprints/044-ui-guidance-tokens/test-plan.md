@@ -43,6 +43,13 @@ Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-
 
 - Pre-strategy command: `node tests/run.js runtime-html-assets runtime-tools runtime-timing runtime-routing runtime-review contract-agents contract-rules contract-templates contract-workflows sync-cli sync-render update migrations`
 - Pre-strategy result: 327/327 passed, exit 0 at `8d0291ee51b4f41ca2b772bf4614a17fcc4a1a7b`. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-strategy-impl-test-entry1-pre-strategy.runner.log`.
+- Command: `node tests/run.js runtime-html-assets runtime-tools runtime-timing runtime-routing runtime-review contract-agents contract-rules contract-templates contract-workflows sync-cli sync-render update migrations`
+- Scope: impacted
+- Scope evidence: The safety valve keeps the run scoped. `designLeaves` feeds only `html-assets` and `design-tokens`. The changed asynchronous runner helper and its wrapper have call sites in `runtime-review`, `runtime-tools`, `runtime-routing` and `runtime-timing`. The selected areas cover the changed agent, rules, generated views and manifest, with executable update and migration checks. The production/test/stub paths used by the run were clean before and after.
+- Result: pass — 329/329 passed, 0 failed, 0 skipped, exit 0. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-suite-gate.runner.log`.
+- Lint / build: pass. `git diff --cached --check` exited 0 and `node .asd/sync.js --check` reported 80 current views.
+- Slowest tests: base branch refresh and divergence (1676 ms), invalid HTML links/styles/tokens (1319 ms), named-path commits (1314 ms), independent HTML snapshots and promotion (995 ms), configuration validation (978 ms), draft snapshot and patch (975 ms), review persistence (970 ms), stamped review manifest (878 ms), full-file review scope (877 ms), named-path commit check (791 ms). The capture retains exact runner names.
+- HEAD: `44ca07c5381f0038f26e4ac8d02f1cb89d71b`
 
 ## Defects
 
