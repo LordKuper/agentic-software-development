@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- responsibility: sprint retrospective; provenance: original -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="Retrospective">
+  <meta name="subsystem" content="Framework">
+  <meta name="sprint-id" content="044-ui-guidance-tokens">
+  <meta name="status" content="final">
+  <meta name="updated" content="2026-12-07">
+  <meta name="responsibility" content="Sprint retrospective">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Sprint 044 retrospective</title>
+  <link rel="stylesheet" href="design/mockups/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="design/mockups/html-assets/styles.css" data-asd-asset="styles">
+</head>
+<body><div class="layout">
+  <nav class="toc"><a href="#outcome">Outcome</a><a href="#analysis">Analysis</a><a href="#actions">Actions</a><a href="#systemic-proposals">Systemic proposals</a><a href="#duration">Duration</a></nav>
+  <div class="content"><header><div class="badges"><span>Retrospective</span><span>Framework</span><span class="status-final">final</span></div><h1>Sprint 044 retrospective</h1><div class="stats">One friction entry</div></header>
+  <main><section id="outcome" class="hero"><h2>Outcome</h2><p class="lede">One entry analysed; one covered framework action and no new systemic proposals.</p></section>
+  <section id="analysis"><h2>Analysis</h2><table><thead><tr><th>Entry</th><th>Root cause</th><th>Scope</th></tr></thead><tbody><tr id="F-1"><td><a href="#F-1">F-1</a></td><td>The orchestrator missed a required self-hosting argument when preparing a review manifest.</td><td><span class="chip area">asd</span></td></tr></tbody></table></section>
+  <section id="actions"><h2>Actions</h2><table><thead><tr><th>Addresses</th><th>Guardrail</th><th>Acts on</th><th>Home</th></tr></thead><tbody><tr id="A-1"><td><a href="#F-1">F-1</a></td><td>covered by: asd-phase-impl-review.md step 6 requires --self-hosting when emitting the manifest.</td><td><span class="chip area">asd</span></td><td><code>.asd/workflows/asd-phase-impl-review.md</code></td></tr></tbody></table></section>
+  <section id="systemic-proposals"><h2>Systemic proposals</h2><p>No additional proposal is supported: the observed implementation and review work was task-specific, and the full-suite timing did not exceed the configured threshold.</p></section>
+  <section id="duration"><h2>Duration</h2><h3>Summary</h3><table><thead><tr><th>Measure</th><th>Key</th><th>Time</th></tr></thead><tbody>
+  <tr><td>wall</td><td>—</td><td>4225s</td></tr><tr><td>machine</td><td>—</td><td>3000s</td></tr><tr><td>user-wait</td><td>—</td><td>1076s</td></tr><tr><td>unaccounted</td><td>—</td><td>149s</td></tr>
+  <tr><td>phase</td><td>scope / audit / plan</td><td>1450s / 76s / 83s</td></tr><tr><td>phase</td><td>impl / impl-test / impl-review</td><td>653s / 911s / 758s</td></tr><tr><td>phase</td><td>impl-fix / design-promote / cleanup</td><td>132s / 0s / 13s</td></tr>
+  <tr><td>kind</td><td>user-wait / phase / dispatch / suite / review-iteration</td><td>1076s / 4076s / 1935s / 382s / 443s</td></tr><tr><td>agent/tier/model</td><td>dev / tester / combined / runner</td><td>334s / 1144s / 312s / 145s</td></tr><tr><td>rework</td><td>reentries / iterations / interrupted</td><td>542s / 126s / 45s</td></tr><tr><td>baseline median</td><td>scope / audit / plan / impl / impl-test / impl-review</td><td>1786s / 251s / 318s / 2830s / 1462s / 1507s</td></tr>
+  </tbody></table><h3>Slow set</h3><table><thead><tr><th>Operation</th><th>Duration</th><th>Excess</th><th>Cause</th><th>Row</th></tr></thead><tbody>
+  <tr><td>impl-task-2</td><td>205s</td><td>97s</td><td>Type-aware typography projection and compatibility checks.</td><td>—</td></tr><tr><td>review-combined-1-retry</td><td>151s</td><td>43s</td><td>Review of the complete corrected manifest.</td><td><a href="#A-1">A-1</a></td></tr><tr><td>review-combined-2</td><td>117s</td><td>8s</td><td>Independent review of the fix and tests.</td><td>—</td></tr><tr><td>review-fix-1</td><td>100s</td><td>-8s</td><td>Legacy collision and documentation correction.</td><td>—</td></tr><tr><td>impl-review-terminal-run</td><td>75s</td><td>58s</td><td>Full suite with update and migration coverage.</td><td>—</td></tr>
+  </tbody></table><h3>User waits</h3><table><thead><tr><th>Wait</th><th>Duration</th><th>Avoidable</th><th>Cause</th><th>Row</th></tr></thead><tbody><tr><td>Approach</td><td>615s</td><td>no</td><td>Required approach choice.</td><td>—</td></tr><tr><td>Scope and intake</td><td>138s</td><td>no</td><td>Required dispositions.</td><td>—</td></tr><tr><td>Scope confirmation</td><td>323s</td><td>no</td><td>Required acceptance of the revised scope.</td><td>—</td></tr></tbody></table></section></main>
+  <footer>by ASD | 2026-12-07 | sprint 044-ui-guidance-tokens</footer></div></div></body></html>

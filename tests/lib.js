@@ -380,9 +380,9 @@ function runtimeSpawn(args, options = {}) {
 }
 
 /** `runtimeSpawn` without blocking: resolves the same `{status, stdout, stderr}`, so independent slow CLI runs overlap. */
-function runtimeSpawnAsync(args, options = {}) {
+function runtimeSpawnAsync(args, { nodeArgs = [], ...options } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [RUNTIME_JS, ...args], options);
+    const child = spawn(process.execPath, [...nodeArgs, RUNTIME_JS, ...args], options);
     let stdout = '';
     let stderr = '';
     child.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; });

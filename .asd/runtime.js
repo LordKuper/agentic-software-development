@@ -2850,7 +2850,7 @@ function designLeaves(text, file) {
   if (close === -1) fail(`${file}: front matter is not closed with ---`);
   return scalarMap(lines.slice(1, close), file, 2, DESIGN_KEY_LINE, ({ line, reason }) => fail(`${file}:${line}: ${reason}`))
     .filter((entry) => entry.kind === 'scalar')
-    .map((entry) => ({ path: entry.path.join('.'), value: entry.value, line: entry.line }));
+    .map((entry) => ({ path: entry.path.join('.'), segments: entry.path, value: entry.value, line: entry.line }));
 }
 
 function configEntries(text, file, onIssue) {

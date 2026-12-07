@@ -1,0 +1,472 @@
+diff --git a/.asd/agents/asd-reviewer-quality.md b/.asd/agents/asd-reviewer-quality.md
+index c1d5ef71..33d0f6a8 100644
+--- a/.asd/agents/asd-reviewer-quality.md
++++ b/.asd/agents/asd-reviewer-quality.md
+@@ -154,7 +154,7 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
+ - **Component fidelity**: review standalone mockups when supplied, including without a UX spec. In impl-review, compare UI with their structure and applicable states (empty, loading, error). Use the UX spec's flows and states when present and apply `DESIGN.md` and `accessibility.html` directly when the spec is absent. Disabled state per `design-system.md` §7. For Figma, use frame links and the mockup index. If frame access is unavailable, review the recorded structure, states and references from the index and report visual checks as unverified.
+ - **Design system completeness**: every component used exists in DESIGN.md, no ad-hoc components
+ - **Lint exclusions**: per `design-system.md` §11 — any excluded `designmd-lint` warning MUST have user-approved rationale recorded in DESIGN.md lint-exclusions block; missing rationale is a finding
+-- **UX principles**: readability, hierarchy, progressive disclosure, cross-theme consistency per `ux-principles.md`
++- **UX principles**: apply `ux-principles.md` in the task and design-system context. Cite the concrete user impact of each finding. Aesthetic preference alone is insufficient.
+ - **Accessibility**: rules from accessibility.html applied (visual, motor, cognitive, auditory, platform integration); Known Intentional Limitations respected (no false reports against declared exclusions)
+ 
+ **Self-hosting framework-templates carve-out reduced rubric**: when reviewing under the impl-review self-hosting carve-out above, **Token comment** (§4) and **Lint exclusions** (§11) are n/a — no DESIGN.md/designmd-lint pipeline exists for framework templates; raise neither as a finding. All other UI conformance items apply, substituting WCAG AA thresholds for the missing accessibility.html and `design-system.md`/`ux-principles.md` for the missing DESIGN.md/ux-spec — **except Token usage (§6)**, which follows `design-system.md` §6's `self_hosting` paragraph — not restated here.
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index c5e5f4a6..9ce89709 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -53,7 +53,7 @@
+     "agents/asd-tester.md": "sha256:052839c5cc23c723f19f657fa09c7c81c3d2682fa4d725f9854ee77b0fe3361b",
+     "skills/asd-phase-retro/SKILL.md": "sha256:b187bfb3a0fd229e695f17a2e78dba65f55c1439e89b1b13380b4893f4fa478d",
+     "agents/asd-reviewer-combined.md": "sha256:dd4298dbc4ac76a40c3b0b7c340257571114a9a114598681f7cd857159d40b22",
+-    "agents/asd-reviewer-quality.md": "sha256:555bc81c0291ff42aa43b276f491e1603cbf7153a577a1fb700d625727abb300",
++    "agents/asd-reviewer-quality.md": "sha256:58f45aac16c7f8f1738ae7b736be64cfbf9f5f658472fd1248613ee233613eaf",
+     "skills/asd-phase-cleanup/SKILL.md": "sha256:b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
+     "agents/asd-scout.md": "sha256:78589e30b959861873bdbc1c059d253b308eb6cb0115587d620333be3009860a",
+     "agents/asd-researcher.md": "sha256:ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5"
+@@ -66,14 +66,14 @@
+     ".asd/rules/code-style.md": "98639f2dfb9103a436f54a62fdda0156439787ecd9db1e910505d93f7ddb4e85",
+     ".asd/rules/core.md": "214bb5861b5cbbcbb109ef829fc0eec6c1c2ec5bc4598f4c29bce2cb433e1c0d",
+     ".asd/rules/design-principles.md": "2eda7cf86e0d1bcc8b9601aaa05088e20fd6e00b0dda7525859daeb846569798",
+-    ".asd/rules/design-system.md": "d95a80b588d017c0dcdcbe788da8c816fc02c8d8add89d099befd74cd8fb7cca",
++    ".asd/rules/design-system.md": "4d378366917800fa4d981e2d4f53757945586d25fea94a49716367f7e3035b00",
+     ".asd/rules/external-review.md": "d136576f93b2ce97042791ecc886f75f69c0a137c31058ffd965b0580683d5a0",
+     ".asd/rules/git-strategy.md": "aff869777f438d6377e153efff2192b7177e41e2fd0ffbb0a9f0ccfd3d508f0f",
+     ".asd/rules/language-policy.md": "8621faf93f6b7fead18845adda2e92b207733d680dc8a343d3796ebaeece4dfe",
+     ".asd/rules/providers.md": "b541aeca3cbdb44fb8d2efea9342a7fc08a28e43ef5c87e4e28c74990f885f83",
+     ".asd/rules/review-policy.md": "b119b9ed63a16611f597be9cb2a02dc6103526d1bd7910d7d79cafce15c0cf41",
+     ".asd/rules/sprint-lifecycle.md": "26108aba95cf52925e27b2bd7c166674057d74fa785a22d89cecc760b59b803e",
+-    ".asd/rules/ux-principles.md": "5fe5935f3c835fa6efda040249ebb2144cf2f830009598ea65ebfcc79a5a06da",
++    ".asd/rules/ux-principles.md": "38d2f4f4b30549eeba9830c7369069e06720c30d51be31fc6d075722ec161571",
+     ".asd/skills/asd-concept/SKILL.md": "ec474cb4eb658ce7ac2c12a7b1e866a5951ba5dc2d4021bb9ee008de5ac1b200",
+     ".asd/skills/asd-design-system/SKILL.md": "f26e7205dbe555c4d888888467ae28b44acaf86999979825ba9fc978bcb0bc08",
+     ".asd/skills/asd-init/SKILL.md": "e4efe1a859ddb68471db6f3d77a6dab9082fababef934cc26a1711867b594642",
+@@ -142,7 +142,7 @@
+     ".asd/migrations/4.0.0.js": "d8b2a9e2a034751856152e751961175284d2d2c1e4488aedcbbd513495b310cb",
+     ".asd/migrations/5.0.0.js": "3b45b584892f205f0cdd2d69d120fd1bdfb66a9520146753f55daccca4bcce91",
+     ".asd/migrations/6.0.0.js": "56735b9cb41fe73419e701c4e2cd075fa3812579b5cd124b1f58f221d88f14e9",
+-    ".asd/runtime.js": "eeea084a8f9bfd3d7ab739c7bc103837f1bbf3f764bc7b078c7d356a9a0df506",
++    ".asd/runtime.js": "7205bc933acd5343506d6b0cca78379a491dbb4b50ac745e7a16dc51e3990615",
+     ".asd/templates/external-review/t_review-scope.json": "a17ee84e64cc6a693aaa30dacaef660c841b23a92331abf217ff64c8fc2d4951",
+     ".asd/templates/t_friction-log.md": "98c1ee13ba45291945be2ebabcbd7fc4c59a7069685341f64fc0c26bae31af67",
+     ".asd/templates/t_retrospective.html": "8f4ccf5daa8c029e28913473246a45187f1aa0a24603f9535610634e600f773c",
+@@ -157,7 +157,7 @@
+     ".asd/workflows/standard.json": "9bb5fdf7d04029214ef892b59a4ff1ea6670fd614709e833d737a4a52460314c",
+     ".asd/rules/agent-protocol.md": "098529a3f7ae25febe06ca864be925b5ec579785c9723189181c7c7cb5952d2a",
+     ".asd/templates/t_research.md": "77b51f523f0df58bea8d6580f07f420c6b796037c02f0e6f9dfbda2846582daf",
+-    ".asd/agents/asd-reviewer-quality.md": "555bc81c0291ff42aa43b276f491e1603cbf7153a577a1fb700d625727abb300",
++    ".asd/agents/asd-reviewer-quality.md": "58f45aac16c7f8f1738ae7b736be64cfbf9f5f658472fd1248613ee233613eaf",
+     ".asd/migrations/14.0.0.js": "5c0ad4a19f5ed993b37938cba305425e6078e4abad5c3cdc11235602b0c6958c",
+     ".asd/skills/asd-phase-cleanup/SKILL.md": "b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
+     ".asd/workflows/asd-phase-cleanup.md": "305da9caa5b11cc669c49707afb49ce3c8eb36a83701d238bba4c577760ba4cc",
+@@ -169,6 +169,6 @@
+     ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
+     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
+     ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
+-    ".asd/skills/asd-design-system/html-assets.js": "af2694847330059fc8e8821d5e89d9be63f53c1cbfaa4a38e6deacd1d10aa65c"
++    ".asd/skills/asd-design-system/html-assets.js": "d159b623ff3bf7c8974982beaeef9586a53dc55a020971a3545333235c696570"
+   }
+ }
+diff --git a/.asd/rules/design-system.md b/.asd/rules/design-system.md
+index 7675060f..ea9b103f 100644
+--- a/.asd/rules/design-system.md
++++ b/.asd/rules/design-system.md
+@@ -52,6 +52,8 @@ Reject if: one-off decoration, experimental, near-duplicate of existing, illustr
+ 
+ No raw hex / px / rem / font-family in UI code or local mockups. Always use token references. Exception: the DESIGN.md primitive layer. Figma bindings and token references follow §12.
+ 
++In local HTML assets and legacy inline previews, a component alias such as `components.button.typography: "{typography.sm.label-md}"` exposes one variable per supplied typography field, for example `--components-button-typography-fontSize`. Reference a named style, not its enclosing group.
++
+ **`self_hosting: enabled`, no DESIGN.md**: `t_html-tokens.css` owns the framework color primitives; consuming rules in `t_html-styles.css` use `var(--*)` for colors. The shared stylesheet has no spacing or typography token layer, so raw px/rem/font-family remain allowed there. HTML fragments stay fully subject to §6.
+ 
+ ### 7. Component States
+diff --git a/.asd/rules/ux-principles.md b/.asd/rules/ux-principles.md
+index 7dcce266..0bf24449 100644
+--- a/.asd/rules/ux-principles.md
++++ b/.asd/rules/ux-principles.md
+@@ -6,6 +6,8 @@ Apply to UX-spec and mockup authoring. Verify under UI conformance with `asd-rev
+ 
+ Interface MAY be atmospheric, MUST NOT block user from reading critical data. Decor never reduce contrast, fragment panel shape, or obscure key state.
+ 
++Use accents, icons, motion and containers where they guide attention, group information or provide feedback. Prefer headings and spacing when they give the same structure. Keep visual choices consistent with the project design system.
++
+ ## 2. Visual Hierarchy follow Importance
+ 
+ Most prominent ≠ most pretty. Most prominent = most decision-critical. Order:
+@@ -18,10 +20,14 @@ Most prominent ≠ most pretty. Most prominent = most decision-critical. Order:
+ 6. Current selection
+ 7. Reference info
+ 
++Show accurate status when it helps users interpret state, compare items or decide what to do. Tie status motion to real activity or feedback.
++
+ ## 3. Progressive Disclosure
+ 
+ For every alert, empty state or error, show state → reason → consequence → action.
+ 
++Name actions, outcomes and relevant constraints in the user's terms. Remove redundant labels and implementation details unless they help users decide or act.
++
+ ## 4. Cross-Theme Consistency
+ 
+ User MUST NOT relearn UI after theme/mode/variant switch. Theme may restyle surface; theme may NOT relocate HUD elements, change hit targets, change interaction patterns, or remap status colors. Enforced by `design-system.md` §9.
+diff --git a/.asd/runtime.js b/.asd/runtime.js
+index 9b848f67..7fff71ea 100644
+--- a/.asd/runtime.js
++++ b/.asd/runtime.js
+@@ -2850,7 +2850,7 @@ function designLeaves(text, file) {
+   if (close === -1) fail(`${file}: front matter is not closed with ---`);
+   return scalarMap(lines.slice(1, close), file, 2, DESIGN_KEY_LINE, ({ line, reason }) => fail(`${file}:${line}: ${reason}`))
+     .filter((entry) => entry.kind === 'scalar')
+-    .map((entry) => ({ path: entry.path.join('.'), value: entry.value, line: entry.line }));
++    .map((entry) => ({ path: entry.path.join('.'), segments: entry.path, value: entry.value, line: entry.line }));
+ }
+ 
+ function configEntries(text, file, onIssue) {
+diff --git a/.asd/skills/asd-design-system/html-assets.js b/.asd/skills/asd-design-system/html-assets.js
+index 1544a47f..64cc8fea 100644
+--- a/.asd/skills/asd-design-system/html-assets.js
++++ b/.asd/skills/asd-design-system/html-assets.js
+@@ -9,6 +9,7 @@ const DESIGN_CSS_UNSAFE = /[;{}<>]/;
+ const DESIGN_REFERENCE = /^\{([A-Za-z0-9_.-]+)\}$/;
+ const DESIGN_COLOR = /^#[0-9a-f]{3,8}$/i;
+ const DESIGN_DIMENSION = /^-?\d*\.?\d+(?:px|rem|em|%|pt|vh|vw|ch)$/i;
++const TYPOGRAPHY_FIELDS = new Set(['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'fontFeature', 'fontVariation']);
+ /** Marker comment form per region: HTML in the token table, CSS inside the vars `<style>` (an HTML comment there breaks the `:root` selector). */
+ const DESIGN_REGIONS = { tokens: (edge) => `<!-- asd:tokens:${edge} -->`, vars: (edge) => `/* asd:vars:${edge} */` };
+ 
+@@ -32,13 +33,38 @@ function designVarName(tokenPath) {
+   return `--${tokenPath.replace(/\./g, '-')}`;
+ }
+ 
+-function designCssValue(leaf, file) {
+-  const reference = DESIGN_REFERENCE.exec(leaf.value);
+-  const value = reference ? `var(${designVarName(reference[1])})` : leaf.value;
++function designCssValue(leaf, reference, file) {
++  const value = reference ? `var(${designVarName(reference)})` : leaf.value;
+   if (DESIGN_CSS_UNSAFE.test(value)) fail(`${file}:${leaf.line}: value of ${leaf.path} holds a character unsafe in a CSS declaration`);
+   return value;
+ }
+ 
++function designCssDeclarations(leaves, file) {
++  const styles = new Map();
++  for (const { path, segments } of leaves) {
++    if (segments[0] !== 'typography' || segments.length < 3) continue;
++    for (let depth = 2; depth < segments.length - 1; depth += 1) {
++      styles.set(JSON.stringify(segments.slice(0, depth)), null);
++    }
++    const field = segments.at(-1);
++    if (!TYPOGRAPHY_FIELDS.has(field)) continue;
++    const style = JSON.stringify(segments.slice(0, -1));
++    if (!styles.has(style)) styles.set(style, []);
++    styles.get(style)?.push({ field, path });
++  }
++  return leaves.flatMap((leaf) => {
++    const reference = DESIGN_REFERENCE.exec(leaf.value)?.[1];
++    const [category, , property] = leaf.segments;
++    const componentTypography = category === 'components' && leaf.segments.length === 3 && property === 'typography';
++    if (!componentTypography || !reference) {
++      return `  ${designVarName(leaf.path)}: ${designCssValue(leaf, reference, file)};`;
++    }
++    const fields = styles.get(JSON.stringify(reference.split('.')));
++    if (!fields) fail(`${file}:${leaf.line}: ${leaf.path} must reference a named typography style, found {${reference}}`);
++    return fields.map(({ field, path }) => `  ${designVarName(`${leaf.path}.${field}`)}: var(${designVarName(path)});`);
++  });
++}
++
+ /** Text with the content between the `marker` start/end comments replaced by `content`; the markers must each appear exactly once, start first. */
+ function replaceMarkedRegion(html, marker, content, eol, file) {
+   const start = marker('start');
+@@ -56,7 +82,7 @@ function designTokensCommand(flags, designLeaves) {
+   const html = fs.readFileSync(flags.html, 'utf8');
+   const eol = html.includes('\r\n') ? '\r\n' : '\n';
+   const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
+-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
++  const declarations = designCssDeclarations(leaves, flags.design);
+   const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
+   const rebuilt = flags.shared ? withRows : replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
+   fs.writeFileSync(flags.html, rebuilt, 'utf8');
+@@ -370,7 +396,7 @@ function htmlPreviewRules(leaves) {
+ 
+ function htmlAssetContent(projectStyles, design, designLeaves, tokenBase = fs.readFileSync(path.join(TEMPLATES, 't_html-tokens.css'), 'utf8')) {
+   const leaves = design ? htmlDesignLeaves(design, designLeaves) : [];
+-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, design)};`);
++  const declarations = designCssDeclarations(leaves, design);
+   const tokenEol = tokenBase.includes('\r\n') ? '\r\n' : '\n';
+   const styleEol = projectStyles.includes('\r\n') ? '\r\n' : '\n';
+   const tokens = replaceMarkedRegion(tokenBase, (side) => `/* asd:product:${side} */`, declarations.length ? [':root {', ...declarations, '}'].join(tokenEol) : '', tokenEol, 'shared tokens');
+diff --git a/.asd/sprints/044-ui-guidance-tokens/test-plan.md b/.asd/sprints/044-ui-guidance-tokens/test-plan.md
+new file mode 100644
+index 00000000..609dfbe6
+--- /dev/null
++++ b/.asd/sprints/044-ui-guidance-tokens/test-plan.md
+@@ -0,0 +1,69 @@
++---
++responsibility:
++  owns: test approach for sprint change scope, removal reasons, no-test decisions, suite run result, code defects found by tests, manual-verification spec
++  excludes: task breakdown, requirements, review verdicts, code, change surface
++  delegates_to: plan.md, persistent docs, reviews
++---
++
++# Test plan — sprint 044-ui-guidance-tokens
++
++## Entry log
++
++| Entry | HEAD analysed | Scope |
++|---|---|---|
++| 1 | 1b52fd33 | full change surface |
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| Composite typography aliases in project and sprint HTML assets (AC-3) | A grouped style can produce an undefined parent variable or omit supplied fields | component/contract | add | Exercise project and sprint `prepare`, `bind` and `check` using the existing CLI fixture and a linked stylesheet consuming the per-property aliases. Declare the alias before its source, exercise all supported fields and retain an ordinary scalar alias. Existing asset tests use only scalar aliases. |
++| Invalid composite targets and publication (AC-4) | A missing or wrong-kind target can be accepted or can alter usable assets. Synthesized names can introduce a cycle or collision. | component/contract | add | From prepared project assets and a prepared sprint snapshot, reject absent, group and scalar targets. Check named diagnostics and unchanged project and sprint asset bytes, including the snapshot digest. Exercise a cycle and a flattened-name collision through a generated alias. Existing tests cover ordinary missing references, cycles, collisions and snapshot-write failures. |
++| Composite typography in the token table and legacy inline CSS (AC-3, AC-5) | Synthetic fields can displace the authored reference row, change the reported count, or regress legacy output | component/contract | add | Extend the existing shared/legacy `design-tokens` case for expanded inline declarations and the unchanged authored row/count contract. Its shared marker, scalar alias, LF/CRLF and idempotence assertions stay in force. |
++| Existing scalar references and asset lifecycle (AC-4, AC-5) | Shared projection can disrupt a scalar alias, link binding or archive independence | component/contract | keep | Existing `runtime-html-assets` coverage checks project/sprint preparation, promotion, archive checks, recovery and general CSS validation. Existing `runtime-tools` coverage owns scalar preview output. |
++| UX principles and reviewer guidance (AC-1, AC-2, AC-5) | Rules could misstate user impact or prevent design-system judgment | static/arch | none | Review the guidance and confirm Combined composes Quality. The edited prose leaves parsed rubric headings and keys intact. Keep existing agent and rule contracts and generated view sync checks. |
++| Suite costs and update coverage (AC-6) | Measured timing gains can depend on load or come from dropping real behavior checks | component/contract | keep | Keep the liveness CLI exit/output assertions and the executable update and migration tests. Task 3 measured two full runs per revision with unchanged counts. Record timings as evidence without a wall-clock assertion. |
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
++| `tests/runtime-html-assets.test.js: sprint-044 AC-3: html-assets publishes grouped component typography aliases in project and sprint assets` | Search `typography`, `design-tokens` and `html-assets` in the existing runtime test areas found scalar aliases and a typography map with scalar leaves, with no component alias to a grouped typography style. | Fail-first vs #156, pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "publishes grouped component typography aliases"` → exit 1, 0/1 passed. That test fails at `prepare` with `undefined token --typography-sm-label-md`. Runs: 1. |
++| `tests/runtime-html-assets.test.js: sprint-044 AC-4: html-assets rejects invalid composite typography aliases before publishing assets` | Existing asset validation tests cover undefined, cyclic and duplicate scalar or authored CSS variables, with no test of wrong-kind component typography targets or failures through generated aliases. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "rejects invalid composite typography aliases"` → exit 1, 0/1 passed. That test fails when `prepare` accepts a scalar color as the component's typography. Runs: 1. |
++| `tests/runtime-tools.test.js: sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence` | The existing preview fixture covers typography leaves and a scalar color reference. It has no reference to a typography map in either preview form. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-tools --filter "design-tokens rewrites only the reference rows"` → exit 1, 0/1 passed. That test fails on legacy inline CSS, which still emits the reference to the parent variable. Runs: 1. |
++
++Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-fail-first-*.runner.log`. The runs used a scratch copy of the pre-fix commit with the new regression cases and left the working production sources alone.
++
++## Suite run
++
++- Pre-strategy command: `node tests/run.js runtime-html-assets runtime-tools runtime-timing runtime-routing runtime-review contract-agents contract-rules contract-templates contract-workflows sync-cli sync-render update migrations`
++- Pre-strategy result: 327/327 passed, exit 0 at `8d0291ee51b4f41ca2b772bf4614a17fcc4a1a7b`. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-strategy-impl-test-entry1-pre-strategy.runner.log`.
++- Command: `node tests/run.js runtime-html-assets runtime-tools runtime-timing runtime-routing runtime-review contract-agents contract-rules contract-templates contract-workflows sync-cli sync-render update migrations`
++- Scope: impacted
++- Scope evidence: The safety valve keeps the run scoped. `designLeaves` feeds only `html-assets` and `design-tokens`. The changed asynchronous runner helper and its wrapper have call sites in `runtime-review`, `runtime-tools`, `runtime-routing` and `runtime-timing`. The selected areas cover the changed agent, rules, generated views and manifest, with executable update and migration checks. The production/test/stub paths used by the run were clean before and after.
++- Result: pass — 329/329 passed, 0 failed, 0 skipped, exit 0. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-suite-gate.runner.log`.
++- Lint / build: pass. `git diff --cached --check` exited 0 and `node .asd/sync.js --check` reported 80 current views.
++- Slowest tests: base branch refresh and divergence (1676 ms), invalid HTML links/styles/tokens (1319 ms), named-path commits (1314 ms), independent HTML snapshots and promotion (995 ms), configuration validation (978 ms), draft snapshot and patch (975 ms), review persistence (970 ms), stamped review manifest (878 ms), full-file review scope (877 ms), named-path commit check (791 ms). The capture retains exact runner names.
++- HEAD: `44ca07c5381f0038f26e4ac8d02f1cb89d71b`
++- Line delta: tests +96/−11 (net 85); other +49/−14 (net 35)
++
++## Defects
++
++| ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
++|---|---|---|---|---|---|---|
++
++## Suite revision
++
++- Before: `459cbbdd`, 339 tests, 10,078 tracked text lines under `tests/`, full runs 33.907 s and 37.436 s.
++- After: `f730671c`, 339 tests, 10,095 tracked text lines under `tests/`, full runs 35.151 s and 34.039 s. These counts isolate Task 3 before the composite typography regression cases were added.
++- The two liveness CLI cases together took 2.150–2.189 s before and 0.145–0.158 s after. Both still execute the actual CLI and check output and exit status. Observed full-run durations overlap. Executable update and migration tests passed in all four full runs and their files were unchanged.
++- Timing captures: `.asd/tmp/044-impl-task-3-perf-*.runner.log`. Seeded and control captures: `.asd/tmp/044-ui-guidance-tokens-impl-test-revision-revision-*.runner.log`. Each seed was applied and restored in an isolated copy.
++
++| Area | State | Tests before → after | Seeded-defect proof |
++|---|---|---|---|
++| `runtime-timing` liveness CLI | done | 2 → 2 | Change which verdict emits `STALL`. `node tests/run.js runtime-timing --filter "agentLiveness turns a subagent transcript"` → exit 1, 0/1 passed, `sprint-021 AC-7 (D7): agentLiveness turns a subagent transcript into running, done or a stall with its reason, and agent-liveness prints one STALL line per stalled agent and fails when it finds no transcript`. Invert saved-return validation. `node tests/run.js runtime-timing --filter "agent-liveness --returns reports an agent"` → exit 1, 0/1 passed, `sprint-036 AC-14: agent-liveness --returns reports an agent whose return file passes the persist-review checks as done, without a transcript and silently, and leaves an agent whose return file is missing, interrupted or checked against a missing manifest, or whose returns file is unparseable, to the transcript verdict`. Both unseeded controls exit 0, 1/1 passed. |
+diff --git a/README.md b/README.md
+index 596ba974..2daca7d4 100644
+--- a/README.md
++++ b/README.md
+@@ -356,7 +356,7 @@ Figma needs a connected remote integration and edit access to a Design file you
+ 
+ ## Shared HTML styles
+ 
+-Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy and a digest of its prepared tokens under `design/mockups/html-assets/` so the snapshot can be checked after archival. Promotion binds local HTML to the live project pair and rebases other relative references as needed. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens.
++Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy and a digest of its prepared tokens under `design/mockups/html-assets/` so the snapshot can be checked after archival. Promotion binds local HTML to the live project pair and rebases other relative references as needed. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens. See the [token rules](.asd/rules/design-system.md#6-no-hardcoded-values) for binding component typography in CSS.
+ 
+ New and updated HTML use the shared assets. Existing inline documents remain readable and migrate at their next edit. Run `node .asd/runtime.js html-assets --mode prepare`, then `--mode bind --html <file>` and `--mode check --html <file>` with the same command. Add `--sprint <directory>` for sprint HTML. After updating a shared CSS file, run check without `--html` to check all linked pages in that scope. See the [HTML artifact contract](.asd/rules/artifact-layout.md#html-shell-wrapping-mandatory) for the lifecycle and validation details.
+ 
+diff --git a/tests/fixtures/liveness-poll.cjs b/tests/fixtures/liveness-poll.cjs
+new file mode 100644
+index 00000000..45ea6d93
+--- /dev/null
++++ b/tests/fixtures/liveness-poll.cjs
+@@ -0,0 +1,9 @@
++'use strict';
++
++const assert = require('node:assert/strict');
++const timers = require('node:timers/promises');
++
++timers.setTimeout = (milliseconds) => {
++  assert.equal(milliseconds, 1000);
++  return timers.setImmediate();
++};
+diff --git a/tests/lib.js b/tests/lib.js
+index 6e29a608..230e81b1 100644
+--- a/tests/lib.js
++++ b/tests/lib.js
+@@ -380,9 +380,9 @@ function runtimeSpawn(args, options = {}) {
+ }
+ 
+ /** `runtimeSpawn` without blocking: resolves the same `{status, stdout, stderr}`, so independent slow CLI runs overlap. */
+-function runtimeSpawnAsync(args, options = {}) {
++function runtimeSpawnAsync(args, { nodeArgs = [], ...options } = {}) {
+   return new Promise((resolve, reject) => {
+-    const child = spawn(process.execPath, [RUNTIME_JS, ...args], options);
++    const child = spawn(process.execPath, [...nodeArgs, RUNTIME_JS, ...args], options);
+     let stdout = '';
+     let stderr = '';
+     child.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; });
+diff --git a/tests/runtime-html-assets.test.js b/tests/runtime-html-assets.test.js
+index 2ef8abe6..a2e7c1dc 100644
+--- a/tests/runtime-html-assets.test.js
++++ b/tests/runtime-html-assets.test.js
+@@ -10,6 +10,15 @@ const COLOR = '#112233';
+ const UPDATED_COLOR = '#445566';
+ const APPROVED_COLOR = '#778899';
+ const design = (color) => `---\ncolors:\n  accent: "${color}"\n  linked: "{colors.accent}"\n---\n`;
++const TYPOGRAPHY_STYLE = 'typography.sm.label-md';
++const TYPOGRAPHY_FIELDS = {
++  fontFamily: 'Inter, sans-serif', fontSize: '14px', fontWeight: '600', lineHeight: '1.4',
++  letterSpacing: '0.02em', fontFeature: "'ss01' 1", fontVariation: "'wght' 600",
++};
++const COMPOSITE_DESIGN = design(COLOR).replace(/---\n$/, [
++  'components:', '  button:', `    typography: "{${TYPOGRAPHY_STYLE}}"`, 'typography:', '  sm:', '    label-md:',
++  ...Object.entries(TYPOGRAPHY_FIELDS).map(([field, value]) => `      ${field}: "${value}"`), '---', '',
++].join('\n'));
+ const link = (key, href = `${key}.css`) => `<link rel="stylesheet" href="${href}" data-asd-asset="${key}">`;
+ const links = ['tokens', 'styles'].map((key) => link(key)).join('\n');
+ const page = (head = links, body = '<p>Document.</p>') => `<!doctype html><html><head>${head}</head><body>${body}</body></html>\n`;
+@@ -262,6 +271,63 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
+   failure('prepare', {}, /duplicate definition of --colors-a-b/);
+ });
+ 
++test('sprint-044 AC-3: html-assets publishes grouped component typography aliases in project and sprint assets', () => {
++  const { success, read, write } = fixture();
++  write('docs/ux/DESIGN.md', COMPOSITE_DESIGN);
++  success('prepare');
++  const stylesPath = `${PROJECT_ASSETS}/styles.css`;
++  const rule = '.button { font-size: var(--components-button-typography-fontSize); color: var(--colors-linked); }';
++  write(stylesPath, `${read(stylesPath)}\n${rule}\n`);
++  for (const [options, dir, html] of [
++    [{}, PROJECT_ASSETS, 'docs/ux/mockup.html'],
++    [{ sprint: SPRINT }, `${SPRINT}/${SPRINT_ASSETS}`, `${SPRINT}/design/mockups/mockup.html`],
++  ]) {
++    write(html, page(links, '<button class="button">Continue</button>'));
++    success('prepare', options);
++    assert.strictEqual(success('bind', { ...options, html }).checked, 1);
++    assert.strictEqual(success('check', { ...options, html }).checked, 1);
++    const tokens = read(`${dir}/tokens.css`);
++    for (const [field, value] of Object.entries(TYPOGRAPHY_FIELDS)) {
++      assert.ok(tokens.includes(`--typography-sm-label-md-${field}: ${value};`), field);
++      assert.ok(tokens.includes(`--components-button-typography-${field}: var(--typography-sm-label-md-${field});`), field);
++    }
++    assert.ok(tokens.includes('--colors-linked: var(--colors-accent);'));
++    assert.ok(read(`${dir}/styles.css`).includes(rule));
++  }
++});
++
++test('sprint-044 AC-4: html-assets rejects invalid composite typography aliases before publishing assets', () => {
++  const { root, success, failure, write } = fixture();
++  const projectDesign = 'docs/ux/DESIGN.md';
++  write(projectDesign, design(COLOR));
++  success('prepare');
++  success('prepare', { sprint: SPRINT });
++  const readAssets = () => [
++    ...SNAPSHOT_FILES.slice(0, 2).map((file) => `${PROJECT_ASSETS}/${file}`),
++    ...SNAPSHOT_FILES.map((file) => `${SPRINT}/${SPRINT_ASSETS}/${file}`),
++  ].map((file) => fs.readFileSync(path.join(root, file)));
++  const priorAssets = readAssets();
++  const badTarget = (target) => COMPOSITE_DESIGN.replace(`{${TYPOGRAPHY_STYLE}}`, `{${target}}`);
++  const typographyDiagnostic = /components\.button\.typography must reference a named typography style/;
++  for (const [input, diagnostic, target] of [
++    [badTarget('colors.accent'), typographyDiagnostic, 'colors.accent'],
++    [badTarget('typography.sm'), typographyDiagnostic, 'typography.sm'],
++    [badTarget('typography.absent'), typographyDiagnostic, 'typography.absent'],
++    [COMPOSITE_DESIGN.replace('"14px"', '"{components.button.typography.fontSize}"'), /cyclic token --/],
++    [COMPOSITE_DESIGN.replace('\ntypography:', '\n  button-typography:\n    fontSize: 12px\ntypography:'), /duplicate definition of --components-button-typography-fontSize/],
++  ]) {
++    for (const [designPath, options] of [[projectDesign, {}], ['approved-design.md', { sprint: SPRINT, design: 'approved-design.md' }]]) {
++      write(designPath, input);
++      const error = failure('prepare', options, diagnostic);
++      if (target) {
++        assert.ok(error.includes(`${path.basename(designPath)}:7:`), error);
++        assert.ok(error.includes(`{${target}}`), error);
++      }
++      assert.deepStrictEqual(readAssets(), priorAssets);
++    }
++  }
++});
++
+ test('sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source', () => {
+   const { success, failure, read, write } = fixture();
+   const legacy = 'docs/legacy.html';
+diff --git a/tests/runtime-timing.test.js b/tests/runtime-timing.test.js
+index 79b682d2..7d924487 100644
+--- a/tests/runtime-timing.test.js
++++ b/tests/runtime-timing.test.js
+@@ -4,6 +4,15 @@
+ 
+ const { assert, fs, path, spawnSync, sync, runtime, REPO_ROOT, test, mkTempDir, runtimeCli, runtimeCliResult, readWorkflowDefinitions, readRepoFile, grantRows, sectionOf, RUNTIME_JS, runtimeSpawn, runtimeSpawnAsync, writeFile } = require('./lib.js');
+ 
++/** Yield immediately between polls of the fixed transcript fixtures. */
++function watchAgents(configDir, agents, returnsFile) {
++  const args = ['agent-liveness', '--agents', agents, '--interval', '1'];
++  if (returnsFile) args.push('--returns', returnsFile);
++  const env = { ...process.env, CLAUDE_CONFIG_DIR: configDir };
++  const preload = path.join(__dirname, 'fixtures', 'liveness-poll.cjs');
++  return runtimeSpawnAsync(args, { env, timeout: 10000, nodeArgs: ['--require', preload] });
++}
++
+ test('sprint-021 AC-7 (D7): agentLiveness turns a subagent transcript into running, done or a stall with its reason, and agent-liveness prints one STALL line per stalled agent and fails when it finds no transcript', async () => {
+   const minute = (n) => Date.UTC(2026, 8, 29, 12, n);
+   const entry = (type, at, content, stopReason) => JSON.stringify({ type, timestamp: new Date(minute(at)).toISOString(), message: { role: type, content, ...(stopReason === undefined ? {} : { stop_reason: stopReason }) } });
+@@ -45,9 +54,8 @@ test('sprint-021 AC-7 (D7): agentLiveness turns a subagent transcript into runni
+   fs.mkdirSync(subagents, { recursive: true });
+   fs.writeFileSync(path.join(subagents, 'agent-a1.jsonl'), idle.text, 'utf8');
+   fs.writeFileSync(path.join(subagents, 'agent-b2.jsonl'), done.text, 'utf8');
+-  const env = { ...process.env, CLAUDE_CONFIG_DIR: configDir };
+   const watch = async (agents) => {
+-    const { status, stdout, stderr } = await runtimeSpawnAsync(['agent-liveness', '--agents', agents, '--interval', '1'], { env });
++    const { status, stdout, stderr } = await watchAgents(configDir, agents);
+     return status === 0 ? { status, stdout } : { status, stderr };
+   };
+   const [observed, missing] = await Promise.all([watch('a1,b2'), watch('zz9')]);
+@@ -627,12 +635,12 @@ test('sprint-036 AC-14: agent-liveness --returns reports an agent whose return f
+   fs.mkdirSync(subagents, { recursive: true });
+   const idle = `${JSON.stringify({ type: 'user', timestamp: '2026-09-29T12:00:00.000Z', message: { role: 'user', content: [{ type: 'text', text: 'task' }] } })}\n`;
+   ['b2', 'c3', 'd4', 'e5', 'h8'].forEach((id) => fs.writeFileSync(path.join(subagents, `agent-${id}.jsonl`), idle, 'utf8'));
+-  const env = { ...process.env, CLAUDE_CONFIG_DIR: configDir };
+-  const watch = (agents, returnsFile) => runtimeSpawnAsync(['agent-liveness', '--agents', agents, '--interval', '1', '--returns', returnsFile], { env });
+-
+   const unparseable = path.join(root, 'unparseable.json');
+   fs.writeFileSync(unparseable, '{ not json', 'utf8');
+-  const [withReturns, ignored] = await Promise.all([watch('a1,b2,c3,d4,e5,g7,h8', returns), watch('b2', unparseable)]);
++  const [withReturns, ignored] = await Promise.all([
++    watchAgents(configDir, 'a1,b2,c3,d4,e5,g7,h8', returns),
++    watchAgents(configDir, 'b2', unparseable),
++  ]);
+   assert.deepStrictEqual([withReturns.status, withReturns.stdout], [0, 'STALL b2 no-progress\nSTALL c3 no-progress\nSTALL d4 no-progress\nSTALL e5 no-progress\nSTALL h8 no-progress\n'], 'AC-14: a1 is done by its valid return file though no transcript exists - without --returns it would fail for want of one - and so is g7, an External Review return against its scope manifest, while an interrupted, missing or manifest-less return, and a return whose verdict line names another reviewer (e5) or another phase (h8, against a scope manifest, which expects External Review) than its manifest change nothing');
+ 
+   assert.deepStrictEqual([ignored.status, ignored.stdout], [0, 'STALL b2 no-progress\n'], 'AC-14: an unparseable returns file changes nothing');
+diff --git a/tests/runtime-tools.test.js b/tests/runtime-tools.test.js
+index 6396486d..edb391fd 100644
+--- a/tests/runtime-tools.test.js
++++ b/tests/runtime-tools.test.js
+@@ -754,16 +754,18 @@ test('sprint-033 AC-27 (issue #109): impl-test-close fills the Entry log HEAD an
+ });
+ 
+ const DESIGN_FIXTURE = {
+-  md: ['---', 'name: Demo', 'colors:', '  primary: "#112233"', '  accent: "{colors.primary}"', 'spacing:', '  md: 16px', 'typography:', '  body:', '    fontFamily: Inter', '    fontSize: 14px', '---', '', '# Prose stays out of the tables', ''].join('\n'),
++  md: ['---', 'name: Demo', 'colors:', '  primary: "#112233"', '  accent: "{colors.primary}"', 'spacing:', '  md: 16px', 'typography:', '  body:', '    fontFamily: Inter', '    fontSize: 14px', 'components:', '  button:', '    typography: "{typography.body}"', '---', '', '# Prose stays out of the tables', ''].join('\n'),
+   tokens: [
+     ['colors.primary', '#112233', 'color'], ['colors.accent', '{colors.primary}', 'reference'], ['spacing.md', '16px', 'dimension'],
+     ['typography.body.fontFamily', 'Inter', 'typography'], ['typography.body.fontSize', '14px', 'typography'],
++    ['components.button.typography', '{typography.body}', 'reference'],
+   ],
+-  vars: ['--colors-primary: #112233;', '--colors-accent: var(--colors-primary);', '--spacing-md: 16px;', '--typography-body-fontFamily: Inter;', '--typography-body-fontSize: 14px;'],
++  vars: ['--colors-primary: #112233;', '--colors-accent: var(--colors-primary);', '--spacing-md: 16px;', '--typography-body-fontFamily: Inter;', '--typography-body-fontSize: 14px;',
++    '--components-button-typography-fontFamily: var(--typography-body-fontFamily);', '--components-button-typography-fontSize: var(--typography-body-fontSize);'],
+   html: (eol) => ['<table><tbody>', '<!-- asd:tokens:start -->', 'stale row', '<!-- asd:tokens:end -->', '</tbody></table>', '<style>', '/* asd:vars:start */', ':root { --stale: 1; }', '/* asd:vars:end */', '</style>', '<p>keep me</p>', ''].join(eol),
+ };
+ 
+-test('sprint-033 AC-32, sprint-043 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence', () => {
++test('sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence', () => {
+   const work = mkTempDir();
+   const designFile = path.join(work, 'DESIGN.md');
+   const htmlFile = path.join(work, 'design-system.html');

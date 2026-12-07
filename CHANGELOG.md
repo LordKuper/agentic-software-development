@@ -2,6 +2,17 @@
 
 All notable consumer-facing changes to ASD. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). Newest first.
 
+## v14.14.1
+
+### Fixed
+
+- Generate HTML assets for component references to composite typography styles, preserving their individual properties and rejecting ambiguous collisions.
+
+### Changed
+
+- Strengthen UX guidance and review for purposeful visual elements, accurate status and clear task-focused copy.
+- Reduce deterministic liveness-test waiting while retaining executable update coverage.
+
 ## v14.14.0
 
 ### Added
