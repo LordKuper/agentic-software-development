@@ -754,16 +754,18 @@ test('sprint-033 AC-27 (issue #109): impl-test-close fills the Entry log HEAD an
 });
 
 const DESIGN_FIXTURE = {
-  md: ['---', 'name: Demo', 'colors:', '  primary: "#112233"', '  accent: "{colors.primary}"', 'spacing:', '  md: 16px', 'typography:', '  body:', '    fontFamily: Inter', '    fontSize: 14px', '---', '', '# Prose stays out of the tables', ''].join('\n'),
+  md: ['---', 'name: Demo', 'colors:', '  primary: "#112233"', '  accent: "{colors.primary}"', 'spacing:', '  md: 16px', 'typography:', '  body:', '    fontFamily: Inter', '    fontSize: 14px', 'components:', '  button:', '    typography: "{typography.body}"', '---', '', '# Prose stays out of the tables', ''].join('\n'),
   tokens: [
     ['colors.primary', '#112233', 'color'], ['colors.accent', '{colors.primary}', 'reference'], ['spacing.md', '16px', 'dimension'],
     ['typography.body.fontFamily', 'Inter', 'typography'], ['typography.body.fontSize', '14px', 'typography'],
+    ['components.button.typography', '{typography.body}', 'reference'],
   ],
-  vars: ['--colors-primary: #112233;', '--colors-accent: var(--colors-primary);', '--spacing-md: 16px;', '--typography-body-fontFamily: Inter;', '--typography-body-fontSize: 14px;'],
+  vars: ['--colors-primary: #112233;', '--colors-accent: var(--colors-primary);', '--spacing-md: 16px;', '--typography-body-fontFamily: Inter;', '--typography-body-fontSize: 14px;',
+    '--components-button-typography-fontFamily: var(--typography-body-fontFamily);', '--components-button-typography-fontSize: var(--typography-body-fontSize);'],
   html: (eol) => ['<table><tbody>', '<!-- asd:tokens:start -->', 'stale row', '<!-- asd:tokens:end -->', '</tbody></table>', '<style>', '/* asd:vars:start */', ':root { --stale: 1; }', '/* asd:vars:end */', '</style>', '<p>keep me</p>', ''].join(eol),
 };
 
-test('sprint-033 AC-32, sprint-043 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence', () => {
+test('sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence', () => {
   const work = mkTempDir();
   const designFile = path.join(work, 'DESIGN.md');
   const htmlFile = path.join(work, 'design-system.html');

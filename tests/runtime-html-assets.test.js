@@ -10,6 +10,15 @@ const COLOR = '#112233';
 const UPDATED_COLOR = '#445566';
 const APPROVED_COLOR = '#778899';
 const design = (color) => `---\ncolors:\n  accent: "${color}"\n  linked: "{colors.accent}"\n---\n`;
+const TYPOGRAPHY_STYLE = 'typography.sm.label-md';
+const TYPOGRAPHY_FIELDS = {
+  fontFamily: 'Inter, sans-serif', fontSize: '14px', fontWeight: '600', lineHeight: '1.4',
+  letterSpacing: '0.02em', fontFeature: "'ss01' 1", fontVariation: "'wght' 600",
+};
+const COMPOSITE_DESIGN = design(COLOR).replace(/---\n$/, [
+  'components:', '  button:', `    typography: "{${TYPOGRAPHY_STYLE}}"`, 'typography:', '  sm:', '    label-md:',
+  ...Object.entries(TYPOGRAPHY_FIELDS).map(([field, value]) => `      ${field}: "${value}"`), '---', '',
+].join('\n'));
 const link = (key, href = `${key}.css`) => `<link rel="stylesheet" href="${href}" data-asd-asset="${key}">`;
 const links = ['tokens', 'styles'].map((key) => link(key)).join('\n');
 const page = (head = links, body = '<p>Document.</p>') => `<!doctype html><html><head>${head}</head><body>${body}</body></html>\n`;
@@ -260,6 +269,63 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
   success('prepare');
   write('docs/ux/DESIGN.md', '---\ncolors:\n  a-b: red\n  a:\n    b: blue\n---\n');
   failure('prepare', {}, /duplicate definition of --colors-a-b/);
+});
+
+test('sprint-044 AC-3: html-assets publishes grouped component typography aliases in project and sprint assets', () => {
+  const { success, read, write } = fixture();
+  write('docs/ux/DESIGN.md', COMPOSITE_DESIGN);
+  success('prepare');
+  const stylesPath = `${PROJECT_ASSETS}/styles.css`;
+  const rule = '.button { font-size: var(--components-button-typography-fontSize); color: var(--colors-linked); }';
+  write(stylesPath, `${read(stylesPath)}\n${rule}\n`);
+  for (const [options, dir, html] of [
+    [{}, PROJECT_ASSETS, 'docs/ux/mockup.html'],
+    [{ sprint: SPRINT }, `${SPRINT}/${SPRINT_ASSETS}`, `${SPRINT}/design/mockups/mockup.html`],
+  ]) {
+    write(html, page(links, '<button class="button">Continue</button>'));
+    success('prepare', options);
+    assert.strictEqual(success('bind', { ...options, html }).checked, 1);
+    assert.strictEqual(success('check', { ...options, html }).checked, 1);
+    const tokens = read(`${dir}/tokens.css`);
+    for (const [field, value] of Object.entries(TYPOGRAPHY_FIELDS)) {
+      assert.ok(tokens.includes(`--typography-sm-label-md-${field}: ${value};`), field);
+      assert.ok(tokens.includes(`--components-button-typography-${field}: var(--typography-sm-label-md-${field});`), field);
+    }
+    assert.ok(tokens.includes('--colors-linked: var(--colors-accent);'));
+    assert.ok(read(`${dir}/styles.css`).includes(rule));
+  }
+});
+
+test('sprint-044 AC-4: html-assets rejects invalid composite typography aliases before publishing assets', () => {
+  const { root, success, failure, write } = fixture();
+  const projectDesign = 'docs/ux/DESIGN.md';
+  write(projectDesign, design(COLOR));
+  success('prepare');
+  success('prepare', { sprint: SPRINT });
+  const readAssets = () => [
+    ...SNAPSHOT_FILES.slice(0, 2).map((file) => `${PROJECT_ASSETS}/${file}`),
+    ...SNAPSHOT_FILES.map((file) => `${SPRINT}/${SPRINT_ASSETS}/${file}`),
+  ].map((file) => fs.readFileSync(path.join(root, file)));
+  const priorAssets = readAssets();
+  const badTarget = (target) => COMPOSITE_DESIGN.replace(`{${TYPOGRAPHY_STYLE}}`, `{${target}}`);
+  const typographyDiagnostic = /components\.button\.typography must reference a named typography style/;
+  for (const [input, diagnostic, target] of [
+    [badTarget('colors.accent'), typographyDiagnostic, 'colors.accent'],
+    [badTarget('typography.sm'), typographyDiagnostic, 'typography.sm'],
+    [badTarget('typography.absent'), typographyDiagnostic, 'typography.absent'],
+    [COMPOSITE_DESIGN.replace('"14px"', '"{components.button.typography.fontSize}"'), /cyclic token --/],
+    [COMPOSITE_DESIGN.replace('\ntypography:', '\n  button-typography:\n    fontSize: 12px\ntypography:'), /duplicate definition of --components-button-typography-fontSize/],
+  ]) {
+    for (const [designPath, options] of [[projectDesign, {}], ['approved-design.md', { sprint: SPRINT, design: 'approved-design.md' }]]) {
+      write(designPath, input);
+      const error = failure('prepare', options, diagnostic);
+      if (target) {
+        assert.ok(error.includes(`${path.basename(designPath)}:7:`), error);
+        assert.ok(error.includes(`{${target}}`), error);
+      }
+      assert.deepStrictEqual(readAssets(), priorAssets);
+    }
+  }
 });
 
 test('sprint-043 AC-5/AC-6 D-1: html-assets checks migrated pages while skipping legacy examples and provider source', () => {

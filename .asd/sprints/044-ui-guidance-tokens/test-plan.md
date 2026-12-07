@@ -33,6 +33,11 @@ responsibility:
 
 | Test | Gap proof | Regression proof |
 |---|---|---|
+| `tests/runtime-html-assets.test.js: sprint-044 AC-3: html-assets publishes grouped component typography aliases in project and sprint assets` | Search `typography`, `design-tokens` and `html-assets` in the existing runtime test areas found scalar aliases and a typography map with scalar leaves, with no component alias to a grouped typography style. | Fail-first vs #156, pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "publishes grouped component typography aliases"` → exit 1, 0/1 passed. That test fails at `prepare` with `undefined token --typography-sm-label-md`. Runs: 1. |
+| `tests/runtime-html-assets.test.js: sprint-044 AC-4: html-assets rejects invalid composite typography aliases before publishing assets` | Existing asset validation tests cover undefined, cyclic and duplicate scalar or authored CSS variables, with no test of wrong-kind component typography targets or failures through generated aliases. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "rejects invalid composite typography aliases"` → exit 1, 0/1 passed. That test fails when `prepare` accepts a scalar color as the component's typography. Runs: 1. |
+| `tests/runtime-tools.test.js: sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence` | The existing preview fixture covers typography leaves and a scalar color reference. It has no reference to a typography map in either preview form. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-tools --filter "design-tokens rewrites only the reference rows"` → exit 1, 0/1 passed. That test fails on legacy inline CSS, which still emits the reference to the parent variable. Runs: 1. |
+
+Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-fail-first-*.runner.log`. The runs used a scratch copy of the pre-fix commit with the new regression cases and left the working production sources alone.
 
 ## Suite run
 
