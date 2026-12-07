@@ -8,3 +8,5 @@
 {"op":"close","id":"scope#1","kind":"phase","parent":null,"start":"2026-12-07T13:18:47.516Z","end":"2026-12-07T13:42:57.357Z","outcome":"done","attrs":{}}
 {"op":"open","id":"audit#1","kind":"phase","parent":null,"start":"2026-12-07T13:42:57.446Z","attrs":{}}
 {"op":"close","id":"audit#1","kind":"phase","parent":null,"start":"2026-12-07T13:42:57.446Z","end":"2026-12-07T13:44:13.795Z","outcome":"done","attrs":{}}
+{"op":"open","id":"plan#1","kind":"phase","parent":null,"start":"2026-12-07T13:44:36.142Z","attrs":{}}
+{"op":"close","id":"plan#1","kind":"phase","parent":null,"start":"2026-12-07T13:44:36.142Z","end":"2026-12-07T13:45:59.551Z","outcome":"done","attrs":{}}
