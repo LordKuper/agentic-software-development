@@ -52,7 +52,7 @@ Reject if: one-off decoration, experimental, near-duplicate of existing, illustr
 
 No raw hex / px / rem / font-family in UI code or local mockups. Always use token references. Exception: the DESIGN.md primitive layer. Figma bindings and token references follow §12.
 
-In local HTML assets and legacy inline previews, a component alias such as `components.button.typography: "{typography.sm.label-md}"` exposes one variable per supplied typography field, for example `--components-button-typography-fontSize`. Reference a named style, not its enclosing group.
+Nest `typography` under `components` → `button` in DESIGN.md and set its value to a named style reference such as `"{typography.sm.label-md}"`. Local HTML assets and legacy inline previews expose one variable per supplied field, for example `--components-button-typography-fontSize`.
 
 **`self_hosting: enabled`, no DESIGN.md**: `t_html-tokens.css` owns the framework color primitives; consuming rules in `t_html-styles.css` use `var(--*)` for colors. The shared stylesheet has no spacing or typography token layer, so raw px/rem/font-family remain allowed there. HTML fragments stay fully subject to §6.
 

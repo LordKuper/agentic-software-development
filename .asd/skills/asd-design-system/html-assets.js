@@ -40,6 +40,7 @@ function designCssValue(leaf, reference, file) {
 }
 
 function designCssDeclarations(leaves, file) {
+  const names = new Set(leaves.map((leaf) => designVarName(leaf.path)));
   const styles = new Map();
   for (const { path, segments } of leaves) {
     if (segments[0] !== 'typography' || segments.length < 3) continue;
@@ -61,7 +62,12 @@ function designCssDeclarations(leaves, file) {
     }
     const fields = styles.get(JSON.stringify(reference.split('.')));
     if (!fields) fail(`${file}:${leaf.line}: ${leaf.path} must reference a named typography style, found {${reference}}`);
-    return fields.map(({ field, path }) => `  ${designVarName(`${leaf.path}.${field}`)}: var(${designVarName(path)});`);
+    return fields.map(({ field, path }) => {
+      const name = designVarName(`${leaf.path}.${field}`);
+      if (names.has(name)) fail(`${file}:${leaf.line}: duplicate definition of ${name} from ${leaf.path}`);
+      names.add(name);
+      return `  ${name}: var(${designVarName(path)});`;
+    });
   });
 }
 
