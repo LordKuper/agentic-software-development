@@ -15,3 +15,13 @@
 {"op":"open","id":"impl-task-2","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.237Z","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}
 {"op":"close","id":"impl-task-1","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.184Z","end":"2026-12-07T13:47:36.236Z","outcome":"done","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}
 {"op":"close","id":"impl-task-2","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.237Z","end":"2026-12-07T13:50:33.705Z","outcome":"done","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}
+{"op":"open","id":"impl-task-3","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:51:12.503Z","attrs":{"agent":"asd-tester","impl_wave":"2","tier":"standard","model":"sol"}}
+{"op":"open","id":"perf-before-1","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:51:48.934Z","attrs":{"scope":"full"}}
+{"op":"close","id":"perf-before-1","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:51:48.934Z","end":"2026-12-07T13:52:22.913Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"open","id":"perf-before-2","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:53:03.763Z","attrs":{"scope":"full"}}
+{"op":"close","id":"perf-before-2","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:53:03.763Z","end":"2026-12-07T13:53:41.285Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"open","id":"perf-after-1","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:54:15.528Z","attrs":{"scope":"full"}}
+{"op":"close","id":"perf-after-1","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:54:15.528Z","end":"2026-12-07T13:54:50.750Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"open","id":"perf-after-2","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:54:50.916Z","attrs":{"scope":"full"}}
+{"op":"close","id":"perf-after-2","kind":"suite","parent":"impl-task-3","start":"2026-12-07T13:54:50.916Z","end":"2026-12-07T13:55:24.995Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"close","id":"impl-task-3","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:51:12.503Z","end":"2026-12-07T13:56:11.271Z","outcome":"done","attrs":{"agent":"asd-tester","impl_wave":"2","tier":"standard","model":"sol"}}

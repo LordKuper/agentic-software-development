@@ -39,3 +39,5 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 <!-- entries appended below this line -->
 - 2026-12-07 — route Task 1: standard, dispatch HEAD f11eb1c74238405a03a65a113470134b9ddf4364.
 - 2026-12-07 — route Task 2: standard, dispatch HEAD f11eb1c74238405a03a65a113470134b9ddf4364.
+- 2026-12-07 — route Task 3: standard, dispatch HEAD 459cbbdd.
+- 2026-12-07 — Task 3 performance: full suites 339/339 before 33.907 s and 37.436 s; after 35.151 s and 34.039 s. Two liveness tests together fell from 2.150–2.189 s to 0.145–0.158 s; update/migration tests unchanged and passed. No new or extended behavior regression test; regression proof not required. Commit f730671c.

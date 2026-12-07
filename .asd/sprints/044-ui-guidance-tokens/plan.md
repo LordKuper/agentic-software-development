@@ -27,7 +27,7 @@ Material risk: change: public contract
 ### Task 3: Measure and improve test suite
 Material risk: change: test coverage
 Test-only: tests/**
-- [ ] Measure comparable full-suite cost, identify justified bottlenecks, make safe test-only improvements where evidence supports them and record before/after and retained executable update coverage (AC-6).
+- [x] Measure comparable full-suite cost, identify justified bottlenecks, make safe test-only improvements where evidence supports them and record before/after and retained executable update coverage (AC-6).
 
 ## Dependencies
 
