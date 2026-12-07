@@ -58,5 +58,6 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-07 — retrospective.html written: one friction entry, one covered action and no new systemic proposals; non-empty branch. Sprint HTML assets prepared and checked.
 - 2026-12-07 — PR publication accepted adaptively: user accepted scope and approach; combined review approved and full suite passed. Release version 14.14.1 follows the highest sprint commit type, fix.
 - 2026-12-07 — Release verification at af626e86330d4f30ca89351a6fa0a86b2c128faf: full suite 342/342 in 43.761s, suite-git-check, lint and sync build passed.
+- 2026-12-07 — PR #157 opened for release v14.14.1; issue #156 referenced for closure after release.
 - 2026-12-07 — impl-test: impacted set green (329/329), regression coverage added
 - 2026-12-07 — impl-test: entry 2 impacted set green (185/185)
