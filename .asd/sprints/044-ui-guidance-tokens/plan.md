@@ -15,14 +15,14 @@ Standing DoD applies (`sprint-lifecycle.md` "Plan file format").
 
 ### Task 1: Refine UX principles and review
 Material risk: change: reviewer guidance
-- [ ] Update canonical UX principles for purposeful visual elements, meaningful accurate status and direct task-oriented copy; preserve context and existing design-system choices (AC-1).
-- [ ] Update the existing Quality rubric to assess those principles and user impact; verify Combined inherits it and check README mirrors (AC-2, AC-5).
+- [x] Update canonical UX principles for purposeful visual elements, meaningful accurate status and direct task-oriented copy; preserve context and existing design-system choices (AC-1).
+- [x] Update the existing Quality rubric to assess those principles and user impact; verify Combined inherits it and check README mirrors (AC-2, AC-5).
 
 ### Task 2: Project composite typography aliases
 Material risk: change: public contract
-- [ ] Expand supported component typography-style references into per-property CSS aliases in the shared projection used by project/sprint preparation and legacy previews; keep authored token rows and counts intact (AC-3).
-- [ ] Distinguish style maps from groups and missing targets; retain scalar behavior, existing diagnostics, validation before publication and snapshot integrity. Preserve optional supported typography fields and existing CSS naming (AC-3, AC-4).
-- [ ] Update applicable canonical documentation and README after checking affected mirrors (AC-5).
+- [x] Expand supported component typography-style references into per-property CSS aliases in the shared projection used by project/sprint preparation and legacy previews; keep authored token rows and counts intact (AC-3).
+- [x] Distinguish style maps from groups and missing targets; retain scalar behavior, existing diagnostics, validation before publication and snapshot integrity. Preserve optional supported typography fields and existing CSS naming (AC-3, AC-4).
+- [x] Update applicable canonical documentation and README after checking affected mirrors (AC-5).
 
 ### Task 3: Measure and improve test suite
 Material risk: change: test coverage

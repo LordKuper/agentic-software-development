@@ -10,3 +10,8 @@
 {"op":"close","id":"audit#1","kind":"phase","parent":null,"start":"2026-12-07T13:42:57.446Z","end":"2026-12-07T13:44:13.795Z","outcome":"done","attrs":{}}
 {"op":"open","id":"plan#1","kind":"phase","parent":null,"start":"2026-12-07T13:44:36.142Z","attrs":{}}
 {"op":"close","id":"plan#1","kind":"phase","parent":null,"start":"2026-12-07T13:44:36.142Z","end":"2026-12-07T13:45:59.551Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl#1","kind":"phase","parent":null,"start":"2026-12-07T13:46:25.964Z","attrs":{}}
+{"op":"open","id":"impl-task-1","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.184Z","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}
+{"op":"open","id":"impl-task-2","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.237Z","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}
+{"op":"close","id":"impl-task-1","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.184Z","end":"2026-12-07T13:47:36.236Z","outcome":"done","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}
+{"op":"close","id":"impl-task-2","kind":"dispatch","parent":"impl#1","start":"2026-12-07T13:47:08.237Z","end":"2026-12-07T13:50:33.705Z","outcome":"done","attrs":{"agent":"asd-dev","impl_wave":"1","tier":"standard","model":"sol"}}

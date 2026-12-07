@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-reviewer-quality.md. source_digest=sha256:555bc81c0291ff42aa43b276f491e1603cbf7153a577a1fb700d625727abb300 content_digest=sha256:60ffd5d80bbb7cdec0a585cbc93bf5f951030c90faea45a25994ffae5d577510 asd_version=14.13.1 schema=1
+# ASD generated. Edit .asd/agents/asd-reviewer-quality.md. source_digest=sha256:58f45aac16c7f8f1738ae7b736be64cfbf9f5f658472fd1248613ee233613eaf content_digest=sha256:0d37ef6945a6edcd5a61e5694a880790be7afd622f1c8b5f59719e94123def51 asd_version=14.14.0 schema=1
 name: asd-reviewer-quality
 description: "AC→code→test trace, bugs, security, contracts, test adequacy, documentation accuracy (SSoT, actuality, stubs), UI/accessibility; standard impl-review. Not: simplicity, perf, token cost → asd-reviewer-efficiency; design-review, lite → asd-reviewer-combined; fixing → asd-dev, asd-tester."
 tools: [Read, Glob, Grep, WebFetch, WebSearch]
@@ -153,7 +153,7 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
 - **Component fidelity**: review standalone mockups when supplied, including without a UX spec. In impl-review, compare UI with their structure and applicable states (empty, loading, error). Use the UX spec's flows and states when present and apply `DESIGN.md` and `accessibility.html` directly when the spec is absent. Disabled state per `design-system.md` §7. For Figma, use frame links and the mockup index. If frame access is unavailable, review the recorded structure, states and references from the index and report visual checks as unverified.
 - **Design system completeness**: every component used exists in DESIGN.md, no ad-hoc components
 - **Lint exclusions**: per `design-system.md` §11 — any excluded `designmd-lint` warning MUST have user-approved rationale recorded in DESIGN.md lint-exclusions block; missing rationale is a finding
-- **UX principles**: readability, hierarchy, progressive disclosure, cross-theme consistency per `ux-principles.md`
+- **UX principles**: apply `ux-principles.md` in the task and design-system context. Cite the concrete user impact of each finding. Aesthetic preference alone is insufficient.
 - **Accessibility**: rules from accessibility.html applied (visual, motor, cognitive, auditory, platform integration); Known Intentional Limitations respected (no false reports against declared exclusions)
 
 **Self-hosting framework-templates carve-out reduced rubric**: when reviewing under the impl-review self-hosting carve-out above, **Token comment** (§4) and **Lint exclusions** (§11) are n/a — no DESIGN.md/designmd-lint pipeline exists for framework templates; raise neither as a finding. All other UI conformance items apply, substituting WCAG AA thresholds for the missing accessibility.html and `design-system.md`/`ux-principles.md` for the missing DESIGN.md/ux-spec — **except Token usage (§6)**, which follows `design-system.md` §6's `self_hosting` paragraph — not restated here.
