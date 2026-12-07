@@ -45,4 +45,5 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-07 — route impl-test entry 1 strategy: standard, dispatch HEAD 8d0291ee51b4f41ca2b772bf4614a17fcc4a1a7b.
 - 2026-12-07 — route impl-test entry 1 author: standard, dispatch HEAD 24fd65367cd8e0aad566d2dea812b19743d83625.
 - 2026-12-07 — route impl-test suite revision: standard, dispatch HEAD 0237fdc2.
+- 2026-12-07 — Impl review wave 1 iteration 1: Combined CONCERNS; route findings 1 and 2 to impl review-fix. First manifest omitted --self-hosting; interrupted before verdict and replaced with a fresh manifest; see F-1.
 - 2026-12-07 — impl-test: impacted set green (329/329), regression coverage added
