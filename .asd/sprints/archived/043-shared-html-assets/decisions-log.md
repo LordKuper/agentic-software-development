@@ -94,3 +94,4 @@ responsibility:
 - 2026-11-30 — retrospective.html written: one friction entry, one covered action and one systemic proposal; non-empty branch. Sprint assets prepared and validated.
 - 2026-11-30 — Release v14.14.0 prepared at 5943c9df; release suite 339/339 at that HEAD, exit 0, 37.0 s; PR publication accepted adaptively from user scope and plan evidence.
 - 2026-11-30 — PR #153 opened for v14.14.0; external review skip and its 26 unreviewed files disclosed in the PR description.
+- 2026-12-07 — Sprint closed and archived; PR #153 merged as 3bac69e657c553eaa2807633bdc6d1d7d50d0605; archived HTML assets checked.

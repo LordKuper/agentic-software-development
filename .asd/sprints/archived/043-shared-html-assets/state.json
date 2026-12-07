@@ -1,7 +1,7 @@
 {
   "sprint_id": "043-shared-html-assets",
   "branch": "sprint/043-shared-html-assets",
-  "phase": "pr",
+  "phase": "done",
   "workflow": "lite",
   "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
   "mockup_format": "none",
@@ -15,7 +15,8 @@
     { "gate": "plan", "decision_actor": "orchestrator", "reason": "user chose asset lifecycle and validation scope; technical plan addresses migration, callers and tests; sync build passed", "evidence": "plan.md; research.md; sync.js --check", "artifact_revision": "plan.md@plan" },
     { "gate": "initial impl assessment", "decision_actor": "orchestrator", "reason": "planned tasks complete; build, lint, context and agnix pass; suite revision remains assigned to impl-test", "evidence": "plan.md; commits 38dd5e37, 658fa45f, 451a7a2e, 414b9261", "artifact_revision": "plan.md@impl" },
     { "gate": "impl-review green handoff", "decision_actor": "orchestrator", "reason": "combined approved; external unavailable; full suite green", "evidence": "reviews/impl/wave-1/iter-04; full suite 339/339 at 1eb88930", "artifact_revision": "test-plan.md@terminal-green" },
-    { "gate": "PR publication", "decision_actor": "orchestrator", "reason": "user authorized scope and approach; internal review and release full suite pass", "evidence": "sprint.md; reviews/impl/wave-1/iter-04; test-plan.md 339/339 at 5943c9df", "artifact_revision": "sprint.md@scope; plan.md@plan" }
+    { "gate": "PR publication", "decision_actor": "orchestrator", "reason": "user authorized scope and approach; internal review and release full suite pass", "evidence": "sprint.md; reviews/impl/wave-1/iter-04; test-plan.md 339/339 at 5943c9df", "artifact_revision": "sprint.md@scope; plan.md@plan" },
+    { "gate": "sprint-closure", "decision_actor": "orchestrator", "reason": "PR merged", "evidence": "3bac69e657c553eaa2807633bdc6d1d7d50d0605", "artifact_revision": "state.json@closure" }
   ],
   "task_routing": { "Task 1": { "execution": "agent", "tier": "escalated", "reason": "risk:migration", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "Task 3": { "execution": "agent", "tier": "standard", "reason": "risk:workflow gate", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "test-fix D-1": { "execution": "agent", "tier": "standard", "reason": "risk:HTML discovery parser", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-01": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-02": { "execution": "agent", "tier": "standard", "reason": "risk:snapshot recovery", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-03": { "execution": "agent", "tier": "standard", "reason": "risk:snapshot recovery", "raise_effort": false, "resolved_model": "gpt-6.2-sol" } },
   "skipped_phases": ["design-promote"],
@@ -24,9 +25,9 @@
     "impl": { "wave": 1, "waves": [ { "iteration": 4, "verdicts": { "iter-01": { "combined": "CONCERNS", "external": "APPROVE (skipped: external review unavailable: account-hold; cli=claude; model=sonnet)" }, "iter-02": { "combined": "CONCERNS", "external": "APPROVE (skipped: external review unavailable: account-hold; cli=claude; model=sonnet)" }, "iter-03": { "combined": "CONCERNS", "external": "APPROVE (skipped: external review unavailable: account-hold; cli=claude; model=sonnet)" }, "iter-04": { "combined": "APPROVE", "external": "APPROVE (skipped: external review unavailable: account-hold; cli=claude; model=sonnet)" } }, "iteration_heads": { "iter-01": "6b6fa2ccc97bde389528b46827c60436dee56089", "iter-02": "1f33e0ef50dbc15e50f03f5f3a08171f2af84432", "iter-03": "3d143e1631e4ea56163807a6d48957dbcaf7f39a", "iter-04": "fefc7c1da0b54be049f7fd97dcffd6c0d2ece828" }, "latched": { "combined": 4 } } ] }
   },
   "created_at": "2026-11-30T07:47:03Z",
-  "updated_at": "2026-11-30T07:47:03Z",
+  "updated_at": "2026-12-07T13:18:16Z",
   "review_fixes_pending": null,
   "test_defects_pending": null,
-  "pr": { "number": 153, "state": "open", "url": "https://github.com/LordKuper/agentic-software-development/pull/153" },
-  "archived_at": null
+  "pr": { "number": 153, "state": "merged", "url": "https://github.com/LordKuper/agentic-software-development/pull/153", "merge_commit": "3bac69e657c553eaa2807633bdc6d1d7d50d0605" },
+  "archived_at": "2026-12-07T13:18:16Z"
 }
