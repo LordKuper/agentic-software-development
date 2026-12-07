@@ -49,5 +49,6 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-07 — route review-fix wave-1/iter-01: standard, dispatch HEAD 6f183ea8; risk change: public contract.
 - 2026-12-07 — Impl review-fix wave-1/iter-01: findings 1 and 2 fixed in 0358790a; generated hash ledger synced; build, lint, context and agnix passed.
 - 2026-12-07 — route impl-test entry 2: standard, dispatch HEAD 724878fe.
+- 2026-12-07 — Impl review wave 1 iteration 2: Combined APPROVE; both prior findings fixed and regression-checked.
 - 2026-12-07 — impl-test: impacted set green (329/329), regression coverage added
 - 2026-12-07 — impl-test: entry 2 impacted set green (185/185)

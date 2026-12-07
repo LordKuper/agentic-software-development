@@ -1,0 +1,187 @@
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index 9ce89709..00f4bda4 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -66,7 +66,7 @@
+     ".asd/rules/code-style.md": "98639f2dfb9103a436f54a62fdda0156439787ecd9db1e910505d93f7ddb4e85",
+     ".asd/rules/core.md": "214bb5861b5cbbcbb109ef829fc0eec6c1c2ec5bc4598f4c29bce2cb433e1c0d",
+     ".asd/rules/design-principles.md": "2eda7cf86e0d1bcc8b9601aaa05088e20fd6e00b0dda7525859daeb846569798",
+-    ".asd/rules/design-system.md": "4d378366917800fa4d981e2d4f53757945586d25fea94a49716367f7e3035b00",
++    ".asd/rules/design-system.md": "e3dc14c84bbb18aa6407bb7d2315061a7c9060004a8c9cce133ab469888a2311",
+     ".asd/rules/external-review.md": "d136576f93b2ce97042791ecc886f75f69c0a137c31058ffd965b0580683d5a0",
+     ".asd/rules/git-strategy.md": "aff869777f438d6377e153efff2192b7177e41e2fd0ffbb0a9f0ccfd3d508f0f",
+     ".asd/rules/language-policy.md": "8621faf93f6b7fead18845adda2e92b207733d680dc8a343d3796ebaeece4dfe",
+@@ -169,6 +169,6 @@
+     ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
+     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
+     ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
+-    ".asd/skills/asd-design-system/html-assets.js": "d159b623ff3bf7c8974982beaeef9586a53dc55a020971a3545333235c696570"
++    ".asd/skills/asd-design-system/html-assets.js": "52a5d0d23a9e96fa5cf060998685660b46c62f7ecb4b70114ac0018772f595ed"
+   }
+ }
+diff --git a/.asd/rules/design-system.md b/.asd/rules/design-system.md
+index ea9b103f..9fd50ff3 100644
+--- a/.asd/rules/design-system.md
++++ b/.asd/rules/design-system.md
+@@ -52,7 +52,7 @@ Reject if: one-off decoration, experimental, near-duplicate of existing, illustr
+ 
+ No raw hex / px / rem / font-family in UI code or local mockups. Always use token references. Exception: the DESIGN.md primitive layer. Figma bindings and token references follow §12.
+ 
+-In local HTML assets and legacy inline previews, a component alias such as `components.button.typography: "{typography.sm.label-md}"` exposes one variable per supplied typography field, for example `--components-button-typography-fontSize`. Reference a named style, not its enclosing group.
++Nest `typography` under `components` → `button` in DESIGN.md and set its value to a named style reference such as `"{typography.sm.label-md}"`. Local HTML assets and legacy inline previews expose one variable per supplied field, for example `--components-button-typography-fontSize`.
+ 
+ **`self_hosting: enabled`, no DESIGN.md**: `t_html-tokens.css` owns the framework color primitives; consuming rules in `t_html-styles.css` use `var(--*)` for colors. The shared stylesheet has no spacing or typography token layer, so raw px/rem/font-family remain allowed there. HTML fragments stay fully subject to §6.
+ 
+diff --git a/.asd/skills/asd-design-system/html-assets.js b/.asd/skills/asd-design-system/html-assets.js
+index 64cc8fea..b184c846 100644
+--- a/.asd/skills/asd-design-system/html-assets.js
++++ b/.asd/skills/asd-design-system/html-assets.js
+@@ -40,6 +40,7 @@ function designCssValue(leaf, reference, file) {
+ }
+ 
+ function designCssDeclarations(leaves, file) {
++  const names = new Set(leaves.map((leaf) => designVarName(leaf.path)));
+   const styles = new Map();
+   for (const { path, segments } of leaves) {
+     if (segments[0] !== 'typography' || segments.length < 3) continue;
+@@ -61,7 +62,12 @@ function designCssDeclarations(leaves, file) {
+     }
+     const fields = styles.get(JSON.stringify(reference.split('.')));
+     if (!fields) fail(`${file}:${leaf.line}: ${leaf.path} must reference a named typography style, found {${reference}}`);
+-    return fields.map(({ field, path }) => `  ${designVarName(`${leaf.path}.${field}`)}: var(${designVarName(path)});`);
++    return fields.map(({ field, path }) => {
++      const name = designVarName(`${leaf.path}.${field}`);
++      if (names.has(name)) fail(`${file}:${leaf.line}: duplicate definition of ${name} from ${leaf.path}`);
++      names.add(name);
++      return `  ${name}: var(${designVarName(path)});`;
++    });
+   });
+ }
+ 
+diff --git a/.asd/sprints/044-ui-guidance-tokens/test-plan.entry-01.md b/.asd/sprints/044-ui-guidance-tokens/test-plan.entry-01.md
+new file mode 100644
+index 00000000..20aac9ca
+--- /dev/null
++++ b/.asd/sprints/044-ui-guidance-tokens/test-plan.entry-01.md
+@@ -0,0 +1,27 @@
++# Test plan — entry 1
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| Composite typography aliases in project and sprint HTML assets (AC-3) | A grouped style can produce an undefined parent variable or omit supplied fields | component/contract | add | Exercise project and sprint `prepare`, `bind` and `check` using the existing CLI fixture and a linked stylesheet consuming the per-property aliases. Declare the alias before its source, exercise all supported fields and retain an ordinary scalar alias. Existing asset tests use only scalar aliases. |
++| Invalid composite targets and publication (AC-4) | A missing or wrong-kind target can be accepted or can alter usable assets. Synthesized names can introduce a cycle or collision. | component/contract | add | From prepared project assets and a prepared sprint snapshot, reject absent, group and scalar targets. Check named diagnostics and unchanged project and sprint asset bytes, including the snapshot digest. Exercise a cycle and a flattened-name collision through a generated alias. Existing tests cover ordinary missing references, cycles, collisions and snapshot-write failures. |
++| Composite typography in the token table and legacy inline CSS (AC-3, AC-5) | Synthetic fields can displace the authored reference row, change the reported count, or regress legacy output | component/contract | add | Extend the existing shared/legacy `design-tokens` case for expanded inline declarations and the unchanged authored row/count contract. Its shared marker, scalar alias, LF/CRLF and idempotence assertions stay in force. |
++| Existing scalar references and asset lifecycle (AC-4, AC-5) | Shared projection can disrupt a scalar alias, link binding or archive independence | component/contract | keep | Existing `runtime-html-assets` coverage checks project/sprint preparation, promotion, archive checks, recovery and general CSS validation. Existing `runtime-tools` coverage owns scalar preview output. |
++| UX principles and reviewer guidance (AC-1, AC-2, AC-5) | Rules could misstate user impact or prevent design-system judgment | static/arch | none | Review the guidance and confirm Combined composes Quality. The edited prose leaves parsed rubric headings and keys intact. Keep existing agent and rule contracts and generated view sync checks. |
++| Suite costs and update coverage (AC-6) | Measured timing gains can depend on load or come from dropping real behavior checks | component/contract | keep | Keep the liveness CLI exit/output assertions and the executable update and migration tests. Task 3 measured two full runs per revision with unchanged counts. Record timings as evidence without a wall-clock assertion. |
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
++| `tests/runtime-html-assets.test.js: sprint-044 AC-3: html-assets publishes grouped component typography aliases in project and sprint assets` | Search `typography`, `design-tokens` and `html-assets` in the existing runtime test areas found scalar aliases and a typography map with scalar leaves, with no component alias to a grouped typography style. | Fail-first vs #156, pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "publishes grouped component typography aliases"` → exit 1, 0/1 passed. That test fails at `prepare` with `undefined token --typography-sm-label-md`. Runs: 1. |
++| `tests/runtime-html-assets.test.js: sprint-044 AC-4: html-assets rejects invalid composite typography aliases before publishing assets` | Existing asset validation tests cover undefined, cyclic and duplicate scalar or authored CSS variables, with no test of wrong-kind component typography targets or failures through generated aliases. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "rejects invalid composite typography aliases"` → exit 1, 0/1 passed. That test fails when `prepare` accepts a scalar color as the component's typography. Runs: 1. |
++| `tests/runtime-tools.test.js: sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence` | The existing preview fixture covers typography leaves and a scalar color reference. It has no reference to a typography map in either preview form. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-tools --filter "design-tokens rewrites only the reference rows"` → exit 1, 0/1 passed. That test fails on legacy inline CSS, which still emits the reference to the parent variable. Runs: 1. |
++
++Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-fail-first-*.runner.log`. The runs used a scratch copy of the pre-fix commit with the new regression cases and left the working production sources alone.
+diff --git a/.asd/sprints/044-ui-guidance-tokens/test-plan.md b/.asd/sprints/044-ui-guidance-tokens/test-plan.md
+index 609dfbe6..86ab7939 100644
+--- a/.asd/sprints/044-ui-guidance-tokens/test-plan.md
++++ b/.asd/sprints/044-ui-guidance-tokens/test-plan.md
+@@ -12,17 +12,14 @@ responsibility:
+ | Entry | HEAD analysed | Scope |
+ |---|---|---|
+ | 1 | 1b52fd33 | full change surface |
++| 2 | 170302aa | delta since entry 1 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| Composite typography aliases in project and sprint HTML assets (AC-3) | A grouped style can produce an undefined parent variable or omit supplied fields | component/contract | add | Exercise project and sprint `prepare`, `bind` and `check` using the existing CLI fixture and a linked stylesheet consuming the per-property aliases. Declare the alias before its source, exercise all supported fields and retain an ordinary scalar alias. Existing asset tests use only scalar aliases. |
+-| Invalid composite targets and publication (AC-4) | A missing or wrong-kind target can be accepted or can alter usable assets. Synthesized names can introduce a cycle or collision. | component/contract | add | From prepared project assets and a prepared sprint snapshot, reject absent, group and scalar targets. Check named diagnostics and unchanged project and sprint asset bytes, including the snapshot digest. Exercise a cycle and a flattened-name collision through a generated alias. Existing tests cover ordinary missing references, cycles, collisions and snapshot-write failures. |
+-| Composite typography in the token table and legacy inline CSS (AC-3, AC-5) | Synthetic fields can displace the authored reference row, change the reported count, or regress legacy output | component/contract | add | Extend the existing shared/legacy `design-tokens` case for expanded inline declarations and the unchanged authored row/count contract. Its shared marker, scalar alias, LF/CRLF and idempotence assertions stay in force. |
+-| Existing scalar references and asset lifecycle (AC-4, AC-5) | Shared projection can disrupt a scalar alias, link binding or archive independence | component/contract | keep | Existing `runtime-html-assets` coverage checks project/sprint preparation, promotion, archive checks, recovery and general CSS validation. Existing `runtime-tools` coverage owns scalar preview output. |
+-| UX principles and reviewer guidance (AC-1, AC-2, AC-5) | Rules could misstate user impact or prevent design-system judgment | static/arch | none | Review the guidance and confirm Combined composes Quality. The edited prose leaves parsed rubric headings and keys intact. Keep existing agent and rule contracts and generated view sync checks. |
+-| Suite costs and update coverage (AC-6) | Measured timing gains can depend on load or come from dropping real behavior checks | component/contract | keep | Keep the liveness CLI exit/output assertions and the executable update and migration tests. Task 3 measured two full runs per revision with unchanged counts. Record timings as evidence without a wall-clock assertion. |
++| Legacy preview collision handling (AC-4, Combined finding 1) | A projected CSS name can overwrite an authored declaration or leave the output partially rewritten | component/contract | add | Run legacy `design-tokens` with both source orders and verify the diagnostic and unchanged HTML. A scalar-only collision still follows the prior legacy behavior. |
++| Shared preview validation and canonical naming (AC-4, AC-5, Combined findings 1 and 2) | Shared assets can lose their rejection path, or documentation can imply flat YAML keys are accepted | component/contract and review | keep | Existing shared asset coverage exercises projected collisions. Review the corrected nested-key description against the passing fixture. No parsed documentation token changed. |
+ 
+ ## Removed tests
+ 
+@@ -33,24 +30,20 @@ responsibility:
+ 
+ | Test | Gap proof | Regression proof |
+ |---|---|---|
+-| `tests/runtime-html-assets.test.js: sprint-044 AC-3: html-assets publishes grouped component typography aliases in project and sprint assets` | Search `typography`, `design-tokens` and `html-assets` in the existing runtime test areas found scalar aliases and a typography map with scalar leaves, with no component alias to a grouped typography style. | Fail-first vs #156, pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "publishes grouped component typography aliases"` → exit 1, 0/1 passed. That test fails at `prepare` with `undefined token --typography-sm-label-md`. Runs: 1. |
+-| `tests/runtime-html-assets.test.js: sprint-044 AC-4: html-assets rejects invalid composite typography aliases before publishing assets` | Existing asset validation tests cover undefined, cyclic and duplicate scalar or authored CSS variables, with no test of wrong-kind component typography targets or failures through generated aliases. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-html-assets --filter "rejects invalid composite typography aliases"` → exit 1, 0/1 passed. That test fails when `prepare` accepts a scalar color as the component's typography. Runs: 1. |
+-| `tests/runtime-tools.test.js: sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-tokens rewrites only the reference rows for the shared template or both marked regions for legacy HTML, preserving line endings and idempotence` | The existing preview fixture covers typography leaves and a scalar color reference. It has no reference to a typography map in either preview form. | Fail-first vs pre-fix `2abd2428`: `node tests/run.js runtime-tools --filter "design-tokens rewrites only the reference rows"` → exit 1, 0/1 passed. That test fails on legacy inline CSS, which still emits the reference to the parent variable. Runs: 1. |
+-
+-Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-fail-first-*.runner.log`. The runs used a scratch copy of the pre-fix commit with the new regression cases and left the working production sources alone.
++| `tests/runtime-tools.test.js: sprint-044 AC-4: legacy design-tokens rejects projected typography collisions before writing HTML` | Search `design-tokens`, `typography` and `collision` in `tests/runtime-tools.test.js` and `tests/runtime-html-assets.test.js` found legacy success and shared collision checks. No legacy test combined an authored declaration with a colliding projected alias. The pre-strategy set was green. | Fail-first against `6f183ea8` with the new test in an isolated copy: `node tests/run.js runtime-tools --filter "rejects projected typography collisions"` → exit 1, 0/1 passed. `sprint-044 AC-4: legacy design-tokens rejects projected typography collisions before writing HTML` received CLI status 0 instead of 2. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-entry2-entry2-fail-first.runner.log`. Runs: 1. |
+ 
+ ## Suite run
+ 
+-- Pre-strategy command: `node tests/run.js runtime-html-assets runtime-tools runtime-timing runtime-routing runtime-review contract-agents contract-rules contract-templates contract-workflows sync-cli sync-render update migrations`
+-- Pre-strategy result: 327/327 passed, exit 0 at `8d0291ee51b4f41ca2b772bf4614a17fcc4a1a7b`. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-strategy-impl-test-entry1-pre-strategy.runner.log`.
+-- Command: `node tests/run.js runtime-html-assets runtime-tools runtime-timing runtime-routing runtime-review contract-agents contract-rules contract-templates contract-workflows sync-cli sync-render update migrations`
++- Pre-strategy command: `node tests/run.js runtime-html-assets runtime-tools update`
++- Pre-strategy result: 82/82 passed, exit 0 at `724878fe613d73376985e46ee740d2e98c24d3c8`. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-entry2-entry2-pre.runner.log`.
++- Command: `node tests/run.js runtime-html-assets runtime-tools contract-rules sync-cli sync-render update migrations`
+ - Scope: impacted
+-- Scope evidence: The safety valve keeps the run scoped. `designLeaves` feeds only `html-assets` and `design-tokens`. The changed asynchronous runner helper and its wrapper have call sites in `runtime-review`, `runtime-tools`, `runtime-routing` and `runtime-timing`. The selected areas cover the changed agent, rules, generated views and manifest, with executable update and migration checks. The production/test/stub paths used by the run were clean before and after.
+-- Result: pass — 329/329 passed, 0 failed, 0 skipped, exit 0. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-author-impl-test-044-suite-gate.runner.log`.
++- Scope evidence: The projection change reaches the HTML asset and token-preview commands. The canonical rule and hash ledger also reach rule contracts, generated views and executable update and migration tests. These named areas cover the affected paths. The production, test and stub paths were clean before and after the run.
++- Result: pass — 185/185, 0 failed, 0 skipped, exit 0. Capture `.asd/tmp/044-ui-guidance-tokens-impl-test-entry2-entry2-gate.runner.log`.
+ - Lint / build: pass. `git diff --cached --check` exited 0 and `node .asd/sync.js --check` reported 80 current views.
+-- Slowest tests: base branch refresh and divergence (1676 ms), invalid HTML links/styles/tokens (1319 ms), named-path commits (1314 ms), independent HTML snapshots and promotion (995 ms), configuration validation (978 ms), draft snapshot and patch (975 ms), review persistence (970 ms), stamped review manifest (878 ms), full-file review scope (877 ms), named-path commit check (791 ms). The capture retains exact runner names.
+-- HEAD: `44ca07c5381f0038f26e4ac8d02f1cb89d71b`
+-- Line delta: tests +96/−11 (net 85); other +49/−14 (net 35)
++- Slowest tests: base branch refresh and divergence (1524 ms), invalid HTML links/styles/tokens (1189 ms), named-path commits (1093 ms), independent HTML snapshots and promotion (908 ms), named-path commit check (715 ms), staged memory check (678 ms), invalid composite typography aliases (620 ms), checks-wait CLI (611 ms), invalid legacy token preview inputs (559 ms), creator dispatch recovery (492 ms). The capture retains exact runner names.
++- HEAD: `4b33d917ed482e3617903eb319769bd5f3c299df`
++- Line delta: tests +120/−11 (net 109); other +55/−14 (net 41)
+ 
+ ## Defects
+ 
+diff --git a/tests/runtime-tools.test.js b/tests/runtime-tools.test.js
+index edb391fd..f5102789 100644
+--- a/tests/runtime-tools.test.js
++++ b/tests/runtime-tools.test.js
+@@ -793,6 +793,30 @@ test('sprint-033 AC-32, sprint-043 AC-3/AC-5, sprint-044 AC-3/AC-5: design-token
+   }
+ });
+ 
++test('sprint-044 AC-4: legacy design-tokens rejects projected typography collisions before writing HTML', () => {
++  const work = mkTempDir();
++  const designFile = path.join(work, 'DESIGN.md');
++  const htmlFile = path.join(work, 'design-system.html');
++  const html = DESIGN_FIXTURE.html('\r\n');
++  const run = () => runtimeCliResult(['design-tokens', '--design', designFile, '--html', htmlFile]);
++  const component = '  button:\n    typography: "{typography.body}"';
++  const collision = '  button-typography:\n    fontSize: 12px';
++  for (const siblings of [[collision, component], [component, collision]]) {
++    fs.writeFileSync(designFile, DESIGN_FIXTURE.md.replace(component, siblings.join('\n')), 'utf8');
++    fs.writeFileSync(htmlFile, html, 'utf8');
++    const failed = run();
++    assert.strictEqual(failed.status, 2);
++    assert.match(failed.stderr, /duplicate definition of --components-button-typography-fontSize/);
++    assert.strictEqual(fs.readFileSync(htmlFile, 'utf8'), html);
++  }
++
++  const scalar = '  button:\n    typography:\n      fontSize: 14px';
++  fs.writeFileSync(designFile, DESIGN_FIXTURE.md.replace(component, [collision, scalar].join('\n')), 'utf8');
++  assert.strictEqual(run().status, 0);
++  const rebuilt = fs.readFileSync(htmlFile, 'utf8');
++  assert.match(rebuilt, /--components-button-typography-fontSize: 12px;\r\n  --components-button-typography-fontSize: 14px;/);
++});
++
+ test('sprint-033 AC-32: design-tokens fails naming the line on YAML beyond nested maps of scalars, and names the marker pair or the empty front matter it cannot work with, writing nothing', () => {
+   const work = mkTempDir();
+   const designFile = path.join(work, 'DESIGN.md');

@@ -12,7 +12,7 @@
   "skipped_phases": [],
   "reviews": {
     "design": { "iteration": 0, "verdicts": {}, "latched": {} },
-    "impl": { "wave": 1, "waves": [ { "iteration": 1, "verdicts": { "iter-01": { "combined": "CONCERNS" } }, "iteration_heads": { "iter-01": "9fdbd2b8e0f17e885521fc4a19d90b7efa96c7c5" }, "latched": {} } ] }
+    "impl": { "wave": 1, "waves": [ { "iteration": 2, "verdicts": { "iter-01": { "combined": "CONCERNS" }, "iter-02": { "combined": "APPROVE" } }, "iteration_heads": { "iter-01": "9fdbd2b8e0f17e885521fc4a19d90b7efa96c7c5", "iter-02": "250167065e298dcb2ce697163107c6933324c6a0" }, "latched": { "combined": 2 } } ] }
   },
   "created_at": "2026-12-07T13:18:16Z",
   "updated_at": "2026-12-07T13:18:16Z",
