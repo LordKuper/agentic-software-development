@@ -1,7 +1,7 @@
 {
   "sprint_id": "044-ui-guidance-tokens",
   "branch": "sprint/044-ui-guidance-tokens",
-  "phase": "impl-review",
+  "phase": "design-promote",
   "workflow": "lite",
   "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
   "mockup_format": "none",
@@ -9,7 +9,7 @@
   "user_gates": "adaptive",
   "gate_decisions": [ { "gate": "workflow choice", "decision_actor": "user", "reason": "user selected lite", "evidence": "decisions-log.md: Workflow choice", "artifact_revision": "state.json@scope" }, { "gate": "approach choice", "decision_actor": "user", "reason": "user selected targeted typography support", "evidence": "research.md: Approaches; decisions-log.md: Approach choice", "artifact_revision": "research.md@scope" }, { "gate": "scope", "decision_actor": "user", "reason": "user accepted scope with retro P-1 included and issue 155 rejected", "evidence": "sprint.md; decisions-log.md: Scope accepted", "artifact_revision": "sprint.md@scope" }, { "gate": "audit", "decision_actor": "orchestrator", "reason": "touched sources, documentation, tests, risks and stubs inspected", "evidence": "audit.md", "artifact_revision": "audit.md@audit" }, { "gate": "plan", "decision_actor": "orchestrator", "reason": "accepted approach traced to tasks; technical research completed and sync build passed", "evidence": "plan.md; research.md; node .asd/sync.js --check", "artifact_revision": "plan.md@plan" }, { "gate": "initial impl assessment", "decision_actor": "orchestrator", "reason": "tasks complete, configured build, lint, context and agnix checks pass", "evidence": "plan.md; commits 2abd2428, 92102ad4, f730671c", "artifact_revision": "plan.md@impl" } ],
   "task_routing": { "Task 1": { "execution": "agent", "tier": "standard", "reason": "risk:reviewer guidance", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "Task 2": { "execution": "agent", "tier": "standard", "reason": "risk:public contract", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }, "review-fix wave-1/iter-01": { "execution": "agent", "tier": "standard", "reason": "risk:public contract", "raise_effort": false, "resolved_model": "gpt-6.2-sol" } },
-  "skipped_phases": [],
+  "skipped_phases": ["design-promote"],
   "reviews": {
     "design": { "iteration": 0, "verdicts": {}, "latched": {} },
     "impl": { "wave": 1, "waves": [ { "iteration": 2, "verdicts": { "iter-01": { "combined": "CONCERNS" }, "iter-02": { "combined": "APPROVE" } }, "iteration_heads": { "iter-01": "9fdbd2b8e0f17e885521fc4a19d90b7efa96c7c5", "iter-02": "250167065e298dcb2ce697163107c6933324c6a0" }, "latched": { "combined": 2 } } ] }
