@@ -66,7 +66,7 @@
     ".asd/rules/code-style.md": "98639f2dfb9103a436f54a62fdda0156439787ecd9db1e910505d93f7ddb4e85",
     ".asd/rules/core.md": "214bb5861b5cbbcbb109ef829fc0eec6c1c2ec5bc4598f4c29bce2cb433e1c0d",
     ".asd/rules/design-principles.md": "2eda7cf86e0d1bcc8b9601aaa05088e20fd6e00b0dda7525859daeb846569798",
-    ".asd/rules/design-system.md": "4d378366917800fa4d981e2d4f53757945586d25fea94a49716367f7e3035b00",
+    ".asd/rules/design-system.md": "e3dc14c84bbb18aa6407bb7d2315061a7c9060004a8c9cce133ab469888a2311",
     ".asd/rules/external-review.md": "d136576f93b2ce97042791ecc886f75f69c0a137c31058ffd965b0580683d5a0",
     ".asd/rules/git-strategy.md": "aff869777f438d6377e153efff2192b7177e41e2fd0ffbb0a9f0ccfd3d508f0f",
     ".asd/rules/language-policy.md": "8621faf93f6b7fead18845adda2e92b207733d680dc8a343d3796ebaeece4dfe",
@@ -169,6 +169,6 @@
     ".asd/agents/asd-researcher.md": "ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5",
     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
     ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
-    ".asd/skills/asd-design-system/html-assets.js": "d159b623ff3bf7c8974982beaeef9586a53dc55a020971a3545333235c696570"
+    ".asd/skills/asd-design-system/html-assets.js": "52a5d0d23a9e96fa5cf060998685660b46c62f7ecb4b70114ac0018772f595ed"
   }
 }
