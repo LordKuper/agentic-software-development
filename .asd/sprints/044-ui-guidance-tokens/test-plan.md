@@ -55,3 +55,14 @@ Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-
 
 | ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
 |---|---|---|---|---|---|---|
+
+## Suite revision
+
+- Before: `459cbbdd`, 339 tests, 10,078 tracked text lines under `tests/`, full runs 33.907 s and 37.436 s.
+- After: `f730671c`, 339 tests, 10,095 tracked text lines under `tests/`, full runs 35.151 s and 34.039 s. These counts isolate Task 3 before the composite typography regression cases were added.
+- The two liveness CLI cases together took 2.150–2.189 s before and 0.145–0.158 s after. Both still execute the actual CLI and check output and exit status. Observed full-run durations overlap. Executable update and migration tests passed in all four full runs and their files were unchanged.
+- Timing captures: `.asd/tmp/044-impl-task-3-perf-*.runner.log`. Seeded and control captures: `.asd/tmp/044-ui-guidance-tokens-impl-test-revision-revision-*.runner.log`. Each seed was applied and restored in an isolated copy.
+
+| Area | State | Tests before → after | Seeded-defect proof |
+|---|---|---|---|
+| `runtime-timing` liveness CLI | done | 2 → 2 | Change which verdict emits `STALL`. `node tests/run.js runtime-timing --filter "agentLiveness turns a subagent transcript"` → exit 1, 0/1 passed, `sprint-021 AC-7 (D7): agentLiveness turns a subagent transcript into running, done or a stall with its reason, and agent-liveness prints one STALL line per stalled agent and fails when it finds no transcript`. Invert saved-return validation. `node tests/run.js runtime-timing --filter "agent-liveness --returns reports an agent"` → exit 1, 0/1 passed, `sprint-036 AC-14: agent-liveness --returns reports an agent whose return file passes the persist-review checks as done, without a transcript and silently, and leaves an agent whose return file is missing, interrupted or checked against a missing manifest, or whose returns file is unparseable, to the transcript verdict`. Both unseeded controls exit 0, 1/1 passed. |
