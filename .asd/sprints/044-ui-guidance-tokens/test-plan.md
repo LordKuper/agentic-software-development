@@ -11,7 +11,7 @@ responsibility:
 
 | Entry | HEAD analysed | Scope |
 |---|---|---|
-| 1 | | full change surface |
+| 1 | 1b52fd33 | full change surface |
 
 ## Risk → check decisions
 
@@ -50,6 +50,7 @@ Fail-first captures are under `.asd/tmp/044-ui-guidance-tokens-impl-test-author-
 - Lint / build: pass. `git diff --cached --check` exited 0 and `node .asd/sync.js --check` reported 80 current views.
 - Slowest tests: base branch refresh and divergence (1676 ms), invalid HTML links/styles/tokens (1319 ms), named-path commits (1314 ms), independent HTML snapshots and promotion (995 ms), configuration validation (978 ms), draft snapshot and patch (975 ms), review persistence (970 ms), stamped review manifest (878 ms), full-file review scope (877 ms), named-path commit check (791 ms). The capture retains exact runner names.
 - HEAD: `44ca07c5381f0038f26e4ac8d02f1cb89d71b`
+- Line delta: tests +96/−11 (net 85); other +49/−14 (net 35)
 
 ## Defects
 

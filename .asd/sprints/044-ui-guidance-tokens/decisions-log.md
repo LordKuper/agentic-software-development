@@ -41,3 +41,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-07 — route Task 2: standard, dispatch HEAD f11eb1c74238405a03a65a113470134b9ddf4364.
 - 2026-12-07 — route Task 3: standard, dispatch HEAD 459cbbdd.
 - 2026-12-07 — Task 3 performance: full suites 339/339 before 33.907 s and 37.436 s; after 35.151 s and 34.039 s. Two liveness tests together fell from 2.150–2.189 s to 0.145–0.158 s; update/migration tests unchanged and passed. No new or extended behavior regression test; regression proof not required. Commit f730671c.
+- 2026-12-07 — Initial impl assessment accepted adaptively: all Tasks complete; sync build, staged lint, context and agnix passed; no new stubs.
+- 2026-12-07 — route impl-test entry 1 strategy: standard, dispatch HEAD 8d0291ee51b4f41ca2b772bf4614a17fcc4a1a7b.
+- 2026-12-07 — route impl-test entry 1 author: standard, dispatch HEAD 24fd65367cd8e0aad566d2dea812b19743d83625.
+- 2026-12-07 — route impl-test suite revision: standard, dispatch HEAD 0237fdc2.
+- 2026-12-07 — impl-test: impacted set green (329/329), regression coverage added
