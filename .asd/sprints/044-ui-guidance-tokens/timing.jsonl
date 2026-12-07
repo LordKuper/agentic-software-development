@@ -88,3 +88,4 @@
 {"op":"close","id":"impl-review#2","kind":"phase","parent":null,"start":"2026-12-07T14:23:30.037Z","end":"2026-12-07T14:28:39.494Z","outcome":"done","attrs":{}}
 {"op":"open","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:51.666Z","attrs":{}}
 {"op":"close","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:51.666Z","end":"2026-12-07T14:28:51.723Z","outcome":"done","attrs":{}}
+{"op":"open","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:59.396Z","attrs":{}}
