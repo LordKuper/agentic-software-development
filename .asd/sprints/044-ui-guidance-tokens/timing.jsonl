@@ -89,3 +89,6 @@
 {"op":"open","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:51.666Z","attrs":{}}
 {"op":"close","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:51.666Z","end":"2026-12-07T14:28:51.723Z","outcome":"done","attrs":{}}
 {"op":"open","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:59.396Z","attrs":{}}
+{"op":"close","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-07T14:28:59.396Z","end":"2026-12-07T14:29:12.069Z","outcome":"done","attrs":{}}
+{"op":"open","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-07T14:29:12.190Z","attrs":{}}
+{"op":"close","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-07T14:29:12.190Z","end":"2026-12-07T14:30:17.124Z","outcome":"done","attrs":{}}

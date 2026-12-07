@@ -53,5 +53,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-07 — route impl-review wave-1/iter-02 suite: runner, dispatch HEAD 27c153f2d34a2d29f35a849bf7db09797e1f4ac3.
 - 2026-12-07 — Impl-review green handoff: Combined APPROVE; full suite 342/342 at 27c153f2, exit 0; lint/build passed.
 - 2026-12-07 — design-promote skipped: no enabled persistent documents or mockups.
+- 2026-12-07 — cleanup checkpoint aade7fde.
+- 2026-12-07 — cleanup: removed none; reverted none; verified n/a: no removals.
+- 2026-12-07 — retrospective.html written: one friction entry, one covered action and no new systemic proposals; non-empty branch. Sprint HTML assets prepared and checked.
 - 2026-12-07 — impl-test: impacted set green (329/329), regression coverage added
 - 2026-12-07 — impl-test: entry 2 impacted set green (185/185)
