@@ -1,0 +1,23 @@
+{
+  "sprint_id": "044-ui-guidance-tokens",
+  "branch": "sprint/044-ui-guidance-tokens",
+  "phase": "audit",
+  "workflow": "lite",
+  "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
+  "mockup_format": "none",
+  "cleanup": true,
+  "user_gates": "adaptive",
+  "gate_decisions": [ { "gate": "workflow choice", "decision_actor": "user", "reason": "user selected lite", "evidence": "decisions-log.md: Workflow choice", "artifact_revision": "state.json@scope" }, { "gate": "approach choice", "decision_actor": "user", "reason": "user selected targeted typography support", "evidence": "research.md: Approaches; decisions-log.md: Approach choice", "artifact_revision": "research.md@scope" }, { "gate": "scope", "decision_actor": "user", "reason": "user accepted scope with retro P-1 included and issue 155 rejected", "evidence": "sprint.md; decisions-log.md: Scope accepted", "artifact_revision": "sprint.md@scope" }, { "gate": "audit", "decision_actor": "orchestrator", "reason": "touched sources, documentation, tests, risks and stubs inspected", "evidence": "audit.md", "artifact_revision": "audit.md@audit" } ],
+  "task_routing": {},
+  "skipped_phases": [],
+  "reviews": {
+    "design": { "iteration": 0, "verdicts": {}, "latched": {} },
+    "impl": { "wave": 1, "waves": [ { "iteration": 0, "verdicts": {}, "iteration_heads": {}, "latched": {} } ] }
+  },
+  "created_at": "2026-12-07T13:18:16Z",
+  "updated_at": "2026-12-07T13:18:16Z",
+  "review_fixes_pending": null,
+  "test_defects_pending": null,
+  "pr": null,
+  "archived_at": null
+}
