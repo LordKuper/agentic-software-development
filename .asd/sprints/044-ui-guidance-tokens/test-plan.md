@@ -44,6 +44,10 @@ responsibility:
 - Slowest tests: base branch refresh and divergence (1524 ms), invalid HTML links/styles/tokens (1189 ms), named-path commits (1093 ms), independent HTML snapshots and promotion (908 ms), named-path commit check (715 ms), staged memory check (678 ms), invalid composite typography aliases (620 ms), checks-wait CLI (611 ms), invalid legacy token preview inputs (559 ms), creator dispatch recovery (492 ms). The capture retains exact runner names.
 - HEAD: `4b33d917ed482e3617903eb319769bd5f3c299df`
 - Line delta: tests +120/−11 (net 109); other +55/−14 (net 41)
+- Terminal full-suite command: `node tests/run.js` (`test_durations`), Scope: full.
+- Terminal result: pass — 342/342, exit 0, 75 s at `27c153f2d34a2d29f35a849bf7db09797e1f4ac3`. Capture `.asd/tmp/044-ui-guidance-tokens-impl-review-terminal-full.runner.log`.
+- Terminal lint / build: pass — `git diff --cached --check` and `node .asd/sync.js --check` (80 current views). Smoke: not configured.
+- Terminal slowest tests: named-path commits (1371 ms); invalid HTML assets (1364 ms); base branch update (1358 ms); snapshots and promotion (1131 ms); snapshot diff (973 ms); persist-review (944 ms); config-check (906 ms); commit-check (814 ms); memory-check (738 ms); named Codex profiles (732 ms).
 
 ## Defects
 
