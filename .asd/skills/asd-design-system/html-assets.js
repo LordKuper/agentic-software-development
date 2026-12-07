@@ -9,6 +9,7 @@ const DESIGN_CSS_UNSAFE = /[;{}<>]/;
 const DESIGN_REFERENCE = /^\{([A-Za-z0-9_.-]+)\}$/;
 const DESIGN_COLOR = /^#[0-9a-f]{3,8}$/i;
 const DESIGN_DIMENSION = /^-?\d*\.?\d+(?:px|rem|em|%|pt|vh|vw|ch)$/i;
+const TYPOGRAPHY_FIELDS = new Set(['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'fontFeature', 'fontVariation']);
 /** Marker comment form per region: HTML in the token table, CSS inside the vars `<style>` (an HTML comment there breaks the `:root` selector). */
 const DESIGN_REGIONS = { tokens: (edge) => `<!-- asd:tokens:${edge} -->`, vars: (edge) => `/* asd:vars:${edge} */` };
 
@@ -32,11 +33,36 @@ function designVarName(tokenPath) {
   return `--${tokenPath.replace(/\./g, '-')}`;
 }
 
-function designCssValue(leaf, file) {
-  const reference = DESIGN_REFERENCE.exec(leaf.value);
-  const value = reference ? `var(${designVarName(reference[1])})` : leaf.value;
+function designCssValue(leaf, reference, file) {
+  const value = reference ? `var(${designVarName(reference)})` : leaf.value;
   if (DESIGN_CSS_UNSAFE.test(value)) fail(`${file}:${leaf.line}: value of ${leaf.path} holds a character unsafe in a CSS declaration`);
   return value;
+}
+
+function designCssDeclarations(leaves, file) {
+  const styles = new Map();
+  for (const { path, segments } of leaves) {
+    if (segments[0] !== 'typography' || segments.length < 3) continue;
+    for (let depth = 2; depth < segments.length - 1; depth += 1) {
+      styles.set(JSON.stringify(segments.slice(0, depth)), null);
+    }
+    const field = segments.at(-1);
+    if (!TYPOGRAPHY_FIELDS.has(field)) continue;
+    const style = JSON.stringify(segments.slice(0, -1));
+    if (!styles.has(style)) styles.set(style, []);
+    styles.get(style)?.push({ field, path });
+  }
+  return leaves.flatMap((leaf) => {
+    const reference = DESIGN_REFERENCE.exec(leaf.value)?.[1];
+    const [category, , property] = leaf.segments;
+    const componentTypography = category === 'components' && leaf.segments.length === 3 && property === 'typography';
+    if (!componentTypography || !reference) {
+      return `  ${designVarName(leaf.path)}: ${designCssValue(leaf, reference, file)};`;
+    }
+    const fields = styles.get(JSON.stringify(reference.split('.')));
+    if (!fields) fail(`${file}:${leaf.line}: ${leaf.path} must reference a named typography style, found {${reference}}`);
+    return fields.map(({ field, path }) => `  ${designVarName(`${leaf.path}.${field}`)}: var(${designVarName(path)});`);
+  });
 }
 
 /** Text with the content between the `marker` start/end comments replaced by `content`; the markers must each appear exactly once, start first. */
@@ -56,7 +82,7 @@ function designTokensCommand(flags, designLeaves) {
   const html = fs.readFileSync(flags.html, 'utf8');
   const eol = html.includes('\r\n') ? '\r\n' : '\n';
   const rows = leaves.map((leaf) => `      <tr><td><code>${escapeHtml(leaf.path)}</code></td><td>${escapeHtml(leaf.value)}</td><td><span class="chip area">${designTokenType(leaf)}</span></td></tr>`);
-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, flags.design)};`);
+  const declarations = designCssDeclarations(leaves, flags.design);
   const withRows = replaceMarkedRegion(html, DESIGN_REGIONS.tokens, rows.join(eol), eol, flags.html);
   const rebuilt = flags.shared ? withRows : replaceMarkedRegion(withRows, DESIGN_REGIONS.vars, [':root {', ...declarations, '}'].join(eol), eol, flags.html);
   fs.writeFileSync(flags.html, rebuilt, 'utf8');
@@ -370,7 +396,7 @@ function htmlPreviewRules(leaves) {
 
 function htmlAssetContent(projectStyles, design, designLeaves, tokenBase = fs.readFileSync(path.join(TEMPLATES, 't_html-tokens.css'), 'utf8')) {
   const leaves = design ? htmlDesignLeaves(design, designLeaves) : [];
-  const declarations = leaves.map((leaf) => `  ${designVarName(leaf.path)}: ${designCssValue(leaf, design)};`);
+  const declarations = designCssDeclarations(leaves, design);
   const tokenEol = tokenBase.includes('\r\n') ? '\r\n' : '\n';
   const styleEol = projectStyles.includes('\r\n') ? '\r\n' : '\n';
   const tokens = replaceMarkedRegion(tokenBase, (side) => `/* asd:product:${side} */`, declarations.length ? [':root {', ...declarations, '}'].join(tokenEol) : '', tokenEol, 'shared tokens');

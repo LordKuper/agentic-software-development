@@ -356,7 +356,7 @@ Figma needs a connected remote integration and edit access to a Design file you 
 
 ## Shared HTML styles
 
-Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy and a digest of its prepared tokens under `design/mockups/html-assets/` so the snapshot can be checked after archival. Promotion binds local HTML to the live project pair and rebases other relative references as needed. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens.
+Persistent ASD documents share `docs/ux/html-assets/{tokens,styles}.css`. Each sprint keeps its own copy and a digest of its prepared tokens under `design/mockups/html-assets/` so the snapshot can be checked after archival. Promotion binds local HTML to the live project pair and rebases other relative references as needed. The shared resources cover the theme, typography, layout, tables, navigation, reusable components and print rules. `DESIGN.md` remains the source for product tokens. See the [token rules](.asd/rules/design-system.md#6-no-hardcoded-values) for binding component typography in CSS.
 
 New and updated HTML use the shared assets. Existing inline documents remain readable and migrate at their next edit. Run `node .asd/runtime.js html-assets --mode prepare`, then `--mode bind --html <file>` and `--mode check --html <file>` with the same command. Add `--sprint <directory>` for sprint HTML. After updating a shared CSS file, run check without `--html` to check all linked pages in that scope. See the [HTML artifact contract](.asd/rules/artifact-layout.md#html-shell-wrapping-mandatory) for the lifecycle and validation details.
 
