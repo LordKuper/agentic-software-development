@@ -37,3 +37,4 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+- 2026-12-14 — PR publication accepted adaptively: user accepted scope and issue #158; review findings resolved, full suite 342/342 and configured checks passed. Version 14.14.2 follows the highest sprint commit type, fix.

@@ -2,6 +2,18 @@
 
 All notable consumer-facing changes to ASD. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). Newest first.
 
+## v14.14.2
+
+### Fixed
+
+- Let Codex scouts read assigned files through a bounded local command route when dedicated readers are unavailable, and recover incomplete scans inline.
+- Reuse supplied scope requirements and ask only material unresolved questions while retaining required decisions.
+- Check rendered contrast after changed tokens are bound to components.
+
+### Changed
+
+- Strengthen contextual guidance for readable typography and color-independent meaning.
+
 ## v14.14.1
 
 ### Fixed

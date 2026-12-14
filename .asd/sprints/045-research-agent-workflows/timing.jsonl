@@ -87,3 +87,8 @@
 {"op":"open","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-14T09:04:42.452Z","attrs":{}}
 {"op":"close","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-14T09:04:42.452Z","end":"2026-12-14T09:04:50.604Z","outcome":"done","attrs":{}}
 {"op":"open","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-14T09:05:10.272Z","attrs":{}}
+{"op":"close","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-14T09:05:10.272Z","end":"2026-12-14T09:05:24.793Z","outcome":"done","attrs":{}}
+{"op":"open","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-14T09:05:38.854Z","attrs":{}}
+{"op":"close","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-14T09:05:38.854Z","end":"2026-12-14T09:07:13.748Z","outcome":"done","attrs":{}}
+{"op":"open","id":"pr#1","kind":"phase","parent":null,"start":"2026-12-14T09:07:24.210Z","attrs":{}}
+{"op":"close","id":"pr#1","kind":"phase","parent":null,"start":"2026-12-14T09:07:24.210Z","end":"2026-12-14T09:08:04.411Z","outcome":"done","attrs":{}}

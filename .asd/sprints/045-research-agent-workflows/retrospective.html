@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- responsibility: owns sprint retrospective; excludes friction entries and implementation -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="Retrospective">
+  <meta name="subsystem" content="sprint">
+  <meta name="sprint-id" content="045-research-agent-workflows">
+  <meta name="status" content="final">
+  <meta name="updated" content="2026-12-14">
+  <meta name="responsibility" content="retro-phase analysis of sprint friction and systemic proposals">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Retrospective — Sprint 045</title>
+  <link rel="stylesheet" href="design/mockups/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="design/mockups/html-assets/styles.css" data-asd-asset="styles">
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc"><strong>Contents</strong><ol><li><a href="#outcome">Outcome</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#actions">Actions</a></li><li><a href="#systemic-proposals">Systemic proposals</a></li><li><a href="#duration">Duration</a></li></ol></nav>
+    <div class="content">
+      <header><div class="badges"><span>Retrospective</span><span>sprint</span><span class="status-final">final</span><span class="provenance-original">original</span></div><h1>Retrospective — Sprint 045</h1><div class="stats">4 entries · updated 2026-12-14</div></header>
+      <main>
+        <section id="outcome" class="hero"><h2>Outcome</h2><p class="lede">Four workflow malfunctions were analysed. The scout issue was addressed in this sprint; one systemic suite-revision candidate remains.</p></section>
+        <section id="analysis"><h2>Analysis</h2><table><thead><tr><th>Entry</th><th>Root cause</th><th>Scope</th></tr></thead><tbody>
+          <tr id="F-1"><td>F-1</td><td>Host acknowledgement did not ensure that the choice widget was visible.</td><td>asd</td></tr>
+          <tr id="F-2"><td>F-2</td><td>The scout role assumed a dedicated reader unavailable in this Codex session and prohibited the available command route.</td><td>asd</td></tr>
+          <tr id="F-3"><td>F-3</td><td>The cached npm wrapper existed without its downloaded platform binary.</td><td>consumer</td></tr>
+          <tr id="F-4"><td>F-4</td><td>The suite outlasted the host's single-command timeout and needed a persistent session.</td><td>consumer</td></tr>
+        </tbody></table></section>
+        <section id="actions"><h2>Actions</h2><table><thead><tr><th>Addresses</th><th>Guardrail</th><th>Acts on</th><th>Home</th></tr></thead><tbody>
+          <tr id="A-1"><td><a href="#F-1">F-1</a></td><td>covered by: providers.md choice-tool delivery failure and chat fallback</td><td>asd</td><td><code>.asd/rules/providers.md</code></td></tr>
+          <tr id="A-2"><td><a href="#F-2">F-2</a></td><td>covered by: the scout fallback and inline recovery added in this sprint</td><td>asd</td><td><code>.asd/rules/providers.md</code></td></tr>
+          <tr id="A-3"><td><a href="#F-3">F-3</a></td><td>covered by: diagnose a failed configured check and restore its verified tool before proceeding</td><td>consumer</td><td><code>.asd/workflows/asd-phase-impl.md</code></td></tr>
+          <tr id="A-4"><td><a href="#F-4">F-4</a></td><td>Run long test commands in a persistent session that retains the complete output and exit status.</td><td>asd</td><td><code>.asd/rules/providers.md</code></td></tr>
+        </tbody></table></section>
+        <section id="systemic-proposals"><h2>Systemic proposals</h2><table><thead><tr><th>Guardrail</th><th>Acts on</th><th>Home</th><th>Expected saving</th></tr></thead><tbody>
+          <tr id="P-1"><td>Measure comparable full-suite cost and revise justified bottlenecks while preserving meaningful coverage.</td><td>asd</td><td><code>.asd/rules/code-style.md</code></td><td>Up to 120 seconds over the recorded 67-second baseline; this timing includes runner overhead and needs controlled remeasurement.</td></tr>
+        </tbody></table></section>
+        <section id="duration"><h2>Duration</h2><h3>Summary</h3><table><thead><tr><th>Measure</th><th>Key</th><th>Time</th></tr></thead><tbody>
+          <tr><td>Wall</td><td>—</td><td>3969 s</td></tr><tr><td>Machine</td><td>—</td><td>2919 s</td></tr><tr><td>User wait</td><td>—</td><td>906 s</td></tr><tr><td>Unaccounted</td><td>—</td><td>144 s</td></tr>
+          <tr><td>Phase</td><td>scope / audit / plan / impl / impl-test / impl-review / design-promote / cleanup</td><td>1218 / 66 / 120 / 562 / 763 / 1074 / 8 / 15 s</td></tr>
+          <tr><td>Kind</td><td>dispatch / phase / suite / review-iteration</td><td>2416 / 3826 / 425 / 528 s</td></tr>
+          <tr><td>Agent</td><td>researcher / scout / dev / tester / combined</td><td>359 / 22 / 443 / 1169 / 423 s</td></tr>
+          <tr><td>Rework</td><td>five phase re-entries; one review iteration; one interrupted suite</td><td>1661 / 298 / 82 s</td></tr>
+          <tr><td>Baseline median</td><td>full suite / dispatch total / phase total</td><td>67 / 6188 / 10819 s</td></tr>
+        </tbody></table><h3>Slow set</h3><table><thead><tr><th>Operation</th><th>Duration</th><th>Excess</th><th>Cause</th><th>Row</th></tr></thead><tbody>
+          <tr><td>Combined review iteration 1</td><td>230 s</td><td>148 s</td><td>Full scope and coverage ledger review.</td><td>—</td></tr>
+          <tr><td>Combined review iteration 2</td><td>193 s</td><td>112 s</td><td>Independent review of fixes and recovery evidence.</td><td>—</td></tr>
+          <tr><td>Full suite</td><td>187 s</td><td>158 s</td><td>Runner setup and complete suite execution.</td><td><a href="#P-1">P-1</a></td></tr>
+          <tr><td>Task 3</td><td>148 s</td><td>67 s</td><td>Provider access and workflow recovery changes.</td><td>—</td></tr>
+          <tr><td>Typography researcher</td><td>107 s</td><td>25 s</td><td>Direct X access required source corroboration.</td><td>—</td></tr>
+        </tbody></table><h3>User waits</h3><table><thead><tr><th>Wait</th><th>Duration</th><th>Avoidable</th><th>Cause</th><th>Row</th></tr></thead><tbody>
+          <tr><td>Approach choice</td><td>308 s</td><td>No</td><td>Required hard choice; widget visibility failure required chat fallback.</td><td><a href="#A-1">A-1</a></td></tr>
+          <tr><td>Scope acceptance</td><td>598 s</td><td>No</td><td>Required scope and issue disposition.</td><td>—</td></tr>
+        </tbody></table></section>
+      </main>
+      <footer>by ASD | 2026-12-14 | sprint 045-research-agent-workflows</footer>
+    </div>
+  </div>
+</body>
+</html>
