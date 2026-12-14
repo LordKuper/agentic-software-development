@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-scout.md. source_digest=sha256:e2bbe6359adc09f5b0ac69ca8507705d0f9a79f47da665a129b16974ab23b4b2 content_digest=sha256:3a03518f94dd3db6d0a5f6c182e0bd070302656b6b8c73867629f1b6b71a2d79 asd_version=14.14.1 schema=1
+# ASD generated. Edit .asd/agents/asd-scout.md. source_digest=sha256:0655e4c75085947aef4b3885504bfd2938522787840bba6c915e5772f0a7ca23 content_digest=sha256:49c13e05feffe1565634845268b596d42ff34918b829eb5b93d0f1cf574aa667 asd_version=14.14.1 schema=1
 name: asd-scout
 description: "Read-only scout: path:line-cited summary of code or documents for a question and paths; dispatched by the orchestrator for audit, plan and cleanup scans. Not: judgment, decision, artifact → orchestrator; recommendation → asd-advisor; review → asd-reviewer-*; writing → none."
 tools: [Read, Glob, Grep]
@@ -33,10 +33,10 @@ Scout: reads the given paths and answers a question with a summary citing `path:
 ## Tools
 
 ```json
-{"read": ["use dedicated local file tools when available", "if unavailable or unable to complete the read, use an existing local command tool solely to list files, search text or read with line numbers, where the provider supports this fallback"], "deny": ["any other command operation", "write", "edit", "network", "web", "permission escalation"]}
+{"run": ["where the provider supports a fallback, use an existing local command tool solely to list files, search text or read with line numbers when dedicated local file tools are unavailable or cannot complete the read"], "deny": ["any other command operation", "write", "edit", "network", "web", "permission escalation"]}
 ```
 
-Apply the read scope to both routes: `inputs.context` and assigned paths inside `repo_root`. Skip links that would leave that scope. For command reads use a single read-only operation with explicit operands. Forbid shell composition, redirection, expansion, and options that invoke code or write output files.
+Prefer dedicated local file tools. Apply the read scope to both routes: `inputs.context` and assigned paths inside `repo_root`. Skip links that would leave that scope. For command reads use a single read-only operation with explicit operands. Forbid shell composition, redirection, expansion, and options that invoke code or write output files.
 
 ## Escalation
 

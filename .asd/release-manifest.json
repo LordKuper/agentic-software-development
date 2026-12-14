@@ -55,7 +55,7 @@
     "agents/asd-reviewer-combined.md": "sha256:dd4298dbc4ac76a40c3b0b7c340257571114a9a114598681f7cd857159d40b22",
     "agents/asd-reviewer-quality.md": "sha256:58f45aac16c7f8f1738ae7b736be64cfbf9f5f658472fd1248613ee233613eaf",
     "skills/asd-phase-cleanup/SKILL.md": "sha256:b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
-    "agents/asd-scout.md": "sha256:e2bbe6359adc09f5b0ac69ca8507705d0f9a79f47da665a129b16974ab23b4b2",
+    "agents/asd-scout.md": "sha256:0655e4c75085947aef4b3885504bfd2938522787840bba6c915e5772f0a7ca23",
     "agents/asd-researcher.md": "sha256:ca4f0452f97b6a3d0fb9e0cbb92c65cc9448dfb422643e6c4e183e4b50859ef5"
   },
   "upstream_hashes": {
@@ -162,7 +162,7 @@
     ".asd/skills/asd-phase-cleanup/SKILL.md": "b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
     ".asd/workflows/asd-phase-cleanup.md": "6524d7febfc301d11bb17b50ccbbe572826f7ab8d6ea25ba893a81e741c3c7eb",
     ".asd/migrations/14.2.0.js": "a230f4824213e0f1b18fb49ac629c93d7836b39e619cd1f22ceea1add816f16b",
-    ".asd/agents/asd-scout.md": "e2bbe6359adc09f5b0ac69ca8507705d0f9a79f47da665a129b16974ab23b4b2",
+    ".asd/agents/asd-scout.md": "0655e4c75085947aef4b3885504bfd2938522787840bba6c915e5772f0a7ca23",
     ".asd/migrations/14.5.0.js": "983d48aeaf812e1ccc893cd358cf93b8d9563d041302a7e76fdcc75b703ad192",
     ".asd/templates/t_reliability-checklist.md": "56fd2b8db735b987c78ae17d522ecd8f826501d180b05a342cf48d59bb608c7c",
     ".asd/migrations/14.12.0.js": "6d63c38be089f25bf37ea6b64db37a85b8fbd09a253f805c7ea8c3da77384a4f",
