@@ -36,3 +36,10 @@
 {"op":"open","id":"test-fix D-1","kind":"dispatch","parent":"impl#2","start":"2026-12-14T08:31:11.907Z","attrs":{"agent":"asd-dev","tier":"standard","model":"gpt-6.2-sol","context_bytes":73969}}
 {"op":"close","id":"test-fix D-1","kind":"dispatch","parent":"impl#2","start":"2026-12-14T08:31:11.907Z","end":"2026-12-14T08:32:25.154Z","outcome":"done","attrs":{"agent":"asd-dev","tier":"standard","model":"gpt-6.2-sol","context_bytes":73969}}
 {"op":"close","id":"impl#2","kind":"phase","parent":null,"start":"2026-12-14T08:30:56.209Z","end":"2026-12-14T08:32:57.181Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-test#2","kind":"phase","parent":null,"start":"2026-12-14T08:33:06.619Z","attrs":{}}
+{"op":"open","id":"asd-tester impl-test#2","kind":"dispatch","parent":"impl-test#2","start":"2026-12-14T08:33:20.234Z","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":65609}}
+{"op":"open","id":"suite impl-test#2","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-14T08:33:52.212Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"suite impl-test#2","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-14T08:33:52.212Z","end":"2026-12-14T08:34:16.040Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"open","id":"suite impl-test#3","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-14T08:34:23.515Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"suite impl-test#3","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-14T08:34:23.515Z","end":"2026-12-14T08:34:45.527Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"asd-tester impl-test#2","kind":"dispatch","parent":"impl-test#2","start":"2026-12-14T08:33:20.234Z","end":"2026-12-14T08:35:45.786Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":65609}}
