@@ -13,7 +13,7 @@ responsibility:
 |---|---|---|
 | 1 | 6606dbb8 | full change surface |
 | 2 | c8d97deb | delta since entry 1 |
-| 3 | | delta since entry 2 |
+| 3 | 36e83d30 | delta since entry 2 |
 
 ## Risk → check decisions
 
@@ -56,7 +56,7 @@ AC-6. The baseline [audit dispatch](audit.md) reported no permitted reader and l
 - Result: pass — fresh impacted suite gate run, 182 passed, 0 failed, 0 skipped, exit 0.
 - Lint / build: pass — `git diff --cached --check` and `node .asd/sync.js --check`.
 - HEAD: 35f6b5bf802c755df6907884ba1a2ad353f982f8
-- Line delta: tests +0/−0 (net 0); other +41/−31 (net 10)
+- Line delta: tests +0/−0 (net 0); other +42/−32 (net 10)
 
 ## Defects
 
