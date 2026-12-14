@@ -61,3 +61,4 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-07 — PR #157 opened for release v14.14.1; issue #156 referenced for closure after release.
 - 2026-12-07 — impl-test: impacted set green (329/329), regression coverage added
 - 2026-12-07 — impl-test: entry 2 impacted set green (185/185)
+- 2026-12-14 — Sprint closure: PR #157 merged as 94e31d769df994eeb3d9469e57dffc795c618fbe; release v14.14.1 exists. Archived by the next sprint's scope.
