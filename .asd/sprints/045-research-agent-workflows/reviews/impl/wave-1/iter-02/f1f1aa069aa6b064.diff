@@ -1,0 +1,92 @@
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index cf71479d..63081a84 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -66,7 +66,7 @@
+     ".asd/rules/code-style.md": "98639f2dfb9103a436f54a62fdda0156439787ecd9db1e910505d93f7ddb4e85",
+     ".asd/rules/core.md": "214bb5861b5cbbcbb109ef829fc0eec6c1c2ec5bc4598f4c29bce2cb433e1c0d",
+     ".asd/rules/design-principles.md": "2eda7cf86e0d1bcc8b9601aaa05088e20fd6e00b0dda7525859daeb846569798",
+-    ".asd/rules/design-system.md": "549975e5ea5db5c53629d50858540fb793faf5ecd2a61d4975ecc327fb0555d0",
++    ".asd/rules/design-system.md": "4e514e40c069c7050f8d1a6b02bec770311295eaf39e9a53c059f9b5f3601a8d",
+     ".asd/rules/external-review.md": "d136576f93b2ce97042791ecc886f75f69c0a137c31058ffd965b0580683d5a0",
+     ".asd/rules/git-strategy.md": "aff869777f438d6377e153efff2192b7177e41e2fd0ffbb0a9f0ccfd3d508f0f",
+     ".asd/rules/language-policy.md": "8621faf93f6b7fead18845adda2e92b207733d680dc8a343d3796ebaeece4dfe",
+diff --git a/.asd/rules/design-system.md b/.asd/rules/design-system.md
+index 925832a2..8e9f23e7 100644
+--- a/.asd/rules/design-system.md
++++ b/.asd/rules/design-system.md
+@@ -79,8 +79,8 @@ Theme MUST NOT change: grid, component size, hit targets, base spacing, notifica
+ 3. Add to DESIGN.md with usage comment (rule 4).
+ 4. Regen `design-system.html` once per sprint, at `design-promote`, and only if `DESIGN.md` was actually touched this sprint — never per individual token edit, never left unconditional.
+ 5. Run `designmd-lint`.
+-6. Verify contrast and accessibility (`accessibility.html`). Measure applicable contrast on rendered foreground and background pairs across affected surfaces, themes and states.
+-7. Update consumer components to reference new token.
++6. Bind affected consumer components to the new or edited token.
++7. Verify accessibility (`accessibility.html`) with the changed token applied. Measure applicable contrast on rendered foreground and background pairs across affected surfaces, themes and states.
+ 
+ ### 11. Linter Pass Criteria
+ 
+diff --git a/.asd/sprints/045-research-agent-workflows/test-plan.entry-02.md b/.asd/sprints/045-research-agent-workflows/test-plan.entry-02.md
+new file mode 100644
+index 00000000..ee4e6509
+--- /dev/null
++++ b/.asd/sprints/045-research-agent-workflows/test-plan.entry-02.md
+@@ -0,0 +1,18 @@
++# Test plan — entry 2
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| D-1, AC-5 and AC-6, scout tool declaration | Role loader rejects the tool key, or the repaired role cannot scan | Existing tool-key contract and fresh scout dispatch | none | The existing role contract failed on the unsupported key and passed after the repair. The live check below exercises the fallback. No new test is justified. |
++| AC-1, review finding 2, scope refinement and re-entry | Resume repeats research or an accepted decision, or skips the required choice | Two fresh Codex default-role subagents independently applied scope step 2 and lifecycle staged solution design at `c23e4e45` to complete saved Requirements, Findings and Approaches without `Chosen`. | none | With approach A already accepted in the log for the same evidence, the agent skipped stages (a) and (b), called for the state check, and proposed restoring the logged refined requirements and `Chosen: A` in `research.md` before drafting acceptance criteria, without asking again. With no logged choice and two viable approaches, the agent skipped stages (a) and (b), asked for the mandatory approach choice without another requirements interview, and placed the log and `Chosen` writes before drafting acceptance criteria. One simulation per case. The agents described the writes, and the workspace was untouched. The exact inherited model ID was unavailable. The scenarios check behavior under prose guidance, so no deterministic test was added. |
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
+diff --git a/.asd/sprints/045-research-agent-workflows/test-plan.md b/.asd/sprints/045-research-agent-workflows/test-plan.md
+index 78080caf..ffb85e12 100644
+--- a/.asd/sprints/045-research-agent-workflows/test-plan.md
++++ b/.asd/sprints/045-research-agent-workflows/test-plan.md
+@@ -13,12 +13,15 @@ responsibility:
+ |---|---|---|
+ | 1 | 6606dbb8 | full change surface |
+ | 2 | c8d97deb | delta since entry 1 |
++| 3 | 36e83d30 | delta since entry 2 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| D-1, AC-5 and AC-6, scout tool declaration | Role loader rejects the tool key, or the repaired role cannot scan | Existing tool-key contract and fresh scout dispatch | none | The existing role contract failed on the unsupported key and passed after the repair. The live check below exercises the fallback. No new test is justified. |
++| AC-4 and AC-5, review finding 1, rendered contrast order | The old token is measured before the new binding takes effect | Inspect design-system §10 and its consumers. Run the existing rules, templates, workflows, runtime context, sync and update areas. | none | Step 6 binds affected consumers to the changed token and step 7 verifies accessibility and measures rendered foreground/background pairs with that token applied. Searches for `design-system.md`, `Process for Add or Edit`, `Verify contrast and accessibility` and `Update consumer components` in tests, CI, runtime, skills and workflows found no parser for the changed prose. The existing named areas cover the context and hash ledger of the managed rule. No runner or test code changed. |
++
++Pre-strategy run on `5f4a4414`: `node tests/run.js contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update` passed 182/182 with no skips (exit 0). Lint and sync build passed. The managed design-system rule and release manifest changed after the prior suite gate. This entry requires a fresh suite gate.
+ 
+ ## Behavioral pilot
+ 
+@@ -47,13 +50,13 @@ AC-6. The baseline [audit dispatch](audit.md) reported no permitted reader and l
+ 
+ ## Suite run
+ 
+-- Command: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update`
++- Command: `node tests/run.js contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update`
+ - Scope: impacted
+-- Scope evidence: traced the changed scout definition and manifest hashes through role schema, workflow grants, context, sync rendering and update tests. No shared runner or runtime changed. Reused the entry 1 command to exercise the repaired contract and its consumers.
+-- Result: pass — fresh suite gate run, 191 passed, 0 failed, 0 skipped, exit 0.
++- Scope evidence: traced the changed design-system rule and release manifest through canonical rule/template/workflow contracts, runtime context, sync rendering and update tests. No test or executable production code changed. This fresh run covers the changed rule's contracts and managed-hash consumers.
++- Result: pass — fresh impacted suite gate run, 182 passed, 0 failed, 0 skipped, exit 0.
+ - Lint / build: pass — `git diff --cached --check` and `node .asd/sync.js --check`.
+-- HEAD: e7f92306e67fd455e36561ac00652193c90342e3
+-- Line delta: tests +0/−0 (net 0); other +41/−31 (net 10)
++- HEAD: 35f6b5bf802c755df6907884ba1a2ad353f982f8
++- Line delta: tests +0/−0 (net 0); other +42/−32 (net 10)
+ 
+ ## Defects
+ 

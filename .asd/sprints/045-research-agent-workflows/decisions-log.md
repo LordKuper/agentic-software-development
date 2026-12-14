@@ -37,6 +37,7 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+- 2026-12-14 — route impl-review wave-1/iter-02 finding 1: standard, dispatch HEAD 1cde68a1.
 - 2026-12-14 — route review-fix wave-1/iter-01: standard, dispatch HEAD bf8d0927; risk change: contrast verification order.
 - 2026-12-14 — route review-fix wave-1/iter-01 finding 2: standard, dispatch HEAD 81eabcc3.
 - 2026-12-14 — impl fix for wave-1/iter-01: findings resolved; contrast order corrected in e4b61c99 and scope refinement/re-entry pilot evidence recorded in 12a604e9.
