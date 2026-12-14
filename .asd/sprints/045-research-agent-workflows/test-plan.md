@@ -13,13 +13,15 @@ responsibility:
 |---|---|---|
 | 1 | 6606dbb8 | full change surface |
 | 2 | c8d97deb | delta since entry 1 |
+| 3 | | delta since entry 2 |
 
 ## Risk → check decisions
 
 | Change | Material risk | Chosen check | Decision | Reason |
 |---|---|---|---|---|
-| D-1, AC-5 and AC-6, scout tool declaration | Role loader rejects the tool key, or the repaired role cannot scan | Existing tool-key contract and fresh scout dispatch | none | The existing role contract failed on the unsupported key and passed after the repair. The live check below exercises the fallback. No new test is justified. |
-| AC-1, review finding 2, scope refinement and re-entry | Resume repeats research or an accepted decision, or skips the required choice | Two fresh Codex default-role subagents independently applied scope step 2 and lifecycle staged solution design at `c23e4e45` to complete saved Requirements, Findings and Approaches without `Chosen`. | none | With approach A already accepted in the log for the same evidence, the agent skipped stages (a) and (b), called for the state check, and proposed restoring the logged refined requirements and `Chosen: A` in `research.md` before drafting acceptance criteria, without asking again. With no logged choice and two viable approaches, the agent skipped stages (a) and (b), asked for the mandatory approach choice without another requirements interview, and placed the log and `Chosen` writes before drafting acceptance criteria. One simulation per case. The agents described the writes, and the workspace was untouched. The exact inherited model ID was unavailable. The scenarios check behavior under prose guidance, so no deterministic test was added. |
+| AC-4 and AC-5, review finding 1, rendered contrast order | The old token is measured before the new binding takes effect | Inspect design-system §10 and its consumers. Run the existing rules, templates, workflows, runtime context, sync and update areas. | none | Step 6 binds affected consumers to the changed token and step 7 verifies accessibility and measures rendered foreground/background pairs with that token applied. Searches for `design-system.md`, `Process for Add or Edit`, `Verify contrast and accessibility` and `Update consumer components` in tests, CI, runtime, skills and workflows found no parser for the changed prose. The existing named areas cover the context and hash ledger of the managed rule. No runner or test code changed. |
+
+Pre-strategy run on `5f4a4414`: `node tests/run.js contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update` passed 182/182 with no skips (exit 0). Lint and sync build passed. The managed design-system rule and release manifest changed after the prior suite gate. This entry requires a fresh suite gate.
 
 ## Behavioral pilot
 
