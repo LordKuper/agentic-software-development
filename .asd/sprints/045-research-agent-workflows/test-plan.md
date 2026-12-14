@@ -50,9 +50,9 @@ AC-6. The baseline [audit dispatch](audit.md) reported no permitted reader and l
 - Command: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update`
 - Scope: impacted
 - Scope evidence: traced the changed scout definition and manifest hashes through role schema, workflow grants, context, sync rendering and update tests. No shared runner or runtime changed. Reused the entry 1 command to exercise the repaired contract and its consumers.
-- Result: pass — pre-strategy run, 191 passed, 0 failed, 0 skipped, exit 0.
-- Lint / build: pass
-- HEAD: f9618fbd5651ee064c119a2793a8f2c707efead5
+- Result: pass — fresh suite gate run, 191 passed, 0 failed, 0 skipped, exit 0.
+- Lint / build: pass — `git diff --cached --check` and `node .asd/sync.js --check`.
+- HEAD: e7f92306e67fd455e36561ac00652193c90342e3
 
 ## Defects
 
