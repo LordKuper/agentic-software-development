@@ -51,12 +51,12 @@ AC-6. The baseline [audit dispatch](audit.md) reported no permitted reader and l
 
 ## Suite run
 
-- Command: `node tests/run.js contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update`
-- Scope: impacted
-- Scope evidence: traced the changed design-system rule and release manifest through canonical rule/template/workflow contracts, runtime context, sync rendering and update tests. No test or executable production code changed. This fresh run covers the changed rule's contracts and managed-hash consumers.
-- Result: pass — fresh impacted suite gate run, 182 passed, 0 failed, 0 skipped, exit 0.
+- Command: `node tests/run.js`
+- Scope: full
+- Scope evidence: terminal unscoped full suite per impl-review gate.
+- Result: pass — 342 passed, 0 failed, 0 skipped, exit 0. Slowest tests: `sprint-023 AC-2` 1235 ms; `sprint-043 AC-4/AC-6` 1057 ms; `sprint-019 AC-8` 959 ms; `sprint-043 AC-1/AC-2/AC-3` 820 ms; `sprint-014 AC-2` 809 ms; `Sprint 038 AC-1/AC-2, sprint-040 AC-1` 752 ms; `sprint-017 AC-8 (D9e), sprint-038 AC-20` 746 ms; `sprint-020 AC-9` 726 ms; `sprint-033 AC-35, AC-24` 658 ms; runtime.js CLI 640 ms.
 - Lint / build: pass — `git diff --cached --check` and `node .asd/sync.js --check`.
-- HEAD: 35f6b5bf802c755df6907884ba1a2ad353f982f8
+- HEAD: d1889c3865e78841b4372ec9304820dd6884e228
 - Line delta: tests +0/−0 (net 0); other +42/−32 (net 10)
 
 ## Defects
