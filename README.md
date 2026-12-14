@@ -184,7 +184,7 @@ flowchart TD
 
 | Phase | What happens |
 |---|---|
-| **scope** | Orchestrator refines your raw idea into a coherent sprint goal by staged solution design: requirements interview, research and solution options from `asd-researcher`, refinement interview, then the `approach choice` hard gate before any `AC-N`, recorded in `research.md`; runs retro intake, putting each open retro finding from the last archived sprint to you for an explicit include/reject/defer (framework-upstream rows are shown, not dispositioned); triages the project's own open GitHub issues in every project, each put to you for include/reject/defer, none auto-closed; lists each open PR for a merge/include/close/defer choice, none by default, and each due accepted-debt stub (`stubs-due`) for renewal or an `AC-N`; under self-hosting also the ASD repo's open `[asd-retro]` issues (rewriting a non-English marker issue to English in place first) — duplicates and already-resolved ones are closed with evidence, the rest go to you; triage labels are automatic and a single authorisation covers planned rewrites and closes; creates the sprint branch and folder and checks that the seeded state can accept review verdicts |
+| **scope** | Orchestrator refines your raw idea into a coherent sprint goal through staged solution design. It captures supplied requirements, researches options with `asd-researcher` and asks unresolved questions that affect the outcome. The `approach choice` stays a hard gate before any `AC-N`, with the choice recorded in `research.md`; runs retro intake, putting each open retro finding from the last archived sprint to you for an explicit include/reject/defer (framework-upstream rows are shown, not dispositioned); triages the project's own open GitHub issues in every project, each put to you for include/reject/defer, none auto-closed; lists each open PR for a merge/include/close/defer choice, none by default, and each due accepted-debt stub (`stubs-due`) for renewal or an `AC-N`; under self-hosting also the ASD repo's open `[asd-retro]` issues (rewriting a non-English marker issue to English in place first) — duplicates and already-resolved ones are closed with evidence, the rest go to you; triage labels are automatic and a single authorisation covers planned rewrites and closes; creates the sprint branch and folder and checks that the seeded state can accept review verdicts |
 | **audit** | Orchestrator reads every existing doc bearing on the touched areas, plus the code; a canonical ASD doc wins a contradiction, an unsettled one is your hard decision; identify gaps, risks and stubs to resolve. Before declaring a missing check or bound, search tests for the concern's identifiers and cite the result. |
 | **design** | Orchestrator produces enabled document drafts and standalone UI mockups, with section lock-in and artifact acceptance where applicable |
 | **design-review** | 1 combined internal reviewer (Quality and Efficiency rubrics in one pass) plus External Review iterate to APPROVE |
@@ -270,7 +270,7 @@ Read-only, dispatched by the orchestrator only for scans at audit, plan and clea
 
 | Agent | Claude | Codex | Role |
 |---|---|---|---|
-| `asd-scout` | haiku/medium | luna/medium | Path-cited summaries of code and documents for orchestrator scans |
+| `asd-scout` | haiku/medium | luna/medium | Read-only code and document summaries with path and line citations. [Codex file access](.asd/rules/providers.md#semantic-operations---host-convention) |
 
 ### Researcher (1)
 
