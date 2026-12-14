@@ -41,6 +41,7 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-14 — impl test-fix: defects D-1 resolved in bae4bb9e; generated views synced, build, lint, context and agnix passed.
 - 2026-12-14 — route impl-test entry 2 strategy: standard, dispatch HEAD f9618fbd.
 - 2026-12-14 — route impl-test entry 2 suite: runner, dispatch HEAD f671d2ff.
+- 2026-12-14 — Impl review wave 1 iteration 1: Combined CONCERNS; route findings 1 (contrast verification order) and 2 (scope refinement and recovery evidence) to review-fix.
 - 2026-12-14 — route Task 1: standard, dispatch HEAD 1bc4ffe1.
 - 2026-12-14 — route Task 2: standard, dispatch HEAD 1bc4ffe1.
 - 2026-12-14 — route Task 3: standard, dispatch HEAD 1bc4ffe1.
