@@ -58,4 +58,4 @@ No tests qualify for addition. The existing agent contract detected the role sch
 
 | ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
 |---|---|---|---|---|---|---|
-| D-1 | 1 | .asd/agents/asd-scout.md | AssertionError [ERR_ASSERTION]: .asd/agents/asd-scout.md: Tools holds only run, deny, write, write_self_hosting, web (got read,deny) | sprint-026 AC-12 (D2/D3): each agent json section carries its keys, the Signals tokens are the protocol's, and the base description fits the 300-char cap | pending | |
+| D-1 | 1 | .asd/agents/asd-scout.md | AssertionError [ERR_ASSERTION]: .asd/agents/asd-scout.md: Tools holds only run, deny, write, write_self_hosting, web (got read,deny) | sprint-026 AC-12 (D2/D3): each agent json section carries its keys, the Signals tokens are the protocol's, and the base description fits the 300-char cap | fixed | bae4bb9e |
