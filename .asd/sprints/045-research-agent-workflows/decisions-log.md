@@ -37,6 +37,8 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+- 2026-12-14 — route test-fix D-1: standard, dispatch HEAD 2781dfca; risk change: security.
+- 2026-12-14 — impl test-fix: defects D-1 resolved in bae4bb9e; generated views synced, build, lint, context and agnix passed.
 - 2026-12-14 — route Task 1: standard, dispatch HEAD 1bc4ffe1.
 - 2026-12-14 — route Task 2: standard, dispatch HEAD 1bc4ffe1.
 - 2026-12-14 — route Task 3: standard, dispatch HEAD 1bc4ffe1.
