@@ -37,3 +37,7 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+- 2026-12-14 — route Task 1: standard, dispatch HEAD 1bc4ffe1.
+- 2026-12-14 — route Task 2: standard, dispatch HEAD 1bc4ffe1.
+- 2026-12-14 — route Task 3: standard, dispatch HEAD 1bc4ffe1.
+- 2026-12-14 — Impl assessment accepted adaptively: Tasks 1–3 committed, generated scout views synced; build, staged lint, context and agnix checks passed. No sprint stubs. The npm-cached agnix executable was absent; restored v0.61.0 from its official release after matching SHA-256, then the configured check passed with zero errors and warnings.
