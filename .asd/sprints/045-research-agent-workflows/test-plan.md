@@ -12,15 +12,13 @@ responsibility:
 | Entry | HEAD analysed | Scope |
 |---|---|---|
 | 1 | 6606dbb8 | full change surface |
+| 2 | | delta since entry 1 |
 
 ## Risk → check decisions
 
 | Change | Material risk | Chosen check | Decision | Reason |
 |---|---|---|---|---|
-| AC-1 and AC-2, scope questions and gates | Agent asks for known requirements or skips a hard decision | Paired behavioral pilot and existing workflow contracts | keep | Compare the same complete and ambiguous briefs in fresh contexts on the same host and model. Swap only the original and revised scope instructions. Check for material questions, hard decisions and re-entry evidence. Observe any inconclusive results. Static string checks cannot validate agent behavior. |
-| AC-3 and AC-4, rendering and design guidance | Guidance introduces universal values or conflates diagnosis and contrast requirements | Source and consumer inspection | none | The change is guidance for evaluating real interfaces. It changes no rendered artifact, token values, thresholds or machine-parsed fields. |
-| AC-5, role and workflow consistency | Unsupported role contract field, missing generated view or stale release ledger | Agent, rules, templates, workflows, runtime context, sync and update contracts | keep | Existing contracts load canonical files and check agent tool keys, bundle reachability and deterministic generation. |
-| AC-6, Codex scout access | No usable read route, unauthorized write or a false completion | Existing role contract and live scout comparison | keep | Record the original failed scan from audit.md and inspect the revised role in a fresh Codex dispatch. Ask for actual line citations and the route used, and inspect its invocation for read-only access. The agent role is policy-bound by the parent session. Live dispatch requires orchestration outside the tester's tool grant. |
+| D-1, AC-5 and AC-6, scout tool declaration | Role loader rejects the tool key, or the repaired role cannot scan | Existing tool-key contract and fresh scout dispatch | none | The existing role contract failed on the unsupported key and passed after the repair. The live check below exercises the fallback. No new test is justified. |
 
 ## Behavioral pilot
 
@@ -33,6 +31,10 @@ AC-2. The orchestrator ran four fresh default-role Codex subagents with the same
 
 These are individual observations from excerpted instructions. They support the expected next action in these two cases. They cannot establish repeatability across agents or execution through every stage of a real sprint.
 
+## Scout verification
+
+AC-6. The baseline [audit dispatch](audit.md) reported no permitted reader and left the assigned scan incomplete. In the revised run, the orchestrator assigned only `.asd/rules/ux-principles.md` to a fresh Codex scout and let the loaded role supply the permission. The scout ran `nl -ba .asd/rules/ux-principles.md`, returned citations for lines 11 and 27, and made no writes. The observed read succeeded through the existing local command tool. Restrictions on the scout's commands are role policy under the parent sandbox and permissions.
+
 ## Removed tests
 
 | Test | Reason | In change scope |
@@ -43,16 +45,14 @@ These are individual observations from excerpted instructions. They support the 
 | Test | Gap proof | Regression proof |
 |---|---|---|
 
-No tests qualify for addition. The existing agent contract detected the role schema regression, and the behavioral pilot and live scout check cover the prose behavior.
-
 ## Suite run
 
 - Command: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-timing sync-cli sync-render update`
 - Scope: impacted
-- Scope evidence: searched the suite for changed canonical paths, role and contract terms, and affected AC references. The behavior changes are confined to instructions and mirrors; runtime, runner and shared executable setup are untouched. Selected the existing canonical format, cross-file contract, context, rendering and update checks.
-- Result: fail — pre-strategy run, 190 passed, 1 failed, 0 skipped, exit 1. `contract-agents` reports the invalid `read` key in the scout's Tools JSON.
+- Scope evidence: traced the changed scout definition and manifest hashes through role schema, workflow grants, context, sync rendering and update tests. No shared runner or runtime changed. Reused the entry 1 command to exercise the repaired contract and its consumers.
+- Result: pass — pre-strategy run, 191 passed, 0 failed, 0 skipped, exit 0.
 - Lint / build: pass
-- HEAD: c23e4e45d60c39e0cad09994605cc4df6b731856
+- HEAD: f9618fbd5651ee064c119a2793a8f2c707efead5
 
 ## Defects
 
