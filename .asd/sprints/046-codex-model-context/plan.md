@@ -19,15 +19,15 @@ Standing DoD applies (`sprint-lifecycle.md`, “Plan file format”). Record mea
 Material risk: change: dispatch failure handling
 Reachability: impl sync writes the Terra definition and removes owned retired files before the next dispatch; the host reads the refreshed registry on a fresh session; interrupted before sync leaves the previous generated files until reconciliation.
 
-- [ ] Cover AC-1 and AC-5. Set the mechanical Codex alias to `terra`, resolve it to `gpt-6.1-terra`, retain `high` and preserve Claude and the other primary assignments. Keep the existing Codex failure path for quota rejections.
-- [ ] Remove Codex quota variant enumeration and its unused helper, export and suffix in `.asd/sync.js`. Reuse ownership-based orphan handling for former generated definitions. Keep Claude retry and External Review subprocess detection/cache intact.
-- [ ] Update `.asd/rules/agent-protocol.md` “Model quota retry”, `.asd/rules/providers.md` model table, quota and task-class sections, and README model, quota and roster mirrors. Check dependent `sprint-lifecycle.md` “Timing recovery” and provider branch references. Sweep `CODEX_QUOTA`, `codexQuotaFallback`, `-quota.toml`, quota alternative prose, the Codex roster count and mechanical Luna assignments.
+- [x] Cover AC-1 and AC-5. Set the mechanical Codex alias to `terra`, resolve it to `gpt-6.1-terra`, retain `high` and preserve Claude and the other primary assignments. Keep the existing Codex failure path for quota rejections.
+- [x] Remove Codex quota variant enumeration and its helper, export and suffix in `.asd/sync.js`, and remove their dispatch-resolution callers in `.asd/runtime.js` (`timingLookups`, `contextRefs`). Preserve base tier normalization and historical timing rows with explicit attributes. Reuse ownership-based orphan handling for former generated definitions. Keep Claude retry and External Review subprocess detection/cache intact.
+- [x] Update `.asd/rules/agent-protocol.md` “Model quota retry”, `.asd/rules/providers.md` model table, quota and task-class sections, and README model, quota and roster mirrors. Check dependent `sprint-lifecycle.md` “Timing recovery” and provider branch references. Sweep `CODEX_QUOTA`, `codexQuotaFallback`, `-quota.toml`, quota alternative prose, the Codex roster count and mechanical Luna assignments.
 
 After Task 1, the orchestrator reconciles both generated views, explicitly passing the old owned Codex quota targets for orphan cleanup. A modified orphan remains subject to its existing ownership decision. Verify fresh registration separately from warm-session bindings.
 
 ### Task 2: Update model-routing tests and ownership coverage
 Material risk: none
-Test-only: tests/sync-cli.test.js tests/sync-render.test.js tests/contract-templates.test.js tests/contract-rules.test.js
+Test-only: tests/sync-cli.test.js tests/sync-render.test.js tests/contract-templates.test.js tests/contract-rules.test.js tests/runtime-timing.test.js
 
 - [ ] Cover AC-1, AC-4 and AC-5. Update old quota roster assertions to assert the intended Codex registry, Terra / high and the two model-routing paths. Keep the path-ownership assertion that retired files are removed only when ASD owns them and existing external review behavior remains separate from agent dispatch.
 
