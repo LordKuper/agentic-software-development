@@ -29,22 +29,20 @@ After Task 1, the orchestrator reconciles both generated views, explicitly passi
 Material risk: none
 Test-only: tests/sync-cli.test.js tests/sync-render.test.js tests/contract-templates.test.js tests/contract-rules.test.js tests/runtime-timing.test.js
 
-- [ ] Cover AC-1, AC-4 and AC-5. Update old quota roster assertions to assert the intended Codex registry, Terra / high and the two model-routing paths. Keep the path-ownership assertion that retired files are removed only when ASD owns them and existing external review behavior remains separate from agent dispatch.
+- [x] Cover AC-1, AC-4 and AC-5. Update old quota roster assertions to assert the intended Codex registry, Terra / high and the two model-routing paths. Keep the path-ownership assertion that retired files are removed only when ASD owns them and existing external review behavior remains separate from agent dispatch.
 
-### Task 3: Condense shared rule texts and narrow the existing context grants
+### Task 3: Condense provider rules and narrow existing context grants
 Material risk: change: broad-reasoning
 Reachability: impl writes canonical selectors and sections in providers.md; subsequent dispatches consume them via runtime context after the canonical edits land; until the change lands the previous grant rows and rule titles remain authoritative together.
 
-- [ ] Cover AC-2, AC-3, AC-6 and AC-7. Apply the audit to `.asd/rules/*.md`. Remove duplicate and discretionary prose and preserve mandatory constraints, stage sequencing, paths and exact schemas. Keep headings required by CLI readers and tests, or update corresponding references in this task.
-- [ ] In `providers.md`, retain host operation and path mappings, actual capability differences, input/output contracts and routing grammar. Narrow existing role and phase grants to required sections. Check all affected role/phase references, the external wrapper boundaries, and measured prose bytes independent of the grant block.
+- [ ] Cover AC-2, AC-3, AC-6 and AC-7 in `.asd/rules/providers.md`. Retain host operation and path mappings, actual capability differences, input/output contracts and routing grammar. Narrow existing role and phase grants to required sections. Check all affected role/phase references, the external wrapper boundaries, and measured prose bytes independent of the grant block.
 - [ ] Cover AC-8. Record a terse requirement in the provider operation mapping: a test run expected to outlast the initial wait must retain its full output and process exit code in a persistent session. Document evidence and link from the owning Tester rule only when needed.
 
-### Task 4: Condense roles, workflows, skills and prompt/templates
+### Task 4: Condense agent role instructions
 Material risk: change: broad-reasoning
 
-- [ ] Cover AC-2, AC-3, AC-4 and AC-6. Apply the audited dispositions to `.asd/agents/`, `.asd/workflows/`, `.asd/skills/` and instruction-bearing `.asd/templates/`, including actual wrapped reviewer prompts. Preserve each rule's tool access, preconditions, required evidence and output formats, including exact rubric headings, placeholders and gates.
-- [ ] Remove duplicated advice at the consuming site when its owning rule remains in scope. Review project policy and embedded instructions elsewhere against the inventory and record owner-controlled recommendations or existing instructions that stay. Make an edit only where the disposition warrants it.
-- [ ] Compare affected generated bodies and actual role/phase bundle sizes with the baseline. Verify runtime context, the required workflow and template contracts and both generated provider views. Coordinate headings touched by Task 3 before renaming any selector.
+- [ ] Cover AC-2, AC-3, AC-4 and AC-6 in `.asd/agents/`. Preserve each role's tool access, preconditions, required evidence and output formats, including exact rubric headings and gate signals. Remove duplicated advice at the consuming site when its owning rule remains in scope under Task 3.
+- [ ] Compare affected generated bodies and actual role/phase bundle sizes with the baseline. Verify agent input/output schemas, required rubric headings and both generated provider views.
 
 ### Task 5: Validate persistent runs and address measured test bottlenecks
 Material risk: change: test evidence and timing comparability
@@ -54,6 +52,21 @@ Test-only: tests/**
 - [ ] Apply a focused optimization only where repeated measurements and inspection identify avoidable setup or duplicate proof. Preserve distinct behavior and representative fixtures. Record any intentionally retained expensive cases and why. Run the full suite again and compare with the baseline.
 
 The orchestrator records the Task 5 timing and coverage conclusions in the sprint evidence. Two preliminary persistent-session runs both passed 342/342 and measured 42,882 and 68,522 ms inside Node. Work continued in the workspace during these runs; use them to identify candidate cases, not as the controlled before/after comparison.
+
+### Task 6: Condense the other shared rule texts
+Material risk: change: broad-reasoning
+
+- [ ] Cover AC-2, AC-3 and AC-6 across `.asd/rules/*.md` excluding `providers.md`. Apply audit dispositions, preserve mandatory constraints, stage sequencing, paths and exact schemas. Keep heading references and parser-sensitive strings. Shorten rules to directly usable conditions and required evidence.
+
+### Task 7: Condense workflow and skill instructions
+Material risk: change: broad-reasoning
+
+- [ ] Cover AC-2 and AC-6 in `.asd/workflows/` and `.asd/skills/`. Apply file-specific audit dispositions. Preserve source/owner boundaries, preconditions, phase sequencing, dispatch and recovery contracts, required artifact and output schemas, and exact gate tokens. Keep discovery shims and executable code whose instruction disposition is keep.
+
+### Task 8: Condense templates and the wrapped review prompts
+Material risk: change: broad-reasoning
+
+- [ ] Cover AC-2 and AC-6 in `.asd/templates/`. Apply the audit to instruction-bearing schemas, comments and prompts including the actual wrapped review payloads. Keep headings/markers, field names, applicability, mandatory criteria and exact format consumed across hosts. Remove only redundant or discretionary passages. Record owner-controlled and embedded instructions that remain in force in the sprint evidence.
 
 ## Risks
 
@@ -65,19 +78,19 @@ Quota rejection is terminal for the Codex delegation, while started-dispatch rec
 |---|---|
 | 1 | Task 1 |
 | 2 | Task 2 |
-| 3 | Task 3 |
-| 4 | Task 4 |
+| 3 | Task 3, Task 6 |
+| 4 | Task 4, Task 7, Task 8 |
 | 5 | Task 5 |
 
-Task 2 adapts behavioral/template test callers immediately after the generator change. Tasks 3 and 4 are sequential so a source and its consuming selector or cross-reference can be coordinated. Task 5 measures the integrated suite. Deployment, alert keys, registry changes and config writes have no sprint task.
+Task 2 adapts behavioral/template test callers immediately after the generator change. Tasks 3 and 6 own disjoint rule files and retain existing selector and rule headings. Wave 4 uses the shorter rule bundles and keeps referenced headings. Tasks 4, 7 and 8 own disjoint folders. Task 5 measures the integrated suite. Deployment, alert keys, registry changes and config writes have no sprint task.
 
 ## Decision coverage
 
 | Decision | Covered by |
 |---|---|
 | Terra for Codex mechanical work and no quota-based model switching in Codex | AC-1, AC-5 / Tasks 1–2 |
-| Choose terse obligations and task contracts instead of prescribing how agents solve tasks | AC-2, AC-3 / Tasks 3–4 |
-| Audit every operative instruction source in ASD and substantially shorten providers.md | AC-6, AC-7 / Tasks 3–4 |
+| Choose terse obligations and task contracts instead of prescribing how agents solve tasks | AC-2, AC-3 / Tasks 3–4 and 6–8 |
+| Audit every operative instruction source in ASD and substantially shorten providers.md | AC-6, AC-7 / Tasks 3–4 and 6–8 |
 
 ## Out of scope
 

@@ -21,3 +21,15 @@
 {"op":"open","id":"impl#1","kind":"phase","parent":null,"start":"2026-12-15T10:20:42.331Z","attrs":{}}
 {"op":"open","id":"Task 1","kind":"dispatch","parent":"impl#1","start":"2026-12-15T10:21:06.749Z","attrs":{"agent":"asd-dev","tier":"standard","model":"gpt-6.2-sol","impl_wave":"1","context_bytes":73969,"context_digest":"10cf095cb07088cca384fe2a6e7176b49df00d436122dffb6e1052d98e9970b6"}}
 {"op":"close","id":"Task 1","kind":"dispatch","parent":"impl#1","start":"2026-12-15T10:21:06.749Z","end":"2026-12-15T10:25:14.244Z","outcome":"done","attrs":{"agent":"asd-dev","tier":"standard","model":"gpt-6.2-sol","impl_wave":"1","context_bytes":73969,"context_digest":"10cf095cb07088cca384fe2a6e7176b49df00d436122dffb6e1052d98e9970b6"}}
+{"op":"open","id":"Task 2","kind":"dispatch","parent":"impl#1","start":"2026-12-15T10:25:14.737Z","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","impl_wave":"2","context_bytes":66544,"context_digest":"93a4c716d9ad5372b9a39cc60a9cab3e4cdb217791be96ca6abeffa0189ac816"}}
+{"op":"open","id":"suite Task 2 red-roster","kind":"suite","parent":"Task 2","start":"2026-12-15T10:26:30.144Z","attrs":{"scope":"named"}}
+{"op":"close","id":"suite Task 2 red-roster","kind":"suite","parent":"Task 2","start":"2026-12-15T10:26:30.144Z","end":"2026-12-15T10:26:30.676Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"suite Task 2 red-terra","kind":"suite","parent":"Task 2","start":"2026-12-15T10:26:30.759Z","attrs":{"scope":"named"}}
+{"op":"close","id":"suite Task 2 red-terra","kind":"suite","parent":"Task 2","start":"2026-12-15T10:26:30.759Z","end":"2026-12-15T10:26:31.064Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"suite Task 2 green-impacted","kind":"suite","parent":"Task 2","start":"2026-12-15T10:26:31.149Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"suite Task 2 green-impacted","kind":"suite","parent":"Task 2","start":"2026-12-15T10:26:31.149Z","end":"2026-12-15T10:26:42.511Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"open","id":"suite Task 2 green-retry-link","kind":"suite","parent":"Task 2","start":"2026-12-15T10:27:03.674Z","attrs":{"scope":"named"}}
+{"op":"close","id":"suite Task 2 green-retry-link","kind":"suite","parent":"Task 2","start":"2026-12-15T10:27:03.674Z","end":"2026-12-15T10:27:03.944Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"suite Task 2 green-impacted-retry","kind":"suite","parent":"Task 2","start":"2026-12-15T10:27:04.038Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"suite Task 2 green-impacted-retry","kind":"suite","parent":"Task 2","start":"2026-12-15T10:27:04.038Z","end":"2026-12-15T10:27:15.200Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"Task 2","kind":"dispatch","parent":"impl#1","start":"2026-12-15T10:25:14.737Z","end":"2026-12-15T10:28:06.905Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","impl_wave":"2","context_bytes":66544,"context_digest":"93a4c716d9ad5372b9a39cc60a9cab3e4cdb217791be96ca6abeffa0189ac816"}}
