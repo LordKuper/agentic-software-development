@@ -1,7 +1,7 @@
-# ASD generated. Edit .asd/agents/asd-dev.md. source_digest=sha256:cd2d05182537fe4dfcebfa4ecaec011edf8ddee07f8687a98fe77bc29becfe59 content_digest=sha256:11e615aff862bc5ecdce665a2f527c0db6bc4f194631a8c7a3f8fda61918c4f1 asd_version=14.11.0 schema=1
+# ASD generated. Edit .asd/agents/asd-dev.md. source_digest=sha256:ad02561231a64199856859b7a41a832cfc3d9f56de6df66d1b2652475c05e2f9 content_digest=sha256:811802ab4666ea08be56859974de692aeff546b51d64a61f038116f54baf607e asd_version=14.14.2 schema=1
 name = "asd-dev-mechanical"
 description = "Production code (backend, UI) per plan tasks, impl-review finding and impl-test defect fixes, lint/build, stubs.md entries; dispatched in impl. Not: test authoring or runs → asd-tester; architecture, DESIGN.md tokens → orchestrator; a11y rules → accessibility.html; review → reviewers. Task class: mechanical."
-model = "gpt-6-luna"
+model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 web_search = "live"
 developer_instructions = """
