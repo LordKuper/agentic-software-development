@@ -16,3 +16,5 @@
 {"op":"close","id":"asd-scout audit#2","kind":"dispatch","parent":"audit#1","start":"2026-12-15T10:15:10.928Z","end":"2026-12-15T10:18:57.893Z","outcome":"done","attrs":{"agent":"asd-scout","tier":"standard","model":"gpt-6-luna","context_bytes":6115}}
 {"op":"close","id":"asd-scout audit#3","kind":"dispatch","parent":"audit#1","start":"2026-12-15T10:15:10.928Z","end":"2026-12-15T10:18:57.893Z","outcome":"done","attrs":{"agent":"asd-scout","tier":"standard","model":"gpt-6-luna","context_bytes":6115}}
 {"op":"close","id":"audit#1","kind":"phase","parent":null,"start":"2026-12-15T10:15:04.781Z","end":"2026-12-15T10:18:57.893Z","outcome":"done","attrs":{}}
+{"op":"open","id":"plan#1","kind":"phase","parent":null,"start":"2026-12-15T10:19:05.861Z","attrs":{}}
+{"op":"close","id":"plan#1","kind":"phase","parent":null,"start":"2026-12-15T10:19:05.861Z","end":"2026-12-15T10:20:33.121Z","outcome":"done","attrs":{}}
