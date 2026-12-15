@@ -178,6 +178,7 @@ Read applicable refs inline or include them in the delegated role's `inputs`. Ba
 | Dev applying review fixes or an owner handling a memory-fix dispatch | `review-policy.md` "Verify before applying" or "Memory-fix dispatch", respectively. |
 | Dev creates or resolves stubs, adds commands/subcommands or edits framework source | `git-strategy.md` "TODO stubs", `artifact-layout.md` "Tech reference docs (mandatory for every chosen tech)" or `sprint-lifecycle.md` "Self-hosting", respectively. For generated views also read this file's "Canonical path -> per-provider path". |
 | Dev writes or edits documentation | `artifact-layout.md` "Documentation economy (iron rule)". |
+| Tester writes or edits test code | `code-style.md` "7. Comments and Documentation". |
 | Quality or Combined with active documentation checks | `artifact-layout.md` "Paths (decomposition enabled)", applicable "Paths (decomposition disabled)", "Document provenance", "Document representation rule", "Single Source of Truth (iron rule)", "Document responsibility" and "Naming". Add "Tech reference docs (mandatory for every chosen tech)" for tech references. |
 | Quality or Combined reviewing design correctness | `design-principles.md`. |
 | Advisor | Only named paths in consult `context`, plus its bundle. `checkpoints.md` grants classify gates. |
