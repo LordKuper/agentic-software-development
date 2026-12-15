@@ -8,28 +8,15 @@ responsibility:
 # Test plan — sprint {{SPRINT_ID}}
 
 <!--
-Written in impl-test, after the implementation exists. First entry writes this file, keeping any area-run shell;
-every re-entry AMENDS it (append/update rows) — never a full rewrite. Defects rows persist
-(resolved ones kept for the record). Narrative rows of prior entries rotate into
-test-plan.entry-NN.md: .asd/rules/artifact-layout.md "Test plan". Change surface is not restated here — it's the diff
-itself (`git diff --stat`), computed by asd-phase-impl-test.md step 2 (full on entry 1, delta
-since the prior entry's `HEAD analysed` on re-entry).
-Rules: .asd/workflows/asd-phase-impl-test.md "Rules", .asd/rules/code-style.md §17.
-English machine literals, never translated (`impl-test-close` and `defect-stalemate` parse them): the
-`## Entry log`, `## Added tests`, `## Suite run` and `## Defects` headings, the `Entry`, `HEAD analysed`
-and `Scope` headers of `Entry log`, the `Gap proof` column header, the
-`Entry`, `Location`, `Symptom` and `Failing test` column headers of `Defects`, and the `- Line delta:`
-and `- Allowance:` labels.
-Escape every literal pipe in a table cell as `\|`, including inside code spans. Preserve the escape
-when rotating rows to a segment. A migration introducing a required column backfills the live plan
-and all existing rotated segments, or explicitly exempts pre-migration rows by version. Current
-rows still require the column.
+impl-test creates this file after implementation and preserves any area-run shell. On re-entry append or update rows without rewriting the plan, keep all Defects, and rotate prior narrative rows to test-plan.entry-NN.md per .asd/rules/artifact-layout.md "Test plan". Use the full or delta diff from asd-phase-impl-test.md step 2 as change surface.
+Rules: .asd/workflows/asd-phase-impl-test.md "Rules" and .asd/rules/code-style.md §17.
+Keep these parser literals in English: `## Entry log`, `## Added tests`, `## Suite run`, `## Defects`; the Entry log columns `Entry`, `HEAD analysed`, `Scope`; `Gap proof`; the Defects columns `Entry`, `Location`, `Symptom`, `Failing test`; and labels `- Line delta:`, `- Allowance:`.
+Escape cell pipes as `\|`, even in code spans, and preserve escapes on rotation. Required-column migrations backfill the live plan and rotated segments or expressly exempt older rows by version. Require the column in current rows.
 -->
 
 ## Entry log
 
-Appended each entry, never rewritten. `HEAD analysed` is the commit the strategy/prune passes
-were scoped through; the next re-entry's delta is `git diff <this sha>...HEAD`.
+Append each entry. `HEAD analysed` fixes the strategy/prune scope and is the next delta's base (`git diff <this sha>...HEAD`).
 
 | Entry | HEAD analysed | Scope |
 |---|---|---|
@@ -49,7 +36,7 @@ were scoped through; the next re-entry's delta is `git diff <this sha>...HEAD`.
 
 ## Added tests
 
-Level and AC/risk covered are visible in the test file itself (name, path) — not restated here.
+Record level and AC/risk in the test name or path.
 
 | Test | Gap proof | Regression proof |
 |---|---|---|
@@ -57,14 +44,7 @@ Level and AC/risk covered are visible in the test file itself (name, path) — n
 
 ## Suite run
 
-Written twice per cycle: `impl-test`'s suite gate records an **impacted-set** run here each entry
-(`.asd/rules/sprint-lifecycle.md` "Impacted test set"); `impl-review`'s terminal step overwrites
-its run lines with the cycle's one **full-suite** run once the last review wave's reviewers are
-APPROVE/latched, keeping `Line delta` and `Allowance`. The review-fix tester records the check a finding
-requires with its verified commit per `asd-tester.md` "Rules". The `pr` gate reads the last record — the full-suite
-record, by the time `pr` runs. Each per-entry record measures only the tree that entry
-analysed, not any tree produced later
-(`.asd/rules/sprint-lifecycle.md` "Impacted test set").
+Record each impl-test entry's **impacted-set** run for its analysed tree. After the last review wave is APPROVE/latched, replace the run lines with one **full-suite** run for `pr`. Retain `Line delta` and `Allowance`. Review-fix records the finding's required check and verified commit per `asd-tester.md` "Rules". Reuse rules: `.asd/rules/sprint-lifecycle.md` "Impacted test set".
 
 - Command: {{`test` from commands.yaml, impacted-scoped or unscoped per Scope below}}
 - Scope: {{impacted \| full \| named}} — `full` when every test file ran with no test-name filter, `named` for a named test or name-filtered run (never reused), else `impacted` (`.asd/rules/sprint-lifecycle.md` "Impacted test set" **Scope.**)
@@ -87,7 +67,7 @@ For a split first entry only (`asd-phase-impl-test.md` steps 3 and 8). Commit ea
 
 ## Defects
 
-Code defects found by the suite. Resolved in `impl` test-fix mode. `Entry` through `Failing test` are never edited once written — the stalemate check compares them (`.asd/workflows/asd-phase-impl-test.md` step 9). One table only: append rows, never a second `## Defects` section — the check fails on one.
+One table for suite defects resolved in impl test-fix. Append rows. Freeze `Entry` through `Failing test` for the stalemate check (`.asd/workflows/asd-phase-impl-test.md` step 9).
 
 | ID | Entry | Location | Symptom | Failing test | Status | Fix commit |
 |---|---|---|---|---|---|---|
