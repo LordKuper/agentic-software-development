@@ -72,7 +72,7 @@ Use the host's Figma remote MCP with edit access to the confirmed destination. F
 
 ## Model family resolution
 
-Declare family aliases in canonical model fields. `sync.js` resolves them at render from `.asd/release-manifest.json` `model_families`. Keep this table aligned with the manifest.
+Declare family aliases in canonical model fields. `sync.js` resolves them at render from `.asd/release-manifest.json` `model_families`.
 
 | Family | Claude id | Codex id |
 |---|---|---|
@@ -84,6 +84,8 @@ Declare family aliases in canonical model fields. `sync.js` resolves them at ren
 | terra | — | gpt-6.1-terra |
 | luna | — | gpt-6-luna |
 | astra | — | gpt-6.2-astra |
+
+Keep this table aligned with the manifest.
 
 ## External review symmetry
 
