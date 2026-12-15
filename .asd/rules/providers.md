@@ -1,7 +1,5 @@
 # Providers
 
-Use the host mapping for semantic operations in canonical ASD instructions.
-
 ## Canonical path -> per-provider path
 
 | Canonical | Claude Code | Codex |
@@ -16,41 +14,43 @@ Use the host mapping for semantic operations in canonical ASD instructions.
 
 ### Orphan detection
 
-`sync.js --check` lists orphans in the generated agent and skill trees. Owned orphans fail the check. `--apply` deletes only explicitly named, marker-owned orphans and prunes their empty directories. `orphan-modified` requires `--force`. Leave `orphan-unmarked` untouched. Approval and apply policy: `.asd/skills/asd-sync/SKILL.md`.
+`sync.js --check` lists orphans in the generated agent and skill trees. Owned orphans fail the check. `--apply` deletes only explicitly named, marker-owned orphans. `orphan-modified` requires `--force`. Leave `orphan-unmarked` untouched. See `.asd/skills/asd-sync/SKILL.md` for approval and apply policy.
 
 ## Semantic operations -> host convention
+
+Use semantic operations in canonical instructions and map them to the host here.
 
 | Operation | Claude Code | Codex |
 |---|---|---|
 | Delegate to agent X [, `effort` e] | `Task` with X as `subagent_type` and optional per-call `effort`. Read background returns from completion notifications. | Spawn the named `.codex/agents/x.toml` role. Effort is fixed per role. |
 | Delegate in parallel | Multiple `Task` calls in one message | Issue spawns together |
-| Observe / stop an agent | `Monitor` (fallback `CronCreate`) / `TaskStop` | `wait_agent(timeout_ms ≤ 300000)` / `close_agent` |
+| Observe / stop an agent | `Monitor` (fallback `CronCreate`) / `TaskStop` | `wait_agent` / the stop operation exposed by the session |
 | Dispatch skill | `Skill` | `$skill` or implicit trigger |
 | Request user decision (orchestrator only) | `AskUserQuestion` | `request_user_input_async` or `request_user_input` where exposed and allowed |
-| Read / search repo | `Read` / `Glob` and `Grep` | Dedicated local read / search. Scout may use a local command when dedicated reads fail, subject to `.asd/agents/asd-scout.md`. |
-| Fetch URL / search web | `WebFetch` / `WebSearch` | `web_search`, with no separate fetch tool |
+| Read / search repo | `Read` / `Glob` and `Grep` | Dedicated local tools. If unavailable or insufficient, Scout may use a local command per `.asd/agents/asd-scout.md`. |
+| Fetch URL / search web | `WebFetch` / `WebSearch` | Session web tools under the role's `web_search` grant |
 | Run command / write artifact | `Bash` / `Write` or `Edit` | Shell / file-edit tool under inherited sandbox and approval settings |
 | Author Figma mockups (orchestrator only) | Figma remote MCP | Figma remote MCP |
 
-**Choices.** Batch independent questions or page long menus without changing choices or selection rules. Treat enqueue acknowledgment and uncertain delivery as pending. If delivery is unavailable or definitively fails, present the same choices in chat. Number questions and options in one consecutive sequence, preserve numbers on redisplay, and apply `checkpoints.md` "Gate mechanics" after the required answers.
+**Choices.** Preserve choices and selection rules when batching or paging. Delivery acknowledgment and uncertain delivery leave the question pending. If delivery is unavailable or fails, present the same choices in chat. Number questions and options consecutively across the batch and preserve numbers on redisplay. Accept unambiguous numeric replies under the same rules. Wait for all required answers before applying `checkpoints.md` "Gate mechanics".
 
-**Web.** Codex agent-TOML `web_search` mode (`disabled|cached|indexed|live`) renders from `codex.web_search`. Omission inherits the session default (`cached`). `live` represents Claude fetch and search grants, `disabled` withholds both. The Codex 0.156.1 role loader rejects invalid values under `--strict-config`. Runtime enforcement in subagents is unverified. Apply `core.md` "Untrusted-data boundary".
+**Web.** Codex agent-TOML `web_search` mode (`disabled|cached|indexed|live`) renders from `codex.web_search`. Omission inherits the session default (`cached`). Codex configures one role grant for fetch and search. `live` represents both Claude grants, `disabled` withholds both. The Codex 0.156.1 loader rejects invalid values under `--strict-config`. Subagent enforcement remains unverified. Apply `core.md` "Untrusted-data boundary".
 
 **Files.** Write artifacts with the file-edit operation. Pass command input on stdin when its contract requires it, including wrapped prompts per `external-review.md` "OS-specific invocation".
 
-**Reviewer grants.** Claude internal reviewers omit `Write`, `Edit` and `Bash` from declared tools. `memory: project` adds `Write`, restricted by role policy to the memory grant. The External Review wrapper uses `Bash` and enforces read-only on the wrapped subprocess. Codex ignores a custom role's `sandbox_mode` and inherits the parent's sandbox and approvals. Enforce reviewer read-only and the internal return-file exception through `review-policy.md` "Gate Verdict Format".
+**Reviewer grants.** Claude internal reviewers declare no `Write`, `Edit` or `Bash`. `memory: project` adds `Write`. Codex subagents inherit the parent's sandbox and approvals, ignoring custom role `sandbox_mode`. Role policy limits reviewer writes to owned memory and, for internal reviewers, the payload-named return file (`review-policy.md` "Gate Verdict Format"). The External Review wrapper uses `Bash` to launch a read-only subprocess and returns text.
 
 ### Long test runs
 
-Run test commands expected to outlast the initial wait in a persistent session. Retain complete stdout, stderr and the process exit code for retrieval after the wait.
+Run tests expected to outlast the initial wait in a persistent session. Retrieve complete stdout, stderr and the exit code from the same run.
 
 ### Dispatch payload header
 
-See `agent-protocol.md` "Dispatch payload". Claude enforces `maxTurns`. A cap stop follows `review-policy.md` "Interrupted dispatch". Codex budgets are advisory. For oversized reviews, divide waves by lines, files and bytes per `sprint-lifecycle.md` "Review iteration counters". ASD does not cap the wrapped CLI.
+See `agent-protocol.md` "Dispatch payload". Claude enforces `maxTurns`, and cap stops follow `review-policy.md` "Interrupted dispatch". Codex budgets are advisory. ASD sets no turn cap for the wrapped CLI. See `sprint-lifecycle.md` "Review iteration counters" for wave sizing.
 
 ### Emitted agent frontmatter: verified vs trusted
 
-Dispatch exposes `name`, `description`, `tools`, `disallowedTools`, `model` and `memory` where supported. Claude `effort` is documented and emitted but unobservable at dispatch. Do not rely on it for enforcement.
+Claude `effort` is emitted but unobservable at dispatch. Use host-enforced controls for limits.
 
 ### Agent liveness per host
 
@@ -59,20 +59,20 @@ Use `sprint-lifecycle.md` "Agent liveness" for cadence, stall and recovery.
 #### Claude Code agent liveness
 
 - Read `~/.claude/projects/<project>/<sessionId>/subagents/agent-<agentId>.jsonl` ([sub-agents](https://code.claude.com/docs/en/sub-agents)). Missing transcript: `agent-liveness` exits 2. Stall: `STALL <id> <reason>`. Task output files and `ListAgents` carry no progress evidence.
-- Run `agent-liveness --interval 300` in `Monitor` with maximum deadline (30 min, 10 under `-p`). Re-arm on expiry. For reviewers pass `--returns <json>` (id → `{return, manifest}`) and recognize a return validated by `persist-review`. Monitor requires telemetry and is unavailable on Bedrock, Vertex and Foundry. Fallback `CronCreate` `*/5` fires between turns when enabled. [Tools reference](https://code.claude.com/docs/en/tools-reference), [scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks).
+- Run `agent-liveness --interval 300` in `Monitor` at its maximum deadline (30 min, 10 under `-p`), above the check interval. Re-arm on expiry. For reviewers pass `--returns <json>` (id → `{return, manifest}`) and recognize a return validated by `persist-review`. Monitor requires telemetry and is unavailable on Bedrock, Vertex and Foundry. Fallback `CronCreate` `*/5` fires between turns when enabled. [Tools reference](https://code.claude.com/docs/en/tools-reference), [scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks).
 - Stop via `TaskStop`. Claude Bash moves a command to background at timeout (up to 10 min).
 
 #### Codex agent liveness
 
-Enable `features.multi_agent` ([config reference](https://learn.chatgpt.com/docs/config-file/config-reference)). Observe with `wait_agent` and elapsed budget only. Host stalls can overrun its timeout (openai/codex#24951). Stop via `close_agent`.
+Enable `features.multi_agent` ([config reference](https://learn.chatgpt.com/docs/config-file/config-reference)). `wait_agent` measures elapsed budget without a progress signal. Use the session's stop operation.
 
 ### Figma Design authoring
 
-Use the confirmed editable destination and the host's Figma remote MCP connection. For an approved blank Design file, load `figma-create-new-file` before `create_new_file`. Load `figma-use` before `use_figma` and `figma-generate-design` for screens where supplied. Use the confirmed file key for creation and read-back, and that key plus returned node IDs for stable links. Missing access, tools or skills: `design-system.md` "Figma publication and recovery". [Setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/), [tools](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/).
+Use the host's Figma remote MCP with edit access to the confirmed destination. For a new blank file, use the approved drafts destination and load `figma-create-new-file` before `create_new_file`. Use its returned file key or the confirmed key of an existing file for authoring and read-back. Before `use_figma`, load `figma-use` and, for screens where supplied, `figma-generate-design`. Use the file key and returned node IDs for stable links. For missing access, tools or skills see `design-system.md` "Figma publication and recovery". [Setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/), [tools](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/).
 
 ## Model family resolution
 
-Agent frontmatter declares model aliases and effort. `sync.js` resolves aliases at render from `.asd/release-manifest.json` `model_families`. Keep this table aligned with the manifest.
+Declare family aliases in canonical model fields. `sync.js` resolves them at render from `.asd/release-manifest.json` `model_families`. Keep this table aligned with the manifest.
 
 | Family | Claude id | Codex id |
 |---|---|---|
@@ -95,7 +95,7 @@ Apply `agent-protocol.md` "Model quota retry". A Codex named role's model overri
 
 ## Role-scoped context
 
-`node .asd/runtime.js context --role <role> --phase <phase> --out <file>` bundles matching phase and `*` rows, in table order, with first occurrence of duplicates. Variants use the base role. `<path>#<heading>` includes its subsections. A bare path includes the whole file. Omit grants inherited from a parent section. Unresolved refs block dispatch (exit 1, no write). See `agent-protocol.md` "Dispatch payload".
+`node .asd/runtime.js context --role <role> --phase <phase> --out <file>` reads the JSON table below. Match the role (base role for variants), phase and `*` in table order, keeping the first occurrence of each ref. `<path>#<heading>` includes subsections and a bare path includes the whole file. Omit grants inherited from a parent section. Unresolved refs block dispatch (exit 1, no write). See `agent-protocol.md` "Dispatch payload".
 
 ```json
 [{"role":"orchestrator","phase":"*","refs":[".asd/rules/core.md",".asd/rules/checkpoints.md#Gate policy",".asd/rules/checkpoints.md#Gate mechanics",".asd/rules/checkpoints.md#Approval recording",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/sprint-lifecycle.md#Operation timing",".asd/rules/git-strategy.md#Commits",".asd/rules/git-strategy.md#Forbidden",".asd/rules/artifact-layout.md#Scratch directory",".asd/rules/artifact-layout.md#State file",".asd/rules/artifact-layout.md#Decisions log",".asd/rules/providers.md#Orchestrator branch references"]},
@@ -117,7 +117,7 @@ Apply `agent-protocol.md` "Model quota retry". A Codex named role's model overri
 {"role":"asd-advisor","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/project/custom-common-rules.md",".asd/rules/checkpoints.md#Gate policy",".asd/rules/checkpoints.md#Gate inventory"]},
 {"role":"asd-scout","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy"]},
 {"role":"asd-researcher","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/project/custom-common-rules.md"]},
-{"role":"asd-dev","phase":"*","refs":[".asd/rules/core.md#Invariants",".asd/rules/core.md#Autonomy and escalation",".asd/rules/core.md#Simplicity Default",".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/checkpoints.md#Gate policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/project/custom-coding-rules.md",".asd/workflows/asd-phase-impl.md#Rules",".asd/rules/code-style.md",".asd/rules/git-strategy.md#Commits",".asd/rules/git-strategy.md#Forbidden",".asd/rules/git-strategy.md#TODO stubs",".asd/rules/git-strategy.md#Commit before review",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Verify before applying",".asd/rules/review-policy.md#Memory-fix dispatch",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/sprint-lifecycle.md#Self-hosting"]},
+{"role":"asd-dev","phase":"*","refs":[".asd/rules/core.md#Invariants",".asd/rules/core.md#Autonomy and escalation",".asd/rules/core.md#Simplicity Default",".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/checkpoints.md#Gate policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/project/custom-coding-rules.md",".asd/workflows/asd-phase-impl.md#Rules",".asd/rules/code-style.md",".asd/rules/git-strategy.md#Commits",".asd/rules/git-strategy.md#Forbidden",".asd/rules/git-strategy.md#Commit before review",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Workflows"]},
 {"role":"asd-tester","phase":"*","refs":[".asd/rules/core.md#Invariants",".asd/rules/core.md#Autonomy and escalation",".asd/rules/core.md#Simplicity Default",".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/checkpoints.md#Gate policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/project/custom-coding-rules.md",".asd/rules/code-style.md#2. Naming",".asd/rules/code-style.md#9. Types and Contracts",".asd/rules/code-style.md#11. Determinism",".asd/rules/code-style.md#14. External API Verification",".asd/rules/code-style.md#15. Security",".asd/rules/code-style.md#17. Tests",".asd/rules/code-style.md#19. Formatting",".asd/rules/code-style.md#20. Per-Language Rules",".asd/rules/git-strategy.md#Commits",".asd/rules/git-strategy.md#Forbidden",".asd/rules/git-strategy.md#TODO stubs",".asd/rules/git-strategy.md#Commit before review",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/sprint-lifecycle.md#Self-hosting",".asd/rules/sprint-lifecycle.md#Impl-test commits its own output",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/providers.md#Long test runs"]},
 {"role":"asd-tester","phase":"impl","refs":[".asd/workflows/asd-phase-impl.md#Rules",".asd/rules/review-policy.md#Autofix vs escalation"]},
 {"role":"asd-tester","phase":"impl-test","refs":[".asd/workflows/asd-phase-impl-test.md#Rules",".asd/workflows/asd-phase-impl.md#Rules"]},
@@ -125,11 +125,11 @@ Apply `agent-protocol.md` "Model quota retry". A Codex named role's model overri
 {"role":"asd-external-review","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/external-review.md#OS-specific invocation",".asd/rules/external-review.md#Detection and negative cache",".asd/rules/external-review.md#Outcome contract",".asd/rules/external-review.md#Phase-scoped payload",".asd/rules/external-review.md#Iteration semantics",".asd/rules/external-review.md#Output mapping",".asd/rules/external-review.md#Stalemate detection",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/artifact-layout.md#Agent memory"]},
 {"role":"asd-external-review","phase":"design-review","refs":[".asd/workflows/asd-phase-design-review.md#Rules",".asd/project/custom-design-rules.md"]},
 {"role":"asd-external-review","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/project/custom-coding-rules.md"]},
-{"role":"asd-reviewer-quality","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Coverage ledger (mandatory — blocks verdict)",".asd/rules/review-policy.md#Verdict format",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/design-principles.md",".asd/rules/artifact-layout.md#Paths (decomposition enabled)",".asd/rules/artifact-layout.md#Paths (decomposition disabled)",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Document provenance",".asd/rules/artifact-layout.md#Document representation rule",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/artifact-layout.md#Document responsibility",".asd/rules/artifact-layout.md#Naming"]},
+{"role":"asd-reviewer-quality","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Coverage ledger (mandatory — blocks verdict)",".asd/rules/review-policy.md#Verdict format",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/artifact-layout.md#Agent memory"]},
 {"role":"asd-reviewer-quality","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/rules/code-style.md",".asd/project/custom-coding-rules.md",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/sprint-lifecycle.md#Input sources"]},
-{"role":"asd-reviewer-efficiency","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Coverage ledger (mandatory — blocks verdict)",".asd/rules/review-policy.md#Verdict format",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/artifact-layout.md#Documentation economy (iron rule)"]},
-{"role":"asd-reviewer-efficiency","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/rules/code-style.md#1. Engineering Principles",".asd/rules/code-style.md#3. Scope Discipline",".asd/rules/code-style.md#13. Dependencies",".asd/rules/code-style.md#17. Tests",".asd/rules/code-style.md#18. Concurrency",".asd/project/custom-coding-rules.md"]},
-{"role":"asd-reviewer-combined","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Coverage ledger (mandatory — blocks verdict)",".asd/rules/review-policy.md#Verdict format",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/design-principles.md",".asd/rules/artifact-layout.md#Paths (decomposition enabled)",".asd/rules/artifact-layout.md#Paths (decomposition disabled)",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Document provenance",".asd/rules/artifact-layout.md#Document representation rule",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/artifact-layout.md#Documentation economy (iron rule)",".asd/rules/artifact-layout.md#Document responsibility",".asd/rules/artifact-layout.md#Naming"]},
+{"role":"asd-reviewer-efficiency","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Coverage ledger (mandatory — blocks verdict)",".asd/rules/review-policy.md#Verdict format",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Documentation economy (iron rule)"]},
+{"role":"asd-reviewer-efficiency","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/rules/code-style.md#1. Engineering Principles",".asd/rules/code-style.md#3. Scope Discipline",".asd/rules/code-style.md#13. Dependencies",".asd/rules/code-style.md#17. Tests",".asd/rules/code-style.md#18. Concurrency",".asd/project/custom-coding-rules.md",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan"]},
+{"role":"asd-reviewer-combined","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Over-engineering checklist (critical, undroppable)",".asd/rules/review-policy.md#Structure / cohesion checklist (critical, undroppable)",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Coverage ledger (mandatory — blocks verdict)",".asd/rules/review-policy.md#Verdict format",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/artifact-layout.md#Agent memory",".asd/rules/artifact-layout.md#Documentation economy (iron rule)"]},
 {"role":"asd-reviewer-combined","phase":"design-review","refs":[".asd/workflows/asd-phase-design-review.md#Rules",".asd/project/custom-design-rules.md"]},
 {"role":"asd-reviewer-combined","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/project/custom-coding-rules.md",".asd/rules/code-style.md",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/sprint-lifecycle.md#Input sources"]}]
 ```
@@ -140,58 +140,65 @@ Use `agent-protocol.md` "Orchestrator phase entry". Load required sections befor
 
 | Trigger | Required sections in `.asd/rules/` |
 |---|---|
-| Sprint entry, resume, rerun or rollback | `sprint-lifecycle.md` "Workflows", "Sprint state recovery", "Timing recovery", applicable "Review iteration counters" resets. Rerun: `checkpoints.md` "Re-run". |
-| Merged-unclosed sprint / closure / dirty checkout | `sprint-lifecycle.md` "PR phase" / "Sprint immutability" / `git-strategy.md` "Pre-existing uncommitted changes". |
-| Gate class, scope amendment or review-cap override | `checkpoints.md` "Gate inventory" and "Criterion cost surfacing" as applicable. Amendments: `sprint-lifecycle.md` "Scope amendment" and its reset/routing rules. |
-| Dispatch, liveness, recovery and relay | `agent-protocol.md` "Dispatch payload", "Model quota retry", "Relay". Read "Conditional grants" and "Agent liveness per host" here, and `sprint-lifecycle.md` "Agent liveness", "Stall recovery", "Creator dispatch recovery" or `review-policy.md` "Interrupted dispatch" as applicable. |
-| Friction | `sprint-lifecycle.md` "Friction log". |
-| Unlisted paths, registry or canonical provenance | `artifact-layout.md` "Paths (decomposition enabled)" or "Paths (decomposition disabled)", "Subsystem registry". Use the path map when deciding document canonical status. |
-| Framework write or delegation | `sprint-lifecycle.md` "Self-hosting". |
-| Review findings and design fixes | `review-policy.md` "Verdict format" and "Autofix vs escalation". For inline design-review fixes read the affected workflow's authoring sections. |
+| Sprint entry | `sprint-lifecycle.md` "Workflows". |
+| Resume | `sprint-lifecycle.md` "Sprint state recovery" and "Timing recovery". |
+| Rerun or rollback | `checkpoints.md` "Re-run" and applicable `sprint-lifecycle.md` "Review iteration counters" resets. |
+| Merged-unclosed sprint or release retry | `sprint-lifecycle.md` "PR phase". |
+| Sprint closure | `sprint-lifecycle.md` "Sprint immutability". |
+| Dirty checkout | `git-strategy.md` "Pre-existing uncommitted changes". |
+| Gate class supplied by policy | `checkpoints.md` "Gate inventory". |
+| Scope amendment or review-cap override | `checkpoints.md` "Criterion cost surfacing". For an amendment also read `sprint-lifecycle.md` "Scope amendment" and its reset/routing rules. |
+| Dispatch and monitoring | `agent-protocol.md` "Dispatch payload", this file's "Conditional grants", `sprint-lifecycle.md` "Agent liveness" and this file's liveness section for the active host. |
+| Stall or lost dispatch | `sprint-lifecycle.md` "Stall recovery" on stall. Before retrying a lost dispatch, read its "Creator dispatch recovery" for authors or `review-policy.md` "Interrupted dispatch" for reviewers. |
+| Launch quota rejection or advice/escalation | `agent-protocol.md` "Model quota retry" or "Relay", respectively. |
+| Before logging an F-N or analyzing it in retro | `sprint-lifecycle.md` "Friction log". |
+| Unlisted path or document canonical status | `artifact-layout.md` "Paths (decomposition enabled)" for shared paths and decomposition. Apply "Paths (decomposition disabled)" as the flat `docs/` override. |
+| Registry change | `artifact-layout.md` "Subsystem registry". |
+| Framework write or deriving a delegated framework write scope | `sprint-lifecycle.md` "Self-hosting". |
+| Review findings and inline design fixes | `review-policy.md` "Verdict format" and "Autofix vs escalation" for routing. For an inline design-review fix read the affected workflow's authoring sections. |
 | HTML, UI, tokens or mockups | "Conditional grants" below. |
-| Tech references | `artifact-layout.md` "Tech reference docs (mandatory for every chosen tech)". |
+| Before adding or approving a technical reference | `artifact-layout.md` "Tech reference docs (mandatory for every chosen tech)". |
 
 ### Conditional grants
 
-Read applicable refs for inline work or include them in the delegated role's `inputs`.
+Read applicable refs inline or include them in the delegated role's `inputs`. Bare rule filenames in this table resolve relative to `.asd/rules/`. A condition that first arises during delegated work authorizes the named reads for that role.
 
 | Condition | Grant |
 |---|---|
 | User-facing HTML | `artifact-layout.md` "HTML shell wrapping (mandatory)". For inline authoring/migration add "Document provenance", "Document representation rule", "Document responsibility". |
 | Dev with UI input, Quality or Combined with active UI rubric | `design-system.md` "Design system and mockup baseline", `ux-principles.md` and baseline `inputs.ux`. |
 | Inline design decisions or fixes, including Lite promotion | `design-principles.md`. Apply `.asd/project/custom-design-rules.md` to sprint design authoring/review. |
-| Orchestrator changes design system or tokens, or authors/promotes standalone mockups | `design-system.md` "Design system and mockup baseline", including its authoring section for standalone mockups. Add `ux-principles.md` for UI/UX. |
-| Effective `figma` at Lite scope, Standard design/review or design-promote recovery | `design-system.md` "Figma publication and recovery" and this file's "Figma Design authoring". |
-| Effective `claude_design` at Lite scope or deferred promotion | `design-system.md` "Claude Design Lite publication and recovery". |
+| Orchestrator changes design system or tokens, or authors/promotes standalone mockups | `design-system.md` "Design system and mockup baseline". Standalone mockups use "12. Authoring, token decisions, rule survival". Add `ux-principles.md` for UI/UX. |
+| Effective `figma` at Lite scope, Standard design or its design-review reconciliation and inline fixes, or design-promote recovery | `design-system.md` "Figma publication and recovery" and this file's "Figma Design authoring". |
+| Effective `claude_design` at Lite scope or deferred publication at design-promote | `design-system.md` "Claude Design Lite publication and recovery". |
+| Dev interpreting plan declarations or a fix's impacted checks | `sprint-lifecycle.md` "Plan file format" or "Impacted test set", respectively. |
+| Dev applying review fixes or an owner handling a memory-fix dispatch | `review-policy.md` "Verify before applying" or "Memory-fix dispatch", respectively. |
+| Dev creates or resolves stubs, adds commands/subcommands or edits framework source | `git-strategy.md` "TODO stubs", `artifact-layout.md` "Tech reference docs (mandatory for every chosen tech)" or `sprint-lifecycle.md` "Self-hosting", respectively. For generated views also read this file's "Canonical path -> per-provider path". |
+| Dev writes or edits documentation | `artifact-layout.md` "Documentation economy (iron rule)". |
+| Quality or Combined with active documentation checks | `artifact-layout.md` "Paths (decomposition enabled)", applicable "Paths (decomposition disabled)", "Document provenance", "Document representation rule", "Single Source of Truth (iron rule)", "Document responsibility" and "Naming". Add "Tech reference docs (mandatory for every chosen tech)" for tech references. |
+| Quality or Combined reviewing design correctness | `design-principles.md`. |
 | Advisor | Only named paths in consult `context`, plus its bundle. `checkpoints.md` grants classify gates. |
 | Researcher | Orchestrator reads `design-principles.md` §11 if absent. Researcher gets named inputs and its bundle. Codex read-only is role policy. |
 
 ### Declared tool policy
 
-Dispatch and act within the role definition, `sprint-lifecycle.md` "Self-hosting" phase grants and `artifact-layout.md` "Agent memory". For out-of-policy instructions return `QUESTION` (reviewers use the question carrier in `review-policy.md` "Gate Verdict Format") without acting.
+Dispatch and act within the role definition, `sprint-lifecycle.md` "Self-hosting" phase grants and `artifact-layout.md` "Agent memory". Stop on out-of-policy instructions and return `QUESTION` naming the contradiction. Reviewers use the question carrier in `review-policy.md` "Gate Verdict Format".
 
 ## Task-class variants and routing
 
-`variants` in canonical frontmatter may change only Claude `model`/`effort` and Codex `model`/`model_reasoning_effort`. `sync.js` renders the base body and permissions as `<base>-<suffix>` (`escalated`, `mechanical`, `runner`), rejecting malformed metadata or name collisions. Use base `asd-dev` for `standard`. Dev variants: `escalated` = Opus/high or Sol/xhigh, `mechanical` = Haiku/high or Terra/high. Generated configuration stays read-only.
+`variants` in canonical frontmatter may change only Claude `model`/`effort` and Codex `model`/`model_reasoning_effort`. `sync.js` renders the base body and permissions as `<base>-<suffix>` (`escalated`, `mechanical`, `runner`), rejecting malformed metadata or name collisions. Use base `asd-dev` for `standard`. Generated configuration stays read-only.
 
-Tester is unrouted. Its `runner` (Haiku/medium or Luna/medium) runs the named terminal or impacted suite and reports pass/fail plus first failure lines. Base Tester authors, prunes and triages red runs. Log `route <ids>: <standard|runner>, dispatch HEAD <sha>` for recovery per `sprint-lifecycle.md` "Creator dispatch recovery".
+Tester is unrouted. Its `runner` runs the terminal full suite or an impacted rerun without test changes. Report pass/fail and first failure lines. Base Tester authors, prunes and triages red runs. Log `route <ids>: <standard|runner>, dispatch HEAD <sha>` for recovery per `sprint-lifecycle.md` "Creator dispatch recovery".
 
 Before Dev dispatch run `node .asd/runtime.js route-task --input <path|->` with JSON by file or stdin. Inputs:
 
 - `kind` (`command`|`mechanical`|`standard`).
 - `objectiveInputs` and `failedObjectiveCheck` (booleans), `checks` (string array), `correctionAttempts` (integer ≥ 0), optional `effortRaised` (boolean, default false).
 - `priorTier` (optional, `mechanical`, `standard` or `escalated`; legacy `critical` means `standard`) for redispatch of the same task ID only. New review-fix IDs start without it.
-- `risks` (names or `{name, target}`; `target` is `change` or `artifact`, default `change` for bare names). Apply `sprint-lifecycle.md` "Plan file format" Material risk declaration also to review-fix deltas. Reserved classes in `runtime.js` `RESERVED_CHANGE_RISKS` require `change`.
+- `risks` (array of names or `{name, target}`; `target` is `change` or `artifact`, default `change` for bare names). Apply `sprint-lifecycle.md` "Plan file format" Material risk declaration also to review-fix deltas and substantive rule edits. Reserved classes in `runtime.js` `RESERVED_CHANGE_RISKS` require `change`.
 
-Select dispatch by `execution`, `tier` and `reason`. Store `{execution,tier,reason,raise_effort,resolved_model}` in `state.json.task_routing[taskId]`. Map `raiseEffort` to `raise_effort` and derive `resolved_model` from `model_families`. The decisions-log routing line ends `; risk <declaration>` with comma-separated declarations (prefix task IDs when combined) and `via <check>` after each `none` or `artifact` value.
+Use the returned `execution`, `tier`, `reason` and `raiseEffort`. Invalid input blocks dispatch. Store `{execution,tier,reason,raise_effort,resolved_model}` in `state.json.task_routing[taskId]`. Map `raiseEffort` to `raise_effort` and derive `resolved_model` from `model_families`. The decisions-log routing line ends `; risk <declaration>` with comma-separated declarations (prefix task IDs when combined) and `via <check>` after each `none` or `artifact` value.
 
-| Task evidence | Base tier |
-|---|---|
-| Change risk | `escalated` for `migration`, `broad-reasoning` or `cross-domain`, otherwise `standard`, never `mechanical`. |
-| Deterministic command, no change risk | `mechanical` with `kind: command`, objective inputs and `deterministic-state`. |
-| Objective mechanical work, no change risk | `mechanical` with `kind: mechanical`, objective inputs, `deterministic-check` and `exhaustive-match-validation`. |
-| Other | `standard`. |
+Change risk selects `escalated` for `migration`, `broad-reasoning` or `cross-domain`, otherwise `standard`, never `mechanical`. With `objectiveInputs: true`, supply `deterministic-state` for `command`, or `deterministic-check` and `exhaustive-match-validation` for `mechanical`.
 
-Keep the higher of base and prior tiers. After a failed objective check with at least one correction attempt, `raiseEffort: true` keeps that tier if effort has not been raised. Redispatch at +1 effort on Claude. Codex ignores effort. Re-route a repeated failure with `effortRaised: true` to advance one tier, capped at `escalated`.
-
-Only a deterministic command at `mechanical` without risk or a failed check after correction returns `execution: command`. Otherwise use `agent`. Reason priority: `effort-step`, `risk:<name>`, `failed-objective-check`, `no-downgrade`, `artifact-risk:<name>`, `deterministic-command`, `objective-mechanical`, `normal`. Invalid input blocks dispatch. Judge reviewer scope and risk independently of creator tier.
+On `raiseEffort: true`, re-dispatch the same role at one level higher effort on Claude. Codex role effort stays fixed. Re-route another failed check with `effortRaised: true`. Assess reviewer scope and risk independently of creator tier.
