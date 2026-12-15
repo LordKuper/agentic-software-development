@@ -31,7 +31,7 @@ test('README.md agent-count claims match the actual .asd/agents/*.md file count'
   const plan = sync.buildSyncPlan(REPO_ROOT);
   const definitionMatches = [...readmeText.matchAll(/(\d+) agent definitions/g)];
   const providerCounts = ['agent-claude', 'agent-codex'].map((kind) => plan.filter((item) => item.kind === kind).length);
-  assert.deepStrictEqual(definitionMatches.map((match) => Number(match[1])), providerCounts, 'Sprint 038 AC-12: README counts both provider rosters, including the Codex-only quota alternatives');
+  assert.deepStrictEqual(definitionMatches.map((match) => Number(match[1])), providerCounts, 'Sprint 046 AC-5: README counts the generated roster for each provider');
 });
 
 test('every .asd/templates/**/*.json file parses as valid JSON', () => {

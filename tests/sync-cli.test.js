@@ -16,21 +16,15 @@ test('`node .asd/sync.js --check` reports every item current (no drift), includi
   // enumeration). Independently enumerate the expected full-file targets
   // straight from disk (not via sync.js) and assert each one was planned.
   const targets = new Set(parsed.items.map((item) => item.target));
-  const agentsDir = path.join(REPO_ROOT, '.asd', 'agents');
-  for (const f of fs.readdirSync(agentsDir)) {
-    if (!f.endsWith('.md')) continue;
-    const name = f.slice(0, -3);
-    assert.ok(targets.has(`.claude/agents/${name}.md`), `sync plan missing .claude/agents/${name}.md`);
-    assert.ok(targets.has(`.codex/agents/${name}.toml`), `sync plan missing .codex/agents/${name}.toml`);
-  }
-  const codexAgents = [...targets].filter((target) => /^\.codex\/agents\/.+\.toml$/.test(target));
-  const primaryAgents = codexAgents.filter((target) => !target.endsWith('-quota.toml'));
-  const expectedPrimary = canonAgents().flatMap(({ name, meta }) => [
+  const expectedAgents = canonAgents().flatMap(({ name, meta }) => [
     name, ...Object.keys(meta.variants || {}).map((suffix) => `${name}-${suffix}`),
-  ]).map((name) => `.codex/agents/${name}.toml`).sort();
-  assert.deepStrictEqual(primaryAgents.sort(), expectedPrimary, 'Sprint 038 AC-12: the sync plan includes every canonical role and tier variant');
-  assert.deepStrictEqual(codexAgents.filter((target) => target.endsWith('-quota.toml')).sort(), primaryAgents.map((target) => target.replace(/\.toml$/, '-quota.toml')).sort());
-  assert.ok(![...targets].some((target) => /^\.claude\/agents\/.+-quota\.md$/.test(target)));
+  ]);
+  for (const [provider, extension] of [['claude', 'md'], ['codex', 'toml']]) {
+    const prefix = `.${provider}/agents/`;
+    const actual = [...targets].filter((target) => target.startsWith(prefix) && target.endsWith(`.${extension}`));
+    const expected = expectedAgents.map((name) => `${prefix}${name}.${extension}`);
+    assert.deepStrictEqual(actual.sort(), expected.sort(), `Sprint 046 AC-5: ${provider} registers exactly the canonical roles and task variants`);
+  }
   const skillsDir = path.join(REPO_ROOT, '.asd', 'skills');
   for (const name of fs.readdirSync(skillsDir)) {
     if (!fs.existsSync(path.join(skillsDir, name, 'SKILL.md'))) continue;
