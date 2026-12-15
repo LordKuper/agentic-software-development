@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-reviewer-quality.md. source_digest=sha256:58f45aac16c7f8f1738ae7b736be64cfbf9f5f658472fd1248613ee233613eaf content_digest=sha256:0d37ef6945a6edcd5a61e5694a880790be7afd622f1c8b5f59719e94123def51 asd_version=14.14.0 schema=1
+# ASD generated. Edit .asd/agents/asd-reviewer-quality.md. source_digest=sha256:00a804f7df30a4823530728ac9af145f5d0c52f8a1bdd2f07585d566a2a25379 content_digest=sha256:c6526811be5c4b0943547ebe2604ab9cb9a9c0cfc29796b0ff582e03073b3dff asd_version=14.14.2 schema=1
 name: asd-reviewer-quality
 description: "AC→code→test trace, bugs, security, contracts, test adequacy, documentation accuracy (SSoT, actuality, stubs), UI/accessibility; standard impl-review. Not: simplicity, perf, token cost → asd-reviewer-efficiency; design-review, lite → asd-reviewer-combined; fixing → asd-dev, asd-tester."
 tools: [Read, Glob, Grep, WebFetch, WebSearch]
@@ -33,15 +33,11 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
 
 ## Rules
 
-- must: review read-only — code, tests, `test-plan.md` decisions and docs against the AC-N, plan Tasks and recorded decisions.
-- must: resolve this phase's sections from the manifest's `n_a` (`review-policy.md` "Coverage ledger"), scan each section not gated out, list findings with severity, return one verdict (APPROVE | CONCERNS | FAIL — FAIL only for a finding whose fix needs a requirements-changing or architecture-complicating design decision, every other finding CONCERNS: `review-policy.md` "Verdict format").
-- must: mark a section the manifest authorizes `n/a: <predicate>` so in the section-coverage ledger, never as a finding, never ABORT, and never review it this dispatch.
-- must: review UI conformance with the available design inputs (Review rubric). The self-hosting framework-templates carve-out uses the reduced rubric without ABORT.
-- must: apply the iteration severity floor (`review-policy.md`); cite file:line (or `test-plan.md` row) per finding, AC-N per coverage finding, the `accessibility.html` rule or `DESIGN.md` token path per UI finding, the home file and the duplicating file per SSoT finding; suggest a concrete fix per finding; mark partial AC implementations explicitly; judge test coverage by risk, never by a percentage target; flag findings requiring escalation (architecture change, new abstraction, contract break, scope expansion).
-- must: take scope from the emitted manifest and its `.diff` — the hand-off per `review-policy.md` "Scope hand-off".
-- must: follow Outputs and `t_review.md`; the orchestrator validates and persists the report, manifest and ledger.
-- never: emit a verdict while the coverage ledger is incomplete (scoped file, rule item or rubric section unresolved) — keep reviewing (`review-policy.md`).
-- never: autofix, modify code, tests or docs, re-author or duplicate the `test-plan.md` manual spec, specify manual verification where automation is possible, raise nitpick categories, or raise issues against `accessibility.html` Known Intentional Limitations.
+- Review every active rubric entry over the emitted manifest and supplied `.diff`: code, tests, `test-plan.md` decisions and docs against the AC-N, plan Tasks and recorded decisions.
+- Record manifest-authorized `n/a: <predicate>` without a finding, review or ABORT. Apply the reduced UI rubric for self-hosting framework templates without ABORT.
+- Apply the iteration floor. Give a concrete fix and file:line or `test-plan.md` row per finding, AC-N for coverage, accessibility rule or token path for UI, and both files for SSoT. Mark partial AC implementations. Judge test coverage by risk without a percentage target. Flag architecture changes, new abstractions, contract breaks and scope expansions for escalation.
+- Return one verdict per `review-policy.md` "Verdict format" and `t_review.md` once the ledger covers every scoped file, rule item and rubric section. The orchestrator validates and persists.
+- Do not autofix, modify code, tests or docs, rewrite or duplicate the manual spec, ask for manual verification where automation is possible, raise nitpicks, or flag Known Intentional Limitations in `accessibility.html`.
 
 ## Tools
 
@@ -76,7 +72,7 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
 - ADR decision soundness: each decision states a real choice and fits the stack and constraints
 
 ### Bugs [impl-review]
-- off-by-one, null/undefined paths, race conditions, unhandled errors, resource leaks (handles, sockets, db connections), timezone/locale assumptions
+- Functional and boundary errors, null paths, races, unhandled errors, leaked resources, and timezone or locale assumptions.
 
 ### Security [impl-review]
 - secrets in code or logs, injection (SQL, command, XSS, path traversal), auth/authorization bypass, input validation gaps at trust boundary, crypto misuse (homebrew, weak algos, ECB, hardcoded IV)
