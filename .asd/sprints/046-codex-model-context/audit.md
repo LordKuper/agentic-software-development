@@ -49,7 +49,9 @@ responsibility:
 
 ## Rule disposition inventory
 
-Each row names source blocks by heading or subject. **Keep** preserves a contract or project decision. **Shorten** keeps its applicable rule and removes execution advice or repeated explanation. **Remove** applies to the specifically identified obsolete or duplicated material. Where a listed block mixes distinct requirements and advice, the parts have separate dispositions. Plan and implementation should trace changed blocks to this inventory and resolve any finer mixed cases against the same criteria.
+These are orchestrator proposals for content review. Scope approval covered the criteria for evaluating the rules. Rule wording edits already made on this branch are drafts pending the user's direction on those proposals.
+
+Each row names source blocks by heading or subject. **Keep** preserves a contract or project decision. **Shorten** keeps its applicable rule and removes execution advice or repeated explanation. **Remove** applies to the specifically identified obsolete or duplicated material. Where a listed block mixes distinct requirements and advice, the parts have separate dispositions. Trace changed blocks back to the reviewed decisions.
 
 ### Rules
 
@@ -142,3 +144,89 @@ All template paths below are under `.asd/templates/`. Keep data fields, literal 
 | `release-manifest.json`, `sync-state.json` | Keep machine data and schema/ownership interpretation. Update family and hashes with canonical changes. |
 
 Historical sprint files and temporary outputs provide evidence, while their templates and current governing rules appear above. Generated provider views are checked for consistency with these sources.
+
+## Providers.md advisor recommendations for approval
+
+The advisor compared providers.md at commit 94d852cf, after the Terra and quota changes, with the local prose draft based on cd5c466d. Numbers in this sheet identify proposals for approval. Line references refer to the draft unless marked baseline. This consultation did not change provider rules.
+
+The user approved this document's 50-item list. Item 10 retains the persistent-session requirement in AC-8. Existing mandatory reads in AGENTS.md remain authoritative. Review and approval of other documents are separate.
+
+### Host and operation contracts
+
+| No. | Block | Advisor recommendation |
+|---|---|---|
+| 1 | Introduction, line 3 | **Remove** the overview. The file title and mappings explain the purpose. State the semantic-operation rule once by its table. |
+| 2 | Paths and ownership, 5–15 | **Shorten.** Keep real paths, the managed-block boundary, ownership of only the hook entry and actual hook invocation. Drop the explanation of why the skill trees differ. Ownership is not inferable from a filename. |
+| 3 | Orphans, 17–19 | **Shorten.** Keep check and explicit apply target, ownership marker, force for edited orphans and preservation of unmarked files. Link the sync skill. Traversal and empty-directory cleanup belong to implementation. |
+| 4 | Operation map, 21–33 | **Shorten.** Keep host mappings, Claude completion notification, fixed Codex role effort, and authorities for choices and Figma. Refer to the Codex stop operation exposed in the session. This session exposes interrupt_agent. Avoid treating one timeout limit as universal. |
+| 5 | Choice tool and chat fallback, 35 | **Shorten with correction.** Preserve choices and selection rules, stable consecutive numbering, acceptance of an unambiguous numeric reply, waiting for missing answers and chat fallback on failed or unavailable delivery. The draft omits the explicit numeric reply rule from baseline line 47. |
+| 6 | Web access, 37 | **Shorten.** Keep the key and modes, inheritance, grant equivalence and the distinction between validated configuration and unverified subagent enforcement. Refer to Core for untrusted data. Restrict the fetch limitation to configurable role grants, since the current web tool can open URLs. |
+| 7 | Scout fallback, 30 | **Shorten.** The operation row only needs the condition for a local read command and the Scout role reference. Its definition owns the allowed operations. |
+| 8 | File writes and stdin, 39 | **Shorten.** Retain file-edit operation for artifacts and stdin for process input. External Review owns the steps that prepare its prompt. |
+| 9 | Reviewer grants, 41 | **Shorten with correction.** Distinguish host permissions from role policy. Account for both owned memory and the payload-named return file for internal reviewers. The wrapped subprocess has its own read-only boundary, and the wrapper returns text. Review Policy defines exact allowances. |
+| 10 | Long tests, 43–45 | **Shorten.** Require the same invocation to survive the initial wait and make complete stdout, stderr and exit code retrievable. The advisor would permit an equivalent retention mechanism where available. AC-8 explicitly calls for a persistent session, so equivalent-mechanism wording needs a separate content decision. |
+| 11 | Dispatch header, 47–49 | **Shorten.** Keep Claude maxTurns enforcement, advisory Codex budgets, and lack of an ASD turn cap for the wrapped CLI. Link the payload schema, interrupted dispatch and wave-sizing owners. |
+| 12 | Emitted metadata, 51–53 | **Shorten.** Retain that Claude effort is emitted but not observable or enforceable through dispatch. Omit a general list that repeats agent frontmatter. |
+| 13 | General liveness, 55–57 | **Shorten.** Refer to lifecycle for cadence, stalls and recovery. Remove the old verification date and blanket reread instruction. |
+| 14 | Claude liveness, 59–63 | **Shorten.** Keep transcript path, STALL, exit 2, returns format and persistence validation, Monitor limits and rearming, fallback availability, and deadline greater than interval. A sentence is enough for unavailable progress signals. |
+| 15 | Codex liveness, 65–67 | **Shorten.** Keep elapsed-budget monitoring in the absence of a progress signal and a reference to the session's stop operation. Remove the old issue number. |
+| 16 | Figma authoring, 69–71 | **Shorten with correction.** Keep permission on the confirmed destination, skill prerequisites and file key plus node IDs. New files start from an approved drafts destination and receive their key after creation. Existing-file authoring receives the confirmed key. The draft conflates these inputs. |
+| 17 | Model families, 73–86 | **Keep** the manifest mirror, alias-only frontmatter and render-time mapping. Remove the update explanation, which adds no rule. |
+| 18 | External review routes, 88–90 | **Shorten.** Keep Claude → Codex CLI, Codex → Claude CLI by default, and opt-in Codex CLI via review.codex_profile. Distinguish wrapper model from wrapped profile model. External Review owns availability and outcomes. |
+| 19 | Model quotas, 92–94 | **Shorten.** Keep the existing Codex failure path and named Claude alternatives, eligibility and preserved role/grants. Protocol owns retry count, logging and the separate subprocess exception. |
+
+### Context grants
+
+| No. | Block | Advisor recommendation |
+|---|---|---|
+| 20 | Bundle builder, 96–100 | **Shorten.** Keep CLI, role/phase/wildcard, base role for variants, path#heading, ordering and deduplication, and exit 1 without a write on unresolved references. Runtime consumes the JSON. |
+| 21 | Orchestrator and standalone, 101–116 | **Keep.** These rows define phase and skill inputs. Move rare cases to a conditional grant only if trigger and required read remain explicit. |
+| 22 | Advisor, 117 | **Shorten.** Keep named inputs, trust boundary, gate classification, scope and advice format. Drop the broad Signals table if the role itself retains its ABORT contract. |
+| 23 | Scout, 118 | **Keep.** The grant already covers read limits, inputs and outputs concisely. |
+| 24 | Researcher, 119 | **Keep.** Named inputs, evidence, project policy, read/write limits and return shape suffice. |
+| 25 | Dev, 120 | **Shorten selectively.** Keep write and commit limits, project commands, required checks, return format and memory scope. Add conditional grants for memory fixes, stubs, tech refs, generation paths and self-hosting as applicable. Keep plan, impacted tests and autofix inputs reachable where Dev acts on them. |
+| 26 | Tester, 121–124 | **Shorten selectively.** Keep authoring policy for the base Tester and command, scope, long-run and report contracts for execution. Variants share the base grant, so removing material also affects the author. Preserve the three phase-specific rows. |
+| 27 | External wrapper, 125–127 | **Shorten.** Keep launch, subprocess limits, manifest, outcomes, result transformation and stalemate. Drop internal rubrics and internal coverage ledger from wrapper inputs. |
+| 28 | Quality, 128–129 | **Shorten.** Keep correctness, acceptance evidence, severity, ledger, machine verdict and project standards. Use applicable conditional document/UI inputs. Keep Manual steps, Test plan and Input sources in implementation review. |
+| 29 | Efficiency, 130–131 | **Shorten.** Keep complexity, cohesion, duplication, resource cost, relevant performance criteria, ledger and verdict. Remove full design and document templates from the default grant. |
+| 30 | Combined, 132–134 | **Shorten.** Keep both rubrics and their phase applicability. Move implementation-only inputs to implementation review and bind UI and document refs to the review scope. |
+
+**Dependency for 21–30.** Root AGENTS.md line 4 still requires every agent to read the full core.md, custom-common-rules.md and language-policy.md. Narrower bundles do not replace those reads. Any change to that requirement is a separate proposal.
+
+### Conditional reads and grants
+
+| No. | Block | Advisor recommendation |
+|---|---|---|
+| 31 | Entry, resume, rollback and closure, 139–144 | **Shorten with correction.** Separate Workflows at entry, state/timing recovery at resume, Re-run and applicable resets on rerun or rollback, PR phase for merged-unclosed or release retry, Sprint immutability for closure, and Git policy for a dirty tree. Restore rollback and release retry triggers. |
+| 32 | Gate and criterion cost, 145 | **Keep** exact triggers. Gate class uses Gate inventory; scope amendment and review cap use criterion cost; amendment also uses Scope amendment and its reset rules. |
+| 33 | Dispatch and recovery, 146 | **Shorten.** Attach each read to its event: payload at launch, active-host liveness, recovery according to owner, launch quota and advice relay only when applicable. |
+| 34 | Friction, 147 | **Shorten.** Name both triggers, before logging an F-N and before analyzing it in retro. The single-word label does not specify when to load it. |
+| 35 | Paths, registry and provenance, 148 | **Shorten with correction.** The enabled map owns common paths. The disabled map overrides flat persistent destinations only. Preserve registry-change and provenance/canonical-status triggers. |
+| 36 | Self-hosting, 149 | **Shorten.** Read it before infrastructure writes and before deriving delegated write scope for infrastructure. Its use is conditional on the affected surface. |
+| 37 | Findings, UI and technical references, 150–152 | **Shorten.** Keep classification, authoring conditions for inline design fixes, conditional UI grants, and technical-reference policy before both adding and approving a reference. |
+| 38 | HTML, 160 | **Keep.** User-facing HTML uses shell policy. Inline authoring or migration also needs provenance, representation and responsibility. |
+| 39 | UI roles and baseline, 161 | **Keep.** Recipient roles, UI trigger and concrete inputs.ux input define the grant. |
+| 40 | Inline design and tokens, 162–163 | **Shorten.** Preserve Lite promotion, project design rules, token decisions and the exact standalone-mockup authoring section. |
+| 41 | Remote design modes, 164–165 | **Shorten.** Keep effective modes and separate phase/recovery conditions. Figma includes reconciliation and inline fixes. Claude Design includes deferred publication at promotion. |
+| 42 | Advisor and Researcher, 166–167 | **Shorten.** Advisor gets named paths and its bundle, gate grants for classification only. The orchestrator reads the Researcher section; Researcher gets named inputs and its bundle. Codex read-only limits are role policy. |
+| 43 | Conditional grant paths, 154–167 | **Keep** unambiguous repository-relative paths or one explicit base for the table. The prior table's base label does not apply here, and payload readers must resolve the references. |
+| 44 | Tool policy, 169–171 | **Shorten.** Keep role, phase grant and owned memory boundaries plus QUESTION naming the contradiction and the reviewer carrier. |
+
+### Variants and routing
+
+| No. | Block | Advisor recommendation |
+|---|---|---|
+| 45 | Variant generation, 173–175 | **Shorten.** Keep allowed fields, suffixes, shared body and grants, collision check and the base name for standard. Agent frontmatter and README already own/mirror specific assignments. Preserve Terra if that assignment is restated. |
+| 46 | Tester runner, 177 | **Shorten with correction.** Keep both triggers: terminal full suite or an impacted rerun without test changes. First failure lines, red-run handoff and HEAD log are recovery inputs. The draft broadens runner eligibility. |
+| 47 | Routing CLI and inputs, 179–184 | **Keep.** Preserve file/stdin, types, defaults, required keys, risks array, same-task priorTier, new fix ID and fail-closed invalid input. It is an executable interface. |
+| 48 | Routing results and log, 186 | **Keep.** Preserve result fields, raiseEffort → raise_effort, calculated resolved_model, task-state key and risk/via log contract. Runtime does not persist these for the caller. |
+| 49 | Risk, evidence and effort, 184 and 188–195 | **Shorten.** Keep risk classes, reserved values, evidence for mechanical routing, separate review-fix risk and state updates on raiseEffort. Claude may increase effort; Codex named role effort remains fixed. Lifecycle owns the declaration and runtime owns tier calculation. Substantive changes can carry change risk in Markdown. |
+| 50 | Bare command, reason precedence and review independence, 197 | **Remove** the manual restatement of the algorithm. Require the caller to use execution, tier and reason, and assess review independently. Runtime requires both an empty risk array and no failure after the correction attempt before returning a bare command; the draft's free-text shortcut is ambiguous. |
+
+## Disposition validation
+
+The user approved the provider, protocol and checkpoint reviews individually, then delegated approval of advisor recommendations on all remaining files. The audit inventory above remains the basis for unchanged files and unchanged sections. Three final advisor passes checked the paused drafts against it.
+
+- Rule sources — Core keeps the independent Workflow entry, explicit authority, mandatory reads and non-inherited context. Artifact Layout retains approved-only HTML token deltas. Code Style retains public/exported member documentation, deliberate nondeterminism and exact regression evidence. Design rules retain structured evidence, admission criteria and verification. External Review keeps path-only scope, wrapper return and orchestrator persistence. Git, language, review, lifecycle and UX rules retain permissions, literals, hard conditions, recovery and mandatory checks. Project-owned rules and recorded settings remain in force. See 28dc7690.
+- Workflows and standalone skills — Keep phase, write and recovery contracts. In particular keep the Audit mechanical skip, interrupted Scope re-entry, the enabled PRD gate, Figma recovery before publication, one route per included stub, compatibility ordering and settings defaults. The default internal reviewer context keeps the shared scope map and External Review enablement; external-only preflight reads are conditional. See 0110cf37 and c10bca68. The phase shims, workflow JSON, hooks and historical migration logic already express required interfaces and remain in force.
+- Role definitions and templates — Retain permissions, proof, scope, rubric identifiers and exact results. The actual wrapped prompt receives the caller's floor; the wrapper returns findings for persistence to filter and record. Keep the scope-manifest slot, machine formats, authoring metadata and asset structure. Remove repeating prose from the changed templates; keep the other 32. See d0319609 and 505fa56b. Integrated tests enforce the literal rubric-composition, trailer and retro choice contracts.

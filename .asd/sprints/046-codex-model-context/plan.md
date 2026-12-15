@@ -35,38 +35,38 @@ Test-only: tests/sync-cli.test.js tests/sync-render.test.js tests/contract-templ
 Material risk: change: broad-reasoning
 Reachability: impl writes canonical selectors and sections in providers.md; subsequent dispatches consume them via runtime context after the canonical edits land; until the change lands the previous grant rows and rule titles remain authoritative together.
 
-- [ ] Cover AC-2, AC-3, AC-6 and AC-7 in `.asd/rules/providers.md`. Retain host operation and path mappings, actual capability differences, input/output contracts and routing grammar. Narrow existing role and phase grants to required sections. Check all affected role/phase references, the external wrapper boundaries, and measured prose bytes independent of the grant block.
-- [ ] Cover AC-8. Record a terse requirement in the provider operation mapping: a test run expected to outlast the initial wait must retain its full output and process exit code in a persistent session. Document evidence and link from the owning Tester rule only when needed.
+- [x] Cover AC-2, AC-3, AC-6 and AC-7 in `.asd/rules/providers.md`. Retain host operation and path mappings, actual capability differences, input/output contracts and routing grammar. Narrow existing role and phase grants to required sections. Check all affected role/phase references, the external wrapper boundaries, and measured prose bytes independent of the grant block.
+- [x] Cover AC-8. Record a terse requirement in the provider operation mapping: a test run expected to outlast the initial wait must retain its full output and process exit code in a persistent session. Document evidence and link from the owning Tester rule only when needed.
 
 ### Task 4: Condense agent role instructions
 Material risk: change: broad-reasoning
 
-- [ ] Cover AC-2, AC-3, AC-4 and AC-6 in `.asd/agents/`. Preserve each role's tool access, preconditions, required evidence and output formats, including exact rubric headings and gate signals. Remove duplicated advice at the consuming site when its owning rule remains in scope under Task 3.
-- [ ] Compare affected generated bodies and actual role/phase bundle sizes with the baseline. Verify agent input/output schemas, required rubric headings and both generated provider views.
+- [x] Cover AC-2, AC-3, AC-4 and AC-6 in `.asd/agents/`. Preserve each role's tool access, preconditions, required evidence and output formats, including exact rubric headings and gate signals. Remove duplicated advice at the consuming site when its owning rule remains in scope under Task 3.
+- [x] Compare affected generated bodies and actual role/phase bundle sizes with the baseline. Verify agent input/output schemas, required rubric headings and both generated provider views.
 
 ### Task 5: Validate persistent runs and address measured test bottlenecks
 Material risk: change: test evidence and timing comparability
 Test-only: tests/**
 
-- [ ] Cover AC-4, AC-8 and AC-9. Check that long runs preserve output and exit status after the initial wait. Repeat the full-suite baseline and record Node process duration, launch/setup overhead and slow cases separately. Use the same host, Node invocation, child Git setup and suite selection for comparisons.
-- [ ] Apply a focused optimization only where repeated measurements and inspection identify avoidable setup or duplicate proof. Preserve distinct behavior and representative fixtures. Record any intentionally retained expensive cases and why. Run the full suite again and compare with the baseline.
+- [x] Cover AC-4, AC-8 and AC-9. Check that long runs preserve output and exit status after the initial wait. Repeat the full-suite baseline and record Node process duration, launch/setup overhead and slow cases separately. Use the same host, Node invocation, child Git setup and suite selection for comparisons.
+- [x] Apply a focused optimization only where repeated measurements and inspection identify avoidable setup or duplicate proof. Preserve distinct behavior and representative fixtures. Record any intentionally retained expensive cases and why. Run the full suite again and compare with the baseline.
 
 The orchestrator records the Task 5 timing and coverage conclusions in the sprint evidence. Two preliminary persistent-session runs both passed 342/342 and measured 42,882 and 68,522 ms inside Node. Work continued in the workspace during these runs; use them to identify candidate cases, not as the controlled before/after comparison.
 
 ### Task 6: Condense the other shared rule texts
 Material risk: change: broad-reasoning
 
-- [ ] Cover AC-2, AC-3 and AC-6 across `.asd/rules/*.md` excluding `providers.md`. Apply audit dispositions, preserve mandatory constraints, stage sequencing, paths and exact schemas. Keep heading references and parser-sensitive strings. Shorten rules to directly usable conditions and required evidence.
+- [x] Cover AC-2, AC-3 and AC-6 across `.asd/rules/*.md` excluding `providers.md`. Apply audit dispositions, preserve mandatory constraints, stage sequencing, paths and exact schemas. Keep heading references and parser-sensitive strings. Shorten rules to directly usable conditions and required evidence.
 
 ### Task 7: Condense workflow and skill instructions
 Material risk: change: broad-reasoning
 
-- [ ] Cover AC-2 and AC-6 in `.asd/workflows/` and `.asd/skills/`. Apply file-specific audit dispositions. Preserve source/owner boundaries, preconditions, phase sequencing, dispatch and recovery contracts, required artifact and output schemas, and exact gate tokens. Keep discovery shims and executable code whose instruction disposition is keep.
+- [x] Cover AC-2 and AC-6 in `.asd/workflows/` and `.asd/skills/`. Apply file-specific audit dispositions. Preserve source/owner boundaries, preconditions, phase sequencing, dispatch and recovery contracts, required artifact and output schemas, and exact gate tokens. Keep discovery shims and executable code whose instruction disposition is keep.
 
 ### Task 8: Condense templates and the wrapped review prompts
 Material risk: change: broad-reasoning
 
-- [ ] Cover AC-2 and AC-6 in `.asd/templates/`. Apply the audit to instruction-bearing schemas, comments and prompts including the actual wrapped review payloads. Keep headings/markers, field names, applicability, mandatory criteria and exact format consumed across hosts. Remove only redundant or discretionary passages. Record owner-controlled and embedded instructions that remain in force in the sprint evidence.
+- [x] Cover AC-2 and AC-6 in `.asd/templates/`. Apply the audit to instruction-bearing schemas, comments and prompts including the actual wrapped review payloads. Keep headings/markers, field names, applicability, mandatory criteria and exact format consumed across hosts. Remove only redundant or discretionary passages. Record owner-controlled and embedded instructions that remain in force in the sprint evidence.
 
 ## Risks
 
