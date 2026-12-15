@@ -50,3 +50,6 @@ responsibility:
 - 2026-12-15 — impl-test entry 2: full safety-valve retry green (343/343), 0 added/0 removed tests
 - 2026-12-15 — Impl-review DoD met. Combined APPROVE in wave-1/iter-02. Reused the full 343/343 pass at 11937e55653130a510e0985479a4a41ea726f839; the diff to the review head covers sprint records only. Green handoff accepted adaptively within the approved scope.
 - 2026-12-15 — design-promote skipped: no enabled persistent document or mockup in the frozen self-hosting scope.
+- 2026-12-15 — cleanup checkpoint a7c1f91fea9858b8ec3614a5916655c2b0131914
+- 2026-12-15 — cleanup: removed none; reverted none; verified n/a: no removals
+- 2026-12-15 — Retro complete: retrospective.html written and validated against the sprint HTML asset snapshot. Three workflow entries analysed, two framework actions and one systemic proposal. Existing Tester rules cover the third entry. Self-hosting skipped upstream issue publication.
