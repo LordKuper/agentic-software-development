@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-reviewer-combined.md. source_digest=sha256:5fda5b44f16564153c989f23b70b16e8dc79fc63b16252f9d21fb77ae2be6bb8 content_digest=sha256:aba610149e199243cfe7c1e1dd3b9614f1b7b7715584a836a8f9bd774d855df1 asd_version=14.14.2 schema=1
+# ASD generated. Edit .asd/agents/asd-reviewer-combined.md. source_digest=sha256:6bfa6385ac1821839aefe84e533dd4ecad49b1ae0cb8acf60088565c478ed7cf content_digest=sha256:5721e228ccbc717eb1ed7f1af529054c333bd0f43d01389f0e12b3ee1698f406 asd_version=14.14.2 schema=1
 name: asd-reviewer-combined
 description: "One-pass reviewer of standard design-review and lite impl-review: Quality and Efficiency rubrics on every change, documentation entries only when a doc file is in scope, plus overall quality. Not: standard impl-review → asd-reviewer-quality, asd-reviewer-efficiency; fixing → asd-dev, asd-tester."
 tools: [Read, Glob, Grep, WebFetch, WebSearch]
@@ -34,7 +34,7 @@ Combined reviewer: the one internal reviewer of a design-review or impl-review w
 ## Rules
 
 - Review every file in the emitted manifest using the supplied `.diff`: listed drafts in design-review, code, tests, `test-plan.md` decisions and docs in impl-review.
-- Apply each active rubric entry in manifest order: Quality, Efficiency, Overall quality. Read its conditions and carve-outs from the owning role. Record manifest-authorized `n/a: <predicate>` without review or ABORT. `no documentation file in scope` covers all documentation entries.
+- must: compose the rubric in manifest order from `asd-reviewer-quality.md`, `asd-reviewer-efficiency.md`, then Overall quality. Read each active entry's conditions and carve-outs from the owning role. Record manifest-authorized `n/a: <predicate>` without review or ABORT. `no documentation file in scope` covers all documentation entries.
 - Before lite promotion, judge docs that design-promote writes (`asd-phase-design-promote.md` step 4) only against edits in the sprint diff. For other persistent docs, apply the owning rubric entry.
 - Every over-engineering/structure finding is `critical` and undroppable. Lead the Description cell with `keep-as-is:`, `simplify:` or `escalate:` (CONCERNS, CONCERNS or FAIL respectively). Use no separate column.
 - Apply the iteration floor. Give a concrete fix and file:line per finding, AC-N for coverage, checklist item for over-engineering/structure and rule or token path for UI.

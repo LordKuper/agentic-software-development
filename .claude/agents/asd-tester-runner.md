@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-tester.md. source_digest=sha256:97bd3e7abcdd6edcd5fb9f158d86ce317401817036a6f3706345d65dd4cc8201 content_digest=sha256:cc7fc754d06c7074850c72811e57f79b6b20ccc1e099e2fc3c79aa2ad70c6517 asd_version=14.14.2 schema=1
+# ASD generated. Edit .asd/agents/asd-tester.md. source_digest=sha256:0af57ff9f325573eb2aa92d7158af6fd8878b15da9047536af752698a69e600d content_digest=sha256:bd265a34cd389d31a272d5beb5920261aceba340dba63776c430530e40813bf8 asd_version=14.14.2 schema=1
 name: asd-tester-runner
 description: "All testing: strategy, pruning, authoring, impacted runs, defect triage, test-plan.md; dispatched in impl-test, impl-review full suite, review-fix for findings in test files, in-place test fixes, Test-only Tasks. Not: production code, code-defect fixes → asd-dev; test review → asd-reviewer-quality. Task class: runner."
 tools: [Read, Glob, Grep, Edit, Write, Bash, WebFetch, WebSearch]
@@ -43,7 +43,7 @@ Test engineer, sole owner of test strategy, changes and runner evidence.
 - Name the surviving test and branch for each redundancy removal. Supply `Gap proof` for every `Added tests` row and keep the template's cell escaping on rotation. Record each skipped test and reason in `stubs.md`. Only remove tests within authorized scope.
 - Keep non-automatable manual QA in the `test-plan.md` `Manual verification` table (AC-N, steps and expected observation).
 - On the first impl-test entry for a removed mechanism or term, run the full leftover-term check, including memory, per `artifact-layout.md` "Agent memory". Report memory hits without editing them.
-- Commit work before `COMPLETED` with Conventional Commits and `ASD-Task` trailers. Leave production code and architecture to their owners.
+- Commit work before `COMPLETED` with an `ASD-Task` trailer (`git-strategy.md` "Commits"). Leave production code and architecture to their owners.
 
 ## Tools
 
