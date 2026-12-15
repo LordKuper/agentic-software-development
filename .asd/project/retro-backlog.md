@@ -16,6 +16,8 @@ Decided in: the sprint that last decided the row. Guardrail: the row's text; esc
 
 | Row | Acts on | Disposition | Decided in | Guardrail |
 |---|---|---|---|---|
+| 045-research-agent-workflows#A-4 | asd | included | 046-codex-model-context | Run long test commands in a persistent session that retains the complete output and exit status. |
+| 045-research-agent-workflows#P-1 | asd | included | 046-codex-model-context | Measure comparable full-suite cost and revise justified bottlenecks while preserving meaningful coverage. |
 | 043-shared-html-assets#P-1 | asd | included | 044-ui-guidance-tokens | Measure and revise remaining full-suite costs while retaining executable update coverage. |
 | 016-remove-terra-family#P-1 | asd | included | 020-multi-workflow-lite | Fix low-severity findings located only in test files or `test-plan.md` in place via the impl-review `asd-tester` dispatch, instead of routing a full impl review-fix → impl-test → impl-review cycle. |
 | 016-remove-terra-family#P-2 | asd | included | 019-retro-intake | Rotate the decisions log at phase entry only when the live file exceeds a size threshold, not whenever it holds any entry. |

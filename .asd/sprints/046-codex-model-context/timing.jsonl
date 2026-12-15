@@ -1,0 +1,10 @@
+{"op":"open","id":"scope#1","kind":"phase","parent":null,"start":"2026-12-15T09:09:37.000Z","attrs":{}}
+{"op":"open","id":"scope-research","kind":"dispatch","parent":"scope#1","start":"2026-12-15T09:13:29.820Z","attrs":{}}
+{"op":"open","id":"asd-researcher scope#1","kind":"dispatch","parent":"scope#1","start":"2026-12-15T09:13:37.350Z","attrs":{"agent":"asd-researcher","tier":"standard","model":"gpt-6.2-sol","context_bytes":3370}}
+{"op":"close","id":"asd-researcher scope#1","kind":"dispatch","parent":"scope#1","start":"2026-12-15T09:13:37.350Z","end":"2026-12-15T09:15:12.613Z","outcome":"done","attrs":{"agent":"asd-researcher","tier":"standard","model":"gpt-6.2-sol","context_bytes":3370}}
+{"op":"open","id":"wait approach choice","kind":"user-wait","parent":"scope#1","start":"2026-12-15T09:15:12.613Z","attrs":{"gate":"approach choice"}}
+{"op":"close","id":"wait approach choice","kind":"user-wait","parent":"scope#1","start":"2026-12-15T09:15:12.613Z","end":"2026-12-15T09:21:55.025Z","outcome":"done","attrs":{"gate":"approach choice"}}
+{"op":"open","id":"wait scope acceptance","kind":"user-wait","parent":"scope#1","start":"2026-12-15T09:22:20.561Z","attrs":{"gate":"scope"}}
+{"op":"close","id":"wait scope acceptance","kind":"user-wait","parent":"scope#1","start":"2026-12-15T09:22:20.561Z","end":"2026-12-15T10:14:58.941Z","outcome":"done","attrs":{"gate":"scope"}}
+{"op":"close","id":"scope-research","kind":"dispatch","parent":"scope#1","start":"2026-12-15T09:13:29.820Z","end":"2026-12-15T10:14:58.941Z","outcome":"done","attrs":{}}
+{"op":"close","id":"scope#1","kind":"phase","parent":null,"start":"2026-12-15T09:09:37.000Z","end":"2026-12-15T10:14:58.941Z","outcome":"done","attrs":{}}
