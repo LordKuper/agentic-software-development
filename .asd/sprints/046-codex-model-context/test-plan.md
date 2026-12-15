@@ -11,7 +11,7 @@ responsibility:
 
 | Entry | HEAD analysed | Scope |
 |---|---|---|
-| 1 | | full change surface |
+| 1 | c120f784 | full change surface |
 
 ## Risk → check decisions
 
@@ -55,6 +55,7 @@ The leftover-term sweep checked removed diff lines and retired Codex quota ident
 - HEAD: 899a3ee330aa66a9d01335779d42f7b21adaa017
 
 Seven interleaved before/after HTML CLI pairs passed. Overlapping nine independent checks cut the median case time from 1,100 ms to 732 ms and the process wall time from 1,201 ms to 835 ms. Median Node launch was 32 ms before and 31 ms after. The matched unfiltered pair used the same implementation revision, process options and selection with the test-only optimization toggled: 37.806 s before and 36.769 s after, 343/343 and exit 0 both times. Separate launch probes were 31 ms and 34 ms. One full pair establishes an observed difference only. Shared Git, snapshot, manifest and review cases retain distinct integration checks and their representative fixtures. The directly created linked fixture also passed both focused cases.
+- Line delta: tests +50/−26 (net 24); other +608/−838 (net -230)
 
 ## Defects
 
