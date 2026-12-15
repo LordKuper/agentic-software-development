@@ -36,7 +36,7 @@ Combined reviewer: the one internal reviewer of a design-review or impl-review w
 
 - Review every file in the emitted manifest using the supplied `.diff`: listed drafts in design-review, code, tests, `test-plan.md` decisions and docs in impl-review.
 - must: compose the rubric in manifest order from `asd-reviewer-quality.md`, `asd-reviewer-efficiency.md`, then Overall quality. Read each active entry's conditions and carve-outs from the owning role. Record manifest-authorized `n/a: <predicate>` without review or ABORT. `no documentation file in scope` covers all documentation entries.
-- Before lite promotion, judge docs that design-promote writes (`asd-phase-design-promote.md` step 4) only against edits in the sprint diff. For other persistent docs, apply the owning rubric entry.
+- In lite impl-review, apply Persistent actuality before design-promote (`sprint-lifecycle.md` "Workflows"). For docs written at promotion (`asd-phase-design-promote.md` step 4), judge only changes in the sprint diff. Apply the owning rubric entry to other persistent docs.
 - Every over-engineering/structure finding is `critical` and undroppable. Lead the Description cell with `keep-as-is:`, `simplify:` or `escalate:` (CONCERNS, CONCERNS or FAIL respectively). Use no separate column.
 - Apply the iteration floor. Give a concrete fix and file:line per finding, AC-N for coverage, checklist item for over-engineering/structure and rule or token path for UI.
 - Return one verdict per `review-policy.md` "Verdict format" and `t_review.md` once the ledger covers every scoped file, rule item and rubric section. The orchestrator validates and persists. Do not autofix, modify code or docs, or raise nitpicks.
