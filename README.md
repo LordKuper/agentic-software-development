@@ -32,7 +32,7 @@ When External Review is enabled, `/asd-init` and review preflight probe the sele
 
 ### Codex with a ChatGPT account
 
-Codex delegates use the canonical family map (`sol` → `gpt-6.2-sol`, `luna` → `gpt-6-luna`, `astra` → `gpt-6.2-astra`). Use Codex CLI 0.167.0 or later for `gpt-6.2-sol` with ChatGPT authentication. For a delegate startup error about an unsupported model, verify the installed CLI and check the generated agent view against the canonical mapping with `node .asd/sync.js --check`. [Model family map](.asd/rules/providers.md#model-family-resolution)
+Codex delegates use the canonical family map (`sol` → `gpt-6.2-sol`, `terra` → `gpt-6.1-terra`, `luna` → `gpt-6-luna`, `astra` → `gpt-6.2-astra`). Use Codex CLI 0.167.0 or later for `gpt-6.2-sol` with ChatGPT authentication. For a delegate startup error about an unsupported model, verify the installed CLI and check the generated agent view against the canonical mapping with `node .asd/sync.js --check`. [Model family map](.asd/rules/providers.md#model-family-resolution)
 
 Optional external tools auto-detected by `/asd-init`:
 
@@ -223,11 +223,11 @@ Phase skills (`asd-phase-*`) are dispatched internally by `/asd-sprint`/`$asd-sp
 
 ## Agents
 
-Nine specialized agents are canonically defined in `.asd/agents/` and generated per provider: `.claude/agents/*.md` for Claude Code, `.codex/agents/*.toml` for Codex. Each declares a model family alias per provider (Claude: fable/opus/sonnet/haiku; Codex: sol/luna/astra) and reasoning effort. `.asd/sync.js` resolves aliases to model IDs via `.asd/release-manifest.json`'s `model_families` table. Effort is shown as `model/effort`. The `haiku` family passes through to Claude Code's `haiku` alias: Haiku 5.5 on the Anthropic API, Haiku 4.5 on Bedrock, Vertex and Foundry unless `ANTHROPIC_DEFAULT_HAIKU_MODEL` is set. [Provider model families](.asd/rules/providers.md#model-family-resolution)
+Nine specialized agents are canonically defined in `.asd/agents/` and generated per provider: `.claude/agents/*.md` for Claude Code, `.codex/agents/*.toml` for Codex. Each declares a model family alias per provider (Claude: fable/opus/sonnet/haiku; Codex: sol/terra/luna/astra) and reasoning effort. `.asd/sync.js` resolves aliases to model IDs via `.asd/release-manifest.json`'s `model_families` table. Effort is shown as `model/effort`. The `haiku` family passes through to Claude Code's `haiku` alias: Haiku 5.5 on the Anthropic API, Haiku 4.5 on Bedrock, Vertex and Foundry unless `ANTHROPIC_DEFAULT_HAIKU_MODEL` is set. [Provider model families](.asd/rules/providers.md#model-family-resolution)
 
 **Orchestrator session model.** ASD never sets the main orchestrator's model; it is your session model. Recommended: Opus at `medium` effort as the default, Fable for long unattended or large runs. Raise effort before changing models; the dispatched agents below carry their own tiers.
 
-**Model quota retry.** If a host rejects a dispatch for the model's quota, ASD retries once when a compatible alternative is available, preserves the role and its grants, and logs the actual model and reason. Codex generates one `-quota` definition for each role and task variant. The fallback model/effort pairs are Sol → Astra/medium, Luna → Sol/medium, and Astra → Sol/high. Each fallback uses the same session provider. [Quota overrides](.asd/rules/providers.md#model-quota-overrides)
+**Model quota handling.** Codex follows the workflow failure path when quota prevents a dispatch. Claude Code retries once if a compatible alternate is available, preserving the role and grants and logging the model and reason. [Quota overrides](.asd/rules/providers.md#model-quota-overrides)
 
 Only the main orchestrator and its inline skills prompt you for a discrete decision. Claude Code uses `AskUserQuestion`. Codex uses the native choice widget when available, with the same choices in chat as a fallback. Both wait for your explicit answer. Creators relay hard or unresolved decisions as `QUESTION`. Reviewers use their `Escalations` or `Stalemate` verdict sections. [Provider mapping](.asd/rules/providers.md#semantic-operations---host-convention), [agent relay](.asd/rules/agent-protocol.md#relay)
 
@@ -238,10 +238,10 @@ Only the main orchestrator and its inline skills prompt you for a discrete decis
 | `asd-dev` | sonnet/high | sol/high | Server/CLI/library code and UI code (no tests; consumes DESIGN.md tokens where UI work applies) |
 | `asd-tester` | sonnet/high | sol/medium | All tests: risk-based selection, pruning, authoring at every level, suite runs (recorded with Scope `full` when every test file ran with no test-name filter, `named` for a named or name-filtered run, else `impacted`), manual verification specs. In review-fix it commits test changes before running the check and records the verified `HEAD` when the tested code, tests and stubs match that commit. Runs plan-declared `Test-only` Tasks in `impl`. |
 | `asd-dev-escalated` (variant) | opus/high | sol/xhigh | `asd-dev` for a task routed above `standard` (migration, broad repository reasoning, unfamiliar cross-domain work) |
-| `asd-dev-mechanical` (variant) | haiku/high | luna/high | `asd-dev` for verified deterministic, low-risk tasks |
+| `asd-dev-mechanical` (variant) | haiku/high | terra/high | `asd-dev` for verified deterministic, low-risk tasks |
 | `asd-tester-runner` (variant) | haiku/medium | luna/medium | `asd-tester` running a named suite scope (impl-review terminal suite, impacted re-runs, first-entry area runs), recording the run and reporting pass/fail with the first failure lines. |
 
-The orchestrator owns the sprint artifacts, state, decisions, manual-step validation, Git and release sequencing. `asd-dev` variants `-mechanical` (Haiku/Luna high) and `-escalated` (Opus/high and Sol/xhigh) keep the base role's permissions. The `standard` tier uses the base (Sonnet/Sol high). Routing escalates on qualifying change risk or a failed objective check. The base tester (Sonnet/high and Sol/medium) authors and triages, and `-runner` (Haiku/Luna medium) executes and records a scoped command. All tiers retain independent review.
+The orchestrator owns the sprint artifacts, state, decisions, manual-step validation, Git and release sequencing. `asd-dev` variants `-mechanical` (Haiku/Terra high) and `-escalated` (Opus/high and Sol/xhigh) keep the base role's permissions. The `standard` tier uses the base (Sonnet/Sol high). Routing escalates on qualifying change risk or a failed objective check. The base tester (Sonnet/high and Sol/medium) authors and triages, and `-runner` (Haiku/Luna medium) executes and records a scoped command. All tiers retain independent review.
 
 Dev and Tester carry `WebFetch`/`WebSearch` (Codex `web_search: "live"`), each scoped by its own `## Tools`, and `Bash` limited by their run-command policy (`commands.yaml` commands plus `git add`/`git commit` for their own work; Dev never runs `test`); they are the only two agents holding a commit tool (`.asd/rules/git-strategy.md` "Commit before review").
 
@@ -399,7 +399,7 @@ your-project/
 │   ├── agent-memory/<agent>/        # hand-authored, never generated — see "Agent memory" in artifact-layout.md
 │   └── settings.json                # hook registration + permissions allowlist (JSON-merge: ASD owns only its own entry)
 ├── .codex/                          # generated Codex view
-│   ├── agents/                      # 24 agent definitions: 9 roles + 3 tier variants + 12 quota alternatives (*.toml)
+│   ├── agents/                      # 12 agent definitions: 9 roles + 3 tier variants (*.toml)
 │   ├── hooks/                       # SessionStart hook (Node.js)
 │   └── hooks.json                   # hook registration (JSON-merge: ASD owns only its own entry); requires trust before hooks run
 ├── .agents/

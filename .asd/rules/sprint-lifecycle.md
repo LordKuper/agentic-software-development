@@ -295,7 +295,7 @@ Runtime skips a new `dispatch` or `external-review` open with a warning unless i
 
 ## Timing recovery
 
-Close failed/stalled dispatches `interrupted` at detection. On resume, `timing-recover --ledger <path>` interrupts open ops. Close a recovered and continued op `continued`. Closing an unknown/closed ID warns without append; closing a parent cascades to open children with warning. `timing-summary` reports uncovered phase gaps over 30 minutes as `idle`. Launch quota uses `agent-protocol.md` "Model quota retry".
+Close failed/stalled dispatches `interrupted` at detection. On resume, `timing-recover --ledger <path>` interrupts open ops. Close a recovered and continued op `continued`. Closing an unknown/closed ID warns without append; closing a parent cascades to open children with warning. `timing-summary` reports uncovered phase gaps over 30 minutes as `idle`. For provider-specific launch quota handling, see `agent-protocol.md` "Model quota retry".
 
 ## Retro row ids
 

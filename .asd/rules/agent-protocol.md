@@ -34,7 +34,7 @@ Build the required bundle with `node .asd/runtime.js context --role orchestrator
 
 ## Model quota retry
 
-On confirmed model-quota rejection at launch, retry once with an available role-adequate alternate (`providers.md` "Model quota overrides"). Preserve payload, permissions, provider and review scope. Close the rejected timing op as interrupted; retry with new ID and original tier. Log `original_model`, retry `model` and `quota_reason` in decisions and timing attrs. No adequate alternate or failed retry → workflow failure path. Started → state recovery. Applies to all delegations including External Review's agent, whose CLI quota uses `external-review.md` "Outcome contract".
+On confirmed quota rejection at launch, close the dispatch timing op as interrupted. Codex follows the workflow failure path. Claude Code retries once with an available role-adequate alternate (`providers.md` "Model quota overrides"), preserving payload, permissions, provider and review scope. Use a new dispatch ID and the original tier. Record `original_model`, retry `model` and `quota_reason` in decisions and timing attrs. No adequate alternate or failed retry → workflow failure path. Started → state recovery. External Review's subprocess quota follows `external-review.md` "Outcome contract".
 
 ## Return
 
