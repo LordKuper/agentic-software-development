@@ -1,6 +1,6 @@
 'use strict';
 
-const { assert, fs, path, REPO_ROOT, mkTempDir, spawnSync, test, writeFile } = require('./lib.js');
+const { assert, fs, path, REPO_ROOT, execFileAsync, mkTempDir, spawnSync, test, writeFile } = require('./lib.js');
 
 const PROJECT_ASSETS = 'docs/ux/html-assets';
 const SPRINT = '.asd/sprints/999-html-fixture';
@@ -218,7 +218,7 @@ test('sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent
   failure('prepare', { sprint: archived }, /archived snapshots are read-only/);
 });
 
-test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions', () => {
+test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions', async () => {
   const { root, success, failure, read, write } = fixture();
   const html = 'docs/local-preview.html';
   const tokenFile = `${PROJECT_ASSETS}/tokens.css`;
@@ -228,7 +228,7 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
   success('bind', { html });
   const valid = read(html);
   assert.strictEqual(success('check', { html }).checked, 1);
-  for (const [source, diagnostic] of [
+  const invalidPages = [
     [page(link('tokens')), /exactly one tokens link followed by one styles link/],
     [page(`${links}${link('styles')}`), /exactly one tokens link followed by one styles link/],
     [valid.replace(/<head>([\s\S]*?)<\/head>/, '<head><noscript>$1</noscript></head>'), /stylesheet link must be active in the document head/],
@@ -238,12 +238,22 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
     [valid.replace('<p ', '<p style="color: red" '), /inline presentation attribute style/],
     [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
     [valid.replace('<path ', '<path display="none" '), /inline presentation attribute display/],
-  ]) {
-    write(html, source);
-    assert.ok(failure('check', { html }, diagnostic).includes('local-preview.html'));
+  ];
+  // Each CLI check reads a distinct page and the same unchanged shared stylesheets.
+  const runtime = path.join(root, '.asd', 'runtime.js');
+  const results = await Promise.all(invalidPages.map(async ([source, diagnostic], index) => {
+    const invalidHtml = `docs/local-preview-invalid-${index}.html`;
+    write(invalidHtml, source);
+    const result = await execFileAsync(process.execPath, [runtime, 'html-assets', '--mode', 'check', '--html', invalidHtml], { cwd: root, encoding: 'utf8', timeout: 10000 }).catch((error) => error);
+    return { invalidHtml, diagnostic, result };
+  }));
+  for (const { invalidHtml, diagnostic, result } of results) {
+    assert.strictEqual(result.code, 2, `${invalidHtml} must reject ${diagnostic}`);
+    assert.match(result.stderr, diagnostic);
+    assert.ok(result.stderr.includes(path.basename(invalidHtml)));
+    fs.unlinkSync(path.join(root, invalidHtml));
   }
 
-  write(html, valid);
   const styles = read(styleFile);
   const tokens = read(tokenFile);
   fs.renameSync(path.join(root, tokenFile), path.join(root, `${tokenFile}.saved`));

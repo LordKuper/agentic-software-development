@@ -247,6 +247,15 @@ test('sprint-023 AC-3: both external-review prompt templates hand the wrapped CL
   }
 });
 
+test('sprint-046 AC-2: both external-review prompts receive the caller-computed severity floor', () => {
+  const slots = ['design', 'impl'].map((phase) =>
+    [...canonText(`.asd/templates/external-review/t_prompt-external-${phase}.md`).matchAll(/\{\{SEVERITY_FLOOR\}\}/g)].length);
+  assert.deepStrictEqual(slots, [1, 1], 'each phase prompt has exactly one caller-supplied floor slot');
+  const rules = sectionOf('.asd/agents/asd-external-review.md', 'Rules');
+  assert.match(rules, /`payload\.floor`[^\n]*`\{\{SEVERITY_FLOOR\}\}`|`\{\{SEVERITY_FLOOR\}\}`[^\n]*`payload\.floor`/,
+    'the wrapper binds the floor slot to the dispatch payload before passing the rendered prompt to its subprocess');
+});
+
 test('sprint-032 AC-11: t_prd.html renders the story connectives as the placeholders {{story_as}}, {{story_i_want}} and {{story_so_that}} instead of literal English', () => {
   const story = (canonText('.asd/templates/t_prd.html').split('\n').find((line) => line.includes('<li>') && line.includes('{{role}}')) || '');
   assert.deepStrictEqual(['{{story_as}}', '{{story_i_want}}', '{{story_so_that}}'].filter((placeholder) => !story.includes(placeholder)), [], `AC-11: the story line carries all three connective placeholders; got: ${story}`);
