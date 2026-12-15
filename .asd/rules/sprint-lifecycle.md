@@ -2,7 +2,7 @@
 
 ## Orchestration and adaptive gates
 
-The orchestrator owns phases, state, gates, manual-step validation and fixes outside Dev's allowlist. Delegate only production code, tests, review, advice, owner memory fixes, scans and research or solution design. Verify cited sources before adopting agent findings.
+The orchestrator owns scope through release and archival, state, gates, manual-step validation and fixes outside Dev's allowlist. Delegate only production code, tests, review, advice, owner memory fixes, read-only scans and research or solution design. Verify cited sources before adopting scout or researcher findings.
 
 **Retrospective-derived criteria are re-verified at scope.** Verify at current `HEAD`; mark resolved rows `closed` and show evidence at scope without asking. Narrow partial rows to remaining work; disposition goes to the user (scope step 2a). Record verified SHA, outcomes and evidence only in `decisions-log.md`. For host behavior, evidence is host docs or a live dispatch.
 
@@ -15,7 +15,7 @@ Scope step 2 (`asd-phase-scope.md`), every sprint of both workflows, after the r
 - (b) **Research and solution design** — `asd-researcher` returns source-backed findings and conceptual approaches for the raw scope's strands only. Scope step 2 handles unavailable web research. Retro intake in step 2a is separate.
 - (c) **Refinement and approach choice** — refine the requirements from the research and request the hard `approach choice` decision before writing any `AC-N` (`checkpoints.md` "Gate inventory").
 
-At (a) and (c), disclose material assumptions. Ask only unresolved questions affecting requirements or solution. Keep explicit workflow, approach and scope decisions.
+At (a) and (c), reuse supplied facts and applicable evidence. Disclose material assumptions and ask only unresolved questions affecting requirements or solution. Keep explicit workflow, approach and scope decisions.
 
 Write `<sprint>/research.md` (`artifact-layout.md` "Research") stage by stage: raw scope and captured requirements, findings and approaches, then refined requirements and the accepted choice (`asd-phase-scope.md` step 2).
 
@@ -119,7 +119,7 @@ Use the **impacted set** for scoped runs in `impl` and `impl-test`. The terminal
 
 **Where impacted-only applies**: `impl` (self-verification only, `asd-phase-impl.md` "Rules"); `impl-test`'s suite gate (`asd-phase-impl-test.md` step 8); `cleanup`'s verification ("Cleanup phase").
 
-**Terminal full suite**: after the last wave's required approvals and before green exit, reuse an eligible full run or dispatch `asd-tester`. Record `Suite run` with `HEAD` in `test-plan.md` for the `pr` gate. On red, follow "APPROVE latch".
+**Terminal full suite**: gate green `impl-review` exit once per sprint cycle after the last wave's required approvals or inherited latches. Reuse an eligible full run or dispatch `asd-tester`. Record `Suite run` with `HEAD` in `test-plan.md` for the `pr` gate. On red, follow "APPROVE latch".
 
 **Reuse.** A green run recorded in `test-plan.md`'s `Suite run` at a scope at or above the one needed (full ≥ impacted), after the last latch clear ("APPROVE latch"), counts as the next required `impl-test` or terminal run when no code, test or stub path changed between its recorded `HEAD` and the current one. A reused run is recorded as such, never re-run. A review-fix tester's `Suite run` counts on the same terms.
 

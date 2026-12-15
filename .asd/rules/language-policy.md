@@ -16,7 +16,7 @@
 
 ## Translate at write time
 
-Agents may reason in `language.chat`. Render each write in its Matrix language.
+Render each write in its Matrix language.
 
 ## Quote translation
 

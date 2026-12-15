@@ -48,7 +48,7 @@ Run the read-only wrapped CLI once over all `files[]` with at most one retry. Ne
 
 ## Phase-scoped payload
 
-Use the reviewer payload per `review-policy.md` "Clean-context review iteration". `node .asd/runtime.js emit-manifest --reviewer external --iteration <N> [--wave <K>]` writes `external.scope.json` per `external-review/t_review-scope.json` and its diff to the review output dir. Impl-review requires `--wave` and a range. No rubric or ledger. Point the payload's `manifest` and the prompt to that path. The wrapped CLI reads it first, then reads `files[]` and the `diff` file from the repo using read-only tools. It never computes a diff.
+Use the reviewer payload per `review-policy.md` "Clean-context review iteration". `node .asd/runtime.js emit-manifest --reviewer external --iteration <N> [--wave <K>]` writes `external.scope.json` per `external-review/t_review-scope.json` and its diff to the review output dir. Impl-review requires `--wave` and a range. No rubric or ledger. Supply the path in payload `manifest`. The prompt names only that path, never the manifest bytes. The wrapped CLI reads the manifest first, then reads `files[]` and the `diff` file from the repo using read-only tools. It never computes a diff.
 
 Manifest fields: `phase`; `iteration`; `wave` (impl-review only); `files[]`; `diff` — the diff file's path, `null` at design-review iteration 1. The diff file sits under `<sprint>/reviews/`, outside every scope below, so the prompt names it as readable context — never a finding location.
 
@@ -85,7 +85,7 @@ Wrapped-CLI severity terms in the captured stdout mapped to ASD severity:
 | minor | medium |
 | info, suggestion | low |
 
-Write `reviews/design/iter-NN/external.md` or `reviews/impl/wave-<K>/iter-NN/external.md` using the verdict contract. The agent reports every non-nitpick regardless of severity. `persist-review --floor <payload floor>` drops below-floor rows, counts them as `dropped: <n>` and changes CONCERNS or FAIL to APPROVE when all rows dropped, except stalemate FAIL. Report dropped items as counts only per `t_review-report.md`.
+The wrapper returns every non-nitpick finding regardless of severity. The dispatching workflow writes `reviews/design/iter-NN/external.md` or `reviews/impl/wave-<K>/iter-NN/external.md` with `persist-review --floor <payload floor>`. It drops below-floor rows, counts them as `dropped: <n>` and changes CONCERNS or FAIL to APPROVE when all rows dropped, except stalemate FAIL. Report dropped items as counts only per `t_review-report.md`.
 
 ## Stalemate detection
 

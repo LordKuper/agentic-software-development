@@ -28,7 +28,7 @@ Validate content, data and config at load. Stop on invalid state before any save
 
 ## 7. Observability by Design
 
-Long-lived components ship contextual logs, metric counters, traces, health/readiness and inspectable state.
+Long-lived components ship structured contextual logs, metric counters, traces, health/readiness and inspectable state.
 
 ## 8. Backward Compatibility
 
@@ -44,7 +44,7 @@ Apply both `review-policy.md` checklists (over-engineering, structure/cohesion) 
 
 ## 11. Research Current Best Practices
 
-Verify current best practices for new decisions. Delegate options to `asd-researcher` with `write_scope: []`, `question`, `mode`, `language` and `inputs.source_paths` (`agent-protocol.md` "Dispatch payload"). Pass accepted research and scope by path. Standalone work uses the skill's phase key and `sprint: null` when applicable. The orchestrator validates and cites the return and owns the drafts and gates. Present material alternatives per `core.md` "Request user decision".
+Verify current best practices for new decisions and reuse applicable evidence. Delegate options to `asd-researcher` with `write_scope: []`, `question`, `mode`, `language` and `inputs.source_paths` (`agent-protocol.md` "Dispatch payload"). Pass accepted research and scope by path. Standalone work uses the skill's phase key and `sprint: null` when applicable. The orchestrator validates and cites the return and owns the drafts and gates. Present material alternatives per `core.md` "Request user decision".
 
 Resume recorded findings or decisions. Before a validated return, interruption retries with a fresh agent and the same inputs under host quota/stall rules. Terminal `FAILED`, `ABORT` or second interruption blocks the dependent step. Report cause and recovery via `agent-protocol.md` "Relay" or the skill's failure path. Scope step 2 handles unavailable web research.
 

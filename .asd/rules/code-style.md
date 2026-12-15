@@ -33,7 +33,7 @@ Use explicit inputs and keep responsibilities local.
 ## 7. Comments and Documentation
 
 - Keep function bodies comment-free except registered `// TODO(sprint-<NNN-slug>): <reason>` markers.
-- Use native doc comments for each exported type or member's purpose and rationale. For internal code, document what names cannot express. Inherit matching base contracts. Keep docs current and state each fact once per `artifact-layout.md` "Documentation economy".
+- Document every public or exported type and member, including public members of internal types. Use native doc comments to state each type's purpose without repeating member docs and each member's purpose without detailing implementation. Document internal code where names cannot convey intent. Inherit matching base contracts. Keep docs current and state each fact once per `artifact-layout.md` "Documentation economy".
 - Remove commented-out and dead code.
 
 ## 8. References to Project Documents
@@ -54,7 +54,7 @@ Exclude document references, quotes and paraphrases from code, comments and stri
 
 ## 11. Determinism
 
-Keep core logic deterministic. Isolate required nondeterminism and test deterministic behavior separately.
+Keep core logic deterministic unless the task requires otherwise. Isolate intentional nondeterminism and test deterministic behavior separately.
 
 ## 12. No Hardcoded Values
 
@@ -96,7 +96,7 @@ Write and run tests in `impl-test` after implementation acceptance. In `impl`, o
 - Isolated: no real external APIs, databases, or file I/O; use dependency injection.
 - No hardcoded test data: build fixtures from named constants or factories (exception: boundary-value tests where the literal is the point).
 - Derive a test or rule's named set from its source when available.
-- A content-contract test pins only a changed machine-parsed token. Each added assert gets one representative mutation. A changed rule's mutation restores the superseded text or removes the new clause while preserving its citation. The entry gets one reworded prose control that must pass. Run only the asserting test for each control/mutation using `--filter <substring>` in ASD. Record the matched count and `runs: <n>` in the `Regression proof` cell of `test-plan.md` "Added tests". Count the control in its first content-contract row.
+- A content-contract test pins only a changed machine-parsed token. Each added assert gets one representative mutation that must fail. A changed rule's mutation restores the superseded text or removes the new clause while preserving its citation. The entry gets one rewording of the same asserted prose that must pass. Run only the asserting test for each control/mutation using `--filter <substring>` in ASD. Record the matched count and `runs: <n>` in the `Regression proof` cell of `test-plan.md` "Added tests". Count the control in its first content-contract row.
 - Test files named `<system>_<feature>_test.<ext>`; test functions `test_<scenario>_<expected>`.
 - Name a one-sprint sweep or migration test `temporary(<NNN>): …` with the sprint number. Remove it in a later sprint's prune pass.
 - A test mutating global/static state saves and restores it in setup/teardown.

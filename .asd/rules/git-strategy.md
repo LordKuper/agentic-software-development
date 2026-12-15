@@ -61,7 +61,7 @@ At phase exit, commit bookkeeping (`state.json`, `decisions-log.md`, review file
 
 ## PR self-review checklist
 
-Before opening a PR the orchestrator verifies scope traceability, commit rationale, green terminal full suite (`test-plan.md` `Suite run`, `sprint-lifecycle.md` "Impacted test set") and every required APPROVE per `review-policy.md` "DoD per review phase".
+Before opening a PR the orchestrator reviews surrounding code, traces every changed line to scope and verifies commit rationale, the green terminal full suite (`test-plan.md` `Suite run`, `sprint-lifecycle.md` "Impacted test set") and every required APPROVE per `review-policy.md` "DoD per review phase".
 
 ## PR creation
 
@@ -75,7 +75,7 @@ Publish after DoD and authorisation per `checkpoints.md` "Gate inventory".
 
 Sole statement of who merges. A sprint has exactly one PR; its closure never opens another. The main orchestrator merges the sprint PR itself, in the run that opened it: no user gate, no further `/asd-sprint`. It runs `node .asd/runtime.js checks-wait --pr <n>` — a long-running command: host background, or a host timeout above its 30 min limit — then `gh pr merge <n> --squash` on `pass` or `none`. `checks-wait` allows 60 s for checks to register (`none` if none did) and 30 min for them to finish; a required check holds the merge at the host whatever the grace.
 
-After merge run the self-hosting release ("Versioning & Changelog (self-hosting only)"). The next scope archives the merged sprint per `sprint-lifecycle.md` "PR phase", "Closure write". No post-merge gate or base-branch write.
+After merge run the release only in self-hosting ("Versioning & Changelog (self-hosting only)"). The next scope archives the merged sprint per `sprint-lifecycle.md` "PR phase", "Closure write". No post-merge gate or base-branch write.
 
 A scope-gate `merge` of an open PR (`asd-phase-scope.md` step 2a) uses the same form with `-R <project>` on every call (`checks-wait --pr <n> --repo <project>`, `gh pr merge <n> -R <project> --squash --match-head-commit <sha>`, the `MERGED` confirmation `gh pr view <n> -R <project> --json state`), `<project>` being `HOST/OWNER/REPO` and `<sha>` the `headRefOid` of the one `gh pr view` that supplied the gate's summary, so a head pushed after that read is never merged; `<n>` is a number the `<project>` open-PR list gave, never one in gh's default repo; run at the gate; a blocked merge, a head-commit mismatch included, is reported the same way and leaves the PR open.
 

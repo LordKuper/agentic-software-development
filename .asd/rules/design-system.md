@@ -27,7 +27,7 @@ Give every token a one-line inline YAML usage comment stating where and when to 
 
 ### 5. Token Add Checklist
 
-Add a token only for reuse, important state or theme variance, with a unique semantic role, purpose-based name and usage comment. Reject one-off decoration, experiments, near-duplicates and illustration-only values.
+Add a token only for reuse, important state or theme variance that no existing token covers. Require a clear semantic role, purpose-based name and usage comment. Reject one-off decoration, experiments, near-duplicates, illustration-only values and tokens with no UX impact.
 
 ### 6. No Hardcoded Values
 

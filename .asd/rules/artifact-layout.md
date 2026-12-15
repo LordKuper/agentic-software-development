@@ -88,10 +88,10 @@ User-facing artifacts are HTML only. No parallel Markdown source. Exceptions:
 
 ## HTML shell wrapping (mandatory)
 
-Wrap authored user-facing HTML fragments in `t_html-shell.html`. Use shared local CSS.
+Wrap authored user-facing HTML fragments in `t_html-shell.html`. Keep content and metadata together. Use shared local CSS.
 
 - **Project**: all persistent HTML uses `docs/ux/html-assets/{tokens,styles}.css`. Run `node .asd/runtime.js html-assets --mode prepare` before first use and after approved DESIGN.md changes. Templates supply baseline tokens and DESIGN.md supplies product tokens. Put reusable style rules outside the generated preview region.
-- **Sprint**: every sprint HTML uses the snapshot at `<sprint>/design/mockups/html-assets/`, including retro when mockups are disabled. Prepare lazily. Pass `--sprint <sprint>` to prepare, bind and check. For token deltas, prepare with `--design <scratch DESIGN.md with approved deltas>` before use. Preparation without that flag preserves the snapshot. Commit and archive `tokens.css`, `styles.css` and `tokens.sha256` with their consumers. The digest verifies tokens independently of the live DESIGN.md.
+- **Sprint**: every sprint HTML uses the snapshot at `<sprint>/design/mockups/html-assets/`, including retro when mockups are disabled. Prepare lazily. Pass `--sprint <sprint>` to prepare, bind and check. For token deltas, prepare with `--design <scratch DESIGN.md with only approved deltas applied>` before use. Preparation without that flag preserves the snapshot. Commit and archive `tokens.css`, `styles.css` and `tokens.sha256` with their consumers. The digest verifies tokens independently of the live DESIGN.md.
 - **Bind and check**: after writing or moving a page run `html-assets --mode bind --html <file>` then `html-assets --mode check --html <file>` in the same scope. Both stylesheet links must be active, ordered in the head and canonical. Inline styling, SVG presentation attributes and stylesheet imports fail. Token definitions, references, aliases and collisions are checked. After shared CSS/token edits run the check without `--html` for all linked pages.
 - **Migration**: legacy inline pages still open. When editing one, move reusable styles to shared CSS, replace inline styles with classes and bind links. Preserve closed artifacts. Provider-owned canvases and remote artifacts use provider checks. Local fallbacks use this contract. Mermaid-injected styles are runtime output.
 
