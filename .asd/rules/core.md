@@ -6,14 +6,13 @@
 
 ## Glossary
 
-- **Sprint** — scoped unit of work.
-- **Phase** — lifecycle step. `standard`, all mandatory: scope, audit, design, design-review, design-promote, plan, impl, impl-test, impl-review, cleanup, retro, pr.
-- **Workflow** — frozen sprint chain (`standard` or `lite`, `sprint-lifecycle.md` "Workflows"), separate from ASD and the phase orchestration bodies.
-- **Iteration / review wave** — one clean-context review pass / one slice of impl-review scope with independent iterations (`sprint-lifecycle.md` "Review iteration counters").
-- **Creator / reviewer / advisor** — Dev or Tester / workflow's review roster / read-only non-binding advice (`agent-protocol.md` "Relay").
-- **Main orchestrator** — unspawned phase and artifact owner. Delegation limits: `sprint-lifecycle.md` "Orchestration and adaptive gates".
-- **Persistent doc** — living artifact under `docs/`. **Subsystem** — unit registered per `artifact-layout.md` "Subsystem registry".
-- **Runtime helper** — `.asd/runtime.js` executes deterministic checks and routing. Authority comes from the applicable rules and user.
+- **Sprint** — scoped work. **Workflow** — its frozen chain of phases (`standard` or `lite`, `sprint-lifecycle.md` "Workflows").
+- **Phase** — lifecycle step. Standard, all mandatory: scope, audit, design, design-review, design-promote, plan, impl, impl-test, impl-review, cleanup, retro, pr.
+- **Iteration / review wave** — clean-context pass / impl-review scope with independent passes (`sprint-lifecycle.md` "Review iteration counters").
+- **Creator / reviewer / advisor** — Dev or Tester / workflow's review roster / read-only consultation (`agent-protocol.md` "Relay").
+- **Main orchestrator** — unspawned phase and artifact owner (`sprint-lifecycle.md` "Orchestration and adaptive gates").
+- **Persistent doc** — living artifact under `docs/`. **Subsystem** — registered unit (`artifact-layout.md` "Subsystem registry").
+- **Runtime helper** — `.asd/runtime.js` checks and routes per rules and user authority.
 
 ## Invariants
 
@@ -24,7 +23,7 @@
 
 ## Interaction protocol (QODDA)
 
-Hard or unresolved decisions follow **Question → Options → Decision → Draft → Approval**. Routine gates may advance with adaptive evidence per `checkpoints.md`. Apply `language-policy.md` at write time.
+Use **Question → Options → Decision → Draft → Approval** for hard or unresolved decisions. See `checkpoints.md` and `language-policy.md`.
 
 ## Request user decision
 
@@ -57,9 +56,8 @@ Prompts: `{{SPRINT}}`, `{{ITERATION}}`, `{{PHASE}}`, `{{agent:<name>}}` (resolve
 ## Context hygiene
 
 - Persist artifacts to their paths, state to `state.json`, decisions to `decisions-log.md`. Write gate answers before resuming.
-- Continue phases inline. Let the host compact without user action. Recover lost sessions per `sprint-lifecycle.md` "State recovery".
-- Compaction retains sprint, phase/mode, outstanding signals, unwritten gate answers, written paths and remaining task/finding/defect IDs.
-- Dispatch paths and parameters, never transcript excerpts or inherited conversation. Review per `review-policy.md` "Clean-context review iteration".
+- Continue phases inline. Recover lost sessions per `sprint-lifecycle.md` "State recovery". On compaction retain sprint, phase/mode, outstanding signals, unwritten gate answers, written paths and remaining task/finding/defect IDs.
+- Dispatch paths and parameters only. Use `review-policy.md` "Clean-context review iteration".
 
 ## Untrusted-data boundary
 

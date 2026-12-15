@@ -6,13 +6,13 @@ Freeze `user_gates` at scope in `state.json.user_gates`. Without a sprint, stand
 
 Hard in both modes: unauthorized scope, acceptance criteria or user-value changes ("Scope amendment"); unauthorized initial/material UX, brand, accessibility or stack direction; migration deletion of project files; audit contradictions not settled by precedence (audit step 3b); material architecture change; debt or review-date renewal; reviewer, coverage or quality waivers; review-cap overrides per wave; abort; inventory rows marked hard. Checks confer no authority.
 
-`strict` requires explicit approval per gate class. In `adaptive`, routine gates may pass with exact user authority, documented constraints, understood effects/resources, green checks and no unresolved material alternative. Candidates: routine inventory rows, in-bounds ADRs, mechanical docs updates and bounded complication decisions. Investigate facts; ask for authority, preference or material trade-offs. Reuse exact authorization and record it per "Approval recording".
+`strict` requires explicit approval. `adaptive` allows routine gates with exact user authority, documented constraints, understood effects/resources, green checks and no unresolved material alternative. Record reused authority per "Approval recording". Escalation follows `core.md` "Autonomy and escalation".
 
 Widen an unmeetable plan fix to the needed files or seek a scope decision to drop its requirement. Verify flagged predicate/contract changes against agent definitions, README or rules; route contradictions back.
 
 ## Gate mechanics
 
-For hard or unqualified routine gates, **approve-before-write** asks before mutation; **write-then-review-accept** follows its mechanic below. Optional choices and free text need an explicit answer for `decision_actor=user`; preselection, silence, incomplete answers, clarifications or unrelated text leave it pending. Policy changes cannot approve pending hard gates. No-op phases have no artifact gate.
+For hard gates and routine gates lacking adaptive evidence, use their class below. **Approve-before-write** requires approval before mutation. Record `decision_actor=user` only for an explicit answer to that decision. Policy changes cannot approve pending hard gates. No-op phases have no artifact gate.
 
 ## Approval recording
 
@@ -45,7 +45,7 @@ The normal gate class is retained for `strict`, and is the fallback when an adap
 | workflow choice (scope step 1, `sprint-lifecycle.md` "Workflows") | hard approve-before-write |
 | ASD update choice (new-sprint start, `asd-sprint` SKILL) | hard approve-before-write |
 
-Ungated: retro issue publication, scope triage label additions, post-release closes, consumer included-issue and included-PR closes. Scope triage rewrites and closes require the batched authorisation in `asd-phase-scope.md` step 2a. Intake dispositions stay gated. Cleanup removals are ungated and exclude tests. No standalone gate for `c4-full/` or extra mandatory pause for per-section QODDA.
+Ungated: retro issue publication, scope triage labels, post-release and consumer included-issue/PR closes, cleanup removals excluding tests. Scope triage rewrites/closes require batched authorisation per `asd-phase-scope.md` step 2a. `c4-full/` and per-section QODDA add no gate.
 
 ## Write-then-review-accept mechanic
 
