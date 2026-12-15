@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!--
+responsibility:
+  owns: html shell wrap for all asd user-facing html docs
+  excludes: doc content, doc-specific structure
+  delegates_to: fragment templates (t_prd, t_adr, t_ux-spec, t_concept, t_stack, t_design-system, t_accessibility, t_retrospective)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="Retrospective">
+  <meta name="subsystem" content="sprint">
+  <meta name="sprint-id" content="046-codex-model-context">
+  <meta name="status" content="final">
+  <meta name="updated" content="2026-12-15">
+  <meta name="responsibility" content="retro-phase analysis of the sprint and proposals for a cheaper future sprint">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Retrospective — Sprint 046 · Codex models and context</title>
+  <link rel="stylesheet" href="design/mockups/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="design/mockups/html-assets/styles.css" data-asd-asset="styles">
+
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#outcome">Outcome</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#actions">Actions</a></li><li><a href="#systemic-proposals">Systemic proposals</a></li><li><a href="#duration">Duration</a></li></ol></nav>
+    <div class="content">
+      <header>
+        <div class="badges">
+          <span>Retrospective</span>
+          <span>sprint</span>
+          <span class="status-final">final</span>
+        </div>
+        <h1>Retrospective — Sprint 046 · Codex models and context</h1>
+        <div class="stats">Updated 2026-12-15</div>
+      </header>
+      <main><section id="outcome" class="hero">
+  <h2>Outcome</h2>
+  <p class="lede">3 entries analysed · 0 consumer actions · 2 framework actions · 1 systemic proposal</p>
+</section>
+
+<section id="analysis">
+  <h2>Analysis</h2>
+  <table>
+    <thead><tr><th scope="col">Entry</th><th scope="col">Root cause</th><th scope="col">Scope</th></tr></thead>
+    <tbody>
+      <tr id="F-1"><td><a href="#F-1">F-1</a></td><td>The scope handoff recorded the deliverables without settling whether detailed rule dispositions required consultation before editing.</td><td><span class="chip area">asd</span></td></tr>
+      <tr id="F-2"><td><a href="#F-2">F-2</a></td><td>The manifest command had to repeat the mode already declared in the repository configuration.</td><td><span class="chip area">asd</span></td></tr>
+      <tr id="F-3"><td><a href="#F-3">F-3</a></td><td>Windows returned a transient permission error while replacing the migration fixture config. Full output and exit status made both attempts auditable.</td><td><span class="chip area">asd</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="actions">
+  <h2>Actions</h2>
+  <table>
+    <thead><tr><th scope="col">Addresses</th><th scope="col">Guardrail</th><th scope="col">Acts on</th><th scope="col">Home</th></tr></thead>
+    <tbody>
+      <tr id="A-1"><td><a href="#F-1">F-1</a></td><td>Record who approves rule dispositions and when before dispatching a bulk instruction rewrite.</td><td><span class="chip area">asd</span></td><td><code>.asd/rules/checkpoints.md</code></td></tr>
+      <tr id="A-2"><td><a href="#F-2">F-2</a></td><td>Fail a self-hosting review manifest handoff that declares framework checks inapplicable because self-hosting is disabled.</td><td><span class="chip area">asd</span></td><td><code>tests/contract-workflows.test.js</code></td></tr>
+      <tr id="A-3"><td><a href="#F-3">F-3</a></td><td>covered by: Tester Rules and Failure triage</td><td><span class="chip area">asd</span></td><td><code>.asd/agents/asd-tester.md</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="systemic-proposals">
+  <h2>Systemic proposals</h2>
+  <table>
+    <thead><tr><th scope="col">Guardrail</th><th scope="col">Acts on</th><th scope="col">Home</th><th scope="col">Expected saving</th></tr></thead>
+    <tbody>
+      <tr id="P-1"><td>Identify literal structure consumed by contract tests when planning bulk rule rewrites and verify those paths before the full suite.</td><td><span class="chip area">asd</span></td><td><code>.asd/rules/artifact-layout.md</code></td><td>Avoid a late repair pass over rewritten files. The two measured rule dispatches exceeded their baseline by 304 s and 300 s with overlap. Savings from this change remain unmeasured.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="duration">
+  <h2>Duration</h2>
+  <h3>Summary</h3>
+  <table>
+    <thead><tr><th scope="col">Measure</th><th scope="col">Key</th><th scope="col">Time</th></tr></thead>
+    <tbody>
+      <tr><td>Wall</td><td>Through the last recorded operation</td><td>15,697 s</td></tr>
+      <tr><td>Machine</td><td>Union of timed phases less user waits</td><td>11,983 s</td></tr>
+      <tr><td>User wait</td><td>Union of recorded waits</td><td>3,561 s</td></tr>
+      <tr><td>Unaccounted</td><td>Outside timed phases</td><td>153 s</td></tr>
+      <tr><td>Phase</td><td>scope</td><td>3,922 s</td></tr>
+      <tr><td>Phase</td><td>audit</td><td>233 s</td></tr>
+      <tr><td>Phase</td><td>plan</td><td>87 s</td></tr>
+      <tr><td>Phase</td><td>impl</td><td>10,233 s</td></tr>
+      <tr><td>Phase</td><td>impl-test</td><td>452 s</td></tr>
+      <tr><td>Phase</td><td>impl-review</td><td>515 s</td></tr>
+      <tr><td>Phase</td><td>impl-fix</td><td>101 s</td></tr>
+      <tr><td>Kind</td><td>dispatch</td><td>34,485 s</td></tr>
+      <tr><td>Kind</td><td>user-wait</td><td>3,561 s</td></tr>
+      <tr><td>Kind</td><td>phase</td><td>15,544 s</td></tr>
+      <tr><td>Kind</td><td>suite</td><td>429 s</td></tr>
+      <tr><td>Kind</td><td>review-iteration</td><td>502 s</td></tr>
+      <tr><td>Agent / tier / model</td><td>asd-researcher / standard / gpt-6.2-sol</td><td>95 s</td></tr>
+      <tr><td>Agent / tier / model</td><td> /  / </td><td>3,689 s</td></tr>
+      <tr><td>Agent / tier / model</td><td>asd-scout / standard / gpt-6-luna</td><td>681 s</td></tr>
+      <tr><td>Agent / tier / model</td><td>asd-dev / standard / gpt-6.2-sol</td><td>546 s</td></tr>
+      <tr><td>Agent / tier / model</td><td>asd-tester / standard / gpt-6.2-sol</td><td>1,321 s</td></tr>
+      <tr><td>Agent / tier / model</td><td>asd-dev-escalated / escalated / gpt-6.2-sol</td><td>27,652 s</td></tr>
+      <tr><td>Agent / tier / model</td><td>asd-reviewer-combined / standard / gpt-6.2-sol</td><td>501 s</td></tr>
+      <tr><td>Rework</td><td>reentries (2)</td><td>350 s</td></tr>
+      <tr><td>Rework</td><td>iterations (1)</td><td>110 s</td></tr>
+      <tr><td>Rework</td><td>interrupted (3)</td><td>758 s</td></tr>
+      <tr><td>Baseline median</td><td>phase</td><td>10,748 s</td></tr>
+      <tr><td>Baseline median</td><td>dispatch</td><td>5,960 s</td></tr>
+      <tr><td>Baseline median</td><td>user-wait</td><td>3,941 s</td></tr>
+      <tr><td>Baseline median</td><td>external-review</td><td>726 s</td></tr>
+      <tr><td>Baseline median</td><td>review-iteration</td><td>1,169 s</td></tr>
+      <tr><td>Baseline median</td><td>suite</td><td>363 s</td></tr>
+    </tbody>
+  </table>
+  <h3>Slow set</h3>
+  <table>
+    <thead><tr><th scope="col">Operation</th><th scope="col">Duration</th><th scope="col">Excess</th><th scope="col">Cause</th><th scope="col">Row</th></tr></thead>
+    <tbody>
+      <tr><td>dispatch / Task 4</td><td>8,454 s</td><td>8,206 s</td><td>Duration included the common pause for settling content approval.</td><td><a href="#A-1">A-1</a></td></tr>
+      <tr><td>dispatch / Task 7</td><td>8,454 s</td><td>8,206 s</td><td>Duration included the common pause for settling content approval.</td><td><a href="#A-1">A-1</a></td></tr>
+      <tr><td>dispatch / Task 8</td><td>8,454 s</td><td>8,206 s</td><td>Duration included the common pause for settling content approval.</td><td><a href="#A-1">A-1</a></td></tr>
+      <tr><td>dispatch / Task 6</td><td>554 s</td><td>307 s</td><td>Reviewed rule sources outside the provider registry and preserved tested structure.</td><td><a href="#P-1">P-1</a></td></tr>
+      <tr><td>dispatch / Task 3</td><td>550 s</td><td>302 s</td><td>Reconciled provider guidance, context grants and parsed model routing.</td><td><a href="#P-1">P-1</a></td></tr>
+    </tbody>
+  </table>
+  <h3>User waits</h3>
+  <table>
+    <thead><tr><th scope="col">Wait</th><th scope="col">Duration</th><th scope="col">Avoidable</th><th scope="col">Cause</th><th scope="col">Row</th></tr></thead>
+    <tbody>
+      <tr><td>wait approach choice</td><td>402 s</td><td>No</td><td>The user selected the approach at a hard gate.</td><td>—</td></tr>
+      <tr><td>wait scope acceptance</td><td>3,158 s</td><td>No</td><td>The user approved scope and the two prior retro items.</td><td>—</td></tr>
+    </tbody>
+  </table>
+</section></main>
+      <footer>by ASD workflow | 2026-12-15 | sprint 046-codex-model-context</footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -31,7 +31,7 @@ test('README.md agent-count claims match the actual .asd/agents/*.md file count'
   const plan = sync.buildSyncPlan(REPO_ROOT);
   const definitionMatches = [...readmeText.matchAll(/(\d+) agent definitions/g)];
   const providerCounts = ['agent-claude', 'agent-codex'].map((kind) => plan.filter((item) => item.kind === kind).length);
-  assert.deepStrictEqual(definitionMatches.map((match) => Number(match[1])), providerCounts, 'Sprint 038 AC-12: README counts both provider rosters, including the Codex-only quota alternatives');
+  assert.deepStrictEqual(definitionMatches.map((match) => Number(match[1])), providerCounts, 'Sprint 046 AC-5: README counts the generated roster for each provider');
 });
 
 test('every .asd/templates/**/*.json file parses as valid JSON', () => {
@@ -245,6 +245,14 @@ test('sprint-023 AC-3: both external-review prompt templates hand the wrapped CL
     const fencesBefore = text.slice(0, text.indexOf('{{SCOPE_MANIFEST')).match(/^```/gm) || [];
     assert.strictEqual(fencesBefore.length % 2, 0, `${rel}: the manifest slot must sit outside any code fence - a path in a fenced JSON block is the inline-manifest layout the sprint replaced`);
   }
+});
+
+test('sprint-046 AC-2: both external-review prompts receive the caller-computed severity floor', () => {
+  const slots = ['design', 'impl'].map((phase) =>
+    [...canonText(`.asd/templates/external-review/t_prompt-external-${phase}.md`).matchAll(/\{\{SEVERITY_FLOOR\}\}/g)].length);
+  assert.deepStrictEqual(slots, [1, 1], 'each phase prompt has exactly one caller-supplied floor slot');
+  const inputs = jsonOf('.asd/agents/asd-external-review.md', 'Inputs');
+  assert.ok(inputs.required.includes('payload.floor'), 'the wrapper declares the caller-computed payload.floor input');
 });
 
 test('sprint-032 AC-11: t_prd.html renders the story connectives as the placeholders {{story_as}}, {{story_i_want}} and {{story_so_that}} instead of literal English', () => {

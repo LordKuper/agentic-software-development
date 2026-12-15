@@ -844,6 +844,10 @@ test('sprint-022 AC-8/AC-9, sprint-023 AC-7: the model family and effort each ag
   assert.ok(plan.some((item) => item.metaOverride), 'sanity: the plan must carry the tier variants, or no variant row below is compared');
   const metas = plan.map((item) => item.metaOverride || item.source.meta);
   const tiers = new Map(metas.map((meta) => [meta.name, { claude: tierOf(meta.claude.model, meta.claude.effort), codex: tierOf(meta.codex.model, meta.codex.model_reasoning_effort) }]));
+  const mechanical = fs.readFileSync(path.join(REPO_ROOT, '.codex/agents/asd-dev-mechanical.toml'), 'utf8');
+  assert.deepStrictEqual(mechanical.match(/^model(?:_reasoning_effort)? = "[^"]+"$/gm),
+    ['model = "gpt-6.1-terra"', 'model_reasoning_effort = "high"'],
+    'Sprint 046 AC-1: the generated Codex mechanical agent uses Terra at high effort');
   const baseNames = plan.filter((item) => !item.metaOverride).map((item) => item.source.meta.name);
   const wrapper = plan.find((item) => item.source.meta.name === 'asd-external-review').source.meta;
   const wrappedEffort = (args, flag) => {
