@@ -1,0 +1,1 @@
+[{"id":"F-1","severity":"high","location":"tests/runtime-html-assets.test.js:242"},{"id":"F-2","severity":"high","location":".asd/rules/providers.md:123"},{"id":"F-3","severity":"medium","location":".asd/sprints/046-codex-model-context/test-plan.md:43"},{"id":"F-4","severity":"medium","location":"tests/contract-templates.test.js:255"}]
