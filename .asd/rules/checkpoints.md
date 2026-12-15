@@ -6,13 +6,13 @@ Freeze `user_gates` at scope in `state.json.user_gates`. Without a sprint, stand
 
 Hard in both modes: unauthorized scope, acceptance criteria or user-value changes ("Scope amendment"); unauthorized initial/material UX, brand, accessibility or stack direction; migration deletion of project files; audit contradictions not settled by precedence (audit step 3b); material architecture change; debt or review-date renewal; reviewer, coverage or quality waivers; review-cap overrides per wave; abort; inventory rows marked hard. Checks confer no authority.
 
-`strict` requires explicit approval. `adaptive` allows routine gates with exact user authority, documented constraints, understood effects/resources, green checks and no unresolved material alternative. Record reused authority per "Approval recording". Escalation follows `core.md` "Autonomy and escalation".
+`strict` requires explicit user approval per gate class. In `adaptive`, routine gates, including in-bounds ADRs, may pass only with exact user authority, documented constraints, understood effects and resources, green checks and no unresolved material alternative. Record reused authority per "Approval recording". Escalate per `core.md` "Autonomy and escalation".
 
-Widen an unmeetable plan fix to the needed files or seek a scope decision to drop its requirement. Verify flagged predicate/contract changes against agent definitions, README or rules; route contradictions back.
+Widen an unmeetable plan fix to the needed files within scope, or seek a scope decision to drop the requirement. Check flagged predicate or contract changes against agent definitions, README or rules. Return contradictions for resolution.
 
 ## Gate mechanics
 
-For hard gates and routine gates lacking adaptive evidence, use their class below. **Approve-before-write** requires approval before mutation. Record `decision_actor=user` only for an explicit answer to that decision. Policy changes cannot approve pending hard gates. No-op phases have no artifact gate.
+Use the inventory class for hard gates and for routine gates that need explicit approval. **Approve-before-write** requires approval before mutation. Set `decision_actor=user` only for an explicit answer to that decision, including optional choices and free text. Leave unanswered items pending. Changing gate policy cannot approve a pending hard gate. No-op phases have no artifact gate.
 
 ## Approval recording
 
@@ -29,7 +29,7 @@ Show explicit zero for untouched criteria. For cap override cover every AC with 
 
 ## Gate inventory
 
-The normal gate class is retained for `strict`, and is the fallback when an adaptive decision cannot be justified:
+Use these classes in `strict` and when adaptive evidence is insufficient.
 
 | Gate | Class |
 |---|---|
@@ -39,13 +39,13 @@ The normal gate class is retained for `strict`, and is the fallback when an adap
 | factual tech-reference and mechanical design-system update | approve-before-write in strict; routine in adaptive |
 | test removal, PR publication, expense or external action | approve-before-write in strict; evidence rule in adaptive; never bypass host permissions/checks |
 | per-sprint document skip (scope gate or audit exit, `sprint-lifecycle.md` "Optional documents") | hard approve-before-write |
-| retro intake dispositions (`asd-phase-scope.md` step 2a: one explicit include/reject/defer per retro row, `asd-retro` issue or project issue put to the user; written on scope acceptance) | hard approve-before-write |
-| open-PR disposition (`asd-phase-scope.md` step 2a: one explicit merge/include/close/defer per open PR) | hard approve-before-write |
+| retro intake dispositions (one explicit include/reject/defer per retro row, `asd-retro` issue or project issue put to the user; record on scope acceptance per `asd-phase-scope.md` step 2a) | hard approve-before-write |
+| open-PR disposition (one explicit merge/include/close/defer per open PR, `asd-phase-scope.md` step 2a) | hard approve-before-write |
 | approach choice (scope step 2 before the `AC-N`, `sprint-lifecycle.md` "Staged solution design") | hard approve-before-write |
 | workflow choice (scope step 1, `sprint-lifecycle.md` "Workflows") | hard approve-before-write |
 | ASD update choice (new-sprint start, `asd-sprint` SKILL) | hard approve-before-write |
 
-Ungated: retro issue publication, scope triage labels, post-release and consumer included-issue/PR closes, cleanup removals excluding tests. Scope triage rewrites/closes require batched authorisation per `asd-phase-scope.md` step 2a. `c4-full/` and per-section QODDA add no gate.
+Ungated: retro issue publication, scope triage label additions, post-release closes, consumer included-issue and included-PR closes, and cleanup removals excluding tests. Scope triage rewrites or closes require batched authorisation per `asd-phase-scope.md` step 2a. `c4-full/` adds no standalone gate. Per-section QODDA adds no mandatory pause.
 
 ## Write-then-review-accept mechanic
 
@@ -59,7 +59,7 @@ audit → design → design-review → design-promote → plan → impl ⇄ impl
 
 `audit` requires accepted scope; `design` requires audit or an audit skip; `design-review` requires produced in-scope drafts; `design-promote` requires review DoD; `plan` requires promotion or the design-block collapse; `impl` requires plan or pending fix state; `impl-test` requires impl build/lint; `impl-review` requires impacted tests; `cleanup` requires review DoD; `retro` requires `cleanup` or its no-op skip; `pr` requires review DoD plus a completed `retro`. Missing predecessor emits `ABORT — precondition not met: <artifact>`.
 
-The chain above is `standard`'s. In `lite` (`sprint-lifecycle.md` "Workflows") `plan` requires audit or an audit skip, `design-promote` requires impl-review DoD, `cleanup` requires design-promote and `retro` requires `cleanup` or its no-op skip; every other requirement is as above.
+The chain above is `standard`'s. In `lite` (`sprint-lifecycle.md` "Workflows") `plan` requires audit or an audit skip, `design-promote` requires impl-review DoD and `cleanup` requires design-promote; every other requirement is as above.
 
 ## Re-run
 
