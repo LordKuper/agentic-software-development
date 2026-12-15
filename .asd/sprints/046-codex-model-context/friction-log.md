@@ -13,6 +13,7 @@ responsibility:
 |---|---|---|---|
 | F-1 | impl | Content consultation started after draft implementation | decisions-log.md, implementation pause and later delegation |
 | F-2 | impl-review | Initial review manifest omitted the framework-mode flag | reviews/impl/wave-1/iter-01/combined.manifest.json |
+| F-3 | impl-test | Windows interrupted an otherwise unchanged suite invocation | test-plan.md, Suite run |
 
 ## F-1 — Content consultation started after draft implementation
 
@@ -29,3 +30,11 @@ responsibility:
 - **What happened**: The repository was in self-hosting mode but the initial command omitted `--self-hosting`. The reviewer caught the manifest's inconsistent applicability.
 - **Impact**: A replacement manifest was needed for the same base, head and file set.
 - **Refs**: reviews/impl/wave-1/iter-01/combined.manifest.json
+
+## F-3 — Windows interrupted an otherwise unchanged suite invocation
+
+- **Phase**: impl-test
+- **Surface**: provider tool — Windows filesystem during the 9.0.0 migration fixture
+- **What happened**: The operating system rejected replacing the fixture's config from a temporary file. The same command, revision and process settings passed on retry. The record establishes the filesystem error and does not identify a locking process.
+- **Impact**: One additional unfiltered run. The persistent session retained separate evidence for both outcomes.
+- **Refs**: test-plan.md, Suite run

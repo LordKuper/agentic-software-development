@@ -48,3 +48,5 @@ responsibility:
 - 2026-12-15 — impl fix for wave-1/iter-01: findings resolved
 - 2026-12-15 — Review-fix commits 67747fff, 87511265, ac85b47c and d8646ce1 restored the conditional §7 grant for authors, kept Runner's context unchanged, corrected test and proof evidence, and passed focused regression checks.
 - 2026-12-15 — impl-test entry 2: full safety-valve retry green (343/343), 0 added/0 removed tests
+- 2026-12-15 — Impl-review DoD met. Combined APPROVE in wave-1/iter-02. Reused the full 343/343 pass at 11937e55653130a510e0985479a4a41ea726f839; the diff to the review head covers sprint records only. Green handoff accepted adaptively within the approved scope.
+- 2026-12-15 — design-promote skipped: no enabled persistent document or mockup in the frozen self-hosting scope.

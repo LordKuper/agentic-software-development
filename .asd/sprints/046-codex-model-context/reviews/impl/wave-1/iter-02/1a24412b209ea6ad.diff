@@ -1,0 +1,119 @@
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index a56a947c..ac839865 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -71,7 +71,7 @@
+     ".asd/rules/external-review.md": "6e2ed0d17bed6da0e664305e03b1740104b3cf3d951bab5290e6077f49f58ff5",
+     ".asd/rules/git-strategy.md": "8ae82fe1e271ffaf3cc8a86a0b646273d4d33118ca3c543c4ac74dbfe80f7f34",
+     ".asd/rules/language-policy.md": "ae281a9b0c1721dfb1f1d453b55bc587d23e69eb799abf20c42a3ef0fd0c4849",
+-    ".asd/rules/providers.md": "2e42d6d8d3756c1b530ecd8c4c8afc8173968b7bdef53ff1d45112c9150807f8",
++    ".asd/rules/providers.md": "6d16582bb65c1c18594cc7aeea84b494116cd26201b5ddc9f302eebeadcff472",
+     ".asd/rules/review-policy.md": "39554179e17992a4207000c6c56de9f0ffc86c57a2c84806876c5cfe986bde20",
+     ".asd/rules/sprint-lifecycle.md": "f27797231f243d2410184b9f0411e1bbfca1196b7d36ab19d0f90bb1cc3bb152",
+     ".asd/rules/ux-principles.md": "f7ba10c73884203b62aedba87f2b0ad059a4a40f41534444373aa1bbc6f7cef5",
+diff --git a/.asd/rules/providers.md b/.asd/rules/providers.md
+index 23ea7b83..7880af69 100644
+--- a/.asd/rules/providers.md
++++ b/.asd/rules/providers.md
+@@ -178,6 +178,7 @@ Read applicable refs inline or include them in the delegated role's `inputs`. Ba
+ | Dev applying review fixes or an owner handling a memory-fix dispatch | `review-policy.md` "Verify before applying" or "Memory-fix dispatch", respectively. |
+ | Dev creates or resolves stubs, adds commands/subcommands or edits framework source | `git-strategy.md` "TODO stubs", `artifact-layout.md` "Tech reference docs (mandatory for every chosen tech)" or `sprint-lifecycle.md` "Self-hosting", respectively. For generated views also read this file's "Canonical path -> per-provider path". |
+ | Dev writes or edits documentation | `artifact-layout.md` "Documentation economy (iron rule)". |
++| Tester writes or edits test code | `code-style.md` "7. Comments and Documentation". |
+ | Quality or Combined with active documentation checks | `artifact-layout.md` "Paths (decomposition enabled)", applicable "Paths (decomposition disabled)", "Document provenance", "Document representation rule", "Single Source of Truth (iron rule)", "Document responsibility" and "Naming". Add "Tech reference docs (mandatory for every chosen tech)" for tech references. |
+ | Quality or Combined reviewing design correctness | `design-principles.md`. |
+ | Advisor | Only named paths in consult `context`, plus its bundle. `checkpoints.md` grants classify gates. |
+diff --git a/.asd/sprints/046-codex-model-context/test-plan.md b/.asd/sprints/046-codex-model-context/test-plan.md
+index 0c8696d3..9b260dda 100644
+--- a/.asd/sprints/046-codex-model-context/test-plan.md
++++ b/.asd/sprints/046-codex-model-context/test-plan.md
+@@ -12,50 +12,39 @@ responsibility:
+ | Entry | HEAD analysed | Scope |
+ |---|---|---|
+ | 1 | c120f784 | full change surface |
++| 2 | 67d0ee78 | delta since entry 1 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| AC-1: mechanical model | Generated Codex agent selects the wrong model or effort. | Render contract and existing model-tier mirrors. | add | Assert `gpt-6.1-terra` and `high` in the generated TOML; existing assertions compare the rest of the roster, tiers and provider mirrors. |
+-| AC-2: role and review instructions | A grant, required check, parser literal or caller-supplied severity floor disappears during shortening. | Existing agent, workflow, template and CLI contracts, plus floor binding assertion. | add | The process-level templates already check scope data and the runtime checks severity filtering; the caller-to-prompt floor binding needed its own assertion. |
+-| AC-3: actual context size | Short canonical text still produces a large bundle or an unresolved include. | Compare rendered and role-bundle UTF-8 bytes; run context resolution and generated-view checks. | keep | Measures the dispatched inputs, with Dev implementation 73,969→40,295 bytes, Tester implementation-test 65,609→43,658 and Combined implementation review 74,003→47,098. |
+-| AC-4: generated views and retained framework contracts | Stale generated files or workflow/return contract regressions reach a provider. | Full suite, generated-view drift, role context checks and strict agnix. | keep | Both provider views and the normal runtime/CLI entry points are already exercised. |
+-| AC-5: Codex quota behavior | An unintended substitute model remains routable or retiring its files alters Claude retry and external review handling. | Exact generated roster for each provider, existing failure/retry contracts and leftover-term sweep. | add | The prior roster assertion required the now-retired Codex variants. The new expectation rejects extras and continues checking primary and task tiers for both providers. |
+-| AC-6: instruction inventory | A source or an individual obligation is missed outside the central rules. | Compare the audited canonical paths and decisions to the implemented diff. | none | Editorial disposition and owner-authorization evidence belongs in [audit.md](audit.md). Existing template, workflow and source-manifest contracts protect the machine consumers. |
+-| AC-7: provider rules | Shortening removes a provider distinction, selector, grant or heading referenced by a reader. | Contract suite, role resolution and prose-only byte comparison. | keep | Providers prose fell from 26,710 to 16,857 LF-normalized UTF-8 bytes with the machine-readable grant block excluded. Existing checks cover required selectors and references. |
+-| AC-8: long-running commands | A timeout loses the final output or exit status. | Canonical provider requirement and persistent-session probe. | keep | The same fastsh session returned `probe-start` before the wait and both `probe-end` and exit 7 after reattachment. The recorded full run also retained both streams and status. |
+-| AC-9: suite cost | A timing improvement comes from weaker coverage or a mismatched baseline. | Interleaved name-filtered pairs, matched unfiltered pair, and an independent unfiltered pass after the fixture change. | keep | Compare the same checks and outcomes, measure setup separately, and preserve the CLI inputs and assertions. |
++| AC-2 and AC-3: conditional Tester authoring grant | Test authors can miss §7 or command-only runners can receive unnecessary authoring prose. | Resolve §7 and inspect Conditional grants in the impl, impl-test and impl-review orchestrator bundles. Confirm the Runner bundles omit §7 and run context and sync checks. | keep | The grant belongs to the existing dispatch path. The current context checks and exact heading resolution cover the corrected references. |
++| AC-2: external review floor test | A wording change invalidates the wrapper check or the check admits a missing floor slot. | Exact slots in both prompts, structured Inputs field and direct check of binding. | keep | The focused mutation and multiline control in [entry 1](test-plan.entry-01.md#added-tests) exercise those boundaries. |
++| AC-9: independent HTML diagnostics | Changing the test removes a CLI diagnostic or makes fixture paths overlap. | Existing HTML test area and unfiltered suite. | keep | The edit deletes only a comment. All nine cases keep their original diagnostics and distinct paths. |
+ 
+ ## Removed tests
+ 
+ | Test | Reason | In change scope |
+ |---|---|---|
+ 
+-No whole tests removed. The sync roster case exercises the current roster contract in place of its retired Codex quota expectation.
+-
+-The leftover-term sweep checked removed diff lines and retired Codex quota identifiers across repository text, including retired agent-memory directories. Historical sprint records still describe the former behavior. Current source matches were retained rules or shared implementation lines, with no retired quota identifiers or memory hits.
+-
+ ## Added tests
+ 
+ | Test | Gap proof | Regression proof |
+ |---|---|---|
+-| `tests/sync-render.test.js`: generated Codex mechanical model and effort (extended render contract, AC-1) | Prior tier checks compared provider metadata with the roster documentation. They lacked the exact mechanical model and effort assertion against the rendered TOML. | Isolated pre-change implementation at `003a26b0`: filtered model case failed on the mechanical tier assertion. Updated code at `821da81b`: Task 2 impacted suite passed 145/145. One fail-first run. |
+-| `tests/sync-cli.test.js`: sync registers exactly the canonical roles and task variants (extended CLI contract, AC-5) | Prior sync CLI case treated every Codex quota variant as expected. It could not reject a retained quota registry entry under the new rule. | Isolated pre-change implementation at `003a26b0`: filtered sync case failed on the exact roster assertion. Updated code at `821da81b`: Task 2 impacted suite passed 145/145. One fail-first run. |
+-| `tests/contract-templates.test.js`: both external-review prompts receive the caller-computed severity floor (template contract, AC-2) | Existing prompt checks covered the scope-manifest input, and runtime checks covered severity filtering. They did not assert a floor slot in each phase prompt or that the wrapper reads `payload.floor`. | `node tests/run.js contract-templates --filter "caller-computed severity floor"`: unchanged and semantically reworded controls passed 1/1 each. Slot removal and replacement of `payload.floor` with `payload.iteration` each exited 1 on the intended assertion. Four isolated runs in `.asd/tmp/046-codex-model-context-Task5-floor-proof-commands.runner.log`. |
+ 
+ ## Suite run
+ 
+ - Command: `node tests/run.js` (process-local Git `core.longpaths=true` on Windows)
+ - Scope: full
+-- Scope evidence: shared `.asd/runtime.js`, `.asd/sync.js` and test fixture changes take the full-suite safety valve. The unfiltered run covers both the pre-strategy and impacted sets. `suite-git-check` matched the verified revision. The diff through the implementation handoff at `701a4f8fa185d0e45ade57f509588e8aa247f79a` is confined to sprint records.
+-- Result: pass — 343 passed, 0 failed, exit 0. Wall time 36.096 s, with a separate 33 ms Node launch probe. Complete output and status in `.asd/tmp/046-codex-model-context-task5-optimized-full-1.runner.log`.
+-- Lint / build: pass. Role context resolution and strict agnix also passed (0 errors, 0 warnings).
+-- Slowest tests: Git branch fast-forward/ref/worktree/divergence (1,629 ms); scoped commit (1,251 ms); HTML snapshot/rebind (825 ms); draft snapshot/emit manifest (824 ms); commit-check (775 ms); config-check (758 ms); persist-review (741 ms); HTML link/style/token negatives (727 ms); emit-manifest full files/base (678 ms); memory-check (677 ms).
+-- HEAD: 899a3ee330aa66a9d01335779d42f7b21adaa017
++- Scope evidence: the review-fix delta is the provider grant, release manifest and two test files. The grant and ledger feed shared instruction and sync paths. The safety valve uses the unfiltered suite, which also covers the pre-strategy set. No test code changed after the run. The same process-local Git settings verified HEAD and checkout before and after the run.
++- Result: pass — 343 passed, 0 failed, exit 0. Wall time 46.863 s, with a separate 41 ms Node launch probe. Complete output and status in `.asd/tmp/046-codex-model-context-impl-test2-full-retry.runner.log`.
++- First attempt: 342/343, exit 1. Windows returned `EPERM` when the unchanged 9.0.0 migration replaced its temporary config in the sprint-013 AC-19 mapping test. The complete log is `.asd/tmp/046-codex-model-context-impl-test2-full.runner.log`. Retried the same command, revision and process settings.
++- Lint / build: pass. Sync verified all 68 rendered paths. Context validation reported no over-budget bundles.
++- Slowest tests: sprint-023 AC-2: the commands git-strategy.md "Branch" gives bring a base branch up to origin - the ref alone when it is not checked out, the worktree when it is - and refuse a diverged one (1,870 ms) · sprint-019 AC-8: the one-command commit form git-strategy.md "Commit before review" gives a dispatched agent, run as written with its message file (sprint-036 AC-12), commits exactly its own paths - a never-tracked file and both sides of a rename included - never checks or sweeps a sibling's staged file, and after a failed check its reset leaves none of its paths staged (1,719 ms) · sprint-017 AC-8 (D9e), sprint-038 AC-20: draft-snapshot and emit-manifest patch changed drafts and additions against the prior snapshot (1,186 ms) · sprint-017 AC-4/AC-8 (D6/D9a-c): emit-manifest --full-files/--full-base joins the listed files to the manifest and diffs them over the wider range, and --reviewer external writes the scope manifest t_review-scope.json declares plus its diff for the same list, with no rubric manifest (1,066 ms) · sprint-020 AC-9: persist-review validates a returned review and writes it with its findings JSON in one command - token, roster and ledger checked first, the preamble dropped, the late form beside, an existing review never overwritten, and any failure exits 2 writing nothing (1,024 ms) · sprint-043 AC-1/AC-2/AC-3: html-assets keeps a sprint snapshot independent and rebinds promoted pages to one live pair (1,015 ms) · sprint-033 AC-12/AC-21: commit-check passes a header of at most 50 characters counted as characters, fails a longer one and a memory-check hit among the named staged paths only, ignores a sibling's staged memory hit, and refuses a missing subject (972 ms) · Sprint 038 AC-1/AC-2, sprint-040 AC-1: config-check requires valid values, including none, and names missing, duplicate and invalid keys (969 ms) · sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored styles and token definitions (855 ms) · sprint-023 AC-4: memory-check rejects a staged agent-memory write that records a sprint id, Task, wave, iteration or review verdict, passes placeholders and bare verdict words, and reads only the added lines of staged files under .claude/agent-memory - exit 1 with the hits, 0 clean, 2 on bad input (835 ms).
++- HEAD: 11937e55653130a510e0985479a4a41ea726f839
+ 
+ Seven interleaved before/after HTML CLI pairs passed. Overlapping nine independent checks cut the median case time from 1,100 ms to 732 ms and the process wall time from 1,201 ms to 835 ms. Median Node launch was 32 ms before and 31 ms after. The matched unfiltered pair used the same implementation revision, process options and selection with the test-only optimization toggled: 37.806 s before and 36.769 s after, 343/343 and exit 0 both times. Separate launch probes were 31 ms and 34 ms. One full pair establishes an observed difference only. Shared Git, snapshot, manifest and review cases retain distinct integration checks and their representative fixtures. The directly created linked fixture also passed both focused cases.
+-- Line delta: tests +50/−26 (net 24); other +608/−838 (net -230)
++- Line delta: tests +48/−26 (net 22); other +609/−838 (net -229)
+ 
+ ## Defects
+ 
+diff --git a/tests/contract-templates.test.js b/tests/contract-templates.test.js
+index df2b8a54..18b2a3d6 100644
+--- a/tests/contract-templates.test.js
++++ b/tests/contract-templates.test.js
+@@ -251,9 +251,8 @@ test('sprint-046 AC-2: both external-review prompts receive the caller-computed
+   const slots = ['design', 'impl'].map((phase) =>
+     [...canonText(`.asd/templates/external-review/t_prompt-external-${phase}.md`).matchAll(/\{\{SEVERITY_FLOOR\}\}/g)].length);
+   assert.deepStrictEqual(slots, [1, 1], 'each phase prompt has exactly one caller-supplied floor slot');
+-  const rules = sectionOf('.asd/agents/asd-external-review.md', 'Rules');
+-  assert.match(rules, /`payload\.floor`[^\n]*`\{\{SEVERITY_FLOOR\}\}`|`\{\{SEVERITY_FLOOR\}\}`[^\n]*`payload\.floor`/,
+-    'the wrapper binds the floor slot to the dispatch payload before passing the rendered prompt to its subprocess');
++  const inputs = jsonOf('.asd/agents/asd-external-review.md', 'Inputs');
++  assert.ok(inputs.required.includes('payload.floor'), 'the wrapper declares the caller-computed payload.floor input');
+ });
+ 
+ test('sprint-032 AC-11: t_prd.html renders the story connectives as the placeholders {{story_as}}, {{story_i_want}} and {{story_so_that}} instead of literal English', () => {
+diff --git a/tests/runtime-html-assets.test.js b/tests/runtime-html-assets.test.js
+index 76a23e53..bbe98c8f 100644
+--- a/tests/runtime-html-assets.test.js
++++ b/tests/runtime-html-assets.test.js
+@@ -239,7 +239,6 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
+     [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
+     [valid.replace('<path ', '<path display="none" '), /inline presentation attribute display/],
+   ];
+-  // Each CLI check reads a distinct page and the same unchanged shared stylesheets.
+   const runtime = path.join(root, '.asd', 'runtime.js');
+   const results = await Promise.all(invalidPages.map(async ([source, diagnostic], index) => {
+     const invalidHtml = `docs/local-preview-invalid-${index}.html`;
