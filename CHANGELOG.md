@@ -2,6 +2,22 @@
 
 All notable consumer-facing changes to ASD. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). Newest first.
 
+## v14.14.3
+
+### Changed
+
+- Route the Codex mechanical developer to Terra at high reasoning effort.
+- Shorten shared instructions and role context while keeping required inputs, outputs and gates.
+- Preserve complete output and exit status for long-running test commands. Run independent HTML diagnostics concurrently.
+
+### Removed
+
+- Remove model-switching quota fallbacks for Codex agents with shared limits.
+
+### Fixed
+
+- Pass the configured severity floor to wrapped external reviews.
+
 ## v14.14.2
 
 ### Fixed
