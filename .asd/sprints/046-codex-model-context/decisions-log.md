@@ -47,3 +47,4 @@ responsibility:
 - 2026-12-15 — Impl review wave-1/iter-01 returned CONCERNS. Route F-2 to Dev for the test-authoring grant and F-1, F-3 and F-4 to Tester for the tests and proof. Dispatch HEAD fd33df923f12e9a6a66e76ec29d91adbc7102948.
 - 2026-12-15 — impl fix for wave-1/iter-01: findings resolved
 - 2026-12-15 — Review-fix commits 67747fff, 87511265, ac85b47c and d8646ce1 restored the conditional §7 grant for authors, kept Runner's context unchanged, corrected test and proof evidence, and passed focused regression checks.
+- 2026-12-15 — impl-test entry 2: full safety-valve retry green (343/343), 0 added/0 removed tests

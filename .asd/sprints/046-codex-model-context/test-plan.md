@@ -12,7 +12,7 @@ responsibility:
 | Entry | HEAD analysed | Scope |
 |---|---|---|
 | 1 | c120f784 | full change surface |
-| 2 |  | delta since entry 1 |
+| 2 | 67d0ee78 | delta since entry 1 |
 
 ## Risk → check decisions
 
@@ -44,6 +44,7 @@ responsibility:
 - HEAD: 11937e55653130a510e0985479a4a41ea726f839
 
 Seven interleaved before/after HTML CLI pairs passed. Overlapping nine independent checks cut the median case time from 1,100 ms to 732 ms and the process wall time from 1,201 ms to 835 ms. Median Node launch was 32 ms before and 31 ms after. The matched unfiltered pair used the same implementation revision, process options and selection with the test-only optimization toggled: 37.806 s before and 36.769 s after, 343/343 and exit 0 both times. Separate launch probes were 31 ms and 34 ms. One full pair establishes an observed difference only. Shared Git, snapshot, manifest and review cases retain distinct integration checks and their representative fixtures. The directly created linked fixture also passed both focused cases.
+- Line delta: tests +48/−26 (net 22); other +609/−838 (net -229)
 
 ## Defects
 

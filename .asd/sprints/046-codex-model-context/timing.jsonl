@@ -147,3 +147,11 @@
 {"op":"close","id":"F-2 provider grant","kind":"dispatch","parent":"impl-fix#1","start":"2026-12-15T13:22:58.816Z","end":"2026-12-15T13:23:41.715Z","outcome":"done","attrs":{"agent":"asd-dev","tier":"standard","model":"gpt-6.2-sol"}}
 {"op":"close","id":"F-1 F-3 F-4 test fixes","kind":"dispatch","parent":"impl-fix#1","start":"2026-12-15T13:22:58.876Z","end":"2026-12-15T13:24:39.879Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol"}}
 {"op":"close","id":"impl-fix#1","kind":"phase","parent":null,"start":"2026-12-15T13:22:58.751Z","end":"2026-12-15T13:24:39.879Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-test#2","kind":"phase","parent":null,"start":"2026-12-15T13:24:47.402Z","attrs":{}}
+{"op":"open","id":"asd-tester impl-test#2","kind":"dispatch","parent":"impl-test#2","start":"2026-12-15T13:24:47.478Z","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","context_bytes":43658}}
+{"op":"open","id":"full impl-test entry 2","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-15T13:25:33.075Z","attrs":{"scope":"full"}}
+{"op":"close","id":"full impl-test entry 2","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-15T13:25:33.075Z","end":"2026-12-15T13:26:49.745Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"open","id":"full impl-test entry 2 retry","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-15T13:27:02.680Z","attrs":{"scope":"full"}}
+{"op":"close","id":"full impl-test entry 2 retry","kind":"suite","parent":"asd-tester impl-test#2","start":"2026-12-15T13:27:02.680Z","end":"2026-12-15T13:28:03.953Z","outcome":"done","attrs":{"scope":"full"}}
+{"op":"close","id":"asd-tester impl-test#2","kind":"dispatch","parent":"impl-test#2","start":"2026-12-15T13:24:47.478Z","end":"2026-12-15T13:28:46.987Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"gpt-6.2-sol","context_bytes":43658}}
+{"op":"close","id":"impl-test#2","kind":"phase","parent":null,"start":"2026-12-15T13:24:47.402Z","end":"2026-12-15T13:28:46.987Z","outcome":"done","attrs":{}}
