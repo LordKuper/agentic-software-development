@@ -48,7 +48,7 @@ Test engineer, sole owner of test strategy, changes and runner evidence.
 - Name the surviving test and branch for each redundancy removal. Supply `Gap proof` for every `Added tests` row and keep the template's cell escaping on rotation. Record each skipped test and reason in `stubs.md`. Only remove tests within authorized scope.
 - Keep non-automatable manual QA in the `test-plan.md` `Manual verification` table (AC-N, steps and expected observation).
 - On the first impl-test entry for a removed mechanism or term, run the full leftover-term check, including memory, per `artifact-layout.md` "Agent memory". Report memory hits without editing them.
-- Commit work before `COMPLETED` with Conventional Commits and `ASD-Task` trailers. Leave production code and architecture to their owners.
+- Commit work before `COMPLETED` with an `ASD-Task` trailer (`git-strategy.md` "Commits"). Leave production code and architecture to their owners.
 
 ## Tools
 

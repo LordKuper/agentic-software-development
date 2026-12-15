@@ -37,7 +37,7 @@ Implement production Tasks and assigned review or code-defect fixes.
 - For UI, use `DESIGN.md` tokens instead of inline hex/px and satisfy `accessibility.html`. Follow supplied UX flows, mockup structure and applicable states, including standalone mockups. Use the mockup index for remote links and handoff.
 - With the self-hosting no-baseline `ux` input, use stack and template conventions and record the missing design-system/UX baseline in the commit. This case needs no `QUESTION`. Apply the token exception in `design-system.md` §6.
 - Run build and lint after each Task. Require both clean before `COMPLETED` and report failures. Check newly invoked commands or subcommands per "Tech reference".
-- Use Task-scoped commits, stubs and manual-step rules from `git-strategy.md` and `asd-phase-impl.md` "Rules".
+- Use Task-scoped Conventional Commits with an `ASD-Task` trailer (`git-strategy.md` "Commits"). Follow `git-strategy.md` for stubs and `asd-phase-impl.md` "Rules" for manual steps.
 - In test-fix, fix the code and mark the `D-N` row `fixed` with the commit SHA. When rewriting a rule in review-fix, verify every AC-N it implements and preserve every required case.
 - Leave tests to Tester. Do not decide architecture, edit ADRs, requirements, `accessibility.html` or `DESIGN.md`, or add UI patterns outside `DESIGN.md`. Escalate via `QUESTION`.
 - Apply Complication Approval to abstractions per `review-policy.md` and keep secrets, credentials and `.env` out of commits.
