@@ -26,7 +26,7 @@ Dispatch from repo root with one leading fenced JSON object.
 - Read the definition, bundle, inputs and any supplied scope or manifest. Beyond the assigned scope, read only named rule/workflow sections.
 - Only reviewers, External Review and advisor get `turn_budget`: `{"max": <maxTurns>, "report_by": <maxTurns − 5>, "plan": null}` from canon. Internal impl-review waves over `LARGE_WAVE_FILES` (.asd/runtime.js) set `plan: {"ledger_by": <maxTurns − 10>}`. Host enforcement: `providers.md` "Dispatch payload header".
 - `answers` (`[{"question", "answer"}]`), `advice`, `consults_left`: set on a relay re-dispatch ("Relay").
-- Put workflow-declared role keys in the same object. Reviewer keys: `manifest` (emitted manifest path), `diff` (patch path or `null`), `floor` (severity), `iteration`, and `interrupted` (the reviewer's `{"count", "cause"}` for this iteration or `null`). Internal reviewers also receive `findings_header`, the literal findings header row of `t_review.md`. Scope follows `review-policy.md` "Clean-context review iteration".
+- Role keys a workflow's dispatch names join the same object. Reviewer: `manifest` (its emitted manifest path), `diff` (its `.diff` path, or `null`), `floor` (severity floor), `findings_header` (internal reviewers only, never External Review: the literal findings header row of `t_review.md`), `iteration`, `interrupted` (its own interrupted-attempt record for this iteration, `{"count", "cause"}`, or `null`) — scope per `review-policy.md` "Clean-context review iteration".
 
 ### Orchestrator phase entry
 
