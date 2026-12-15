@@ -239,7 +239,6 @@ test('sprint-043 AC-4/AC-6: html-assets rejects invalid local links, authored st
     [valid.replace('<p ', '<p align="center" '), /inline presentation attribute align/],
     [valid.replace('<path ', '<path display="none" '), /inline presentation attribute display/],
   ];
-  // Each CLI check reads a distinct page and the same unchanged shared stylesheets.
   const runtime = path.join(root, '.asd', 'runtime.js');
   const results = await Promise.all(invalidPages.map(async ([source, diagnostic], index) => {
     const invalidHtml = `docs/local-preview-invalid-${index}.html`;
