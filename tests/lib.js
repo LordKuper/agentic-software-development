@@ -434,10 +434,17 @@ function linkedLedgerRepo() {
 }
 
 function linkedAsdDirRepo() {
-  const repo = disabledAttributionRepo();
-  const real = path.join(repo.root, 'asd-real');
-  fs.renameSync(path.join(repo.root, '.asd'), real);
-  fs.symlinkSync(real, path.join(repo.root, '.asd'), 'junction');
+  const seed = disabledAttributionRepo();
+  const root = mkTempDir();
+  const real = path.join(seed.root, '.asd');
+  const settings = '.claude/settings.json';
+  writeFile(root, settings, seed.read(settings));
+  fs.symlinkSync(real, path.join(root, '.asd'), 'junction');
+  const repo = {
+    root,
+    read: (rel) => fs.readFileSync(path.join(root, rel), 'utf8'),
+    check: () => runtimeSpawn(['attribution-check'], { cwd: root }),
+  };
   return { repo, behind: path.join(real, 'sync-state.json') };
 }
 
