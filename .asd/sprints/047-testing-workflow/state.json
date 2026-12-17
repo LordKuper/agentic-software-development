@@ -1,7 +1,7 @@
 {
   "sprint_id": "047-testing-workflow",
   "branch": "sprint/047-testing-workflow",
-  "phase": "impl-review",
+  "phase": "impl",
   "workflow": "lite",
   "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
   "mockup_format": "none",
@@ -12,11 +12,11 @@
   "skipped_phases": [],
   "reviews": {
     "design": { "iteration": 0, "verdicts": {}, "latched": {} },
-    "impl": { "wave": 1, "waves": [ { "iteration": 2, "verdicts": { "iter-01": { "combined": "CONCERNS" }, "iter-02": { "combined": "CONCERNS" } }, "iteration_heads": { "iter-01": "1999c26279db0be15ca06e9e8b85deb1657acd73", "iter-02": "0414ff6b61eb9e03d79ea293ffe75c107c6ad312" }, "latched": {} } ] }
+    "impl": { "wave": 1, "waves": [ { "iteration": 3, "verdicts": { "iter-01": { "combined": "CONCERNS" }, "iter-02": { "combined": "CONCERNS" }, "iter-03": { "combined": "CONCERNS" } }, "iteration_heads": { "iter-01": "1999c26279db0be15ca06e9e8b85deb1657acd73", "iter-02": "0414ff6b61eb9e03d79ea293ffe75c107c6ad312", "iter-03": "2bf0c03da11a2005b541885a54efb424100fdcb1" }, "latched": {} } ] }
   },
   "created_at": "2026-12-17T11:02:18Z",
   "updated_at": "2026-12-17T11:02:18Z",
-  "review_fixes_pending": null,
+  "review_fixes_pending": "wave-1/iter-03",
   "test_defects_pending": null,
   "pr": null,
   "archived_at": null
