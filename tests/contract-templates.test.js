@@ -165,6 +165,7 @@ test('sprint-047 AC-2/AC-3: early evidence keeps round state, RED and defer disp
   const columns = header.split('|').slice(1, -1).map((cell) => cell.trim());
   const cells = row.split(/(?<!\\)\|/).slice(1, -1);
   assert.deepStrictEqual(cells[columns.indexOf('Disposition')]?.match(/\b(?:keep|red|deferred)\b/g), ['keep', 'red', 'deferred']);
+  assert.deepStrictEqual(columns.slice(-3), ['Gap proof', 'Early evidence', 'Implemented verification'], 'RED admission proof and baseline execution have independent fields');
   const proof = cells[columns.indexOf('Early evidence')];
   assert.deepStrictEqual(proof?.match(/test commit|command|nonzero exit|assertion or observation|missing behavior|reason and later verification/g), [
     'test commit', 'command', 'nonzero exit', 'assertion or observation', 'missing behavior', 'reason and later verification',

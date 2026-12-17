@@ -1275,6 +1275,56 @@ test('sprint-037 AC-3/AC-13: test-delta splits the sprint diff by the test_paths
   refused(noGreen, /apply with --green only/, '--base without --green is refused');
 });
 
+test('sprint-047 AC-2/AC-3: impl-test-close validates early RED admission before writing either record', async () => {
+  const { repo, env, git } = sandboxGitRepo();
+  git('commit', '-q', '--allow-empty', '-m', 'base');
+  const head = git('rev-parse', '--short=8', 'HEAD').trim();
+  const entry = '| 1 |  | full change surface |';
+  const suite = ['## Suite run', '', '- Command: node tests/run.js', '- Result: pass'];
+  const plan = (gap, dispositions = ['red']) => {
+    const header = ['AC or Task and risk', 'Accepted source and expected observation', 'Check level and identity', 'Disposition'];
+    if (gap !== null) header.push('Gap proof');
+    header.push('Early evidence', 'Implemented verification');
+    const rows = dispositions.map((disposition) => {
+      const evidence = disposition === 'red' ? 'named baseline check exited 1 on the required behavior' : 'verify existing or deferred behavior in impl-test';
+      return ['AC-2', 'accepted plan', 'named check', disposition, ...(gap === null ? [] : [disposition === 'red' ? gap : '']), evidence, ''];
+    });
+    const table = [header, header.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`);
+    return ['## Early test evidence', '', '### Test-design round 1', '', '- State: complete', '', ...table,
+      '', '## Entry log', '', '| Entry | HEAD analysed | Scope |', '|---|---|---|', entry, '',
+      '## Added tests', '', '| Test | Gap proof |', '|---|---|', '', ...suite, ''].join('\n');
+  };
+  const initialLog = '# Decisions\n';
+  const line = 'impl-test: closed';
+  const close = async (text) => {
+    const work = mkTempDir();
+    const planFile = path.join(work, 'test-plan.md');
+    const logFile = path.join(work, 'decisions-log.md');
+    writeFile(work, 'test-plan.md', text);
+    writeFile(work, 'decisions-log.md', initialLog);
+    const outcome = await runtimeSpawnAsync(['impl-test-close', '--test-plan', planFile, '--entry', '1', '--decisions', logFile, '--line', line], { cwd: repo, env });
+    return { ...outcome, planFile, plan: fs.readFileSync(planFile, 'utf8'), log: fs.readFileSync(logFile, 'utf8') };
+  };
+  const invalid = [[null, /no Gap proof column/], ['', /empty Gap proof cell/], ['{{gap proof}}', /unresolved .*Gap proof placeholder/]];
+  const valid = [plan('search for the named check found no prior coverage', ['keep', 'red', 'deferred']), plan(null, ['keep', 'deferred'])];
+  const outcomes = await Promise.all([...invalid.map(([gap]) => plan(gap)), ...valid].map(close));
+  invalid.forEach(([gap, cause], index) => {
+    const outcome = outcomes[index];
+    assert.strictEqual(outcome.status, 2, `refuses early RED proof ${JSON.stringify(gap)}`);
+    const { refusal } = JSON.parse(outcome.stdout);
+    assert.strictEqual(refusal.file, outcome.planFile);
+    assert.strictEqual(refusal.check, 'Early test evidence');
+    assert.match(refusal.cause, cause);
+    assert.deepStrictEqual([outcome.plan, outcome.log], [plan(gap), initialLog]);
+  });
+  valid.forEach((text, index) => {
+    const outcome = outcomes[invalid.length + index];
+    assert.strictEqual(outcome.status, 0, outcome.stderr);
+    assert.strictEqual(outcome.plan, text.replace(entry, `| 1 | ${head} | full change surface |`), 'the close records only the entry revision, preserving RED evidence and the Suite run');
+    assert.ok(outcome.log.startsWith(initialLog) && outcome.log.endsWith(` — ${line}\n`));
+  });
+});
+
 test('sprint-037 AC-5: stubs-due lists an accepted-debt row with no review date, an impossible calendar date or a date before today, and no row dated today or later, no plain stub and no row of another reason', () => {
   const stubs = path.join(mkTempDir(), 'stubs.md');
   const row = (file, reason) => `| 037-x | ${file} | ${reason} | asd-dev |`;
