@@ -25,6 +25,8 @@
 - 2026-12-17 — impl fix for wave-1/iter-02: findings 1–3 addressed in 247227a9 and ff5d802e; targeted tests passed 154/154; build, lint, context and agnix checks passed.
 - 2026-12-17 — Impl-review wave-1/iter-03: Combined CONCERNS. Findings 1–2 route to review-fix: amendment evidence write scope and accepted-debt context grant.
 - 2026-12-17 — route wave-1/iter-03 combined.md F-1, F-2: escalated, dispatch HEAD 427e481b952661b81de1a8d36d99f54c05967f63; risk change: broad-reasoning.
+- 2026-12-17 — route impl-review wave-1/iter-03 test coverage: standard, dispatch HEAD b583e2f1.
+- 2026-12-17 — impl fix for wave-1/iter-03: findings 1–2 addressed in e55ed2b1 and edabfa1d; targeted tests passed 155/155; build, lint, context and agnix checks passed.
 - 2026-12-17 — route impl-test entry 4: standard, dispatch HEAD e8bfb74a.
 - 2026-12-17 — route impl-test entry 4: runner, dispatch HEAD 84a314971ddfc15e8277ea4a51523c0f94ecf354.
 - 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.
