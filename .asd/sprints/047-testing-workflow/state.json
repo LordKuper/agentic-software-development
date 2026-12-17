@@ -18,6 +18,6 @@
   "updated_at": "2026-12-17T11:02:18Z",
   "review_fixes_pending": null,
   "test_defects_pending": null,
-  "pr": null,
+  "pr": { "number": 162, "state": "open", "url": "https://github.com/LordKuper/agentic-software-development/pull/162" },
   "archived_at": null
 }
