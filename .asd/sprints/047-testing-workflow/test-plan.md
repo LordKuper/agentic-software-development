@@ -15,7 +15,7 @@ responsibility:
 | 2 | 1ead5d85 | delta since entry 1 |
 | 3 | c54fa341 | delta since entry 2 |
 | 4 | f3a63007 | delta since entry 3 |
-| 5 | | delta since entry 4 |
+| 5 | 385a46ed | delta since entry 4 |
 
 ## Risk → check decisions
 
@@ -60,7 +60,7 @@ Earlier runs:
 - Iteration 2 review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 154/154 with exit 0 at `ff5d802eae8e1414a0736239e820ffefd341ad33` in the original checkout. Child Git preflight, lint and build passed, with relevant paths clean before and after the run.
 - Entry 4 full gate: `node tests/run.js` passed 348/348 at `84a314971ddfc15e8277ea4a51523c0f94ecf354` in the same clean attached `C:` worktree with the same process-local Git configuration as entry 2. Child Git preflight returned that SHA. Both worktrees agreed on HEAD, relevant paths were clean, and lint and build passed.
 - Iteration 3 review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 155/155 with exit 0 at `edabfa1ddb4f1c2f69e0cc1b192ab585c6ba17b5` in the original checkout. Child Git preflight, lint and build passed, with relevant paths clean before and after the run.
-- Line delta: tests +164/−22 (net 142); other +343/−175 (net 168)
+- Line delta: tests +173/−22 (net 151); other +348/−178 (net 170)
 
 ## Defects
 
