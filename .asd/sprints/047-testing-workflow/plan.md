@@ -42,8 +42,8 @@ Material risk: change: broad-reasoning
 AC-1, AC-2, AC-3, AC-5, AC-6, AC-7.
 Material risk: artifact: workflow compatibility and preserved cleanup contracts
 Test-only: tests/**
-- [ ] Add meaningful tests for new and legacy Standard/Lite routes, active and scope-update-seeded states, unknown revisions, rollback, fix loops, RED evidence, defer, resume, and early evidence retention.
-- [ ] Consolidate the duplicate cleanup graph test in tests/contract-workflows.test.js into the existing per-workflow contract while preserving predecessor and sole-successor checks. Demonstrate both using separate targeted mutations; report counts and timing as diagnostics.
+- [x] Add meaningful tests for new and legacy Standard/Lite routes, active and scope-update-seeded states, unknown revisions, rollback, fix loops, RED evidence, defer, resume, and early evidence retention.
+- [x] Consolidate the duplicate cleanup graph test in tests/contract-workflows.test.js into the existing per-workflow contract while preserving predecessor and sole-successor checks. Demonstrate both using separate targeted mutations; report counts and timing as diagnostics.
 
 ## Risks
 - The current self-hosted sprint follows the legacy route, so the new phase is verified through controlled fixtures and tests rather than retroactively claimed as complete.

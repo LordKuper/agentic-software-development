@@ -10,3 +10,5 @@
 - 2026-12-17 — route Task 1: escalated, dispatch HEAD bea6e79daef44ddb193b54c77cfe58b2e61e24e6; risk change: broad-reasoning.
 - 2026-12-17 — route Task 2: escalated, dispatch HEAD 4f8228d00337ad1897ca64f23ecc59655a023377; risk change: broad-reasoning.
 - 2026-12-17 — route Task 3: escalated, dispatch HEAD d7644dd17a869408d14f0cb3ad0fa92515accd27; risk change: broad-reasoning.
+- 2026-12-17 — route Task 4: standard, dispatch HEAD 081f242afdd1299f83bf4a8245258a207f0e9610.
+- 2026-12-17 — Task 4 regression proof verified for test commit 38e92574: targeted runtime-routing tests rejected revision seed, legacy successor, unknown revision, rollback and both fix-loop mutations; hooks tests rejected forced revision and incorrect archived recovery; contract-templates rejected loss of round state, baseline, defer, RED exit or separate final verification. Each selected test failed on its distinct isolated mutation and passed on the actual tree. Pilot cleanup test rejected both reordered phase and extra successor; contract area 25→24 tests, 578→570 lines. Impacted run 80/80 after workflow friction fix d5843211.
