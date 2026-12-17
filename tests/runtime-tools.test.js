@@ -1306,7 +1306,20 @@ test('sprint-047 AC-2/AC-3: impl-test-close validates early RED admission before
     return { ...outcome, planFile, plan: fs.readFileSync(planFile, 'utf8'), log: fs.readFileSync(logFile, 'utf8') };
   };
   const invalid = [[null, /no Gap proof column/], ['', /empty Gap proof cell/], ['{{gap proof}}', /unresolved .*Gap proof placeholder/]];
-  const valid = [plan('search for the named check found no prior coverage', ['keep', 'red', 'deferred']), plan(null, ['keep', 'deferred'])];
+  const proven = plan('search for the named check found no prior coverage', ['keep', 'red', 'deferred']);
+  const templateInstructions = /<!--([\s\S]*?)-->/.exec(canonText('.asd/templates/t_test-plan.md'))[1];
+  const preserved = new Set(spans(templateInstructions));
+  const translations = new Map([
+    ['AC or Task and risk', 'Critère et risque'], ['Accepted source and expected observation', 'Source et résultat attendu'],
+    ['Check level and identity', 'Vérification'], ['Disposition', 'Statut'], ['Gap proof', 'Preuve de lacune'],
+    ['Early evidence', 'Preuve initiale'], ['Implemented verification', 'Vérification finale'],
+  ]);
+  const localized = proven.replace(/^\| AC or Task and risk .*$/m, (header) => header.split('|').map((cell) => {
+    const label = cell.trim();
+    return translations.has(label) && !preserved.has(label) ? ` ${translations.get(label)} ` : cell;
+  }).join('|'));
+  assert.notStrictEqual(localized, proven, 'the fixture must exercise localized headers');
+  const valid = [proven, localized, plan(null, ['keep', 'deferred'])];
   const outcomes = await Promise.all([...invalid.map(([gap]) => plan(gap)), ...valid].map(close));
   invalid.forEach(([gap, cause], index) => {
     const outcome = outcomes[index];
