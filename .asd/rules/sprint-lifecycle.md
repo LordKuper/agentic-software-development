@@ -376,7 +376,11 @@ A criterion added, changed or retired after scope acceptance needs the hard `new
 
 The audit boolean is then reevaluated ("Orchestration and adaptive gates"). `standard`: an amendment accepted after design-review and before `plan` re-enters design, so its write also applies the `reviews.design` reset of "Review iteration counters"; setting `design` is not strictly earlier than `design`, so the rollback rule never fires there. `lite` has no design-review: nothing resets.
 
+After plan acceptance on the test-design route, commit the amended plan, scope and recorded approval together. Bind its full commit SHA to `plan_accepted_commit` and commit the state before authorizing work on the amended Tasks. Recover an interrupted binding from that committed amendment and approval before any initial dispatch. Task ticks and fix commits leave the binding intact. During `test-design`, select a fresh round for the amendment per "Test-design selection and recovery". During implementation, use `asd-phase-impl.md` "Initial test-design handoff" before dispatching newly added or changed Tasks.
+
 An amendment accepted while `review_fixes_pending` is set waits for that fix round: `impl` runs review-fix mode first, and once its finalize clears the flag the same `impl` entry continues in initial mode over the plan's unticked Tasks only. The impl assessment gate runs once, after that pass, then the entry returns one `NEXT: impl-test`. This is the one case where an `impl` entry runs two modes (`asd-phase-impl.md` steps 2, 11).
+
+On the test-design route, if a later phase accepts an amendment with unticked Tasks and there is no review-fix continuation, record the return to `impl` with that approval and use `asd-sprint`'s earlier-phase route after any pending fix completes. Apply its existing rollback rules.
 
 ## Sprint immutability
 
@@ -400,7 +404,11 @@ The closure write moves and closes the sprint together ("PR phase"), in place if
 
 On `plan → test-design` or an explicit rerun or rollback to `test-design`, `asd-sprint` requires this accepted plan and no pending fix. In the same state update that sets `phase="test-design"`, persist `test_design: {round: N, plan: <plan_accepted_commit>}`, with N one greater than any recorded or already selected round (first: 1). An earlier-phase rollback applies the effective graph's review reset in that transition. Commit the selection before phase delegation. Resume keeps it, even if the corresponding round is absent from the ledger. A missing plan identity requires recovery from the recorded approval or re-entry through `plan` before selecting.
 
+An amendment accepted during an active test-design round uses the same selection rule. Persist the fresh selection with the amended plan binding while keeping `phase="test-design"`.
+
 Test-design and initial impl match the selected round number and its plan commit to `Early test evidence`. The selection's plan must equal `plan_accepted_commit`. Test-design can initialize a missing selected round or resume an interrupted one. Impl requires the selected round complete. Recover interrupted Tester dispatches from their anchor. Earlier rounds and their baseline evidence remain history even if their plan matches.
+
+For an accepted amendment handled within initial impl, use the same monotonically increasing selection and commit it with `phase="impl"` before dispatching Tester. Resume an existing selection for the same amended plan. The shared round procedure records new evidence for added or changed material risks and references still-applicable original rows for unchanged risks. A reference carries the original acceptance source, gap proof and baseline. Impl-test and impl-review verify both sets of rows against the current tree.
 
 Area-run dispatches reconstruct from committed `Area runs` evidence that still matches the current relevant paths (`asd-phase-impl-test.md` "Rules"). A route or trailer alone never completes an area or its entry.
 

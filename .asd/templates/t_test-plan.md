@@ -10,7 +10,7 @@ responsibility:
 <!--
 test-design initializes this file or impl-test creates it on the legacy route. Preserve Early test evidence and any area-run shell. Omit unused placeholder rows. On re-entry append or update rows without rewriting the plan, keep all Defects, and rotate prior narrative rows to test-plan.entry-NN.md per .asd/rules/artifact-layout.md "Test plan". Use the full or delta diff from asd-phase-impl-test.md step 2 as change surface.
 Rules: .asd/workflows/asd-phase-impl-test.md "Rules" and .asd/rules/code-style.md §17.
-Keep these routing and parser literals in English: `## Early test evidence`, `### Test-design round N`, `State`, `pending`, `complete`, `keep`, `red`, `deferred` in that section; `## Entry log`, `## Added tests`, `## Suite run`, `## Defects`; the Entry log columns `Entry`, `HEAD analysed`, `Scope`; `Gap proof`; the Defects columns `Entry`, `Location`, `Symptom`, `Failing test`; and labels `- Line delta:`, `- Allowance:`.
+Keep these routing and parser literals in English: `## Early test evidence`, `### Test-design round N`, `State`, `pending`, `complete`, the `Disposition` column and its values `keep`, `red`, `deferred`, and the implemented outcome `accepted-debt`; `## Entry log`, `## Added tests`, `## Suite run`, `## Defects`; the Entry log columns `Entry`, `HEAD analysed`, `Scope`; `Gap proof`; the Defects columns `Entry`, `Location`, `Symptom`, `Failing test`; and labels `- Line delta:`, `- Allowance:`.
 Escape cell pipes as `\|`, even in code spans, and preserve escapes on rotation. Required-column migrations backfill the live plan and rotated segments or expressly exempt older rows by version. Require the column in current rows.
 -->
 
@@ -23,10 +23,11 @@ Omit on the legacy route. Use the round and plan selected in state. Resume a pen
 - State: {{pending \| complete}}
 - Accepted plan: {{commit}}
 - Baseline: {{production commit before this round's test changes}}
+- Carried evidence: {{original round, AC or Task, and exact check identity for each applicable unchanged row, when present}}
 
 | AC or Task and risk | Accepted source and expected observation | Check level and identity | Disposition | Gap proof | Early evidence | Implemented verification |
 |---|---|---|---|---|---|---|
-| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{red: existing checks green against the same gap or search finding no check of the unit}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit, result and relevant paths, or documented disposition for non-automated verification}} |
+| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{red: existing checks green against the same gap or search finding no check of the unit}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit, result and relevant paths; accepted-debt: HEAD, exact skipped test, D-N, decision and stub references; or documented disposition for non-automated verification}} |
 
 ## Entry log
 
