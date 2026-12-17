@@ -50,8 +50,16 @@ Entry 1 updated the existing `tests/runtime-timing.test.js` context-grant contra
 
 ## Suite run
 
+- Command: `node tests/run.js`
+- Scope: full
 - Scope evidence: The impacted selection traces `.asd/runtime.js`, the shared `tests/lib.js` entry, SessionStart, workflow and template contracts, sync and migration consumers, and the changed AC tags. The safety valve widens the gate to all 15 areas because the shared runtime and its exported contracts load across the suite.
+- Result: fail — exit 1, 344 passed, 3 failed, 0 skipped. The form and context-ceiling failures are D-1 and D-2. The remaining failure was Windows `EPERM` while the unchanged 9.0.0 migration replaced a disposable config fixture. This test passed pre-strategy, failed twice on a filtered retry in the persistent-session environment and passed on a direct filtered retry at `ee82b9f7` (1/1). A fresh unscoped run is required for green evidence.
+- Lint / build: pass / pass
+- HEAD: 163c1ebbff4befc03c9e7d961806d76529dafeb6
+- Child Git preflight: exit 0, checkout and HEAD matched in the runner's environment. Code, test and stub paths were clean before and after the gate.
 - Pre-strategy: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update` at `8dd27c18` → exit 1, 342 passed and 3 failed. The stale test expectation was corrected in entry 1; the other two failures are D-1 and D-2.
+- Targeted fix verification: `node tests/run.js contract-agents runtime-timing` at `ee82b9f7dc69f8e98f0e6526bd8bc660789ffa33` → exit 0, 34/34, including the failing cases for D-1 and D-2.
+- Slowest tests: 1840 ms — sprint-023 AC-2 base-branch fast-forward and divergence; 1560 ms — sprint-019 AC-8 scoped commit; 1030 ms — sprint-043 AC-1–3 HTML asset promotion; 1027 ms — sprint-017 AC-8 draft review patch; 965 ms — sprint-014 AC-2 recover dispatch from trailer; 963 ms — sprint-033 AC-12/21 commit-check; 898 ms — sprint-038 AC-1/2 config-check; 895 ms — sprint-043 AC-4/6 HTML asset validation; 884 ms — sprint-020 AC-9 persist-review; 868 ms — sprint-023 AC-4 memory-check.
 
 ## Defects
 
