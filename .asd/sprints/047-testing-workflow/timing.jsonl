@@ -161,3 +161,5 @@
 {"op":"close","id":"impl-review-wave-1-iter-03","kind":"review-iteration","parent":"impl-review#2","start":"2026-12-17T15:11:58.389Z","end":"2026-12-17T15:16:44.682Z","outcome":"done","attrs":{"wave":"1","iteration":"3"}}
 {"op":"close","id":"impl-review#2","kind":"phase","parent":null,"start":"2026-12-17T15:11:29.963Z","end":"2026-12-17T15:16:44.682Z","outcome":"done","attrs":{}}
 {"op":"open","id":"impl#3","kind":"phase","parent":null,"start":"2026-12-17T15:16:44.682Z","attrs":{}}
+{"op":"open","id":"impl-review-fix3-dev","kind":"dispatch","parent":"impl#3","start":"2026-12-17T15:17:04.880Z","attrs":{"agent":"asd-dev-escalated","tier":"escalated","model":"sol","context_bytes":42648}}
+{"op":"close","id":"impl-review-fix3-dev","kind":"dispatch","parent":"impl#3","start":"2026-12-17T15:17:04.880Z","end":"2026-12-17T15:20:58.594Z","outcome":"done","attrs":{"agent":"asd-dev-escalated","tier":"escalated","model":"sol","context_bytes":42648}}
