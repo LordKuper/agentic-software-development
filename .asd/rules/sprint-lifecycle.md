@@ -25,12 +25,12 @@ Write `<sprint>/research.md` (`artifact-layout.md` "Research") stage by stage: r
 
 Definitions `.asd/workflows/<name>.json` hold only `name`, ordered `phases` (exclude `done`), allowed `next` targets, `reviewers.design`/`reviewers.impl` verdict keys and `rollback_reset` (review node → resetting phases).
 
-**Selection**: hard scope step 1 decision with no config/default. Freeze in `state.json.workflow`; absent legacy field reads `standard`. Use it for routing, preconditions, resume, re-run and rollback reset.
+**Selection**: hard scope step 1 decision with no config/default. Freeze in `state.json.workflow`; absent legacy field reads `standard`. New state seeds numeric `workflow_revision: 2` from `t_state.json`. Revision 1 (also the absent-field default) routes `plan` directly to `impl` and omits `test-design`. Preserve the saved fields on re-entry, including pre-update seeded state. Resolve the effective graph with `node .asd/runtime.js workflow-route --state <sprint>/state.json` for preconditions, NEXT, resume, rerun and rollback. Unknown revisions fail closed.
 
 Derive collapse eligibility from presence of `design` in `phases`. Promote drafts after design-review or accepted implementation after impl-review.
 
 **`lite`** — every rule not named here is `standard`'s:
-- Chain: scope → audit → plan → impl ⇄ impl-test → impl-review → design-promote → cleanup → retro → pr. No `design`, no `design-review`, no drafts.
+- Chain: scope → audit → plan → test-design → impl ⇄ impl-test → impl-review → design-promote → cleanup → retro → pr. No `design`, no `design-review`, no drafts.
 - Acceptance criteria: always `sprint.md`'s `AC-N` list, whatever `documents.prd`. `plan` reads `sprint.md` plus `audit.md` when audit ran; it needs no promoted doc.
 - impl-review uses `combined` and External Review; green → `NEXT: design-promote`.
 - design-promote follows impl-review DoD. Apply "Design-promote phase" steps 1–5 using `sprint.md`, `plan.md`, sprint diff and available `audit.md` as inputs. Promote enabled docs and in-scope mockups independently. An enabled design-system gate precedes UX. Retain hard gates for new subsystem, material stack/UX/brand and each `DESIGN.md` token change. No-op with all five design docs disabled and no in-scope mockups. Commit before `NEXT: cleanup`.
@@ -40,11 +40,11 @@ Derive collapse eligibility from presence of `design` in `phases`. Promote draft
 The chain below is `standard`'s; `lite`'s: "Workflows".
 
 ```
-scope → audit → design → design-review → design-promote → plan → impl ⇄ impl-test → impl-review → cleanup → retro → pr
-                                                                   ↑__________________________|
+scope → audit → design → design-review → design-promote → plan → test-design → impl ⇄ impl-test → impl-review → cleanup → retro → pr
+                                                                                  ↑__________________________|
 ```
 
-`impl` (build/lint/checks) → `impl-test` (impacted suite) → `impl-review` (reviews then full suite). Test authoring stays with Tester, including `Test-only` Tasks. Unresolved findings → review-fix, except in-place test/memory routes in `review-policy.md`. Red terminal suite clears all latches; fix test/memory defects in place and rerun, or route code defects to test-fix. Every fix return to `impl` goes through `impl-test` again. Impl-test rounds continue uncapped until green or a blocker/stalemate; review caps apply separately.
+`test-design` hands off accepted oracles and selective early evidence before initial implementation. `impl` (build/lint/checks) → `impl-test` (implemented behavior and impacted suite) → `impl-review` (reviews then full suite). Test authoring stays with Tester, including `Test-only` Tasks. Unresolved findings → review-fix, except in-place test/memory routes in `review-policy.md`. Red terminal suite clears all latches; fix test/memory defects in place and rerun, or route code defects to test-fix. Every fix return to `impl` goes through `impl-test` again. Impl-test rounds continue uncapped until green or a blocker/stalemate; review caps apply separately.
 
 **Impl-review clean-worktree precondition**: commit dirty timing ledger alone, then require empty `git status --porcelain` once at entry before dispatch. Reviews see committed diffs only. Later phase writes are exempt.
 
@@ -155,7 +155,8 @@ Rows are `standard`'s; `lite` deltas: "Workflows".
 | design-review | Combined + External Review | `<sprint>/design/` | `reviews/design/iter-NN/<reviewer>.md` | DoD met |
 | design-promote | Main orchestrator | approved drafts | persistent docs in `docs/` | drafts merged, decisions-log entry |
 | plan | Main orchestrator + researcher as needed | promoted persistent docs, `research.md` | `plan.md` | plan gate passed |
-| impl | Dev (Tester for a `Test-only` Task) | `plan.md` (initial), `reviews/impl/wave-<K>/iter-NN/` findings (review-fix), or `test-plan.md` Defects (test-fix) | code, `manual-steps.md`, a `Test-only` Task's tests | all tasks/findings/defects done; build + lint + `checks` pass (completion gate) |
+| test-design | Main orchestrator + Tester | accepted plan, requirements, existing tests | `test-plan.md` early evidence, optional test-only commits | verified handoff or documented no-op |
+| impl | Dev (Tester for a `Test-only` Task) | `plan.md` and early evidence if routed through test-design (initial), `reviews/impl/wave-<K>/iter-NN/` findings (review-fix), or `test-plan.md` Defects (test-fix) | code, `manual-steps.md`, a `Test-only` Task's tests | all tasks/findings/defects done; build + lint + `checks` pass (completion gate) |
 | impl-test | Tester | code diff, `plan.md`, PRD ACs, existing tests (a `Test-only` Task's included) | `test-plan.md`, tests in repo | impacted set green (`Impacted test set` above) → `impl-review`; code defects → `impl` test-fix mode |
 | impl-review | Quality + Efficiency + External Review | code + tests + `test-plan.md` | `reviews/impl/waves.json`, `reviews/impl/wave-<K>/iter-NN/<reviewer>.md` | every review wave's reviewers APPROVE/latched, in order (`Review iteration counters` above), AND terminal full suite green (`Impacted test set` above) → `cleanup`; red suite → `impl` test-fix mode, latches cleared; unresolved findings → `impl` review-fix mode, same wave, minor test-only and agent-memory ones excepted ("Phases (all mandatory)") |
 | cleanup | Main orchestrator | sprint diff, `state.json.cleanup` | removal commits, one decisions-log record line | verification green or removals reverted ("Cleanup phase") → `retro` |
@@ -202,7 +203,7 @@ Never optional: `sprint.md`, `research.md`, `state.json`, `plan.md`, `test-plan.
 
 ### Input sources
 
-The orchestrator resolves each key below into the dispatch payload's `inputs` (`agent-protocol.md` "Dispatch payload"); agents and workflows cite the key and never restate its condition. Every phase citing AC-N (plan, impl, impl-test, impl-review, pr) reads `requirements`.
+The orchestrator resolves each key below into the dispatch payload's `inputs` (`agent-protocol.md` "Dispatch payload"); agents and workflows cite the key and never restate its condition. Every phase citing AC-N (plan, test-design, impl, impl-test, impl-review, pr) reads `requirements`.
 
 | Key | Resolves to | Condition |
 |---|---|---|
@@ -392,6 +393,8 @@ The closure write moves and closes the sprint together ("PR phase"), in place if
 **Failed dispatch**: an `asd-dev` or `asd-tester` dispatch that ends without a completion signal — a stall stop ("Agent liveness") included — is never read as done; its task is re-dispatched fresh. An `impl` (initial, review-fix, test-fix) or `impl-test` dispatch is reconstructed before that re-dispatch. Anchor: the `dispatch HEAD <sha>` of the latest decisions-log routing line naming that dispatch's ids, whichever routed tier it ran on; a `Test-only` Task uses its authoring anchor below. Run `git status --porcelain` and `git log --format='%h %s%n%(trailers:key=ASD-Task,valueonly)' <anchor>..HEAD`. Ids named by an `ASD-Task` trailer (`git-strategy.md` "Commits") landed and are dropped from the re-dispatch — except `impl-test entry N`, which never marks the entry landed: the re-dispatched tester resumes the interrupted current entry from on-disk evidence (`asd-phase-impl-test.md` step 1), re-running each step lacking its output (e.g. no `Suite run` for the entry); `D-N`, which lands only once its `test-plan.md` `Defects` row reads `fixed` with its fix commit — otherwise the re-dispatch carries that `D-N` only to set the row from the trailer commit's sha, no second fix; and a `Test-only` Task (see below). The payload names each uncommitted leftover path the failed dispatch was authorised to touch — never orchestrator-owned bookkeeping or an in-flight sibling dispatch's paths — for the agent to finish or revert; the orchestrator never stages, commits or discards them. Append one decisions-log line `- YYYY-MM-DD — reconstruction: landed <ids>; re-dispatched <ids>`. One cause (session-wide limit, host outage) ending every dispatch then in flight is one event: one reconstruction covers them all and no stall count rises ("Agent liveness"; `review-policy.md` "Correlated interruption"); anything narrower stays per-dispatch.
 
 **Test-only recovery**: reconstruct unticked subtasks on initial impl re-entry or a failed authoring/evidence dispatch. Across retries anchor at the first authoring `dispatch HEAD`. Recover commits and authorized leftovers per "Failed dispatch". A subtask is complete when its committed outcome is verified and its leftovers are resolved. Route per `asd-phase-impl.md` steps 5 and 7. The Task lands when all subtasks and required proof are verified.
+
+**Test-design recovery**: resume the recorded round per `asd-phase-test-design.md` steps 2–3. Recover from the dispatch anchor without treating a test-only commit as a completed handoff. A rollback to `test-design` resets impl-review through the effective graph's `rollback_reset.impl`; the next round preserves prior baseline evidence.
 
 Area-run dispatches reconstruct from committed `Area runs` evidence that still matches the current relevant paths (`asd-phase-impl-test.md` "Rules"). A route or trailer alone never completes an area or its entry.
 

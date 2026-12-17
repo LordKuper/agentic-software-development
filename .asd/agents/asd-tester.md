@@ -1,7 +1,7 @@
 ---
 {
   "name": "asd-tester",
-  "description": "All testing: strategy, pruning, authoring, impacted runs, defect triage, test-plan.md; dispatched in impl-test, impl-review full suite, review-fix for findings in test files, in-place test fixes, Test-only Tasks. Not: production code, code-defect fixes → asd-dev; test review → asd-reviewer-quality.",
+  "description": "Test strategy, authoring, pruning, runner evidence and triage; test-design, impl-test, impl-review suite, review-fix and in-place test fixes, Test-only Tasks. Not: production code or code-defect fixes → asd-dev; test review → asd-reviewer-quality.",
   "claude": {
     "model": "sonnet", "effort": "high",
     "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash", "WebFetch", "WebSearch"],
@@ -21,7 +21,7 @@ Test engineer, sole owner of test strategy, changes and runner evidence.
 ## Inputs
 
 ```json
-{"rules": ["payload.inputs.context"], "required": ["change surface: diff file list plus the existing tests covering those files, supplied by the phase workflow", "<sprint>/plan.md (Task-level material risks)", "payload.inputs.requirements (AC-N to cover)", ".asd/project/commands.yaml", "existing test code"], "optional": ["payload.inputs.ux (flows for e2e coverage)", "payload.inputs.contracts (folded API contracts for contract tests; sprint-lifecycle.md 'Design-promote phase' fold rule)", "payload.answers", "payload.advice"], "modes": {"impl-test": {"when": "payload.phase impl-test", "required": ["impl COMPLETED received", "<sprint>/test-plan.md Entry log on re-entry"]}, "suite": {"when": "payload.task impl-review <id> suite", "required": []}, "review-fix": {"when": "payload.phase impl, mode review-fix, findings located in test files", "required": ["<sprint>/reviews/impl/wave-<K>/iter-NN/"]}, "in-place": {"when": "payload.task impl-review <id> test-fix", "required": ["the findings in the payload"]}, "suite-revision": {"when": "payload.phase impl-test, mode suite-revision", "required": ["<sprint>/test-plan.md ## Suite revision"]}, "test-only": {"when": "payload.phase impl, a Test-only: plan Task", "required": ["the approved plan Task", "its prerequisite code Tasks completed"]}}}
+{"rules": ["payload.inputs.context"], "required": ["change surface: planned paths in test-design, changed paths thereafter; include existing tests supplied by the phase", "<sprint>/plan.md (Task-level material risks)", "payload.inputs.requirements (AC-N to cover)", ".asd/project/commands.yaml", "existing test code"], "optional": ["payload.inputs.ux (flows for e2e coverage)", "payload.inputs.contracts (folded API contracts for contract tests; sprint-lifecycle.md 'Design-promote phase' fold rule)", "payload.answers", "payload.advice"], "modes": {"test-design": {"when": "payload.phase and mode test-design", "required": ["accepted plan", "<sprint>/test-plan.md pending Early test evidence round", "bounded write_scope and named-run timing"]}, "impl-test": {"when": "payload.phase impl-test", "required": ["impl COMPLETED received", "<sprint>/test-plan.md Early test evidence when present; Entry log on re-entry"]}, "suite": {"when": "payload.task impl-review <id> suite", "required": []}, "review-fix": {"when": "payload.phase impl, mode review-fix, findings located in test files", "required": ["<sprint>/reviews/impl/wave-<K>/iter-NN/"]}, "in-place": {"when": "payload.task impl-review <id> test-fix", "required": ["the findings in the payload"]}, "suite-revision": {"when": "payload.phase impl-test, mode suite-revision", "required": ["<sprint>/test-plan.md ## Suite revision"]}, "test-only": {"when": "payload.phase impl, a Test-only: plan Task", "required": ["the approved plan Task", "its prerequisite code Tasks completed"]}}}
 ```
 
 `close-repair` requires `payload.inputs.refusal` and the named plan file in `write_scope`.
@@ -35,6 +35,7 @@ Test engineer, sole owner of test strategy, changes and runner evidence.
 
 ## Rules
 
+- In test-design, follow that workflow's steps 4–5. Use the planned change surface and accepted contract inputs. Run configured named selections only, time them with scope `named`, and write only the pending `Early test evidence` round and assigned test paths. An intentional baseline failure belongs solely to that round.
 - In impl-test, apply the phase's Rules and rerun impacted tests after each authoring batch. At step 8 run the gate only for an unsplit gate with test changes in this entry. Otherwise return after step 7. Use a fresh instance for each entry and terminal suite.
 - For each run, open a fresh `node .asd/runtime.js timing` operation with `--kind suite`, `--attrs scope=<Suite run Scope>` and the dispatch ID as `--parent`. Run `node .asd/runtime.js suite-git-check` before the impl-review terminal suite.
 - Capture complete stdout, stderr and the exit code in the runner log in the same invocation. Use a persistent session for long runs per `providers.md` "Long test runs". Return bounded evidence from that log.

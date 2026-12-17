@@ -1,6 +1,6 @@
 ---
 responsibility:
-  owns: test approach for sprint change scope, removal reasons, no-test decisions, suite run result, code defects found by tests, manual-verification spec (single home — never duplicated in a review file)
+  owns: early test evidence, test approach for sprint change scope, removal reasons, no-test decisions, suite run result, code defects found by tests, manual-verification spec (single home — never duplicated in a review file)
   excludes: task breakdown, requirements, review verdicts, code, change surface (derivable from the diff)
   delegates_to: plan.md (tasks), persistent docs (requirements), reviews/impl/wave-<K>/iter-NN/quality.md (verdict)
 ---
@@ -8,11 +8,25 @@ responsibility:
 # Test plan — sprint {{SPRINT_ID}}
 
 <!--
-impl-test creates this file after implementation and preserves any area-run shell. On re-entry append or update rows without rewriting the plan, keep all Defects, and rotate prior narrative rows to test-plan.entry-NN.md per .asd/rules/artifact-layout.md "Test plan". Use the full or delta diff from asd-phase-impl-test.md step 2 as change surface.
+test-design initializes this file or impl-test creates it on the legacy route. Preserve Early test evidence and any area-run shell. Omit unused placeholder rows. On re-entry append or update rows without rewriting the plan, keep all Defects, and rotate prior narrative rows to test-plan.entry-NN.md per .asd/rules/artifact-layout.md "Test plan". Use the full or delta diff from asd-phase-impl-test.md step 2 as change surface.
 Rules: .asd/workflows/asd-phase-impl-test.md "Rules" and .asd/rules/code-style.md §17.
-Keep these parser literals in English: `## Entry log`, `## Added tests`, `## Suite run`, `## Defects`; the Entry log columns `Entry`, `HEAD analysed`, `Scope`; `Gap proof`; the Defects columns `Entry`, `Location`, `Symptom`, `Failing test`; and labels `- Line delta:`, `- Allowance:`.
+Keep these routing and parser literals in English: `## Early test evidence`, `### Test-design round N`, `State`, `pending`, `complete`, `keep`, `red`, `deferred` in that section; `## Entry log`, `## Added tests`, `## Suite run`, `## Defects`; the Entry log columns `Entry`, `HEAD analysed`, `Scope`; `Gap proof`; the Defects columns `Entry`, `Location`, `Symptom`, `Failing test`; and labels `- Line delta:`, `- Allowance:`.
 Escape cell pipes as `\|`, even in code spans, and preserve escapes on rotation. Required-column migrations backfill the live plan and rotated segments or expressly exempt older rows by version. Require the column in current rows.
 -->
+
+## Early test evidence
+
+Omit on the legacy route. Append a numbered round for an explicit rerun or rollback. Resume a pending round in place. Keep completed baseline evidence and give any accepted oracle change a dated, sourced supersession. Leave implemented verification empty until impl-test. For a no-op, replace the table with `No-op: <reason>`.
+
+### Test-design round {{N}}
+
+- State: {{pending \| complete}}
+- Accepted plan: {{commit}}
+- Baseline: {{production commit before this round's test changes}}
+
+| AC or Task and risk | Accepted source and expected observation | Check level and identity | Disposition | Early evidence | Implemented verification |
+|---|---|---|---|---|---|
+| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit and result, or documented disposition for non-automated verification}} |
 
 ## Entry log
 
