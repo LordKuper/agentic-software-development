@@ -55,3 +55,4 @@ responsibility:
 - 2026-12-15 — Retro complete: retrospective.html written and validated against the sprint HTML asset snapshot. Three workflow entries analysed, two framework actions and one systemic proposal. Existing Tester rules cover the third entry. Self-hosting skipped upstream issue publication.
 - 2026-12-15 — Local PR preparation for 14.14.3 complete. GitHub lookup for this branch found no existing PR. The full 343/343 pass at 73741a8d5c2c30e9f31f48ecfd4cf02ac52c1b87 took 36.724 s, exit 0. Sync, context and lint passed. Scope authority covers local changes and readiness. Publication awaits explicit user authority.
 - 2026-12-15 — The user explicitly approved publication. PR #160 opened for review: https://github.com/LordKuper/agentic-software-development/pull/160.
+- 2026-12-17 — Sprint closed: PR #160 merged at 4ca89c51b81051865d07114e0ed8badb37cb29e6; v14.14.3 released.

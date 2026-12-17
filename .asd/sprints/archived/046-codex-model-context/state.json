@@ -1,0 +1,30 @@
+{
+  "sprint_id": "046-codex-model-context",
+  "branch": "sprint/046-codex-model-context",
+  "phase": "done",
+  "workflow": "lite",
+  "documents": { "audit": true, "prd": false, "ux_spec": false, "design_system": false, "adr": false, "c4": false },
+  "mockup_format": "none",
+  "cleanup": true,
+  "user_gates": "adaptive",
+  "gate_decisions": [{"gate": "workflow choice", "decision_actor": "user", "reason": "user selected lite", "evidence": "decisions-log.md: Workflow choice", "artifact_revision": "state.json@scope"}, {"gate": "approach choice", "decision_actor": "user", "reason": "user selected option 1: shorten canonical instructions and narrow existing context grants", "evidence": "research.md; decisions-log.md: Approach choice", "artifact_revision": "research.md@scope"}, {"gate": "scope", "decision_actor": "user", "reason": "user explicitly approved the complete scope", "evidence": "sprint.md; decisions-log.md: Scope accepted", "artifact_revision": "sprint.md@scope"}, {"gate": "retro intake dispositions", "decision_actor": "user", "reason": "user included both retro rows", "evidence": "AC-8; AC-9; decisions-log.md; retro-backlog.md", "artifact_revision": "sprint.md@scope"}, {"gate": "audit", "decision_actor": "orchestrator", "reason": "approved scope is deliverable; verified source inventory and model, runner and framework checks", "evidence": "audit.md; decisions-log.md: Audit accepted", "artifact_revision": "audit.md@audit"}, {"gate": "plan", "decision_actor": "orchestrator", "reason": "all approved criteria are covered; model and ownership checks passed; no new authority or behavior choice is required", "evidence": "plan.md; audit.md; node .asd/sync.js --check; node .asd/runtime.js context-check", "artifact_revision": "plan.md@plan"}, {"gate": "initial impl assessment", "decision_actor": "orchestrator", "reason": "approved Tasks complete; build, lint and configured checks passed", "evidence": "plan.md; decisions-log.md; sync, context, agnix checks", "artifact_revision": "plan.md@impl"}, {"gate": "impl-review green handoff", "decision_actor": "orchestrator", "reason": "approved scope complete with eligible full suite and Combined approval", "evidence": "reviews/impl/wave-1/iter-02/combined.md; test-plan.md Suite run", "artifact_revision": "8d2fab1bac4b85fa88edbbf0588533edfa2f417c"}, {"gate": "PR publication", "decision_actor": "user", "reason": "explicitly approved opening the PR", "evidence": "chat confirmation; decisions-log.md: PR #160 opened", "artifact_revision": "e5d71348e6eca920bd9435fdb8f9d06af43815c1"}, {"gate":"sprint-closure","decision_actor":"orchestrator","reason":"PR merged","evidence":"PR #160 merge 4ca89c51b81051865d07114e0ed8badb37cb29e6","artifact_revision":"state.json@closure"}],
+  "task_routing": {
+    "Task 1": { "execution": "agent", "tier": "standard", "reason": "risk:dispatch failure handling", "raise_effort": false, "resolved_model": "gpt-6.2-sol" },
+    "Task 3": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" },
+    "Task 6": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" },
+    "Task 4": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" },
+    "Task 7": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" },
+    "Task 8": { "execution": "agent", "tier": "escalated", "reason": "risk:broad-reasoning", "raise_effort": false, "resolved_model": "gpt-6.2-sol" }
+  },
+  "skipped_phases": ["design-promote"],
+  "reviews": {
+    "design": { "iteration": 0, "verdicts": {}, "latched": {} },
+    "impl": { "wave": 1, "waves": [ { "iteration": 2, "verdicts": { "iter-01": { "combined": "CONCERNS" }, "iter-02": { "combined": "APPROVE" } }, "iteration_heads": { "iter-01": "fd33df923f12e9a6a66e76ec29d91adbc7102948", "iter-02": "8d2fab1bac4b85fa88edbbf0588533edfa2f417c" }, "latched": { "combined": 2 } } ] }
+  },
+  "created_at": "2026-12-15T09:09:37Z",
+  "updated_at": "2026-12-17T00:00:00Z",
+  "review_fixes_pending": null,
+  "test_defects_pending": null,
+  "pr": { "number": 160, "state": "merged", "merge_commit": "4ca89c51b81051865d07114e0ed8badb37cb29e6", "url": "https://github.com/LordKuper/agentic-software-development/pull/160" },
+  "archived_at": "2026-12-17T00:00:00Z"
+}
