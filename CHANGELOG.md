@@ -2,6 +2,18 @@
 
 All notable consumer-facing changes to ASD. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [SemVer](https://semver.org/). Newest first.
 
+## v14.15.0
+
+### Added
+
+- Add a test-design phase before implementation in new Standard and Lite sprints, with selective test-first evidence and recovery.
+
+### Changed
+
+- Preserve the original workflow route for already active sprints while applying the new phase to newly created sprints.
+- Tie testing to independent behavioral expectations, favor realistic controlled interactions, and verify that suite pruning preserves meaningful protection.
+- Carry early verification evidence through implementation, accepted test debt, scope amendments and review.
+
 ## v14.14.3
 
 ### Changed

@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-reviewer-combined.md. source_digest=sha256:cb0d4a9d5132e623938c8cf96bfa64158a9bfa6e603edfbee9c5a0833137b3e2 content_digest=sha256:393e84e2e5cd6e8a8cc5c669144da4f2a5f442f5d945b43115533cd022e93686 asd_version=14.14.2 schema=1
+# ASD generated. Edit .asd/agents/asd-reviewer-combined.md. source_digest=sha256:6b92e5b0bc1e633ce336012b15f9cce7029bfb5af11acafe5b885583d19e12f3 content_digest=sha256:2c9d26207d94307ead05463e18c53d58cc45119422f89e683ffe88a53a4ab4ce asd_version=14.14.3 schema=1
 name: asd-reviewer-combined
 description: "One-pass reviewer of standard design-review and lite impl-review: Quality and Efficiency rubrics on every change, documentation entries only when a doc file is in scope, plus overall quality. Not: standard impl-review → asd-reviewer-quality, asd-reviewer-efficiency; fixing → asd-dev, asd-tester."
 tools: [Read, Glob, Grep, WebFetch, WebSearch]
@@ -35,6 +35,7 @@ Combined reviewer: the one internal reviewer of a design-review or impl-review w
 
 - Review every file in the emitted manifest using the supplied `.diff`: listed drafts in design-review, code, tests, `test-plan.md` decisions and docs in impl-review.
 - must: compose the rubric in manifest order from `asd-reviewer-quality.md`, `asd-reviewer-efficiency.md`, then Overall quality. Read each active entry's conditions and carve-outs from the owning role. Record manifest-authorized `n/a: <predicate>` without review or ABORT. `no documentation file in scope` covers all documentation entries.
+- In impl-review, apply Quality's AC → check coverage and Test removal validity entries to changed assertions, snapshots and removed or replaced checks.
 - In lite impl-review, apply Persistent actuality before design-promote (`sprint-lifecycle.md` "Workflows"). For docs written at promotion (`asd-phase-design-promote.md` step 4), judge only changes in the sprint diff. Apply the owning rubric entry to other persistent docs.
 - Every over-engineering/structure finding is `critical` and undroppable. Lead the Description cell with `keep-as-is:`, `simplify:` or `escalate:` (CONCERNS, CONCERNS or FAIL respectively). Use no separate column.
 - Apply the iteration floor. Give a concrete fix and file:line per finding, AC-N for coverage, checklist item for over-engineering/structure and rule or token path for UI.

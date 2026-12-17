@@ -1,0 +1,49 @@
+# Decisions Log
+
+- 2026-12-17 — Workflow choice: user selected lite.
+- 2026-12-17 — Approach choice: user selected a separate pre-implementation phase and requested detailed changes to existing phases.
+- 2026-12-17 — Phase name: user selected test-design.
+- 2026-12-17 — Retro intake: user rejected 046-codex-model-context#A-1, #A-2 and #P-1; dispositions to be applied on scope acceptance.
+- 2026-12-17 — Scope accepted by user. Retro intake dispositions: 046-codex-model-context#A-1, #A-2 and #P-1 rejected.
+- 2026-12-17 — Audit accepted adaptively: scoped work is deliverable; workflow compatibility, role grants and verification handoffs require explicit planning.
+- 2026-12-17 — Plan accepted adaptively: accepted scope mapped to ordered tasks; technical research informed compatibility and evidence design; sync build passed.
+- 2026-12-17 — route Task 1: escalated, dispatch HEAD bea6e79daef44ddb193b54c77cfe58b2e61e24e6; risk change: broad-reasoning.
+- 2026-12-17 — route Task 2: escalated, dispatch HEAD 4f8228d00337ad1897ca64f23ecc59655a023377; risk change: broad-reasoning.
+- 2026-12-17 — route Task 3: escalated, dispatch HEAD d7644dd17a869408d14f0cb3ad0fa92515accd27; risk change: broad-reasoning.
+- 2026-12-17 — route Task 4: standard, dispatch HEAD 081f242afdd1299f83bf4a8245258a207f0e9610.
+- 2026-12-17 — Task 4 regression proof verified for test commit 38e92574: targeted runtime-routing tests rejected revision seed, legacy successor, unknown revision, rollback and both fix-loop mutations; hooks tests rejected forced revision and incorrect archived recovery; contract-templates rejected loss of round state, baseline, defer, RED exit or separate final verification. Each selected test failed on its distinct isolated mutation and passed on the actual tree. Pilot cleanup test rejected both reordered phase and extra successor; contract area 25→24 tests, 578→570 lines. Impacted run 80/80 after workflow friction fix d5843211.
+- 2026-12-17 — Impl assessment accepted adaptively: Tasks 1–4 complete, AC-1–7 mapped in plan, no sprint stubs. Build, lint, context and agnix checks passed; terminal testing and review remain.
+- 2026-12-17 — route impl-test entry 1: standard, dispatch HEAD 8dd27c18.
+- 2026-12-17 — impl test-fix: D-1 fixed in ee82b9f7; D-2 fixed by context seed 0ebfbd60. Targeted areas passed 34/34. Full gate remains required; separate intermittent Windows EPERM recorded.
+- 2026-12-17 — Impl-review wave-1/iter-01: Combined CONCERNS. Findings 1–4 route to review-fix; pre-existing finding 5 verified unchanged at main and recorded as issue #161.
+- 2026-12-17 — route combined.md F-1, F-2, F-3, F-4: escalated, dispatch HEAD 44d424a74ad438b2f00d102d54fcbab1c6eeb194; risk change: broad-reasoning.
+- 2026-12-17 — route impl-review wave-1/iter-01 test coverage: standard, dispatch HEAD 48752f34f64237f410e5592a1ddb6f0e03637d8f.
+- 2026-12-17 — impl fix for wave-1/iter-01: findings 1–4 addressed in fb364378 and 88cf54df; targeted tests passed 154/154; build, lint, context and agnix checks passed.
+- 2026-12-17 — Impl-review wave-1/iter-02: Combined CONCERNS. Findings 1–3 route to review-fix: parser token translation, accepted debt and scope amendment handoffs.
+- 2026-12-17 — route wave-1/iter-02 combined.md F-1, F-2, F-3: escalated, dispatch HEAD e2c67076dc4b67bb1d20cc93c6c9a12fefbd01f9; risk change: broad-reasoning.
+- 2026-12-17 — route impl-review wave-1/iter-02 test coverage: standard, dispatch HEAD e9b42a7a.
+- 2026-12-17 — impl fix for wave-1/iter-02: findings 1–3 addressed in 247227a9 and ff5d802e; targeted tests passed 154/154; build, lint, context and agnix checks passed.
+- 2026-12-17 — Impl-review wave-1/iter-03: Combined CONCERNS. Findings 1–2 route to review-fix: amendment evidence write scope and accepted-debt context grant.
+- 2026-12-17 — route wave-1/iter-03 combined.md F-1, F-2: escalated, dispatch HEAD 427e481b952661b81de1a8d36d99f54c05967f63; risk change: broad-reasoning.
+- 2026-12-17 — route impl-review wave-1/iter-03 test coverage: standard, dispatch HEAD b583e2f1.
+- 2026-12-17 — impl fix for wave-1/iter-03: findings 1–2 addressed in e55ed2b1 and edabfa1d; targeted tests passed 155/155; build, lint, context and agnix checks passed.
+- 2026-12-17 — route impl-test entry 5: standard, dispatch HEAD bb3ff2a6.
+- 2026-12-17 — route impl-test entry 5: runner, dispatch HEAD a5bd13c9e0c3154d9d0195c0ab2beb308275a0ce.
+- 2026-12-17 — Impl-review DoD met: Combined APPROVE wave-1/iter-04; full 349/349 reused at a5bd13c9, diff to cd2c48d1 limited to sprint bookkeeping. Green handoff accepted adaptively.
+- 2026-12-17 — design-promote skipped: no enabled persistent design documents or mockups in scope.
+- 2026-12-17 — cleanup checkpoint a906f71a.
+- 2026-12-17 — cleanup: removed none; reverted none; verified n/a: no removals.
+- 2026-12-17 — Retro complete: retrospective.html written and validated; 2 friction entries analysed, 1 framework action and 0 systemic proposals. Self-hosting skipped upstream publication.
+- 2026-12-17 — PR preparation: v14.15.0 release commit 9209776e; full suite 349/349, exit 0 in clean C: worktree with process-local core.longpaths and same-environment Git preflight. Full stdout/stderr preserved in verification worktree scratch; earlier original-workspace EPERM and intermittent probe failure recorded in test-plan.md. Scope authority, green review and checks support adaptive PR publication.
+- 2026-12-17 — PR #162 opened: https://github.com/LordKuper/agentic-software-development/pull/162.
+- 2026-12-17 — route impl-test entry 4: standard, dispatch HEAD e8bfb74a.
+- 2026-12-17 — route impl-test entry 4: runner, dispatch HEAD 84a314971ddfc15e8277ea4a51523c0f94ecf354.
+- 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.
+- 2026-12-17 — route impl-test entry 3: runner, dispatch HEAD d0a8145cc725377d23b549b558ea2b7996e32a7c.
+- 2026-12-17 — route impl-test entry 2: standard, dispatch HEAD b6fa7b0b.
+- 2026-12-17 — route impl-test entry 2: runner, dispatch HEAD c0e31c21442aa0345f31c5d5b70e8a1b5bb1cc5c.
+- 2026-12-17 — impl-test: defects D-1, D-2 to impl test-fix
+- 2026-12-17 — impl-test entry 2: full suite passed 347/347 on C worktree with process-local longpaths
+- 2026-12-17 — impl-test entry 3: full suite passed 348/348 on C worktree with process-local longpaths
+- 2026-12-17 — impl-test entry 4: full suite passed 348/348 on C worktree with process-local longpaths
+- 2026-12-17 — impl-test entry 5: full suite passed 349/349 on C worktree with process-local longpaths

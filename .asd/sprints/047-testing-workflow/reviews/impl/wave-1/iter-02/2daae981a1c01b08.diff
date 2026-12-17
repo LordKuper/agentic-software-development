@@ -1,0 +1,721 @@
+diff --git a/.asd/agents/asd-tester.md b/.asd/agents/asd-tester.md
+index d69308fa..e4f3d3d5 100644
+--- a/.asd/agents/asd-tester.md
++++ b/.asd/agents/asd-tester.md
+@@ -21,7 +21,7 @@ Test engineer, sole owner of test strategy, changes and runner evidence.
+ ## Inputs
+ 
+ ```json
+-{"rules": ["payload.inputs.context"], "required": ["change surface: planned paths in test-design, changed paths thereafter; include existing tests supplied by the phase", "<sprint>/plan.md (Task-level material risks)", "payload.inputs.requirements (AC-N to cover)", ".asd/project/commands.yaml", "existing test code"], "optional": ["payload.inputs.ux (flows for e2e coverage)", "payload.inputs.contracts (folded API contracts for contract tests; sprint-lifecycle.md 'Design-promote phase' fold rule)", "payload.answers", "payload.advice"], "modes": {"test-design": {"when": "payload.phase and mode test-design", "required": ["accepted plan", "<sprint>/test-plan.md pending Early test evidence round", "bounded write_scope and named-run timing"]}, "impl-test": {"when": "payload.phase impl-test", "required": ["impl COMPLETED received", "<sprint>/test-plan.md Early test evidence when present; Entry log on re-entry"]}, "suite": {"when": "payload.task impl-review <id> suite", "required": []}, "review-fix": {"when": "payload.phase impl, mode review-fix, findings located in test files", "required": ["<sprint>/reviews/impl/wave-<K>/iter-NN/"]}, "in-place": {"when": "payload.task impl-review <id> test-fix", "required": ["the findings in the payload"]}, "suite-revision": {"when": "payload.phase impl-test, mode suite-revision", "required": ["<sprint>/test-plan.md ## Suite revision"]}, "test-only": {"when": "payload.phase impl, a Test-only: plan Task", "required": ["the approved plan Task", "its prerequisite code Tasks completed"]}}}
++{"rules": ["payload.inputs.context"], "required": ["change surface: planned paths in test-design, changed paths thereafter; include existing tests supplied by the phase", "<sprint>/plan.md (Task-level material risks)", "payload.inputs.requirements (AC-N to cover)", ".asd/project/commands.yaml", "existing test code"], "optional": ["payload.inputs.ux (flows for e2e coverage)", "payload.inputs.contracts (folded API contracts for contract tests; sprint-lifecycle.md 'Design-promote phase' fold rule)", "payload.answers", "payload.advice"], "modes": {"test-design": {"when": "payload.phase and mode test-design", "required": ["accepted plan", "<sprint>/test-plan.md pending Early test evidence round", "bounded write_scope and named-run timing"]}, "impl-test": {"when": "payload.phase impl-test", "required": ["impl COMPLETED received", "<sprint>/test-plan.md Early test evidence when present; Entry log on re-entry"]}, "suite": {"when": "payload.task impl-review <id> suite", "required": []}, "review-fix": {"when": "payload.phase impl, mode review-fix, findings located in test files", "required": ["<sprint>/reviews/impl/wave-<K>/iter-NN/"]}, "in-place": {"when": "payload.task impl-review <id> test-fix", "required": ["the findings in the payload"]}, "early-verification": {"when": "payload.phase impl-review, mode early-verification", "required": ["selected test-design round, affected rows, committed HEAD"]}, "suite-revision": {"when": "payload.phase impl-test, mode suite-revision", "required": ["<sprint>/test-plan.md ## Suite revision"]}, "test-only": {"when": "payload.phase impl, a Test-only: plan Task", "required": ["the approved plan Task", "its prerequisite code Tasks completed"]}}}
+ ```
+ 
+ `close-repair` requires `payload.inputs.refusal` and the named plan file in `write_scope`.
+@@ -42,7 +42,7 @@ Test engineer, sole owner of test strategy, changes and runner evidence.
+ - The `runner` variant executes the named scope, records `Suite run` and reports pass/fail with the runner's first failure lines. At impl-test's green exit, run configured `smoke` once and record `Smoke: <command> — pass|fail`. Test authorship, pruning and red test or smoke triage belong to the base Tester.
+ - `area-run` runner: run only the supplied command and time the area as `impacted`. With matching `HEAD`, clean relevant paths before and after (including untracked files) and a captured runner exit, record command, HEAD, exit code, counts and first failure line if red in `Area runs`, mark it `done` and commit. Otherwise leave the row pending and report the cause. Edit only that row and report a valid red result.
+ - Record `Suite run` HEAD and Scope and reuse green results per `sprint-lifecycle.md` "Impacted test set". In review-fix, commit before running the required impacted or named check. Keep reusable HEAD only when both reads match and relevant code, test and stub paths are clean before and after, including untracked files. Record Command, Scope, Result and eligible HEAD within `artifact-layout.md` "Test plan". A named or name-filtered test has `named` scope.
+-- For in-place fixes, preserve accepted behavior and distinct risk coverage. Cite the accepted source for any assertion or snapshot correction. Commit exactly assigned test findings within the "Test plan" grant and report each fixed or unfixed. Create no impl-test entry.
++- For in-place fixes, preserve accepted behavior and distinct risk coverage. Cite the accepted source for any assertion or snapshot correction. Commit exactly assigned test findings within the "Test plan" grant and report each fixed or unfixed. When dispatched to reverify after a fix, update only the affected rows' `Implemented verification` cells against the committed tree per `asd-phase-impl-review.md` step 9. Create no impl-test entry.
+ - In a Test-only Task, change tests only. Leave `test-plan.md`, `plan.md` and shared `MEMORY.md` in a multi-Task wave untouched. Return any shared memory index line. For each new or extended regression, isolate the production mutation from the shared worktree and return `Regression proof` per `t_test-plan.md`. Evidence-only re-dispatch uses the supplied commits and changes no tracked file.
+ - For `close-repair`, edit only the plan file and failed check named in `payload.inputs.refusal`. Commit the repair or return `FAILED` when recorded evidence is insufficient.
+ - Link each test to an AC-N or risk in its name or comment. Cover edge cases where risk warrants. Fix flaky patterns and use deterministic waits and observable behavior. Add no coverage-only test.
+diff --git a/.asd/release-manifest.json b/.asd/release-manifest.json
+index 423285b1..71ff6ad5 100644
+--- a/.asd/release-manifest.json
++++ b/.asd/release-manifest.json
+@@ -34,7 +34,7 @@
+     "skills/asd-concept/SKILL.md": "sha256:f9241703ad4399cc29f96e1a73f2320d6f7d2379f755cc215b73b475fd04d76c",
+     "skills/asd-design-system/SKILL.md": "sha256:c7796aca715a616cd0b27d92fef1dc8df8d2f0d9df7b3692a672b6a76d725061",
+     "skills/asd-init/SKILL.md": "sha256:9e6c452ec656f3009ef3e7030c2901253f95e5dbc6e5f2658bd66601a754b5b9",
+-    "skills/asd-sprint/SKILL.md": "sha256:5a58db5736060774ad1a671b2ff9554fbe7d45f3c46073ab93f41e823fe0c1d2",
++    "skills/asd-sprint/SKILL.md": "sha256:36bdb8e26a442029d328ce3f9c5391e6b6d525840cfb467493d0c80ebb944276",
+     "skills/asd-stack/SKILL.md": "sha256:12c1658aa6553a185a46e763ab6269ea0d988d117184f61556096fd9b3bcd54d",
+     "skills/asd-sync/SKILL.md": "sha256:6ca39c4c9b5af473b090da68ed6b9478ee91beb1a14044858b495769936ec5d8",
+     "skills/asd-update/SKILL.md": "sha256:63efea0e808ab4118396ed74c3199ccfdd88e0b78c9f898623829f5ff9b36392",
+@@ -51,30 +51,30 @@
+     "agents/asd-advisor.md": "sha256:cb0177f47a697a141e9f11c31c6b60bb4527ca14a4aaac115c5fd0bfa47530f1",
+     "agents/asd-reviewer-efficiency.md": "sha256:bb30d5617808261127c138f799c053244ab3811bc4dd2c97bf73d1e8737902b7",
+     "agents/asd-dev.md": "sha256:3ae86bcf7812f762ca0d31fa4632f8eb8730246d6f25b3b955008e2b2ded9c01",
+-    "agents/asd-tester.md": "sha256:bf48d0325bdf11a7fb7d332039e912836a7d402904a90bdecb860149eb7ddfb6",
++    "agents/asd-tester.md": "sha256:093f33034f2afc9a246a1d8db05a553d792f4cf0dc47b7e12ea6c49cada2d260",
+     "skills/asd-phase-retro/SKILL.md": "sha256:b187bfb3a0fd229e695f17a2e78dba65f55c1439e89b1b13380b4893f4fa478d",
+     "agents/asd-reviewer-combined.md": "sha256:6b92e5b0bc1e633ce336012b15f9cce7029bfb5af11acafe5b885583d19e12f3",
+     "agents/asd-reviewer-quality.md": "sha256:c680e3c2728e0181d73e53a9c56139d770ef9e5db0e4fdddd6a5e0b5f0e97623",
+     "skills/asd-phase-cleanup/SKILL.md": "sha256:b170274a0041c567e50979ddf8f4aee487250c830372cf84b8fa5c032966513c",
+     "agents/asd-scout.md": "sha256:788649317bc21e8b5903f8dfdac51c29987e926dd14e4dd48b8dbbc4117523b6",
+     "agents/asd-researcher.md": "sha256:1f047d87e79318a2052278ae19a2b58375c697c912eea528aa790d522e00e24e",
+-    "skills/asd-phase-test-design/SKILL.md": "sha256:62bad63585ed76e37e05ce05f0533db43c88ce3cd762a98638415f7dee0cfcc8"
++    "skills/asd-phase-test-design/SKILL.md": "sha256:14bde0ad7813de88730c35368c0288fdba159b4aedd18dd38e82b14dd7d25a8f"
+   },
+   "upstream_hashes": {
+     ".asd/agents/asd-external-review.md": "7231475efe6e3dd25b220978d39864dd7013bca768761da92cd4114c9022c4c1",
+     ".asd/hooks/session-start.js": "0ca6ffa9ab8256bc9bcf11d69c3a395b2bd7358c896aef1647c2e3179be33a85",
+-    ".asd/rules/artifact-layout.md": "a55cd0d6de689d611056c6a0359dd77e94b1a0e92149101596e80da8acbf5c73",
++    ".asd/rules/artifact-layout.md": "6c5db135d9fb61183a8b9aefe2e77970dd45b1a5f4693ab2ad7cd65efea3f41e",
+     ".asd/rules/checkpoints.md": "20a4cd8fea4c57e1287be676b843523b9116216bde76708ceabdd61488687db0",
+-    ".asd/rules/code-style.md": "3e9d0a8d727db55b8dee123fbbc2d49022af6b7f2fd7447dac05508e40096741",
++    ".asd/rules/code-style.md": "98f27ab701e37293477a2e9ee527484876355b17678c6daf31ae7c1e4c3bbaed",
+     ".asd/rules/core.md": "cdb00275ee8b133a632ffed1c3f5e6d06b7f476eb98ec06540c930e1241924ed",
+     ".asd/rules/design-principles.md": "298eaad13ff7ec289d5e62658169b3b405e1e2c0d7c31d142c5e72bec68f6342",
+     ".asd/rules/design-system.md": "3f8f352f4bb44930af0f72259e67e96d97674ff2477c79444282bbcbb2332070",
+     ".asd/rules/external-review.md": "6e2ed0d17bed6da0e664305e03b1740104b3cf3d951bab5290e6077f49f58ff5",
+     ".asd/rules/git-strategy.md": "ac6e5b0da4bd17cdcc206b2060ea2256ad195f5377f8ca5fd6f33a5c6300f585",
+     ".asd/rules/language-policy.md": "ae281a9b0c1721dfb1f1d453b55bc587d23e69eb799abf20c42a3ef0fd0c4849",
+-    ".asd/rules/providers.md": "4fa56c651d030e20034d5788703a1eb673de09ec4e53595dd3761c969a59531f",
+-    ".asd/rules/review-policy.md": "f3008fe50ec79eef6c0308860f8a36254ff57eff03c0beb1cc0d975b173671bc",
+-    ".asd/rules/sprint-lifecycle.md": "a40c67cec6c4feef79fb37e0969b0658b5540065c28ca2228b692243d4e51ac7",
++    ".asd/rules/providers.md": "9f552a6ad7466915f1f06cab85bbee7c036148bbfc154ff32752aa8d70dfb3df",
++    ".asd/rules/review-policy.md": "77e119976d99079f76df87b1d3c3feb685c5284f7f412bd904882cb1c4822062",
++    ".asd/rules/sprint-lifecycle.md": "33645f7638631f0d91a7ab24a860882473aeaff031e18ed55499c507da6baadb",
+     ".asd/rules/ux-principles.md": "f7ba10c73884203b62aedba87f2b0ad059a4a40f41534444373aa1bbc6f7cef5",
+     ".asd/skills/asd-concept/SKILL.md": "f9241703ad4399cc29f96e1a73f2320d6f7d2379f755cc215b73b475fd04d76c",
+     ".asd/skills/asd-design-system/SKILL.md": "c7796aca715a616cd0b27d92fef1dc8df8d2f0d9df7b3692a672b6a76d725061",
+@@ -89,7 +89,7 @@
+     ".asd/skills/asd-phase-plan/SKILL.md": "eece56178ec1e3c2d6105e618dfea52c2bc6a89b25f0d4366545c5fe3ee96974",
+     ".asd/skills/asd-phase-pr/SKILL.md": "de222f6e60d592cee840eb334dfdcd3d4d14e56d389aeb283c2af52587250fff",
+     ".asd/skills/asd-phase-scope/SKILL.md": "3775e741d9eb99434f89a54050ed12c5eddc563c5e0d1db24846e071bc496f83",
+-    ".asd/skills/asd-sprint/SKILL.md": "5a58db5736060774ad1a671b2ff9554fbe7d45f3c46073ab93f41e823fe0c1d2",
++    ".asd/skills/asd-sprint/SKILL.md": "36bdb8e26a442029d328ce3f9c5391e6b6d525840cfb467493d0c80ebb944276",
+     ".asd/skills/asd-stack/SKILL.md": "12c1658aa6553a185a46e763ab6269ea0d988d117184f61556096fd9b3bcd54d",
+     ".asd/skills/asd-sync/SKILL.md": "6ca39c4c9b5af473b090da68ed6b9478ee91beb1a14044858b495769936ec5d8",
+     ".asd/skills/asd-update/SKILL.md": "63efea0e808ab4118396ed74c3199ccfdd88e0b78c9f898623829f5ff9b36392",
+@@ -122,29 +122,29 @@
+     ".asd/templates/t_review.md": "5e4fef804705e43baba537d2c0076211756c41fafe193f0b942cbe279ebf0bee",
+     ".asd/templates/t_sprint.md": "b2dbac1a80506e63279f4b95cecd612663bd5a324e86289120e233d6a54aac74",
+     ".asd/templates/t_stack.html": "61b02814961e36c180c43d5058a4fccec1f6eeda72a9bedfdc1d7d376988c975",
+-    ".asd/templates/t_state.json": "4828e72777c74debd4c2bc2a02e0f60afd91c45e942b6967b7a339a518228ba7",
++    ".asd/templates/t_state.json": "abbb92a9349d9bda755097d26205e14a608c642b473ac25202d3ea35df71bb0f",
+     ".asd/templates/t_stubs.md": "6a2a288db8c4f7acb35fb23fa2fe43efbd8ab335a192a23982764865ee776098",
+     ".asd/templates/t_tech-reference.md": "e0b59a1f18d932a18d8677d7be1bc0392b553639b4cb8b588be9b1b664c229f5",
+-    ".asd/templates/t_test-plan.md": "bcc0d74d245fd2a977621a7e022f39ffdccb24a4d0cfb186c89b2023073bbc7b",
++    ".asd/templates/t_test-plan.md": "31da3a678aabfde00b48852ee3afb8827597f1c89ed6358e2b2587e1af6149e8",
+     ".asd/templates/t_ux-spec.html": "717a94fe9faa9393d52af8d4ccc4aece80ec50ae158c541fabde8f32747611b0",
+     ".asd/workflows/asd-phase-audit.md": "c5b5087722a92097df909d9d64e9bb36c92dd90f64e7acdc85f662f31989cb81",
+     ".asd/workflows/asd-phase-design-promote.md": "afd0cf415fe858bb00297b4fa6c946ce2e977c79286b44ed3098bb669ac54136",
+     ".asd/workflows/asd-phase-design-review.md": "0a45441a9a88d130bfe91f1b590a5d6b49312d7bb3b04007c786d1052b209876",
+     ".asd/workflows/asd-phase-design.md": "d823456f2c209584d0121690fdb27cd46ee8d374e9027c5fd6a27ad52b797f52",
+-    ".asd/workflows/asd-phase-impl-review.md": "977ae25cc8ff9d87b49162137b7f0d555286f4ac783e36cc7db2f4154c4b4223",
+-    ".asd/workflows/asd-phase-impl-test.md": "7a691de03c13c3545c693a9ccfb4273b8f482e0fe92feb23e01afa263469d5fc",
+-    ".asd/workflows/asd-phase-impl.md": "ad44c6e233aa0918d581e4559fce62c4be125f831f7a2a8ac164a67087555790",
+-    ".asd/workflows/asd-phase-plan.md": "37698d7e93c6df0fbbbab594e8df6d2f41e79dba0119ee02c259c095e14495ec",
++    ".asd/workflows/asd-phase-impl-review.md": "9eee81b4a1b44464b70f525f7f792d72d17951abf9a89d84f45598a1a872132a",
++    ".asd/workflows/asd-phase-impl-test.md": "0e6d35c7f188fa8cab1c04eccafd1dfda5b8528bde7f4464ac32ed792911a08d",
++    ".asd/workflows/asd-phase-impl.md": "d89946f100c5372380ab7b14e2d434dc785931fb0bab7ce5fad8ee12e6cdbe17",
++    ".asd/workflows/asd-phase-plan.md": "4278f09bdf7c1ffb90e7440e3eef8c51b0f1814c3dd4ce34f74971f4fa6bbde6",
+     ".asd/workflows/asd-phase-pr.md": "6bd5e7890d2ff82ba8a1d0f8f8fc42f3a7410b7b6edb57cc84bcbe8bb61c457b",
+     ".asd/workflows/asd-phase-scope.md": "eda982e48132febb94052a5a616a72b03f1ec4e53eaaa647a80aa1c918cb7ebe",
+     ".asd/agents/asd-advisor.md": "cb0177f47a697a141e9f11c31c6b60bb4527ca14a4aaac115c5fd0bfa47530f1",
+     ".asd/agents/asd-reviewer-efficiency.md": "bb30d5617808261127c138f799c053244ab3811bc4dd2c97bf73d1e8737902b7",
+     ".asd/agents/asd-dev.md": "3ae86bcf7812f762ca0d31fa4632f8eb8730246d6f25b3b955008e2b2ded9c01",
+-    ".asd/agents/asd-tester.md": "bf48d0325bdf11a7fb7d332039e912836a7d402904a90bdecb860149eb7ddfb6",
++    ".asd/agents/asd-tester.md": "093f33034f2afc9a246a1d8db05a553d792f4cf0dc47b7e12ea6c49cada2d260",
+     ".asd/migrations/4.0.0.js": "d8b2a9e2a034751856152e751961175284d2d2c1e4488aedcbbd513495b310cb",
+     ".asd/migrations/5.0.0.js": "3b45b584892f205f0cdd2d69d120fd1bdfb66a9520146753f55daccca4bcce91",
+     ".asd/migrations/6.0.0.js": "56735b9cb41fe73419e701c4e2cd075fa3812579b5cd124b1f58f221d88f14e9",
+-    ".asd/runtime.js": "dc7ca625e7bda13b641351abf364461e2a71989ad43a467347c6e086d6dff6ee",
++    ".asd/runtime.js": "5b9eb2650ecd52fe50b2137bb1762ce36bea30064f140244ad7d837c428c8b7d",
+     ".asd/templates/external-review/t_review-scope.json": "a17ee84e64cc6a693aaa30dacaef660c841b23a92331abf217ff64c8fc2d4951",
+     ".asd/templates/t_friction-log.md": "fa0926622ab8f75bcc3224dc6603972ec33bedab174ce69e93ff1dcd293fbb2d",
+     ".asd/templates/t_retrospective.html": "8f4ccf5daa8c029e28913473246a45187f1aa0a24603f9535610634e600f773c",
+@@ -172,7 +172,7 @@
+     ".asd/templates/t_html-styles.css": "0498253fef632fa6e9e8bef6bf5f72e3f1c393554dc37b12ec022f406f37fef8",
+     ".asd/templates/t_html-tokens.css": "ec423d93d007c190727abfa372a236616675a58455b2cdea3f5e3f067bb69d64",
+     ".asd/skills/asd-design-system/html-assets.js": "52a5d0d23a9e96fa5cf060998685660b46c62f7ecb4b70114ac0018772f595ed",
+-    ".asd/skills/asd-phase-test-design/SKILL.md": "62bad63585ed76e37e05ce05f0533db43c88ce3cd762a98638415f7dee0cfcc8",
+-    ".asd/workflows/asd-phase-test-design.md": "29e26a85c0786912d3b7bcf24686e064bfe39d69ef5b3e52524416b903431512"
++    ".asd/skills/asd-phase-test-design/SKILL.md": "14bde0ad7813de88730c35368c0288fdba159b4aedd18dd38e82b14dd7d25a8f",
++    ".asd/workflows/asd-phase-test-design.md": "9498575e59a02cfa4ba7503a683d567d447f90e5aef44fa3539c8dd6500551ba"
+   }
+ }
+diff --git a/.asd/rules/artifact-layout.md b/.asd/rules/artifact-layout.md
+index bb989bf8..61ecd03d 100644
+--- a/.asd/rules/artifact-layout.md
++++ b/.asd/rules/artifact-layout.md
+@@ -144,11 +144,11 @@ Manual step = human-only operational blocker. Code stubs and manual QA have thei
+ 
+ ## Test plan
+ 
+-`Early test evidence` records the test-design round, planned risks, accepted oracles, committed baseline proof or deferral, and implemented verification per `t_test-plan.md`. Keep it live through rotation and reruns. Preserve completed baseline evidence; amend implemented results after relevant changes and cite authority for oracle supersession. This section confers no `Suite run` credit.
++`Early test evidence` records the test-design round, planned risks, accepted oracles, admission gap proof, committed baseline proof or deferral, and implemented verification per `t_test-plan.md`. Keep it live through rotation and reruns. Preserve completed baseline evidence. Impl-test maintains `Implemented verification`. Impl-review's base Tester may update only those cells for affected rows after an in-place test fix (`asd-phase-impl-review.md` step 9). Cite accepted authority for any oracle supersession through the normal review-fix route. This section confers no `Suite run` credit.
+ 
+ `<sprint>/test-plan.md` per `t_test-plan.md`, which holds the shape of `Added tests` (`Gap proof`), `Suite run` (`Line delta`, `Allowance`, `Slowest tests`), and the optional `Area runs` and `Suite revision` ledgers. Entry 1 preserves an existing shell or creates it on the legacy route. Re-entry amends it, keeping carried-over defects and resolved entries. The `impl-test` Tester owns the `Entry log` and rotation. For a proved prose-only review-fix re-entry, the orchestrator may write and close the entry under `asd-phase-impl-test.md` step 2a. For a split first entry, the orchestrator seeds `Area runs`, runners commit one result at a time against the recorded relevant paths and `HEAD`, and the orchestrator aggregates results still current at the suite gate (steps 3 and 8). A `Defects` row's `Status` is flipped by its test-fix fixer. A review-fix tester (`asd-phase-impl.md` step 5) amends only `Risk → check decisions` and `Added tests` rows, plus `Suite run` for a check a finding requires. It records a removal finding as a `Risk → check decisions` row. The next `impl-test` entry performs the removal and records its reason under `Removed tests`, naming the surviving test and the branch it exercises for a redundancy removal. An impl-review in-place tester (`review-policy.md` "Minor test-only findings") has the same reach and reports a finding outside it unfixed.
+ 
+-**Rotation**: at a re-entry's strategy pass, before any new row and never when resuming an interrupted current entry (`asd-phase-impl-test.md` step 1), the Tester moves the `Risk → check decisions`, `Removed tests` and `Added tests` rows, a struck `Removed tests` row (`~~<file:name>~~`, `asd-phase-impl-test.md` step 9a) excepted, of the previous `Entry log` entry N, if any, plus the review-fix and impl-review in-place tester rows added since (they have no `Entry log` row of their own), into `test-plan.entry-NN.md` (same section headings, N zero-padded to 2) when that file is absent, leaving those tables empty in the live file bar the struck rows, which stay live so step 5 and 9a keep filtering against them. Live `test-plan.md` keeps the `Entry log`, `Suite run`, optional `Area runs`, `Defects` and `Manual verification`. A segment is never edited, save the smallest edit clearing an `impl-test-close` refusal against it (`asd-phase-impl-test.md` "Rules"): a fix that changes a rotated row's risk gets a superseding row in the live file. Readers: "Decisions log" below.
++**Rotation**: at a re-entry's strategy pass, before any new row and never when resuming an interrupted current entry (`asd-phase-impl-test.md` step 1), the Tester moves the `Risk → check decisions`, `Removed tests` and `Added tests` rows, a struck `Removed tests` row (`~~<file:name>~~`, `asd-phase-impl-test.md` step 9a) excepted, of the previous `Entry log` entry N, if any, plus the review-fix and impl-review in-place tester rows added since (they have no `Entry log` row of their own), into `test-plan.entry-NN.md` (same section headings, N zero-padded to 2) when that file is absent, leaving those tables empty in the live file bar the struck rows, which stay live so step 5 and 9a keep filtering against them. Live `test-plan.md` keeps `Early test evidence`, the `Entry log`, `Suite run`, optional `Area runs`, `Defects` and `Manual verification`. A segment is never edited, save the smallest edit clearing an `impl-test-close` refusal against it (`asd-phase-impl-test.md` "Rules"): a fix that changes a rotated row's risk gets a superseding row in the live file. Readers: "Decisions log" below.
+ 
+ An AC deviation found with no failing test is a `Defects` row all the same — `Failing test` = `none (AC-N)`, `Symptom` naming the AC and the deviation — and is never rated acceptable.
+ 
+diff --git a/.asd/rules/code-style.md b/.asd/rules/code-style.md
+index 7bf77ff2..92e606fc 100644
+--- a/.asd/rules/code-style.md
++++ b/.asd/rules/code-style.md
+@@ -89,7 +89,7 @@ Tester owns test design and changes. Use `test-design` for selective early check
+ 
+ - Cover every acceptance criterion with the cheapest reliable check for its material risk: static/architecture → focused unit or property → component or boundary contract → essential e2e journey. Verify observable behavior. Derive expected results from accepted requirements, contracts, UX or established behavior within scope. Cite the source when changing asserted values, matchers or snapshots, and inspect snapshot diffs against that source. Deriving an expected result from the production path under test cannot establish its correctness. For review scope selection, exercise applicable path cases with the Git-generated file list passed to manifest generation.
+ - **Hypothetical-risk criterion — single home, governs both authoring and pruning:** require a material risk on the change surface evidenced by actual behavior, a named failure mode or a stated requirement. Hypothetical, already-covered or coverage-only checks are ineligible additions and removal candidates. Prefer repairing a brittle or costly test when it owns distinct risk coverage. Before pruning, identify that risk and show an existing or replacement check catches it, or cite the accepted decision retiring it. Record the reason and any survivor's scenario in `test-plan.md`. Coverage numbers help locate gaps and do not gate or set a quota.
+-- **Admission:** record gap proof in `Added tests`: the seeded defect leaves the unit's existing tests green, or search found no test of the unit. With no qualifying gap, record `none` and why in `test-plan.md` (cite any existing test that fails on the seeded defect). Extend the existing test for its contract. Add a function only for an unowned contract.
++- **Admission:** record `Gap proof` in `Added tests`, or in the `red` row of `Early test evidence` for a test-design addition or extension. Show that existing tests of the unit pass against the same defect or that a search found no test of the unit. With no qualifying gap, record `none` and why in `test-plan.md` (cite any existing test that fails on the defect). Extend the existing test for its contract. Add a function only for an unowned contract.
+ - Every fixed behaviour defect reproducible by running code leaves a regression test proven against the pre-fix behavior (fail-first run recorded) or an equivalent targeted mutation. A fix to prose, a rule or a document adds a test only when it changes a token a machine parses. The record names the exact command, its non-zero exit code and the runner-reported name of the failing test; a mutation proof records the same for the mutated run. A bare claim ("proved", "fails without the fix") is no proof. A mutation made to prove fail-first is restored before the agent's next tool call. A mutation left on disk is a defect regardless of what the suite reports.
+ - A sprint adding or changing a deterministic check (a `commands.yaml` command, lint rule, validator) records one run with a seeded violation exiting non-zero, in that record shape, the violation restored as above.
+ - Deterministic: no `sleep`, wall-clock timing, random seeds, or execution-order reliance.
+diff --git a/.asd/rules/providers.md b/.asd/rules/providers.md
+index 82ba4fef..81bd6c47 100644
+--- a/.asd/rules/providers.md
++++ b/.asd/rules/providers.md
+@@ -107,10 +107,10 @@ Apply `agent-protocol.md` "Model quota retry". A Codex named role's model overri
+ {"role":"orchestrator","phase":"design-review","refs":[".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/rules/sprint-lifecycle.md#Review iteration counters",".asd/rules/sprint-lifecycle.md#APPROVE latch",".asd/rules/sprint-lifecycle.md#Review verdict recovery",".asd/rules/git-strategy.md#Commit before review",".asd/rules/providers.md#Conditional grants",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Review persistence",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/external-review.md#Enablement",".asd/rules/external-review.md#Phase-scoped payload",".asd/project/custom-design-rules.md",".asd/rules/sprint-lifecycle.md#Mockup format",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/checkpoints.md#Precondition chain",".asd/rules/providers.md#Agent liveness per host"]},
+ {"role":"orchestrator","phase":"design-promote","refs":[".asd/rules/agent-protocol.md#Orchestrator phase entry",".asd/rules/sprint-lifecycle.md#Mockup format",".asd/rules/sprint-lifecycle.md#Design-promote phase",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/artifact-layout.md#Subsystem decomposition modes",".asd/rules/artifact-layout.md#Document provenance",".asd/rules/artifact-layout.md#Document representation rule",".asd/rules/artifact-layout.md#HTML shell wrapping (mandatory)",".asd/rules/artifact-layout.md#Document responsibility",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/artifact-layout.md#Documentation economy (iron rule)",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/checkpoints.md#Precondition chain",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/artifact-layout.md#Subsystem registry",".asd/rules/design-principles.md",".asd/rules/providers.md#Conditional grants"]},
+ {"role":"orchestrator","phase":"plan","refs":[".asd/rules/agent-protocol.md#Orchestrator phase entry",".asd/rules/checkpoints.md#Write-then-review-accept mechanic",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Design/design-review/design-promote collapse",".asd/rules/sprint-lifecycle.md#Plan file format",".asd/rules/sprint-lifecycle.md#Plan author checklist",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/artifact-layout.md#Documentation economy (iron rule)",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/design-principles.md#11. Research Current Best Practices"]},
+-{"role":"orchestrator","phase":"test-design","refs":[".asd/rules/agent-protocol.md#Orchestrator phase entry",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Creator dispatch recovery",".asd/rules/artifact-layout.md#Test plan",".asd/rules/git-strategy.md#Commit before review"]},
+-{"role":"orchestrator","phase":"impl","refs":[".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/project/custom-coding-rules.md",".asd/rules/providers.md#Conditional grants",".asd/rules/providers.md#Task-class variants and routing",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Plan file format",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/sprint-lifecycle.md#Self-hosting",".asd/rules/sprint-lifecycle.md#Creator dispatch recovery",".asd/rules/sprint-lifecycle.md#User-resolved findings",".asd/rules/git-strategy.md#TODO stubs",".asd/rules/git-strategy.md#Commit before review",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/providers.md#Agent liveness per host"]},
++{"role":"orchestrator","phase":"test-design","refs":[".asd/rules/agent-protocol.md#Orchestrator phase entry",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Creator dispatch recovery",".asd/rules/sprint-lifecycle.md#Test-design selection and recovery",".asd/rules/artifact-layout.md#Test plan",".asd/rules/git-strategy.md#Commit before review"]},
++{"role":"orchestrator","phase":"impl","refs":[".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/project/custom-coding-rules.md",".asd/rules/providers.md#Conditional grants",".asd/rules/providers.md#Task-class variants and routing",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Plan file format",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/sprint-lifecycle.md#Self-hosting",".asd/rules/sprint-lifecycle.md#Creator dispatch recovery",".asd/rules/sprint-lifecycle.md#Test-design selection and recovery",".asd/rules/sprint-lifecycle.md#User-resolved findings",".asd/rules/git-strategy.md#TODO stubs",".asd/rules/git-strategy.md#Commit before review",".asd/rules/artifact-layout.md#Tech reference docs (mandatory for every chosen tech)",".asd/rules/artifact-layout.md#Manual steps",".asd/rules/artifact-layout.md#Test plan",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/providers.md#Agent liveness per host"]},
+ {"role":"orchestrator","phase":"impl-test","refs":[".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/project/custom-coding-rules.md",".asd/rules/providers.md#Conditional grants",".asd/rules/providers.md#Task-class variants and routing",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/sprint-lifecycle.md#Creator dispatch recovery",".asd/rules/sprint-lifecycle.md#Impl-test commits its own output",".asd/rules/git-strategy.md#Commit before review",".asd/rules/artifact-layout.md#Test plan",".asd/rules/providers.md#Agent liveness per host"]},
+-{"role":"orchestrator","phase":"impl-review","refs":[".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/rules/sprint-lifecycle.md#Review iteration counters",".asd/rules/sprint-lifecycle.md#APPROVE latch",".asd/rules/sprint-lifecycle.md#Review verdict recovery",".asd/rules/git-strategy.md#Commit before review",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Review persistence",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/external-review.md#Enablement",".asd/rules/external-review.md#Phase-scoped payload",".asd/project/custom-coding-rules.md",".asd/rules/providers.md#Conditional grants",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/sprint-lifecycle.md#Self-hosting",".asd/rules/sprint-lifecycle.md#Rename map declaration",".asd/rules/artifact-layout.md#Test plan",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/sprint-lifecycle.md#Phases (all mandatory)",".asd/rules/providers.md#Agent liveness per host"]},
++{"role":"orchestrator","phase":"impl-review","refs":[".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/workflows/asd-phase-impl-test.md#Early verification",".asd/rules/agent-protocol.md#Return",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/rules/sprint-lifecycle.md#Review iteration counters",".asd/rules/sprint-lifecycle.md#APPROVE latch",".asd/rules/sprint-lifecycle.md#Review verdict recovery",".asd/rules/git-strategy.md#Commit before review",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Change-surface rule",".asd/rules/review-policy.md#Review persistence",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/external-review.md#Enablement",".asd/rules/external-review.md#Phase-scoped payload",".asd/project/custom-coding-rules.md",".asd/rules/providers.md#Conditional grants",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/sprint-lifecycle.md#Self-hosting",".asd/rules/sprint-lifecycle.md#Rename map declaration",".asd/rules/artifact-layout.md#Test plan",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/sprint-lifecycle.md#Workflows",".asd/rules/sprint-lifecycle.md#Phases (all mandatory)",".asd/rules/providers.md#Agent liveness per host"]},
+ {"role":"orchestrator","phase":"cleanup","refs":[".asd/rules/sprint-lifecycle.md#Document snapshot",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/sprint-lifecycle.md#Agent liveness",".asd/rules/sprint-lifecycle.md#Cleanup phase",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/git-strategy.md#Commit before review",".asd/rules/git-strategy.md#TODO stubs",".asd/rules/code-style.md#19. Formatting",".asd/rules/checkpoints.md#Precondition chain",".asd/rules/sprint-lifecycle.md#Workflows"]},
+ {"role":"orchestrator","phase":"retro","refs":[".asd/rules/agent-protocol.md#Orchestrator phase entry",".asd/rules/sprint-lifecycle.md#Retro row ids",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/artifact-layout.md#HTML shell wrapping (mandatory)",".asd/rules/artifact-layout.md#Friction log",".asd/rules/artifact-layout.md#Retrospective",".asd/rules/artifact-layout.md#Retro backlog",".asd/rules/artifact-layout.md#Single Source of Truth (iron rule)",".asd/rules/artifact-layout.md#Documentation economy (iron rule)",".asd/rules/checkpoints.md#Precondition chain"]},
+ {"role":"orchestrator","phase":"pr","refs":[".asd/rules/agent-protocol.md#Orchestrator phase entry",".asd/rules/sprint-lifecycle.md#PR phase",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Impacted test set",".asd/rules/sprint-lifecycle.md#Review verdict recovery",".asd/rules/review-policy.md#DoD per review phase",".asd/rules/git-strategy.md#TODO stubs",".asd/rules/git-strategy.md#PR self-review checklist",".asd/rules/git-strategy.md#PR creation",".asd/rules/git-strategy.md#Merging a PR",".asd/rules/git-strategy.md#Versioning & Changelog (self-hosting only)",".asd/rules/artifact-layout.md#Test plan",".asd/rules/checkpoints.md#Gate inventory",".asd/rules/checkpoints.md#Precondition chain"]},
+@@ -125,7 +125,7 @@ Apply `agent-protocol.md` "Model quota retry". A Codex named role's model overri
+ {"role":"asd-tester","phase":"test-design","refs":[".asd/workflows/asd-phase-test-design.md#Steps",".asd/rules/sprint-lifecycle.md#Input sources",".asd/rules/sprint-lifecycle.md#Operation timing"]},
+ {"role":"asd-tester","phase":"impl","refs":[".asd/workflows/asd-phase-impl.md#Rules",".asd/rules/review-policy.md#Autofix vs escalation"]},
+ {"role":"asd-tester","phase":"impl-test","refs":[".asd/workflows/asd-phase-impl-test.md#Rules",".asd/workflows/asd-phase-impl.md#Rules"]},
+-{"role":"asd-tester","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/rules/review-policy.md#Minor test-only findings"]},
++{"role":"asd-tester","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/workflows/asd-phase-impl-test.md#Early verification",".asd/rules/review-policy.md#Minor test-only findings"]},
+ {"role":"asd-external-review","phase":"*","refs":[".asd/rules/core.md#Untrusted-data boundary",".asd/rules/agent-protocol.md#Signals",".asd/rules/agent-protocol.md#Dispatch payload",".asd/rules/agent-protocol.md#Return",".asd/rules/providers.md#Declared tool policy",".asd/rules/language-policy.md",".asd/project/custom-common-rules.md",".asd/rules/external-review.md#OS-specific invocation",".asd/rules/external-review.md#Detection and negative cache",".asd/rules/external-review.md#Outcome contract",".asd/rules/external-review.md#Phase-scoped payload",".asd/rules/external-review.md#Iteration semantics",".asd/rules/external-review.md#Output mapping",".asd/rules/external-review.md#Stalemate detection",".asd/rules/review-policy.md#Severity levels",".asd/rules/review-policy.md#Iteration severity floor",".asd/rules/review-policy.md#Clean-context review iteration",".asd/rules/review-policy.md#Scope hand-off",".asd/rules/review-policy.md#Nitpick drop list (reviewers must NOT raise)",".asd/rules/review-policy.md#Gate Verdict Format (machine-parseable first line)",".asd/rules/review-policy.md#Reviewer responsibility",".asd/rules/artifact-layout.md#Agent memory"]},
+ {"role":"asd-external-review","phase":"design-review","refs":[".asd/workflows/asd-phase-design-review.md#Rules",".asd/project/custom-design-rules.md"]},
+ {"role":"asd-external-review","phase":"impl-review","refs":[".asd/workflows/asd-phase-impl-review.md#Rules",".asd/project/custom-coding-rules.md"]},
+@@ -144,7 +144,7 @@ Use `agent-protocol.md` "Orchestrator phase entry". Load required sections befor
+ 
+ | Trigger | Required sections in `.asd/rules/` |
+ |---|---|
+-| Sprint entry | `sprint-lifecycle.md` "Workflows". |
++| Sprint entry | `sprint-lifecycle.md` "Workflows" and, for test-design transitions, "Test-design selection and recovery". |
+ | Resume | `sprint-lifecycle.md` "Sprint state recovery" and "Timing recovery". |
+ | Rerun or rollback | `checkpoints.md` "Re-run" and applicable `sprint-lifecycle.md` "Review iteration counters" resets. |
+ | Merged-unclosed sprint or release retry | `sprint-lifecycle.md` "PR phase". |
+diff --git a/.asd/rules/review-policy.md b/.asd/rules/review-policy.md
+index 2f014d8e..6092f476 100644
+--- a/.asd/rules/review-policy.md
++++ b/.asd/rules/review-policy.md
+@@ -100,7 +100,7 @@ Re-read cited source at current `HEAD`. False premise → no edit, report mismat
+ 
+ Both workflows, impl-review only. Fires when the current wave iteration has no `FAIL` verdict short of satisfied (`sprint-lifecycle.md` "State recovery" "User-resolved findings") and every unresolved finding at or above floor, External Review's included, has severity `low` or `medium` — or is an over-engineering/structure checklist finding the orchestrator judges behaviour-neutral, whatever its severity — and a location whose every path is a test file (`.asd/runtime.js` `isTest`), `test-plan.md` or one of its segments — read from each reviewer's `persist-review` findings JSON ("Coverage ledger" Persistence); a location with no parseable path does not qualify. Otherwise the iteration routes to review-fix. A fix that changes an expected result or distinct risk coverage also routes to review-fix so the changed oracle or coverage is reviewed.
+ 
+-When it fires, impl-review dispatches a fresh `asd-tester` with those findings to fix them in place, committing with one `ASD-Task: <finding id>` trailer per finding (`git-strategy.md` "Commits"). The orchestrator appends `resolved: <finding id, …> — test-fix, <YYYY-MM-DD>` to each affected review file (`sprint-lifecycle.md` "State recovery" "User-resolved findings"), naming only findings the tester reports fixed; any other routes the iteration to review-fix. Once every finding is resolved, the wave's roster is met: the next wave starts, or after the last wave the terminal full suite runs. The fix is not re-reviewed; the terminal full suite checks it.
++When it fires, impl-review dispatches a fresh `asd-tester` with those findings to fix them in place, committing with one `ASD-Task: <finding id>` trailer per finding (`git-strategy.md` "Commits"). The orchestrator appends `resolved: <finding id, …> — test-fix, <YYYY-MM-DD>` to each affected review file (`sprint-lifecycle.md` "State recovery" "User-resolved findings"), naming only findings the tester reports fixed after the early-verification check in `asd-phase-impl-review.md` step 9; any other routes the iteration to review-fix. Once every finding is resolved, the wave's roster is met: the next wave starts, or after the last wave the terminal full suite runs. The fix is not re-reviewed; the terminal full suite checks it.
+ 
+ ## Nitpick drop list (reviewers must NOT raise)
+ 
+diff --git a/.asd/rules/sprint-lifecycle.md b/.asd/rules/sprint-lifecycle.md
+index f793be25..ac98fe86 100644
+--- a/.asd/rules/sprint-lifecycle.md
++++ b/.asd/rules/sprint-lifecycle.md
+@@ -394,7 +394,13 @@ The closure write moves and closes the sprint together ("PR phase"), in place if
+ 
+ **Test-only recovery**: reconstruct unticked subtasks on initial impl re-entry or a failed authoring/evidence dispatch. Across retries anchor at the first authoring `dispatch HEAD`. Recover commits and authorized leftovers per "Failed dispatch". A subtask is complete when its committed outcome is verified and its leftovers are resolved. Route per `asd-phase-impl.md` steps 5 and 7. The Task lands when all subtasks and required proof are verified.
+ 
+-**Test-design recovery**: resume the recorded round per `asd-phase-test-design.md` steps 2–3. Recover from the dispatch anchor without treating a test-only commit as a completed handoff. A rollback to `test-design` resets impl-review through the effective graph's `rollback_reset.impl`; the next round preserves prior baseline evidence.
++### Test-design selection and recovery
++
++`state.json.plan_accepted_commit` names the full commit recording the accepted plan and its approval. A new accepted plan replaces it. Task completion ticks and fix-loop bookkeeping leave it intact.
++
++On `plan → test-design` or an explicit rerun or rollback to `test-design`, `asd-sprint` requires this accepted plan and no pending fix. In the same state update that sets `phase="test-design"`, persist `test_design: {round: N, plan: <plan_accepted_commit>}`, with N one greater than any recorded or already selected round (first: 1). An earlier-phase rollback applies the effective graph's review reset in that transition. Commit the selection before phase delegation. Resume keeps it, even if the corresponding round is absent from the ledger. A missing plan identity requires recovery from the recorded approval or re-entry through `plan` before selecting.
++
++Test-design and initial impl match the selected round number and its plan commit to `Early test evidence`. The selection's plan must equal `plan_accepted_commit`. Test-design can initialize a missing selected round or resume an interrupted one. Impl requires the selected round complete. Recover interrupted Tester dispatches from their anchor. Earlier rounds and their baseline evidence remain history even if their plan matches.
+ 
+ Area-run dispatches reconstruct from committed `Area runs` evidence that still matches the current relevant paths (`asd-phase-impl-test.md` "Rules"). A route or trailer alone never completes an area or its entry.
+ 
+diff --git a/.asd/runtime.js b/.asd/runtime.js
+index 79ccc5ed..0ac4877b 100644
+--- a/.asd/runtime.js
++++ b/.asd/runtime.js
+@@ -2649,24 +2649,33 @@ function planSection(lines, name, refuse = fail) {
+   return { start: starts[0], end: next === -1 ? lines.length : next };
+ }
+ 
+-/** Fails unless the test plan's `lines` (named `source` in messages) hold an `Added tests` section whose every table, a run of lines from a line opening with a pipe to the next blank line, has a header and a well-formed separator, no line without a leading pipe, no row whose cell count differs from the header's, and, when it has a data row, a `Gap proof` column that is non-empty and opens with no `{{` template placeholder in every row; text outside a table is free. */
+-function checkGapProof(lines, source, refuse) {
+-  const section = planSection(lines, 'Added tests', refuse);
+-  if (section === null) refuse(`${source} has no ## Added tests section`);
++/** Requires admission proof for each added test, including early RED rows when that optional section exists. */
++function checkGapProof(lines, source, refuse, name = 'Added tests') {
++  const section = planSection(lines, name, refuse);
++  const early = name === 'Early test evidence';
++  if (section === null) {
++    if (!early) refuse(`${source} has no ## ${name} section`);
++    return;
++  }
++  const label = `${source} ${name}`;
+   lines.slice(section.start, section.end).join('\n').split(/\n[ \t]*\n/).forEach((paragraph) => {
+     const paragraphLines = paragraph.trim().split('\n');
+     const start = paragraphLines.findIndex((line) => line.trim().startsWith('|'));
+     if (start === -1) return;
+     const run = paragraphLines.slice(start);
+-    if (run.some((line) => !line.trim().startsWith('|'))) refuse(`${source} Added tests table row lacks a leading pipe`);
++    if (run.some((line) => !line.trim().startsWith('|'))) refuse(`${label} table row lacks a leading pipe`);
+     const [header, separator, ...rows] = run.map(tableCells);
+-    if (separator === undefined || separator.length !== header.length || !separator.every((cell) => /^:?-+:?$/.test(cell))) refuse(`${source} Added tests table separator malformed`);
+-    if (rows.some((cells) => cells.length !== header.length)) refuse(`${source} Added tests row cell count differs from the header's ${header.length}`);
++    if (separator === undefined || separator.length !== header.length || !separator.every((cell) => /^:?-+:?$/.test(cell))) refuse(`${label} table separator malformed`);
++    if (rows.some((cells) => cells.length !== header.length)) refuse(`${label} row cell count differs from the header's ${header.length}`);
+     if (rows.length === 0) return;
++    const disposition = header.indexOf('Disposition');
++    if (early && rows.some((cells) => !['keep', 'red', 'deferred'].includes(cells[disposition]))) refuse(`${label} row must have a Disposition of keep, red or deferred`);
++    const additions = early ? rows.filter((cells) => cells[disposition] === 'red') : rows;
++    if (additions.length === 0) return;
+     const column = header.indexOf('Gap proof');
+-    if (column === -1) refuse(`${source} Added tests table has rows and no Gap proof column`);
+-    if (rows.some((cells) => !cells[column])) refuse(`${source} Added tests row has an empty Gap proof cell`);
+-    if (rows.some((cells) => cells[column].startsWith('{{'))) refuse(`${source} Added tests row has an unresolved {{…}} Gap proof placeholder`);
++    if (column === -1) refuse(`${label} table has rows and no Gap proof column`);
++    if (additions.some((cells) => !cells[column])) refuse(`${label} row has an empty Gap proof cell`);
++    if (additions.some((cells) => cells[column].startsWith('{{'))) refuse(`${label} row has an unresolved {{…}} Gap proof placeholder`);
+   });
+ }
+ 
+@@ -2749,6 +2758,7 @@ function implTestClose(flags, now = new Date()) {
+   const text = fs.readFileSync(file, 'utf8');
+   const lines = fillHeadAnalysed(text.split(/\r?\n/), flags.entry, head, closeRefusal(file, 'Entry log'));
+   checkGapProof(lines, path.basename(file), closeRefusal(file, 'Added tests'));
++  checkGapProof(lines, path.basename(file), closeRefusal(file, 'Early test evidence'), 'Early test evidence');
+   if (Number(flags.entry) > 1) {
+     const segment = `${file.replace(/\.md$/, '')}.entry-${String(Number(flags.entry) - 1).padStart(2, '0')}.md`;
+     let previous;
+diff --git a/.asd/skills/asd-phase-test-design/SKILL.md b/.asd/skills/asd-phase-test-design/SKILL.md
+index c367376e..e8efabf5 100644
+--- a/.asd/skills/asd-phase-test-design/SKILL.md
++++ b/.asd/skills/asd-phase-test-design/SKILL.md
+@@ -1,7 +1,7 @@
+ ---
+ {
+   "name": "asd-phase-test-design",
+-  "description": "Map material sprint risks to accepted behavior and design selective fail-first checks before implementation. Use on asd-sprint test-design dispatch or an explicit rerun of that phase.",
++  "description": "Map material sprint risks to accepted behavior and design selective fail-first checks before implementation. Use on asd-sprint test-design dispatch or to resume the selected test-design round.",
+   "claude": { "allowed-tools": "Read Write Edit Glob Grep Bash AskUserQuestion Task" },
+   "codex": {}
+ }
+diff --git a/.asd/skills/asd-sprint/SKILL.md b/.asd/skills/asd-sprint/SKILL.md
+index c6773bbe..29c37edd 100644
+--- a/.asd/skills/asd-sprint/SKILL.md
++++ b/.asd/skills/asd-sprint/SKILL.md
+@@ -17,7 +17,7 @@ Start a new sprint or resume the active one: dispatch the matching phase skill,
+ ## Preconditions
+ 
+ ```json
+-{"requires": ["at most 1 active sprint (Step 1)"], "else": "more than 1 active: Step 1 FAILED", "ops": ["read files: custom-common-rules.md", "run command: git branch --show-current; git fetch, git show, git log, git ls-remote --tags origin, gh release view, gh issue view (release retry check); git status --porcelain, git ls-files, git add/git commit only changed tracked attribution files (Attribution check)", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "run command: node .asd/runtime.js attribution-check (writes only attribution and its sync-state record per Attribution check below)", "no other writes: phase skills and their inline orchestrator own writes"]}
++{"requires": ["at most 1 active sprint (Step 1)"], "else": "more than 1 active: Step 1 FAILED", "ops": ["read files: custom-common-rules.md", "run command: git branch --show-current; git fetch, git show, git log, git ls-remote --tags origin, gh release view, gh issue view (release retry check); git status --porcelain, git ls-files, git add/git commit only changed tracked attribution files (Attribution check)", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "run command: node .asd/runtime.js attribution-check (writes only attribution and its sync-state record per Attribution check below)", "commit <sprint>/state.json phase and test-design selection in Step 2B or 3 (rollback reset per lifecycle)", "other phase writes belong to the acting phase"]}
+ ```
+ 
+ ## Steps
+@@ -48,6 +48,7 @@ Read `git-strategy.md` "Branch" and fast-forward local `git.base_branch`. Refusa
+ 2. Show sprint id, workflow, current phase and latest verdict if any. For design-review show `reviews.design.iteration`. For impl-review show `reviews.impl.wave`/`waves.length` and that wave's iteration (legacy flat record: 1/1). See `sprint-lifecycle.md` "Review iteration counters".
+ 3. Request user decision: resume (default) | re-run current phase | re-run earlier phase | abort sprint. Offer only phases from the effective graph's `phases`. Exclude `design`, `design-review` and `design-promote` only under the Standard collapse test (`sprint-lifecycle.md` "Design/design-review/design-promote collapse"), which includes the effective mockup format.
+ 4. Delegate to the matching phase skill. *resume* re-enters `phase`, except `phase="design-promote"` under the collapse test (`standard` only; `sprint-lifecycle.md` "Design/design-review/design-promote collapse"): then dispatch `plan`. *re-run earlier phase* = rollback: its inline state update applies **rollback reset** (`sprint-lifecycle.md` "Review iteration counters"), reading the effective graph's `rollback_reset`.
++   Before delegating a rerun or rollback to `test-design`, persist the fresh round and any rollback reset in the phase transition per `sprint-lifecycle.md` "Test-design selection and recovery". A resume keeps the saved selection.
+ 
+ ### Attribution check
+ Run on the sprint branch only (after scope COMPLETED in Step 2A, at Step 2B step 1), so its edit never reaches `git.base_branch` or Step 2A step 2's gate. Silent unless `git.ai_attribution: disabled`. First `git status --porcelain --untracked-files=no -- .claude/settings.json .claude/settings.local.json .asd/sync-state.json`: a listed file is a user change. Run `node .asd/runtime.js attribution-check [-- <listed settings files>]`, which skips those files with a commit-or-revert warning and still handles the rest and the Codex hint, and inserts the owned `attribution` value into `.claude/settings.json` and records it in `.asd/sync-state.json`; relay its fix, hint and warning lines (a warning never blocks). Commit as `chore(sprint): reset AI attribution` (`git-strategy.md` "Commit before review") only the files that were not listed, are tracked (`git ls-files --error-unmatch -- <file>` succeeds) and that a fix line names; an untracked or ignored file, `settings.local.json` typically, is edited but never staged.
+@@ -59,6 +60,8 @@ After any phase skill returns:
+ - `QUESTION` → take the escalation consult, then relay per `agent-protocol.md` "Relay" `QUESTION` with the Advisor line; halt until the reply, then re-delegate the phase skill
+ - `ABORT — precondition not met` → relay, halt
+ 
++On an allowed `plan → test-design` handoff, persist the selection and target phase together before delegating, per `sprint-lifecycle.md` "Test-design selection and recovery".
++
+ ## Rules
+ 
+ - must: before a phase-skill delegation run `node .asd/runtime.js rotate-decisions --sprint <sprint> --to <phase>` (condition: `.asd/rules/artifact-layout.md` "Decisions log"); when it prints `"rotated": true`, commit the renamed and recreated files as `chore(sprint): rotate log for <phase>`. None for new-sprint scope (no sprint folder yet).
+@@ -75,7 +78,7 @@ After any phase skill returns:
+ ## Outputs
+ 
+ ```json
+-["<sprint>/decisions-log.md rotation (artifact-layout.md Decisions log)", "<sprint>/timing.jsonl phase ops (runtime.js timing)"]
++["<sprint>/decisions-log.md rotation (artifact-layout.md Decisions log)", "<sprint>/timing.jsonl phase ops (runtime.js timing)", "<sprint>/state.json test-design phase selection (Step 2B or 3)"]
+ ```
+ 
+ ## Return
+diff --git a/.asd/sprints/047-testing-workflow/test-plan.entry-02.md b/.asd/sprints/047-testing-workflow/test-plan.entry-02.md
+new file mode 100644
+index 00000000..4ae40a3e
+--- /dev/null
++++ b/.asd/sprints/047-testing-workflow/test-plan.entry-02.md
+@@ -0,0 +1,29 @@
++# Test plan — sprint 047-testing-workflow, entry 2
++
++## Risk → check decisions
++
++| Change | Material risk | Chosen check | Decision | Reason |
++|---|---|---|---|---|
++| D-1, AC-1/AC-7: test-design References | Phase form and navigable cross-references drift. | Workflow-form contract in `contract-agents`; phase and cited-section contracts in `contract-workflows`. | keep | Existing contracts reject missing sections and broken workflow mirrors. |
++| D-2, AC-6/AC-7: new context-ceiling keys | Some phase bundles lack enforceable ceilings. | Seeded keyset and lowered-ceiling contract in `runtime-timing`. | keep | The existing check verifies phase-key completeness and proves the ceiling refuses an oversized bundle. |
++| Workflow release metadata updated with D-1 | The installed workflow can lag the canonical fix. | `update` installation and release metadata contracts; build check. | keep | Existing tests cover release-managed sources and generated copies. |
++| Combined F-1/F-2/F-4: selected round and early reverification | A resumed workflow can reuse a completed round for another plan, bypass review resets, or retain an obsolete verification after an in-place fix. | Existing phase and context-grant contracts; source trace through sprint selection, test-design entry, impl's initial predecessor and impl-review's terminal gate. | keep | These transitions are interpreted workflow instructions. The executable evidence gate is covered separately below. |
++| Combined F-3: early RED admission | A RED row closes with no independent proof or a refused close changes the plan or decisions log. | `impl-test-close` CLI regression and early-evidence template contract. | add | Covers a new parsed section, the atomic refusal, and the separation between RED and suite evidence. |
++
++The explicit fix hunks in `ee82b9f7` and `0ebfbd60` are included with the evidence-revision delta because the previous Entry log was closed after those fixes landed. No new test or removal was needed. Workflow, context and installation metadata feed shared suite contracts; the safety-valve gate requires an unscoped run.
++
++Pre-strategy verification: `node tests/run.js contract-agents contract-workflows runtime-timing update` at `b6fa7b0bda5c7e712384dd6e631a1e19cf7f0781` → exit 0, 96/96.
++
++Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `git diff --no-index` and ignores its stderr. When Git could not open a 314-character prior-snapshot path, that exit produced no patch for the changed draft. The combined manifest still contained an addition hunk and was published without the changed draft. The process-local Git setting below enabled access to the snapshot and restored both hunks.
++
++## Removed tests
++
++| Test | Reason | In change scope |
++|---|---|---|
++
++## Added tests
++
++| Test | Gap proof | Regression proof |
++|---|---|---|
++| `tests/runtime-tools.test.js`: impl-test-close validates early RED admission before writing either record | Search `impl-test-close` and `Early test evidence` in pre-fix tests: close only checked `Added tests`, with no early RED fixture. | Prior runtime from `fb364378^` and a separate seeded pre-refusal write: `node tests/run.js runtime-tools --filter "impl-test-close validates early RED admission"` → exit 1 each on “sprint-047 AC-2/AC-3: impl-test-close validates early RED admission before writing either record” (1 match). Prior runtime accepted missing proof; seeded write changed the supposedly untouched plan. Runs: 2. |
++| `tests/contract-templates.test.js`: early evidence keeps round state, RED and defer dispositions, and final verification separate from the suite record (extended) | The existing template test checked the RED execution record but did not check a separate `Gap proof` column. | Prior template from `fb364378^`: `node tests/run.js contract-templates --filter "early evidence keeps round state"` → exit 1 on “sprint-047 AC-2/AC-3: early evidence keeps round state, RED and defer dispositions, and final verification separate from the suite record” (1 match). Rewording resume prose with the columns intact passed. Runs: 2. |
+diff --git a/.asd/sprints/047-testing-workflow/test-plan.md b/.asd/sprints/047-testing-workflow/test-plan.md
+index 29c8ecd0..c4cf56ba 100644
+--- a/.asd/sprints/047-testing-workflow/test-plan.md
++++ b/.asd/sprints/047-testing-workflow/test-plan.md
+@@ -13,20 +13,19 @@ responsibility:
+ |---|---|---|
+ | 1 | dc36eecd | full change surface |
+ | 2 | 1ead5d85 | delta since entry 1 |
++| 3 | c54fa341 | delta since entry 2 |
+ 
+ ## Risk → check decisions
+ 
+ | Change | Material risk | Chosen check | Decision | Reason |
+ |---|---|---|---|---|
+-| D-1, AC-1/AC-7: test-design References | Phase form and navigable cross-references drift. | Workflow-form contract in `contract-agents`; phase and cited-section contracts in `contract-workflows`. | keep | Existing contracts reject missing sections and broken workflow mirrors. |
+-| D-2, AC-6/AC-7: new context-ceiling keys | Some phase bundles lack enforceable ceilings. | Seeded keyset and lowered-ceiling contract in `runtime-timing`. | keep | The existing check verifies phase-key completeness and proves the ceiling refuses an oversized bundle. |
+-| Workflow release metadata updated with D-1 | The installed workflow can lag the canonical fix. | `update` installation and release metadata contracts; build check. | keep | Existing tests cover release-managed sources and generated copies. |
++| Combined F-1/F-2, AC-1 and AC-6: plan-bound round selection and rollback-only reruns from later phases | Recovery can resume the wrong round or carry obsolete review approvals into a new implementation cycle. | Phase, workflow and route contracts; trace the accepted plan identity through plan, asd-sprint, test-design and initial impl. | keep | Existing contracts exercise frozen routing and reset edges. The selected-round write and the direct-entry guard are interpreted workflow handoffs. |
++| Combined F-3, AC-2–3: independent admission proof | Early RED can close without evidence of a coverage gap, alter the plan on refusal, or populate the separate suite record. | Review-fix CLI regression and evidence-column contract. | keep | The new tests cover absent, empty and placeholder proof; prove both files stay unchanged on refusal; and preserve RED and suite evidence when a valid close advances the entry. Prior-runtime and atomicity mutations are recorded in entry 2. |
++| Combined F-4, AC-3: reverification before terminal review | An in-place test change can leave stale verification attached to an early check. | Phase and agent grant contracts; trace changed path/revision rules, selected-round refresh and suite dispatch in impl-review and impl-test. | keep | Existing tests check the relevant workflow forms and grants. Reuse and affected-cell updates are orchestrator and Tester instructions. |
+ 
+-The explicit fix hunks in `ee82b9f7` and `0ebfbd60` are included with the evidence-revision delta because the previous Entry log was closed after those fixes landed. No new test or removal was needed. Workflow, context and installation metadata feed shared suite contracts; the safety-valve gate requires an unscoped run.
++After reviewing the fix delta, no additional tests, removals or stub work were needed. The safety valve requires a new full run because the runtime, phase bundles and release-managed workflow surfaces changed. Run in the clean attached verification worktree with process-local Git long-path support as recorded for entry 2.
+ 
+-Pre-strategy verification: `node tests/run.js contract-agents contract-workflows runtime-timing update` at `b6fa7b0bda5c7e712384dd6e631a1e19cf7f0781` → exit 0, 96/96.
+-
+-Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `git diff --no-index` and ignores its stderr. When Git could not open a 314-character prior-snapshot path, that exit produced no patch for the changed draft. The combined manifest still contained an addition hunk and was published without the changed draft. The process-local Git setting below enabled access to the snapshot and restored both hunks.
++Pre-strategy verification: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` at `8555f0b520ad52daec914d6e08ee5091e2a95187` → exit 0, 154/154. Child Git preflight matched the commit. Relevant paths were clean before and after the check.
+ 
+ ## Removed tests
+ 
+@@ -42,18 +41,21 @@ Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `
+ 
+ - Command: `node tests/run.js`
+ - Scope: full
+-- Scope evidence: The impacted selection traces `.asd/runtime.js`, the shared `tests/lib.js` entry, SessionStart, workflow and template contracts, sync and migration consumers, and the changed AC tags. The safety valve widens the gate to all 15 areas because the shared runtime and its exported contracts load across the suite.
+-- Result: pass — exit 0, 347 passed, 0 failed, 0 skipped.
++- Scope evidence: The review fixes changed the shared runtime, phase bundles and release-managed workflow surfaces. The safety valve selected the unscoped suite.
++- Result: pass — exit 0, 348 passed, 0 failed, 0 skipped. The account-hold case passed in 167 ms.
+ - Lint / build: pass / pass
+-- HEAD: 016263c2aae50e1b497481cfcb3aff8d19a76843
+-- Worktree: `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. The Git preflight exited 0 at the SHA above. The verification checkout was clean before and after. The original checkout had the same HEAD and no staged, unstaged or untracked changes outside sprint bookkeeping when the result was transferred.
++- HEAD: d0a8145cc725377d23b549b558ea2b7996e32a7c
++- Worktree: `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. Preflight returned the SHA above. The verification worktree was clean, and the original worktree had the same HEAD with no changed or untracked code, test or stub paths.
+ 
+ Earlier runs:
+ 
+ - Entry 1 in the original `D:` worktree: pre-strategy impacted run at `8dd27c18` exited 1 with 342/345. The full gate at `163c1ebb` exited 1 with 344/347, reproducing D-1 and D-2 and hitting Windows `EPERM` in the unchanged 9.0.0 migration's fixture replacement. The targeted D-1/D-2 verification at `ee82b9f7` passed 34/34.
+ - Entry 2 in the original `D:` worktree: full gate at `c0e31c21` exited 1 with 346/347 and a repeat of migration `EPERM`. An independent direct full run at `016263c2` exited 1 with 345/347 and hit the same replacement error in both migration cases. The native Windows replacement probe also reproduced access denial in that worktree.
+ - Entry 2 in the deep `C:` worktree at `016263c2`, with default Git settings: full gate exited 1 with 346/347. Git could not read the previous snapshot's long path. With the process-local long-path setting, the named `draft-snapshot and emit-manifest patch changed` selection then passed 1/1 before the full green gate.
+-- Line delta: tests +100/−22 (net 78); other +263/−144 (net 119)
++- Entry 2 full green gate: `node tests/run.js` passed 347/347 at `016263c2aae50e1b497481cfcb3aff8d19a76843` in `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. Both checkouts agreed on HEAD, relevant paths were clean, and lint and build passed.
++- Review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 154/154 with exit 0 at `88cf54dfe830534cfd546444d06bc44d10944a69` in the original checkout. Child Git preflight, lint and build passed; relevant paths were clean.
++- Entry 3 first full run at `d0a8145c` in the attached `C:` worktree, with the same process-local Git configuration: exit 1, 347/348. The sprint-041 AC-8 account-hold test took 8778 ms and reported `authentication-unavailable` instead of `negative-cache` with reason `account-hold`. The unchanged named test passed 30/30 separately. Delaying the second auth probe in isolation reproduced `ETIMEDOUT` and the same status with the account-hold entry intact. This supports a timeout explanation; the original child-process error was not captured.
++- Line delta: tests +151/−22 (net 129); other +314/−168 (net 146)
+ 
+ ## Defects
+ 
+diff --git a/.asd/templates/t_state.json b/.asd/templates/t_state.json
+index ded8d138..9632dbac 100644
+--- a/.asd/templates/t_state.json
++++ b/.asd/templates/t_state.json
+@@ -4,6 +4,8 @@
+   "phase": "scope",
+   "workflow": "{{WORKFLOW}}",
+   "workflow_revision": 2,
++  "plan_accepted_commit": null,
++  "test_design": null,
+   "documents": { "audit": "{{DOC_AUDIT}}", "prd": "{{DOC_PRD}}", "ux_spec": "{{DOC_UX_SPEC}}", "design_system": "{{DOC_DESIGN_SYSTEM}}", "adr": "{{DOC_ADR}}", "c4": "{{DOC_C4}}" },
+   "mockup_format": "{{MOCKUP_FORMAT}}",
+   "cleanup": "{{CLEANUP}}",
+diff --git a/.asd/templates/t_test-plan.md b/.asd/templates/t_test-plan.md
+index 22fd0079..bcd0db6a 100644
+--- a/.asd/templates/t_test-plan.md
++++ b/.asd/templates/t_test-plan.md
+@@ -16,7 +16,7 @@ Escape cell pipes as `\|`, even in code spans, and preserve escapes on rotation.
+ 
+ ## Early test evidence
+ 
+-Omit on the legacy route. Append a numbered round for an explicit rerun or rollback. Resume a pending round in place. Keep completed baseline evidence and give any accepted oracle change a dated, sourced supersession. Leave implemented verification empty until impl-test. For a no-op, replace the table with `No-op: <reason>`.
++Omit on the legacy route. Use the round and plan selected in state. Resume a pending round in place. Keep completed baseline evidence and give any accepted oracle change a dated, sourced supersession. A `red` row for an early addition or extension requires independent `Gap proof` per code-style.md §17. `keep` and `deferred` rows may leave it empty. Leave implemented verification empty until impl-test. For a no-op, replace the table with `No-op: <reason>`.
+ 
+ ### Test-design round {{N}}
+ 
+@@ -24,9 +24,9 @@ Omit on the legacy route. Append a numbered round for an explicit rerun or rollb
+ - Accepted plan: {{commit}}
+ - Baseline: {{production commit before this round's test changes}}
+ 
+-| AC or Task and risk | Accepted source and expected observation | Check level and identity | Disposition | Early evidence | Implemented verification |
+-|---|---|---|---|---|---|
+-| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit and result, or documented disposition for non-automated verification}} |
++| AC or Task and risk | Accepted source and expected observation | Check level and identity | Disposition | Gap proof | Early evidence | Implemented verification |
++|---|---|---|---|---|---|---|
++| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{red: existing checks green against the same gap or search finding no check of the unit}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit, result and relevant paths, or documented disposition for non-automated verification}} |
+ 
+ ## Entry log
+ 
+diff --git a/.asd/workflows/asd-phase-impl-review.md b/.asd/workflows/asd-phase-impl-review.md
+index 63f6c609..c5ea5b35 100644
+--- a/.asd/workflows/asd-phase-impl-review.md
++++ b/.asd/workflows/asd-phase-impl-review.md
+@@ -54,12 +54,13 @@ impl-review fixes no CODE finding itself — those route to impl review-fix mode
+      - on override → record that finding resolved (`sprint-lifecycle.md` "User-resolved findings"); exclude from fix set
+      - on accept → keep finding in fix set; note approved change in its reviewer file
+      - then continue to routing below with surviving findings
+-   - **Minor test-only findings** — `review-policy.md` "Minor test-only findings" is the sole SSoT for the condition and the fix; test it on the surviving findings, read from this iteration's `*.findings.json` (step 7), judging each test-only checklist finding behaviour-neutral or not (neutral qualifies whatever its severity). Fires → delegate them to a fresh `asd-tester`, unrouted (`providers.md` "Task-class variants and routing"), its `route <ids>: standard, dispatch HEAD <sha>` decisions-log line appended at the dispatch, payload per `agent-protocol.md` "Dispatch payload", to fix and commit in place (`## Rules`); on its COMPLETED append `resolved: <ids> — test-fix, <YYYY-MM-DD>`, naming only the findings it reports fixed, to each affected reviewer file (`sprint-lifecycle.md` "User-resolved findings"); any finding left, or the branch not firing, falls to the bullet below.
++   - **Minor test-only findings** — `review-policy.md` "Minor test-only findings" is the sole SSoT for the condition and the fix; test it on the surviving findings, read from this iteration's `*.findings.json` (step 7), judging each test-only checklist finding behaviour-neutral or not (neutral qualifies whatever its severity). Fires → delegate them to a fresh `asd-tester`, unrouted (`providers.md` "Task-class variants and routing"), its `route <ids>: standard, dispatch HEAD <sha>` decisions-log line appended at the dispatch, payload per `agent-protocol.md` "Dispatch payload", to fix and commit in place (`## Rules`); on COMPLETED, apply step 9's early-verification check to the in-place changes before advancing the wave. If it fails, keep the affected findings unresolved. Once it passes, append `resolved: <ids> — test-fix, <YYYY-MM-DD>`, naming only the findings it reports fixed, to each affected reviewer file (`sprint-lifecycle.md` "User-resolved findings"); any finding left, or the branch not firing, falls to the bullet below.
+    - **Any unresolved finding remains** (CONCERNS findings — each route the orchestrator's, `asd-advisor` consulted on an ambiguous one (`review-policy.md` "Verdict format") — FAIL findings user accepted for fix, and any closed-wave late finding admitted at step 7a) → route to impl review-fix mode (the sprint returns here via impl-test, re-entering wave K) — step 9 is skipped, reviewer DoD was not met:
+      - write `state.json.review_fixes_pending = "<id>"` and the decisions-log entry inline.
+      - emit phase COMPLETED with `NEXT: impl`
+    - **All required verdicts satisfied** → wave K's roster met (`sprint-lifecycle.md` "Review iteration counters" lifecycle): K < n → write `reviews.impl.wave` = K+1 inline and return to step 1 for wave K+1's iteration 1 in this same entry, no `impl`/`impl-test` between; K = n → reviewer DoD met → proceed to step 9
+ 9. **Terminal full-suite gate** — after the last wave's reviewer DoD (steps 8 or 10), before green handoff. Apply `sprint-lifecycle.md` "Impacted test set" for full-run reuse. Log a reused `HEAD` in the decisions-log DoD line. Otherwise dispatch a fresh `asd-tester-runner` for each attempt per `## Dispatch` and `## Rules`, with the expected commit SHA in `work` and `- YYYY-MM-DD — route <id>: runner, dispatch HEAD <sha>` in the decisions log. Use its exit code and report for the verdict.
++   - **Early verification before running or reusing the suite** — compare the selected completed round's `Implemented verification` revisions and relevant paths to the current committed tree. Apply `asd-phase-impl-test.md` "Early verification", including on resume after either step 8 or 9 committed an in-place test fix. For affected or uncertain rows dispatch base Tester in `early-verification` mode to reverify the committed tree and commit refreshed `Implemented verification` cells before proceeding. Bind the suite's expected SHA after this evidence commit. Preserve the baseline, gap proof and oracle. Route a failed check through step 9 triage and halt on unverifiable evidence. The terminal suite remains a separate gate.
+    - **Green** [GATE adaptive: impl-review green handoff] → DoD met: append the decisions-log, clear `review_fixes_pending` inline, apply the green-handoff gate policy, emit the definition's non-`impl` `next["impl-review"]` target — `NEXT: cleanup` (standard) or `NEXT: design-promote` (lite).
+    - **Red** → the runner reports and stops; triage goes to a fresh base `asd-tester` (route line `route <id>: standard, dispatch HEAD <sha>`), which classifies the failure as below and marks each failing test inside or outside the impacted set of the last green impacted run (`sprint-lifecycle.md` "Impacted test set", derived at that run's `HEAD`); the orchestrator appends a friction entry (`sprint-lifecycle.md` "Friction log") for each one outside it
+    - **Red, test defect** (bad assertion, wrong fixture, flaky pattern) → write inline (mechanical, no gate) clear `state.json.reviews.design.latched` and every impl wave node's `latched` to `{}` sprint-wide (`sprint-lifecycle.md` "APPROVE latch" red-full-suite invalidation; a no-op if already cleared this red event) — then the base tester fixes and commits the test (`## Rules`) and this step re-runs as a new terminal run (reuse cannot apply: the fix changed a test path), with its own id on the route line per `providers.md` "Task-class variants and routing"; loop until green or an unfixable state surfaces as `FAILED`
+@@ -80,17 +81,18 @@ impl-review fixes no CODE finding itself — those route to impl review-fix mode
+ - must (reviewer): put a question as a `question:` item under `## Escalations` (`review-policy.md` "Gate Verdict Format"), which makes the report at least CONCERNS; never a bare `QUESTION`, never `ADVICE_NEEDED`.
+ - must (reviewer): `quality` and `combined` trace AC-N against the `requirements` input (`sprint-lifecycle.md` "Input sources") and read `<sprint>/test-plan.md` with its segments from their manifest; trace early oracles to their accepted sources, confirm implemented verification, and review any supersession or test changes against the same behavior; `combined` does both in one pass over the rubrics its manifest composes, step 5's predicates included.
+ - must (tester, step 8 test-fix): fix and commit in place per `review-policy.md` "Minor test-only findings", reporting each finding fixed or unfixed.
++- must (tester, step 9 early verification): use the selected round and assigned rows. Record implemented checks on the committed tree per `asd-phase-impl-test.md` "Early verification". This grant covers only the affected rows' `Implemented verification` cells. Return the check outcomes for step 9 routing before the terminal suite.
+ - must (runner, step 9): fresh for each terminal run. Before `test` or `test_durations`, run `node .asd/runtime.js suite-git-check` from `repo_root` in the same shell, working directory and environment as the suite command, including any process-local Git settings. The check requires Git's discovered worktree to be this checkout. Require the returned commit to match `work`'s expected SHA. On failure return `FAILED` with the cause before running or recording the suite. On success run `test` **unscoped**, through `test_durations` when configured, then `lint` and `build`. Record `HEAD`, `Command`, `Scope`, `Result`, `Lint / build`, `Smoke` and, with `test_durations`, `Slowest tests:` (ten, name and ms) in `Suite run`; keep `Line delta` and `Allowance`. On red report the first failure lines and stop for triage.
+ - must (base tester, step 9 red triage): fix and commit test-only defects before re-running (`git-strategy.md` "Commit before review" and `impl-review <id> suite` trailer per "Commits"). Report memory failures with their path. Record code defects as pending `D-N` rows in `test-plan.md` `Defects`. Return `FAILED` for an unfixable state.
+ 
+ ## Dispatch
+ ```json
+-[{"agent": "asd-reviewer-<key>", "when": "each internal key of reviewers.impl, step 6", "payload": ["turn_budget", "manifest", "diff", "wave", "iteration", "out_dir", "return_file", "floor", "findings_header", "inputs.context", "inputs", "language", "interrupted"], "signals": ["REVIEW_DONE", "FAILED", "ABORT"]}, {"agent": "asd-external-review", "when": "key external, step 6", "payload": ["turn_budget", "manifest", "diff", "wave", "iteration", "out_dir", "floor", "inputs.context", "inputs", "preflight", "findings", "language", "interrupted"], "signals": ["REVIEW_DONE"]}, {"agent": "asd-tester", "when": "step 8 minor test-only fix; step 9 red triage and test fix", "payload": ["mode", "task", "work", "inputs.context", "inputs", "write_scope", "language", "timing"], "signals": ["COMPLETED", "QUESTION", "ADVICE_NEEDED", "FAILED", "ABORT"]}, {"agent": "asd-tester-runner", "when": "step 9 terminal suite run", "payload": ["mode", "task", "work", "inputs.context", "inputs", "write_scope", "language", "timing"], "signals": ["COMPLETED", "FAILED", "ABORT"]}, {"agent": "<owner> of .claude/agent-memory/<owner>/", "when": "a memory finding or memory-check hit (step 8), a memory-caused suite red (step 9); Claude only", "payload": ["mode", "task", "work", "inputs.context", "write_scope"], "signals": ["COMPLETED", "FAILED"]}, {"agent": "asd-advisor", "when": "escalation consult before a user escalation; routing consult on an ambiguous CONCERNS route (agent-protocol.md 'Relay')", "payload": ["turn_budget", "inputs.context", "question, options, context paths"], "signals": []}]
++[{"agent": "asd-reviewer-<key>", "when": "each internal key of reviewers.impl, step 6", "payload": ["turn_budget", "manifest", "diff", "wave", "iteration", "out_dir", "return_file", "floor", "findings_header", "inputs.context", "inputs", "language", "interrupted"], "signals": ["REVIEW_DONE", "FAILED", "ABORT"]}, {"agent": "asd-external-review", "when": "key external, step 6", "payload": ["turn_budget", "manifest", "diff", "wave", "iteration", "out_dir", "floor", "inputs.context", "inputs", "preflight", "findings", "language", "interrupted"], "signals": ["REVIEW_DONE"]}, {"agent": "asd-tester", "when": "step 8 minor test-only fix; step 9 early verification, red triage and test fix", "payload": ["mode", "task", "work", "inputs.context", "inputs", "write_scope", "language", "timing"], "signals": ["COMPLETED", "QUESTION", "ADVICE_NEEDED", "FAILED", "ABORT"]}, {"agent": "asd-tester-runner", "when": "step 9 terminal suite run", "payload": ["mode", "task", "work", "inputs.context", "inputs", "write_scope", "language", "timing"], "signals": ["COMPLETED", "FAILED", "ABORT"]}, {"agent": "<owner> of .claude/agent-memory/<owner>/", "when": "a memory finding or memory-check hit (step 8), a memory-caused suite red (step 9); Claude only", "payload": ["mode", "task", "work", "inputs.context", "write_scope"], "signals": ["COMPLETED", "FAILED"]}, {"agent": "asd-advisor", "when": "escalation consult before a user escalation; routing consult on an ambiguous CONCERNS route (agent-protocol.md 'Relay')", "payload": ["turn_budget", "inputs.context", "question, options, context paths"], "signals": []}]
+ ```
+ 
+ ## Exit
+ ```json
+-{"writes": ["<sprint>/reviews/impl/waves.json (step 1c)", "<sprint>/reviews/impl/<id>/: <reviewer>.md and <reviewer>.findings.json (step 7), <reviewer>.manifest.json, external.scope.json, <fingerprint>.diff (step 6)", "<sprint>/reviews/impl/<id>/<reviewer>.late.md and .late.findings.json (step 7a; its iteration and link per review-policy.md 'Late duplicate return')", "<sprint>/test-plan.md Suite run and Defects (step 9)", "asd-tester test-fix commits (steps 8, 9), memory-fix commits by the owner or orchestrator (steps 8, 9), resolved: lines in reviewer files (steps 7b, 8), pre-existing issues filed with gh issue create (step 7b)", "state.json: phase, reviews.impl (verdicts and latched through record-verdicts, steps 7a, 8; latched cleared by latch-refresh, step 2), review_fixes_pending, test_defects_pending", "decisions-log entry on a division into n > 1 waves, latch-refresh clears, reviewer-question answers, DoD met, route-to-impl-fix, memory-fix, override, or terminal-suite red"], "next": [{"if": "reviewer DoD met on the last wave and terminal full suite green (step 9), standard", "next": "cleanup"}, {"if": "reviewer DoD met on the last wave and terminal full suite green (step 9), lite", "next": "design-promote"}, {"if": "unresolved findings (step 8, step 10 override)", "next": "impl"}, {"if": "terminal full suite red with code defects (step 9)", "next": "impl"}]}
++{"writes": ["<sprint>/reviews/impl/waves.json (step 1c)", "<sprint>/reviews/impl/<id>/: <reviewer>.md and <reviewer>.findings.json (step 7), <reviewer>.manifest.json, external.scope.json, <fingerprint>.diff (step 6)", "<sprint>/reviews/impl/<id>/<reviewer>.late.md and .late.findings.json (step 7a; its iteration and link per review-policy.md 'Late duplicate return')", "<sprint>/test-plan.md Suite run, Defects and Early test evidence Implemented verification (step 9)", "asd-tester test-fix commits (steps 8, 9), memory-fix commits by the owner or orchestrator (steps 8, 9), resolved: lines in reviewer files (steps 7b, 8), pre-existing issues filed with gh issue create (step 7b)", "state.json: phase, reviews.impl (verdicts and latched through record-verdicts, steps 7a, 8; latched cleared by latch-refresh, step 2), review_fixes_pending, test_defects_pending", "decisions-log entry on a division into n > 1 waves, latch-refresh clears, reviewer-question answers, DoD met, route-to-impl-fix, memory-fix, override, or terminal-suite red"], "next": [{"if": "reviewer DoD met on the last wave and terminal full suite green (step 9), standard", "next": "cleanup"}, {"if": "reviewer DoD met on the last wave and terminal full suite green (step 9), lite", "next": "design-promote"}, {"if": "unresolved findings (step 8, step 10 override)", "next": "impl"}, {"if": "terminal full suite red with code defects (step 9)", "next": "impl"}]}
+ ```
+ 
+ ## Return
+diff --git a/.asd/workflows/asd-phase-impl-test.md b/.asd/workflows/asd-phase-impl-test.md
+index b40a77d6..95eaaaae 100644
+--- a/.asd/workflows/asd-phase-impl-test.md
++++ b/.asd/workflows/asd-phase-impl-test.md
+@@ -35,7 +35,7 @@ Tester owns strategy/authoring for one entry at a time, with one plan writer inc
+    - commits per Conventional Commits; emits COMPLETED
+ 7a. **Memory fix** — before step 8, each hit in `.claude/agent-memory/<owner>/` the tester reports (step 4's leftover-term check, step 9's memory class) goes to its owner's memory-fix dispatch in this entry (`review-policy.md` "Memory-fix dispatch"), never a `D-N`.
+ 8. **Suite gate** — apply `sprint-lifecycle.md` "Impacted test set" (scope, safety valve and reuse). For eligible reuse, record the verified `HEAD` in `Suite run` and the decisions log. Otherwise, for a split first entry with impacted scope, recompute selection and run as in step 3 with separate `suite` rows. After all required area results are current, run lint/build and write the aggregate `Suite run` (commands, exits, `HEAD`). If full scope is required or split evidence is insufficient, run one suite. Use the base tester after test edits or a fresh `asd-tester-runner` otherwise. Send a failure to the base tester at step 9.
+-    - **Early verification**: when a completed early round exists, base Tester confirms each `red` test now passes by named run or identified execution in the current suite report. Verify `keep` and `deferred` rows by the recorded checks. Link manual checks to step 10's `Manual verification` rows. Document equivalent checks and trace any revised oracle to accepted authority. Record implemented `HEAD`, check and outcome in the round's `Implemented verification` cells. Reverify affected rows after relevant changes, including suite revision, or prove an earlier green still applies by the relevant-path reuse rules. Route a failed automated check or AC deviation through step 9 even if the suite is green.
++    - Apply "Early verification". Route a failed automated check or AC deviation through step 9 even if the suite is green.
+ 9. **Triage** on any failure:
+    - **AC deviation with no failing test** (the tester found the implementation departing from an AC-N while no test fails) → a `D-N` row, `Failing test: none (AC-N)`, `Symptom` naming the AC and the deviation, never rated acceptable; routed as a code defect below
+    - **test defect** (bad assertion, wrong fixture, flaky pattern) → re-dispatch step 7 for the offending tests, then step 8 again
+@@ -52,6 +52,10 @@ Tester owns strategy/authoring for one entry at a time, with one plan writer inc
+ 11. tester `QUESTION` or FAILED → escalation consult, then `agent-protocol.md` "Relay"; ABORT → relay, halt; no signal → `sprint-lifecycle.md` "Creator dispatch recovery" failed dispatch before re-dispatch
+ 12. On `ADVICE_NEEDED` from the tester → relay per `agent-protocol.md` "Relay"; execution resumes, no halt.
+ 
++### Early verification
++
++For the selected completed round, base Tester confirms each `red` test now passes by named run or identified execution in a current suite report. Verify `keep` and `deferred` rows by their recorded checks. Link manual checks to `Manual verification` rows. Document equivalent checks and trace any revised oracle to accepted authority. Record implemented `HEAD`, check, outcome and relevant code, test, fixture and setup paths in `Implemented verification`. Reverify affected rows after relevant changes, including suite revision or in-place fixes. Reuse a passing result only with an ancestral revision and unchanged, clean relevant paths, including staged and untracked paths. Reverify when path coverage is uncertain.
++
+ ## Rules
+ - must: select tests against implemented changes, including `Test-only` paths. Apply `code-style.md` §17 for authoring, check selection, pruning and fail-first proof. If no test qualifies, record decision `none` with its reason in `test-plan.md`.
+ - must: run existing impacted tests in step 3 before selecting new ones. Treat early tests and `Test-only` commits as existing coverage in entry 1. Preserve committed baseline evidence on every entry and rotation. An intentional baseline failure cannot satisfy or populate an impacted or terminal suite gate.
+@@ -60,7 +64,7 @@ Tester owns strategy/authoring for one entry at a time, with one plan writer inc
+ - must: preserve `Defects` history. A `fixed` row stays fixed; recurrence gets a new `D-N`.
+ - must: record a reason for each in-scope removal — a redundant one reads `redundant: survivor <file:name>, branch <what it exercises>`, naming the surviving test; a removal outside the sprint's overall change surface passes step 6, save a step 9a removal the accepted scope item covers; an uncovered step 9a one is a proposed `Removed tests` row, its area staying `pending`, which 9a gates with step 6's gate before the next dispatch deletes it.
+ - must: record step 8's run or eligible reuse from its exit code and report. Keep separate terminal full-suite evidence for `impl-review` (`sprint-lifecycle.md` "Impacted test set").
+-- must: `impl-test-close` refusal at step 9 or 10 leaves plan and log untouched and returns `{"refusal":{"file":…, "check":…, "cause":…}}`. Pass `inputs.refusal` to a fresh base `asd-tester` in `close-repair` mode, with `write_scope` limited to the named file. Repair only `Entry log`/`Suite run` in the live plan or `Added tests` in the live plan/immediately previous segment, using existing evidence. An `Allowance` names `Risk → check decisions` risks. On COMPLETED retry with the same run and manual-verification evidence. A failure without refusal goes to step 11 as FAILED.
++- must: `impl-test-close` refusal at step 9 or 10 leaves plan and log untouched and returns `{"refusal":{"file":…, "check":…, "cause":…}}`. Pass `inputs.refusal` to a fresh base `asd-tester` in `close-repair` mode, with `write_scope` limited to the named file. Repair only the refused section: `Entry log`, `Suite run` or `Early test evidence` admission proof in the live plan, or `Added tests` in the live plan/immediately previous segment. Use existing evidence and keep baseline and result records intact. An `Allowance` names `Risk → check decisions` risks. On COMPLETED retry with the same run and manual-verification evidence. A failure without refusal goes to step 11 as FAILED.
+ - must: classify failures and AC deviations per step 9. Tester fixes only test defects; report memory or code defects for their assigned routes.
+ 
+ ## Dispatch
+diff --git a/.asd/workflows/asd-phase-impl.md b/.asd/workflows/asd-phase-impl.md
+index 07556d43..9b8e7758 100644
+--- a/.asd/workflows/asd-phase-impl.md
++++ b/.asd/workflows/asd-phase-impl.md
+@@ -23,7 +23,7 @@ After dispatch, user contact is limited to blockers, validated manual steps (8)
+    |---|---|---|---|
+    | `review_fixes_pending` = `<id>` | `review-fix` | `<sprint>/reviews/impl/<id>/`, else `ABORT — precondition not met: reviews/impl/<id> missing` | Dev chain, then Tester chain for test files. Orchestrator applies fixes outside Dev's allowlist (step 5). |
+    | `test_defects_pending` set | `test-fix` | Pending `D-N` rows in `<sprint>/test-plan.md`, else `ABORT — precondition not met: test-plan.md defects missing` | Dev chain. |
+-   | Both fix flags null or absent | `initial` | Approved `plan.md` and, when `next["test-design"]` contains `impl`, the latest completed `Early test evidence` round (including a documented no-op); otherwise the legacy `plan` predecessor. A missing handoff emits ABORT. | Dev per Task, Tester for `Test-only`. |
++   | Both fix flags null or absent | `initial` | Approved `plan.md` and, when `next["test-design"]` contains `impl`, the completed `Early test evidence` round and accepted plan matching state (including a documented no-op). See "Test-design selection and recovery". Otherwise use the legacy `plan` predecessor. A missing or mismatched handoff emits ABORT. | Dev per Task, Tester for `Test-only`. |
+ 
+    At most one fix flag is set. Finish the pending round before routing, including the review-fix-to-initial continuation under `sprint-lifecycle.md` "Scope amendment" (step 11).
+ 3. **Build work set** per mode:
+diff --git a/.asd/workflows/asd-phase-plan.md b/.asd/workflows/asd-phase-plan.md
+index 1e11062b..e8f3f36e 100644
+--- a/.asd/workflows/asd-phase-plan.md
++++ b/.asd/workflows/asd-phase-plan.md
+@@ -5,7 +5,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
+ ## Entry
+ 
+ ```json
+-{"requires": ["active sprint at .asd/sprints/<NNN-slug>/", "predecessor done per the frozen workflow (sprint-lifecycle.md 'Workflows'): standard — design-promote done (persistent docs reflect approved sprint design) or the collapse test holds (sprint-lifecycle.md 'Design/design-review/design-promote collapse'); lite — audit done or skipped", "state.json phase advanced from design-promote (standard) or audit (lite)"], "ops": ["run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "context: agent-protocol.md 'Orchestrator phase entry'; agent bundles per 'Dispatch payload'", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: a dispatch op around each ## Dispatch delegation, user-wait ops (sprint-lifecycle.md 'Operation timing')"]}
++{"requires": ["active sprint at .asd/sprints/<NNN-slug>/", "predecessor done per the frozen workflow (sprint-lifecycle.md 'Workflows'): standard — design-promote done (persistent docs reflect approved sprint design) or the collapse test holds (sprint-lifecycle.md 'Design/design-review/design-promote collapse'); lite — audit done or skipped", "state.json phase advanced from design-promote (standard) or audit (lite)"], "ops": ["commit accepted plan and approval and persist acceptance identity (step 5, test-design route)", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "context: agent-protocol.md 'Orchestrator phase entry'; agent bundles per 'Dispatch payload'", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: a dispatch op around each ## Dispatch delegation, user-wait ops (sprint-lifecycle.md 'Operation timing')"]}
+ ```
+ 
+ ## Inputs
+@@ -17,7 +17,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
+ ## Steps
+ 
+ 1. Read config and `<sprint>/state.json`. Resolve the effective graph with `node .asd/runtime.js workflow-route --state <sprint>/state.json`; FAILED on error.
+-2. Verify the predecessor (`## Entry`).
++2. Verify the predecessor (`## Entry`). On resume from an interrupted committed approval, skip to step 5 to recover the matching plan.
+ 3. Load remaining `## Inputs`.
+ 4. Write `state.json` (phase=plan) inline, then author `plan.md`:
+    - write the skeleton first, then apply `core.md` "Incremental writing" with section discussion in `language.chat`
+@@ -42,7 +42,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
+    - **Build check**: run `commands.yaml` `build` once; a non-zero exit is `FAILED` naming the command and its first error lines, before the step 5 gate
+    - **Deployment references.** Before step 5, verify the tech references for infrastructure commands used by each deployment Task per `artifact-layout.md` "Tech reference docs". Verify each pinned image tag exists through its configured registry's authoritative interface and record the full image reference and verification in the Task. Resolve a missing reference, absent tag or unverified registry lookup before accepting the plan.
+    - translate skeleton + full draft to `language.docs`, write `<sprint>/plan.md`
+-5. Apply `checkpoints.md` to the completed plan [GATE write-then-review-accept: plan] and record either user approval (explicit `accept` in strict) or adaptive evidence; append decisions-log entry ("`<sprint>/plan.md` accepted"); exit per `## Exit`.
++5. Apply `checkpoints.md` to the completed plan [GATE write-then-review-accept: plan] and record user approval (explicit `accept` in strict) or adaptive evidence. Append the decisions-log entry ("`<sprint>/plan.md` accepted"). If the effective successor is `test-design`, commit the accepted plan and its approval together, then persist that full commit SHA as `state.json.plan_accepted_commit` before COMPLETED. On interruption, recover that same commit from the recorded approval if its accepted plan matches; later bookkeeping commits and Task ticks do not establish a new plan identity. Exit per `## Exit`.
+ 
+ ## Dispatch
+ 
+@@ -53,7 +53,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
+ ## Exit
+ 
+ ```json
+-{"writes": ["<sprint>/plan.md", "state.json (phase=plan)", "decisions-log.md"], "next": [{"if": "plan accepted and effective next.plan is test-design", "next": "test-design"}, {"if": "plan accepted and effective next.plan is impl (legacy)", "next": "impl"}]}
++{"writes": ["<sprint>/plan.md", "state.json (phase=plan, plan_accepted_commit on the test-design route)", "decisions-log.md"], "next": [{"if": "plan accepted and effective next.plan is test-design", "next": "test-design"}, {"if": "plan accepted and effective next.plan is impl (legacy)", "next": "impl"}]}
+ ```
+ 
+ ## Return
+diff --git a/.asd/workflows/asd-phase-test-design.md b/.asd/workflows/asd-phase-test-design.md
+index 4c14d8a4..4c58a7be 100644
+--- a/.asd/workflows/asd-phase-test-design.md
++++ b/.asd/workflows/asd-phase-test-design.md
+@@ -5,7 +5,7 @@ Owner: inline orchestrator for routing and handoff verification; `asd-tester` fo
+ ## Entry
+ 
+ ```json
+-{"requires": ["active sprint with an accepted plan.md", "effective workflow has plan → test-design → impl", "no review-fix or test-fix pending"], "ops": ["context: agent-protocol.md 'Orchestrator phase entry'; agent bundle per 'Dispatch payload'", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: bracket each Tester dispatch and its named runs per sprint-lifecycle.md 'Operation timing'"]}
++{"requires": ["active sprint with an accepted plan.md", "effective workflow has plan → test-design → impl", "state.json phase=test-design and a matching test_design selection (sprint-lifecycle.md 'Test-design selection and recovery')", "no review-fix or test-fix pending"], "ops": ["context: agent-protocol.md 'Orchestrator phase entry'; agent bundle per 'Dispatch payload'", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: bracket each Tester dispatch and its named runs per sprint-lifecycle.md 'Operation timing'"]}
+ ```
+ 
+ ## Inputs
+@@ -16,12 +16,12 @@ Owner: inline orchestrator for routing and handoff verification; `asd-tester` fo
+ 
+ ## Steps
+ 
+-1. Resolve the effective graph and halt with FAILED on a routing error. Check `## Entry`; a missing predecessor or inapplicable route emits ABORT. Identify the latest accepted plan and its commit; if needed commit accepted plan bookkeeping before taking the baseline. Write `state.json.phase="test-design"` inline. An explicit rerun or rollback starts a fresh round once; an interrupted round resumes using the ledger in step 2.
+-2. Use `test-plan.md` per `t_test-plan.md`. Initialize it without placeholder rows or an `Entry log` row. Commit a pending `Test-design round N` with the accepted plan commit and the baseline `git rev-parse HEAD` before Tester dispatch. Keep every earlier round. A valid completed round for this phase entry can exit via step 6 after interruption. A pending round resumes with the same baseline. On rerun after implementation, record actual baseline behavior and retain earlier evidence. Defer fail-first if behavior is already present or a clean pre-change baseline cannot be established.
+-3. If the accepted plan has no material testable behavior, record a concrete `No-op` reason and verify the handoff in step 6. Otherwise dispatch one base `asd-tester` at a time. Pass the accepted input paths, Task risks and candidate test paths as the planned change surface; limit `write_scope` to those authorized test paths and `test-plan.md`. Log `- YYYY-MM-DD — route test-design round <N>: standard, dispatch HEAD <sha>` and pass timing with the dispatch id as the named run's parent. On interrupted dispatch, use the pending round and its original baseline to recover committed work and authorized leftovers per `sprint-lifecycle.md` "Creator dispatch recovery"; the round state, not the trailer alone, determines completion. Reuse matching evidence and finish missing rows only.
+-4. Tester maps each material risk to its AC-N or Task, the exact accepted source and expected observation, and the least costly reliable check level. Inspect existing tests and fixtures first. Record `keep` where an existing check covers the behavior, with its path/name and coverage reason. Select fail-first only where a named check can prove a meaningful gap on the production baseline, or record `deferred` with the reason and the exact behavior and check to verify later. Resolve uncertainty about the acceptance oracle via QUESTION. Apply `code-style.md` §17 and the tech-reference rule.
++1. Resolve the effective graph and halt with FAILED on a routing error. Check `## Entry` before writing or dispatching. Direct invocation only resumes the selected `test-design` phase. A fresh rerun or rollback must come through `asd-sprint`. Missing or mismatched selection emits ABORT with the failed precondition.
++2. Read the selected round and plan from state per "Test-design selection and recovery". Initialize `test-plan.md` from the template if absent, without placeholder rows or an `Entry log` row. When the selected round has no ledger entry, commit its pending entry with the selected plan and baseline `git rev-parse HEAD` before Tester dispatch. Resume a matching pending entry with its original baseline. Only a completed entry matching both selected round and plan can proceed to step 6 on recovery. Keep earlier rounds, reconcile authorized leftover early test changes per step 3 and defer fail-first when behavior is already present or the pre-change baseline cannot be established.
++3. Use the accepted plan at the selected commit for Task risks. If it has no material testable behavior and there are no unfinished test changes to reconcile, record a concrete `No-op` reason and verify the handoff in step 6. Otherwise dispatch one base `asd-tester` at a time. Pass the accepted input paths, Task risks and candidate test paths as the planned change surface. Limit `write_scope` to those authorized test paths and `test-plan.md`. Log `- YYYY-MM-DD — route test-design round <N>: standard, dispatch HEAD <sha>` and pass timing with the dispatch id as the named run's parent. Recover committed work and authorized leftovers per `sprint-lifecycle.md` "Creator dispatch recovery". Reuse matching evidence from the original baseline. Reconcile test changes from any superseded incomplete round before closing the selected one.
++4. Tester maps each material risk to its AC-N or Task, the exact accepted source and expected observation, and the least costly reliable check level. Inspect existing tests and fixtures first. Record `keep` where an existing check covers the behavior, with its path/name and coverage reason. Before adding or extending an early test, record admission `Gap proof` in its `red` row per `code-style.md` §17. If a valid named fail-first check cannot be supplied, record `deferred` with the reason and later verification. Resolve uncertainty about the acceptance oracle via QUESTION. Apply the tech-reference rule.
+ 5. For a selected case, author only test/fixture changes. Capture the exact named command, test identity, nonzero exit, assertion or observable failure, and how it demonstrates the missing accepted behavior. A setup, compile or unrelated failure cannot satisfy the case. Commit eligible tests in a test-only commit using normal hooks, `ASD-Task: test-design round N`. Verify the committed test revision reproduces the observed failure on the baseline and record both revisions in `Early test evidence`. If hooks, build constraints or the available runner prevent a valid test commit and proof, clean up only that dispatch's uncommitted draft changes and record `deferred` with the reason and follow-up. If a valid test commit already exists but confirmation was interrupted, resume first and check it; use a scoped Tester follow-up for any test changes needed to leave a valid handoff. Keep all early execution evidence outside `Entry log`, `Area runs` and `Suite run`.
+-6. Orchestrator verifies the rows against accepted risks, committed test paths, named commands and baseline evidence. Return gaps to Tester. Mark the round `complete` only after every material risk has a supported disposition or the no-op is justified. Commit the handoff (Tester commits its own rows before return), record the round in the decisions log, and emit `NEXT: impl`. Use the usual relay for QUESTION, ADVICE_NEEDED and FAILED, and halt on ABORT.
++6. Orchestrator verifies the selected round against accepted risks, its committed test diff, named commands and baseline evidence. For every committed early addition or extension require a `red` row with supported `Gap proof` and separate baseline failure proof. Deferred authoring leaves no unproved added test in the round's committed result. Return gaps to Tester. Mark the round `complete` only after every material risk has a supported disposition or the no-op is justified. Commit the handoff (Tester commits its own rows before return), record the round in the decisions log, and emit `NEXT: impl`. Use the usual relay for QUESTION, ADVICE_NEEDED and FAILED, and halt on ABORT.
+ 
+ ## Dispatch
+ 
+@@ -32,7 +32,7 @@ Owner: inline orchestrator for routing and handoff verification; `asd-tester` fo
+ ## Exit
+ 
+ ```json
+-{"writes": ["state.json (phase=test-design)", "<sprint>/test-plan.md (Early test evidence)", "authorized test paths (optional)", "decisions-log.md", "friction-log.md", "timing.jsonl"], "next": [{"if": "verified handoff or documented no-op", "next": "impl"}]}
++{"writes": ["<sprint>/test-plan.md (Early test evidence)", "authorized test paths (optional)", "decisions-log.md", "friction-log.md", "timing.jsonl"], "next": [{"if": "verified handoff or documented no-op", "next": "impl"}]}
+ ```
+ 
+ ## Return
+diff --git a/README.md b/README.md
+index 39a09caf..e64dab5e 100644
+--- a/README.md
++++ b/README.md
+@@ -222,7 +222,7 @@ User-facing commands available at any time. Invocation form differs per provider
+ | `/asd-update` | `$asd-update` | Update framework infrastructure, run pending release migrations, run `/asd-sync`, and offer missing settings via `/asd-init`. See [Updating ASD](#updating-asd) and [authorized settings writes](.asd/rules/core.md#invariants). Also available during `/asd-sprint`'s new-sprint version check. |
+ | `/asd-sync` | `$asd-sync` | Reconcile generated provider views (`.claude/`, `.codex/`, `.agents/skills/`) with canonical `.asd/` sources — unedited files are regenerated with no question, a hand-edited one gets a per-file overwrite/keep/diff choice, never a silent overwrite; runs automatically after `/asd-update` |
+ 
+-Phase skills (`asd-phase-*`) are dispatched by `/asd-sprint` or `$asd-sprint`. To rerun test design on the current workflow, use `/asd-phase-test-design` or `$asd-phase-test-design`.
++Phase skills (`asd-phase-*`) are dispatched by `/asd-sprint` or `$asd-sprint`. Use the sprint menu to start a fresh test-design round and to roll back from a later phase. Direct use of `asd-phase-test-design` resumes an already selected test-design round.
+ 
+ ---
+ 
+diff --git a/tests/contract-templates.test.js b/tests/contract-templates.test.js
+index a509a7f7..701b0d56 100644
+--- a/tests/contract-templates.test.js
++++ b/tests/contract-templates.test.js
+@@ -165,6 +165,7 @@ test('sprint-047 AC-2/AC-3: early evidence keeps round state, RED and defer disp
+   const columns = header.split('|').slice(1, -1).map((cell) => cell.trim());
+   const cells = row.split(/(?<!\\)\|/).slice(1, -1);
+   assert.deepStrictEqual(cells[columns.indexOf('Disposition')]?.match(/\b(?:keep|red|deferred)\b/g), ['keep', 'red', 'deferred']);
++  assert.deepStrictEqual(columns.slice(-3), ['Gap proof', 'Early evidence', 'Implemented verification'], 'RED admission proof and baseline execution have independent fields');
+   const proof = cells[columns.indexOf('Early evidence')];
+   assert.deepStrictEqual(proof?.match(/test commit|command|nonzero exit|assertion or observation|missing behavior|reason and later verification/g), [
+     'test commit', 'command', 'nonzero exit', 'assertion or observation', 'missing behavior', 'reason and later verification',
+diff --git a/tests/runtime-tools.test.js b/tests/runtime-tools.test.js
+index f5102789..8013e8ec 100644
+--- a/tests/runtime-tools.test.js
++++ b/tests/runtime-tools.test.js
+@@ -1275,6 +1275,56 @@ test('sprint-037 AC-3/AC-13: test-delta splits the sprint diff by the test_paths
+   refused(noGreen, /apply with --green only/, '--base without --green is refused');
+ });
+ 
++test('sprint-047 AC-2/AC-3: impl-test-close validates early RED admission before writing either record', async () => {
++  const { repo, env, git } = sandboxGitRepo();
++  git('commit', '-q', '--allow-empty', '-m', 'base');
++  const head = git('rev-parse', '--short=8', 'HEAD').trim();
++  const entry = '| 1 |  | full change surface |';
++  const suite = ['## Suite run', '', '- Command: node tests/run.js', '- Result: pass'];
++  const plan = (gap, dispositions = ['red']) => {
++    const header = ['AC or Task and risk', 'Accepted source and expected observation', 'Check level and identity', 'Disposition'];
++    if (gap !== null) header.push('Gap proof');
++    header.push('Early evidence', 'Implemented verification');
++    const rows = dispositions.map((disposition) => {
++      const evidence = disposition === 'red' ? 'named baseline check exited 1 on the required behavior' : 'verify existing or deferred behavior in impl-test';
++      return ['AC-2', 'accepted plan', 'named check', disposition, ...(gap === null ? [] : [disposition === 'red' ? gap : '']), evidence, ''];
++    });
++    const table = [header, header.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`);
++    return ['## Early test evidence', '', '### Test-design round 1', '', '- State: complete', '', ...table,
++      '', '## Entry log', '', '| Entry | HEAD analysed | Scope |', '|---|---|---|', entry, '',
++      '## Added tests', '', '| Test | Gap proof |', '|---|---|', '', ...suite, ''].join('\n');
++  };
++  const initialLog = '# Decisions\n';
++  const line = 'impl-test: closed';
++  const close = async (text) => {
++    const work = mkTempDir();
++    const planFile = path.join(work, 'test-plan.md');
++    const logFile = path.join(work, 'decisions-log.md');
++    writeFile(work, 'test-plan.md', text);
++    writeFile(work, 'decisions-log.md', initialLog);
++    const outcome = await runtimeSpawnAsync(['impl-test-close', '--test-plan', planFile, '--entry', '1', '--decisions', logFile, '--line', line], { cwd: repo, env });
++    return { ...outcome, planFile, plan: fs.readFileSync(planFile, 'utf8'), log: fs.readFileSync(logFile, 'utf8') };
++  };
++  const invalid = [[null, /no Gap proof column/], ['', /empty Gap proof cell/], ['{{gap proof}}', /unresolved .*Gap proof placeholder/]];
++  const valid = [plan('search for the named check found no prior coverage', ['keep', 'red', 'deferred']), plan(null, ['keep', 'deferred'])];
++  const outcomes = await Promise.all([...invalid.map(([gap]) => plan(gap)), ...valid].map(close));
++  invalid.forEach(([gap, cause], index) => {
++    const outcome = outcomes[index];
++    assert.strictEqual(outcome.status, 2, `refuses early RED proof ${JSON.stringify(gap)}`);
++    const { refusal } = JSON.parse(outcome.stdout);
++    assert.strictEqual(refusal.file, outcome.planFile);
++    assert.strictEqual(refusal.check, 'Early test evidence');
++    assert.match(refusal.cause, cause);
++    assert.deepStrictEqual([outcome.plan, outcome.log], [plan(gap), initialLog]);
++  });
++  valid.forEach((text, index) => {
++    const outcome = outcomes[invalid.length + index];
++    assert.strictEqual(outcome.status, 0, outcome.stderr);
++    assert.strictEqual(outcome.plan, text.replace(entry, `| 1 | ${head} | full change surface |`), 'the close records only the entry revision, preserving RED evidence and the Suite run');
++    assert.ok(outcome.log.startsWith(initialLog) && outcome.log.endsWith(` — ${line}\n`));
++  });
++});
++
+ test('sprint-037 AC-5: stubs-due lists an accepted-debt row with no review date, an impossible calendar date or a date before today, and no row dated today or later, no plain stub and no row of another reason', () => {
+   const stubs = path.join(mkTempDir(), 'stubs.md');
+   const row = (file, reason) => `| 037-x | ${file} | ${reason} | asd-dev |`;

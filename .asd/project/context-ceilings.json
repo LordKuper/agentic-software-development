@@ -121,5 +121,15 @@
   "asd-researcher@plan": 3707,
   "asd-researcher@pr": 3707,
   "asd-researcher@retro": 3707,
-  "asd-researcher@scope": 3707
+  "asd-researcher@scope": 3707,
+  "asd-advisor@test-design": 9661,
+  "asd-dev@test-design": 46561,
+  "asd-external-review@test-design": 32681,
+  "asd-researcher@test-design": 3582,
+  "asd-reviewer-combined@test-design": 29788,
+  "asd-reviewer-efficiency@test-design": 29788,
+  "asd-reviewer-quality@test-design": 28904,
+  "asd-scout@test-design": 6450,
+  "asd-tester@test-design": 53334,
+  "orchestrator@test-design": 40121
 }

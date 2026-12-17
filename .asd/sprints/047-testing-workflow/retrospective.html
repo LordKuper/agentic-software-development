@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="Retrospective">
+  <meta name="subsystem" content="ASD">
+  <meta name="sprint-id" content="047-testing-workflow">
+  <meta name="status" content="final">
+  <meta name="updated" content="2026-12-17">
+  <meta name="responsibility" content="Sprint retrospective">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Retrospective — Sprint 047</title>
+  <link rel="stylesheet" href="design/mockups/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="design/mockups/html-assets/styles.css" data-asd-asset="styles">
+</head>
+<body><div class="layout">
+  <nav class="toc" aria-label="Contents"><a href="#outcome">Outcome</a><a href="#analysis">Analysis</a><a href="#actions">Actions</a><a href="#systemic-proposals">Systemic proposals</a><a href="#duration">Duration</a></nav>
+  <div class="content">
+    <header><div class="badges"><span>Retrospective</span><span>ASD</span><span class="status-final">final</span></div><h1>Retrospective — Sprint 047</h1><div class="stats">Updated 2026-12-17</div></header>
+    <main>
+      <section id="outcome" class="hero"><h2>Outcome</h2><p class="lede">2 entries analysed; 0 consumer actions, 1 framework action, 0 systemic proposals.</p></section>
+      <section id="analysis"><h2>Analysis</h2><table><thead><tr><th>Entry</th><th>Root cause</th><th>Scope</th></tr></thead><tbody>
+        <tr id="F-1"><td><a href="#F-1">F-1</a></td><td>Windows intermittently denied fixture replacement in the original workspace; the issuing process or filter is unknown.</td><td><span class="chip area">consumer</span></td></tr>
+        <tr id="F-2"><td><a href="#F-2">F-2</a></td><td>The deep verification checkout exceeded Git for Windows' default path handling.</td><td><span class="chip area">asd</span></td></tr>
+      </tbody></table></section>
+      <section id="actions"><h2>Actions</h2><table><thead><tr><th>Addresses</th><th>Guardrail</th><th>Acts on</th><th>Home</th></tr></thead><tbody>
+        <tr id="A-1"><td><a href="#F-1">F-1</a></td><td>covered by: Tester failure triage and custom coding rules' process-scoped environment fixes.</td><td><span class="chip area">consumer</span></td><td><code>.asd/agents/asd-tester.md</code></td></tr>
+        <tr id="A-2"><td><a href="#F-2">F-2</a></td><td>Check deep Windows Git paths in the suite preflight and report unsupported path handling before the full run.</td><td><span class="chip area">asd</span></td><td><code>.asd/runtime.js</code></td></tr>
+      </tbody></table></section>
+      <section id="systemic-proposals"><h2>Systemic proposals</h2><p>No additional proposals: the slow operations were necessary review fixes, implementation or suite investigation; existing risk, review and failure-triage rules cover their causes. Full-suite time was below the archive median.</p></section>
+      <section id="duration"><h2>Duration</h2>
+        <h3>Summary</h3><table><thead><tr><th>Measure</th><th>Key</th><th>Time</th></tr></thead><tbody>
+          <tr><td>wall</td><td>—</td><td>16454 s</td></tr><tr><td>machine</td><td>—</td><td>8061 s</td></tr><tr><td>user-wait</td><td>—</td><td>8393 s</td></tr><tr><td>unaccounted</td><td>—</td><td>0 s</td></tr>
+          <tr><td>phase</td><td>scope / audit / plan</td><td>8627 / 103 / 198 s</td></tr><tr><td>phase</td><td>impl / impl-test / impl-review</td><td>3080 / 1781 / 891 s</td></tr><tr><td>phase</td><td>impl-fix / impl-test-retry / impl-review-retry</td><td>898 / 522 / 289 s</td></tr><tr><td>phase</td><td>design-promote / cleanup</td><td>15 / 50 s</td></tr>
+          <tr><td>kind</td><td>phase / dispatch / suite / review-iteration</td><td>16454 / 6624 / 710 / 1028 s</td></tr><tr><td>agent</td><td>researcher / scout / dev escalated</td><td>224 / 132 / 2394 s</td></tr><tr><td>agent</td><td>tester / runner / combined reviewer</td><td>2291 / 574 / 1009 s</td></tr><tr><td>rework</td><td>reentries / review iterations</td><td>2722 / 732 s</td></tr><tr><td>baseline median</td><td>full suite</td><td>72 s; current 66 s</td></tr>
+        </tbody></table>
+        <h3>Slow set</h3><table><thead><tr><th>Operation</th><th>Duration</th><th>Excess</th><th>Cause</th><th>Row</th></tr></thead><tbody>
+          <tr><td>impl-review-fix2-dev</td><td>623 s</td><td>389 s</td><td>Amendment and accepted-debt handoff fixes.</td><td>—</td></tr><tr><td>impl-review-fix1</td><td>467 s</td><td>233 s</td><td>Round recovery and evidence corrections.</td><td>—</td></tr><tr><td>impl-task2</td><td>417 s</td><td>184 s</td><td>New phase and handoff implementation.</td><td>—</td></tr><tr><td>impl-task3</td><td>324 s</td><td>90 s</td><td>Testing policy, context grants and provider mirrors.</td><td>—</td></tr><tr><td>impl-test-entry3-runner</td><td>299 s</td><td>65 s</td><td>Full suite and investigation of an intermittent probe failure.</td><td>—</td></tr>
+        </tbody></table>
+        <h3>User waits</h3><table><thead><tr><th>Wait</th><th>Duration</th><th>Avoidable</th><th>Cause</th><th>Row</th></tr></thead><tbody>
+          <tr><td>scope</td><td>12 s</td><td>no</td><td>Choice boundary bookkeeping.</td><td>—</td></tr><tr><td>approach choice</td><td>109 s</td><td>no</td><td>User selected the workflow approach.</td><td>—</td></tr><tr><td>scope and retro intake</td><td>8273 s</td><td>no</td><td>User selected phase name and approved scope.</td><td>—</td></tr>
+        </tbody></table>
+      </section>
+    </main><footer>by ASD | 2026-12-17 | sprint 047-testing-workflow</footer>
+  </div>
+</div></body></html>

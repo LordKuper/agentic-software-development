@@ -5,7 +5,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
 ## Entry
 
 ```json
-{"requires": ["active sprint at .asd/sprints/<NNN-slug>/", "predecessor done per the frozen workflow (sprint-lifecycle.md 'Workflows'): standard — design-promote done (persistent docs reflect approved sprint design) or the collapse test holds (sprint-lifecycle.md 'Design/design-review/design-promote collapse'); lite — audit done or skipped", "state.json phase advanced from design-promote (standard) or audit (lite)"], "ops": ["context: agent-protocol.md 'Orchestrator phase entry'; agent bundles per 'Dispatch payload'", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: a dispatch op around each ## Dispatch delegation, user-wait ops (sprint-lifecycle.md 'Operation timing')"]}
+{"requires": ["active sprint at .asd/sprints/<NNN-slug>/", "predecessor done per the frozen workflow (sprint-lifecycle.md 'Workflows'): standard — design-promote done (persistent docs reflect approved sprint design) or the collapse test holds (sprint-lifecycle.md 'Design/design-review/design-promote collapse'); lite — audit done or skipped", "state.json phase advanced from design-promote (standard) or audit (lite)"], "ops": ["commit accepted plan and approval and persist acceptance identity (step 5, test-design route)", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "context: agent-protocol.md 'Orchestrator phase entry'; agent bundles per 'Dispatch payload'", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: a dispatch op around each ## Dispatch delegation, user-wait ops (sprint-lifecycle.md 'Operation timing')"]}
 ```
 
 ## Inputs
@@ -16,8 +16,8 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
 
 ## Steps
 
-1. Read config and `<sprint>/state.json`.
-2. Verify the predecessor (`## Entry`).
+1. Read config and `<sprint>/state.json`. Resolve the effective graph with `node .asd/runtime.js workflow-route --state <sprint>/state.json`; FAILED on error.
+2. Verify the predecessor (`## Entry`). On resume from an interrupted committed approval, skip to step 5 to recover the matching plan.
 3. Load remaining `## Inputs`.
 4. Write `state.json` (phase=plan) inline, then author `plan.md`:
    - write the skeleton first, then apply `core.md` "Incremental writing" with section discussion in `language.chat`
@@ -33,7 +33,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
    - **Task decomposition** per `sprint-lifecycle.md` "Plan file format" (declarations and wave table) and "Plan author checklist", plus:
      - one Task per coherent unit of work; each Task cites in its body the AC-N it satisfies
      - subtasks as checkboxes inside `### Task N:` block only (parser-critical)
-     - no test-authoring Tasks or subtasks, except a `Test-only` Task; note per Task only its `Material risk` declaration, as input for impl-test
+     - no test-authoring Tasks or subtasks, except a `Test-only` Task; record each Task's `Material risk` for test-design and impl-test. A `Test-only` Task retains its declared dependencies and impl ownership
      - Public contract change: name affected test call sites and their build. Group compile-only adaptations with the contract Task in the dependency graph. Schedule test-file edits as a `Test-only` Task first in the next wave, keeping assertions. Keep the contract wave build green with a compatible interim change or settle sequencing at the plan gate. Build-dependent work follows the successful caller check.
      - write the wave table into `## Dependencies`; list non-trivial dependencies under the table
    - **Alert and deduplication keys.** For a decision governing an alert episode or deduplication key, record behavior under retention, threshold changes, recovery without new data and a backward clock adjustment. Explain any inapplicable case.
@@ -42,7 +42,7 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
    - **Build check**: run `commands.yaml` `build` once; a non-zero exit is `FAILED` naming the command and its first error lines, before the step 5 gate
    - **Deployment references.** Before step 5, verify the tech references for infrastructure commands used by each deployment Task per `artifact-layout.md` "Tech reference docs". Verify each pinned image tag exists through its configured registry's authoritative interface and record the full image reference and verification in the Task. Resolve a missing reference, absent tag or unverified registry lookup before accepting the plan.
    - translate skeleton + full draft to `language.docs`, write `<sprint>/plan.md`
-5. Apply `checkpoints.md` to the completed plan [GATE write-then-review-accept: plan] and record either user approval (explicit `accept` in strict) or adaptive evidence; append decisions-log entry ("`<sprint>/plan.md` accepted"); exit per `## Exit`.
+5. Apply `checkpoints.md` to the completed plan [GATE write-then-review-accept: plan] and record user approval (explicit `accept` in strict) or adaptive evidence. Append the decisions-log entry ("`<sprint>/plan.md` accepted"). If the effective successor is `test-design`, commit the accepted plan and its approval together, then persist that full commit SHA as `state.json.plan_accepted_commit` before COMPLETED. On interruption, recover that same commit from the recorded approval if its accepted plan matches; later bookkeeping commits and Task ticks do not establish a new plan identity. Exit per `## Exit`.
 
 ## Dispatch
 
@@ -53,13 +53,13 @@ Owner: inline orchestrator; dispatches `asd-scout` for scans and `asd-researcher
 ## Exit
 
 ```json
-{"writes": ["<sprint>/plan.md", "state.json (phase=plan)", "decisions-log.md"], "next": [{"if": "plan accepted", "next": "impl"}]}
+{"writes": ["<sprint>/plan.md", "state.json (phase=plan, plan_accepted_commit on the test-design route)", "decisions-log.md"], "next": [{"if": "plan accepted and effective next.plan is test-design", "next": "test-design"}, {"if": "plan accepted and effective next.plan is impl (legacy)", "next": "impl"}]}
 ```
 
 ## Return
 
 ```
-PHASE: plan | SPRINT: <NNN-slug> | STATUS: <complete|blocked|aborted> | NEXT: impl
+PHASE: plan | SPRINT: <NNN-slug> | STATUS: <complete|blocked|aborted> | NEXT: <test-design|impl>
 ```
 
 ## References

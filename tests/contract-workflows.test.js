@@ -28,13 +28,14 @@ function readReturnContractTargets(phase, src) {
   return contract[1].replace(/[<>`]/g, '').split('|').map((target) => target.trim());
 }
 
-test('AC-8/G-11, sprint-020 AC-1: the workflow definitions are the single source for the phase set - every chain successor is an allowed NEXT target, retro runs directly before pr and pr ends every chain, every definition is documented in sprint-lifecycle.md "Workflows", and the union of their phases is in bijection with the phase skills and workflows', () => {
+test('AC-8/G-11, sprint-020 AC-1, sprint-028 AC-1: workflow phase graph, cleanup edges, documentation and dispatch targets agree', () => {
   const definitions = readWorkflowDefinitions();
   const documented = sectionOf('.asd/rules/sprint-lifecycle.md', 'Workflows');
   const union = new Set();
   for (const { name, phases, next } of definitions) {
     assert.ok(documented.includes(`\`${name}\``), `${name}.json is a workflow sprint-lifecycle.md "Workflows" never names - the definition contract and every per-workflow delta live there, so an undocumented definition runs on rules nobody wrote`);
-    assert.deepStrictEqual(phases.slice(-2), ['retro', 'pr'], `${name}: retro runs directly before pr, and pr ends the chain - its NEXT targets are the chain exits`);
+    assert.deepStrictEqual(phases.slice(-3), ['cleanup', 'retro', 'pr'], `${name}: cleanup precedes retro, and retro precedes the final pr phase`);
+    assert.deepStrictEqual(next.cleanup, ['retro'], `${name}: cleanup routes only to retro`);
     phases.slice(0, -1).forEach((phase, index) => {
       assert.ok(next[phase].includes(phases[index + 1]), `${name}: next["${phase}"] must allow its chain successor "${phases[index + 1]}" - asd-sprint relays a NEXT outside the frozen definition's next as FAILED, so the chain would halt there (got: ${next[phase].join(', ')})`);
     });
@@ -67,17 +68,8 @@ test('AC-8/G-11, sprint-020 AC-1: the workflow definitions are the single source
   assert.deepStrictEqual([...skillPhases].sort(), [...phases].sort(), "phase skills and the union of every definition's phases must be in bijection, for the same reason");
 });
 
-test('sprint-028 AC-1: cleanup sits directly before retro in every workflow definition and routes only to retro', () => {
-  for (const { name, phases, next } of readWorkflowDefinitions()) {
-    const at = phases.indexOf('cleanup');
-    assert.ok(at > 0, `${name}: the chain must hold a cleanup phase after its first phase`);
-    assert.strictEqual(phases[at + 1], 'retro', `${name}: cleanup runs directly before retro`);
-    assert.deepStrictEqual(next.cleanup, ['retro'], `${name}: cleanup routes only to retro`);
-  }
-});
-
 test("AC-2/AC-3/AC-6/AC-8, sprint-020 AC-1/AC-6: every phase workflow offers exactly the NEXT targets its workflows' definitions route it to and carries the friction-append reference - NEXT is what routes the sprint, and asd-sprint accepts only a target in the frozen definition's next", () => {
-  const definitions = readWorkflowDefinitions();
+  const definitions = readWorkflowDefinitions().flatMap(({ name }) => [1, 2].map((workflow_revision) => runtime.resolveWorkflow({ workflow: name, workflow_revision })));
   for (const phase of new Set(definitions.flatMap((definition) => definition.phases))) {
     const src = readWorkflow(phase);
     assert.ok(
@@ -100,8 +92,8 @@ test('AC-8/G-11, sprint-020 AC-7: the ordered chain mirrors match their definiti
   const phases = standard.phases;
 
   const core = fs.readFileSync(path.join(REPO_ROOT, '.asd/rules/core.md'), 'utf8');
-  const glossary = /mandatory:\s*([^.]+)\./.exec(core);
-  assert.ok(glossary, 'core.md glossary must keep its "... mandatory: <phase>, <phase>, ..." phase list');
+  const glossary = /Current Standard:\s*([^.]+)\./.exec(core);
+  assert.ok(glossary, 'core.md glossary must name the current Standard phase list');
   assert.deepStrictEqual(
     glossary[1].split(',').map((phase) => phase.trim()),
     phases,

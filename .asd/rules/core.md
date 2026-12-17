@@ -2,8 +2,8 @@
 
 ## Glossary
 
-- **Phase** — lifecycle step. Standard, all mandatory: scope, audit, design, design-review, design-promote, plan, impl, impl-test, impl-review, cleanup, retro, pr.
-- **Workflow** — a sprint's frozen phase chain (`standard` or `lite`, `sprint-lifecycle.md` "Workflows").
+- **Phase** — lifecycle step. Current Standard: scope, audit, design, design-review, design-promote, plan, test-design, impl, impl-test, impl-review, cleanup, retro, pr.
+- **Workflow** — a sprint's frozen phase chain and revision (`standard` or `lite`, `sprint-lifecycle.md` "Workflows").
 - **Iteration / review wave** — clean-context pass / impl-review scope with independent passes (`sprint-lifecycle.md` "Review iteration counters").
 - **Creator / reviewer / advisor** — Dev or Tester / workflow's review roster / read-only consultation (`agent-protocol.md` "Relay").
 - **Main orchestrator** — unspawned phase and artifact owner (`sprint-lifecycle.md` "Orchestration and adaptive gates").

@@ -16,6 +16,9 @@ Decided in: the sprint that last decided the row. Guardrail: the row's text; esc
 
 | Row | Acts on | Disposition | Decided in | Guardrail |
 |---|---|---|---|---|
+| 046-codex-model-context#A-1 | asd | rejected | 047-testing-workflow | Record who approves rule dispositions and when before dispatching a bulk instruction rewrite. |
+| 046-codex-model-context#A-2 | asd | rejected | 047-testing-workflow | Fail a self-hosting review manifest handoff that declares framework checks inapplicable because self-hosting is disabled. |
+| 046-codex-model-context#P-1 | asd | rejected | 047-testing-workflow | Identify literal structure consumed by contract tests when planning bulk rule rewrites and verify those paths before the full suite. |
 | 045-research-agent-workflows#A-4 | asd | included | 046-codex-model-context | Run long test commands in a persistent session that retains the complete output and exit status. |
 | 045-research-agent-workflows#P-1 | asd | included | 046-codex-model-context | Measure comparable full-suite cost and revise justified bottlenecks while preserving meaningful coverage. |
 | 043-shared-html-assets#P-1 | asd | included | 044-ui-guidance-tokens | Measure and revise remaining full-suite costs while retaining executable update coverage. |

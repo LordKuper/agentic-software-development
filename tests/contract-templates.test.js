@@ -152,6 +152,28 @@ test("AC-8, sprint-020 AC-7: README's phase table, per-workflow phase table, cha
   }
 });
 
+test('sprint-047 AC-2/AC-3: early evidence keeps round state, RED and defer dispositions, and final verification separate from the suite record', () => {
+  const template = '.asd/templates/t_test-plan.md';
+  const evidence = sectionOf(template, 'Early test evidence');
+  const stateField = /^- State: (.*)$/m.exec(evidence)?.[1];
+  const state = stateField?.match(/\b(?:pending|complete)\b/g);
+  assert.deepStrictEqual(state, ['pending', 'complete'], 'resume uses a pending round and hands off a completed round');
+  assert.deepStrictEqual([...evidence.matchAll(/^(?:### (Test-design round)|- (Accepted plan|Baseline):)/gm)].map((match) => match[1] || match[2]), [
+    'Test-design round', 'Accepted plan', 'Baseline',
+  ], 'the round records both revisions independently so it can resume on the same baseline');
+  const [header, , row] = evidence.split('\n').filter((line) => line.startsWith('|'));
+  const columns = header.split('|').slice(1, -1).map((cell) => cell.trim());
+  const cells = row.split(/(?<!\\)\|/).slice(1, -1);
+  assert.deepStrictEqual(cells[columns.indexOf('Disposition')]?.match(/\b(?:keep|red|deferred)\b/g), ['keep', 'red', 'deferred']);
+  assert.deepStrictEqual(columns.slice(-3), ['Gap proof', 'Early evidence', 'Implemented verification'], 'RED admission proof and baseline execution have independent fields');
+  const proof = cells[columns.indexOf('Early evidence')];
+  assert.deepStrictEqual(proof?.match(/test commit|command|nonzero exit|assertion or observation|missing behavior|reason and later verification/g), [
+    'test commit', 'command', 'nonzero exit', 'assertion or observation', 'missing behavior', 'reason and later verification',
+  ]);
+  assert.ok(columns.indexOf('Implemented verification') > columns.indexOf('Early evidence') &&
+    !/^\|.*Early evidence/m.test(sectionOf(template, 'Suite run')), 'green verification has its own cell and preserves the baseline record');
+});
+
 test('sprint-013 AC-13..AC-18/AC-20: t_config.yaml and the README config schema are already in the 9.0.0 migration\'s shape', () => {
   const readme = /^## Configuration$[\s\S]*?```yaml\n([\s\S]*?)```/m.exec(readRepoFile('README.md'));
   assert.ok(readme, 'README.md must keep its "## Configuration" yaml schema block');
