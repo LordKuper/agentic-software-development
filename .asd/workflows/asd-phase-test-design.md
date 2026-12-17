@@ -40,3 +40,12 @@ Owner: inline orchestrator for routing and handoff verification; `asd-tester` fo
 ```
 PHASE: test-design | SPRINT: <NNN-slug> | STATUS: <complete|blocked|aborted> | NEXT: impl
 ```
+
+## References
+
+- `.asd/rules/agent-protocol.md`
+- `.asd/rules/sprint-lifecycle.md`
+- `.asd/rules/code-style.md` §17
+- `.asd/rules/artifact-layout.md`
+- `.asd/rules/git-strategy.md`
+- `.asd/templates/t_test-plan.md`
