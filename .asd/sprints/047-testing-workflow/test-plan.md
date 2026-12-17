@@ -13,22 +13,19 @@ responsibility:
 |---|---|---|
 | 1 | dc36eecd | full change surface |
 | 2 | 1ead5d85 | delta since entry 1 |
+| 3 | | delta since entry 2 |
 
 ## Risk → check decisions
 
 | Change | Material risk | Chosen check | Decision | Reason |
 |---|---|---|---|---|
-| D-1, AC-1/AC-7: test-design References | Phase form and navigable cross-references drift. | Workflow-form contract in `contract-agents`; phase and cited-section contracts in `contract-workflows`. | keep | Existing contracts reject missing sections and broken workflow mirrors. |
-| D-2, AC-6/AC-7: new context-ceiling keys | Some phase bundles lack enforceable ceilings. | Seeded keyset and lowered-ceiling contract in `runtime-timing`. | keep | The existing check verifies phase-key completeness and proves the ceiling refuses an oversized bundle. |
-| Workflow release metadata updated with D-1 | The installed workflow can lag the canonical fix. | `update` installation and release metadata contracts; build check. | keep | Existing tests cover release-managed sources and generated copies. |
-| Combined F-1/F-2/F-4: selected round and early reverification | A resumed workflow can reuse a completed round for another plan, bypass review resets, or retain an obsolete verification after an in-place fix. | Existing phase and context-grant contracts; source trace through sprint selection, test-design entry, impl's initial predecessor and impl-review's terminal gate. | keep | These transitions are interpreted workflow instructions. The executable evidence gate is covered separately below. |
-| Combined F-3: early RED admission | A RED row closes with no independent proof or a refused close changes the plan or decisions log. | `impl-test-close` CLI regression and early-evidence template contract. | add | Covers a new parsed section, the atomic refusal, and the separation between RED and suite evidence. |
+| Combined F-1/F-2, AC-1 and AC-6: plan-bound round selection and rollback-only reruns from later phases | Recovery can resume the wrong round or carry obsolete review approvals into a new implementation cycle. | Phase, workflow and route contracts; trace the accepted plan identity through plan, asd-sprint, test-design and initial impl. | keep | Existing contracts exercise frozen routing and reset edges. The selected-round write and the direct-entry guard are interpreted workflow handoffs. |
+| Combined F-3, AC-2–3: independent admission proof | Early RED can close without evidence of a coverage gap, alter the plan on refusal, or populate the separate suite record. | Review-fix CLI regression and evidence-column contract. | keep | The new tests cover absent, empty and placeholder proof; prove both files stay unchanged on refusal; and preserve RED and suite evidence when a valid close advances the entry. Prior-runtime and atomicity mutations are recorded in entry 2. |
+| Combined F-4, AC-3: reverification before terminal review | An in-place test change can leave stale verification attached to an early check. | Phase and agent grant contracts; trace changed path/revision rules, selected-round refresh and suite dispatch in impl-review and impl-test. | keep | Existing tests check the relevant workflow forms and grants. Reuse and affected-cell updates are orchestrator and Tester instructions. |
 
-The explicit fix hunks in `ee82b9f7` and `0ebfbd60` are included with the evidence-revision delta because the previous Entry log was closed after those fixes landed. No new test or removal was needed. Workflow, context and installation metadata feed shared suite contracts; the safety-valve gate requires an unscoped run.
+After reviewing the fix delta, no additional tests, removals or stub work were needed. The safety valve requires a new full run because the runtime, phase bundles and release-managed workflow surfaces changed. Run in the clean attached verification worktree with process-local Git long-path support as recorded for entry 2.
 
-Pre-strategy verification: `node tests/run.js contract-agents contract-workflows runtime-timing update` at `b6fa7b0bda5c7e712384dd6e631a1e19cf7f0781` → exit 0, 96/96.
-
-Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `git diff --no-index` and ignores its stderr. When Git could not open a 314-character prior-snapshot path, that exit produced no patch for the changed draft. The combined manifest still contained an addition hunk and was published without the changed draft. The process-local Git setting below enabled access to the snapshot and restored both hunks.
+Pre-strategy verification: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` at `8555f0b520ad52daec914d6e08ee5091e2a95187` → exit 0, 154/154. Child Git preflight matched the commit. Relevant paths were clean before and after the check.
 
 ## Removed tests
 
@@ -39,8 +36,6 @@ Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `
 
 | Test | Gap proof | Regression proof |
 |---|---|---|
-| `tests/runtime-tools.test.js`: impl-test-close validates early RED admission before writing either record | Search `impl-test-close` and `Early test evidence` in pre-fix tests: close only checked `Added tests`, with no early RED fixture. | Prior runtime from `fb364378^` and a separate seeded pre-refusal write: `node tests/run.js runtime-tools --filter "impl-test-close validates early RED admission"` → exit 1 each on “sprint-047 AC-2/AC-3: impl-test-close validates early RED admission before writing either record” (1 match). Prior runtime accepted missing proof; seeded write changed the supposedly untouched plan. Runs: 2. |
-| `tests/contract-templates.test.js`: early evidence keeps round state, RED and defer dispositions, and final verification separate from the suite record (extended) | The existing template test checked the RED execution record but did not check a separate `Gap proof` column. | Prior template from `fb364378^`: `node tests/run.js contract-templates --filter "early evidence keeps round state"` → exit 1 on “sprint-047 AC-2/AC-3: early evidence keeps round state, RED and defer dispositions, and final verification separate from the suite record” (1 match). Rewording resume prose with the columns intact passed. Runs: 2. |
 
 ## Suite run
 
