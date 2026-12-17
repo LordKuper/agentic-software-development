@@ -189,3 +189,5 @@
 {"op":"close","id":"impl-review-wave-1-iter-04","kind":"review-iteration","parent":"impl-review#3","start":"2026-12-17T15:31:37.817Z","end":"2026-12-17T15:34:47.151Z","outcome":"done","attrs":{"wave":"1","iteration":"4"}}
 {"op":"close","id":"impl-review#3","kind":"phase","parent":null,"start":"2026-12-17T15:31:04.436Z","end":"2026-12-17T15:34:47.151Z","outcome":"done","attrs":{}}
 {"op":"open","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-17T15:34:47.151Z","attrs":{}}
+{"op":"close","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-17T15:34:47.151Z","end":"2026-12-17T15:35:02.401Z","outcome":"done","attrs":{}}
+{"op":"open","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-17T15:35:02.401Z","attrs":{}}

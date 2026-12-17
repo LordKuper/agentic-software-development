@@ -30,6 +30,7 @@
 - 2026-12-17 — route impl-test entry 5: standard, dispatch HEAD bb3ff2a6.
 - 2026-12-17 — route impl-test entry 5: runner, dispatch HEAD a5bd13c9e0c3154d9d0195c0ab2beb308275a0ce.
 - 2026-12-17 — Impl-review DoD met: Combined APPROVE wave-1/iter-04; full 349/349 reused at a5bd13c9, diff to cd2c48d1 limited to sprint bookkeeping. Green handoff accepted adaptively.
+- 2026-12-17 — design-promote skipped: no enabled persistent design documents or mockups in scope.
 - 2026-12-17 — route impl-test entry 4: standard, dispatch HEAD e8bfb74a.
 - 2026-12-17 — route impl-test entry 4: runner, dispatch HEAD 84a314971ddfc15e8277ea4a51523c0f94ecf354.
 - 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.
