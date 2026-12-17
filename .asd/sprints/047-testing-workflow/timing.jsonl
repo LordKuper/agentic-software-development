@@ -121,3 +121,11 @@
 {"op":"close","id":"impl-review-fix-tester","kind":"dispatch","parent":"impl-fix#1","start":"2026-12-17T14:29:29.789Z","end":"2026-12-17T14:35:54.429Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":47418}}
 {"op":"close","id":"impl-fix#1","kind":"phase","parent":null,"start":"2026-12-17T14:20:56.400Z","end":"2026-12-17T14:35:54.429Z","outcome":"done","attrs":{}}
 {"op":"open","id":"impl-test-retry#1","kind":"phase","parent":null,"start":"2026-12-17T14:35:54.429Z","attrs":{}}
+{"op":"open","id":"impl-test-entry3","kind":"dispatch","parent":"impl-test-retry#1","start":"2026-12-17T14:36:04.586Z","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":45432}}
+{"op":"open","id":"impl-test-entry3-pre","kind":"suite","parent":"impl-test-entry3","start":"2026-12-17T14:36:32.514Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"impl-test-entry3-pre","kind":"suite","parent":"impl-test-entry3","start":"2026-12-17T14:36:32.514Z","end":"2026-12-17T14:37:34.685Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"impl-test-entry3","kind":"dispatch","parent":"impl-test-retry#1","start":"2026-12-17T14:36:04.586Z","end":"2026-12-17T14:38:20.273Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":45432}}
+{"op":"open","id":"impl-test-entry3-runner","kind":"dispatch","parent":"impl-test-retry#1","start":"2026-12-17T14:38:20.273Z","attrs":{"agent":"asd-tester-runner","tier":"runner","model":"luna"}}
+{"op":"close","id":"impl-test-entry3-runner","kind":"dispatch","parent":"impl-test-retry#1","start":"2026-12-17T14:38:20.273Z","end":"2026-12-17T14:43:19.291Z","outcome":"done","attrs":{"agent":"asd-tester-runner","tier":"runner","model":"luna"}}
+{"op":"close","id":"impl-test-retry#1","kind":"phase","parent":null,"start":"2026-12-17T14:35:54.429Z","end":"2026-12-17T14:44:35.969Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-review-retry#1","kind":"phase","parent":null,"start":"2026-12-17T14:44:35.969Z","attrs":{}}

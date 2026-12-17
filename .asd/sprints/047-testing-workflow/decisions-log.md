@@ -19,7 +19,10 @@
 - 2026-12-17 — route combined.md F-1, F-2, F-3, F-4: escalated, dispatch HEAD 44d424a74ad438b2f00d102d54fcbab1c6eeb194; risk change: broad-reasoning.
 - 2026-12-17 — route impl-review wave-1/iter-01 test coverage: standard, dispatch HEAD 48752f34f64237f410e5592a1ddb6f0e03637d8f.
 - 2026-12-17 — impl fix for wave-1/iter-01: findings 1–4 addressed in fb364378 and 88cf54df; targeted tests passed 154/154; build, lint, context and agnix checks passed.
+- 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.
+- 2026-12-17 — route impl-test entry 3: runner, dispatch HEAD d0a8145cc725377d23b549b558ea2b7996e32a7c.
 - 2026-12-17 — route impl-test entry 2: standard, dispatch HEAD b6fa7b0b.
 - 2026-12-17 — route impl-test entry 2: runner, dispatch HEAD c0e31c21442aa0345f31c5d5b70e8a1b5bb1cc5c.
 - 2026-12-17 — impl-test: defects D-1, D-2 to impl test-fix
 - 2026-12-17 — impl-test entry 2: full suite passed 347/347 on C worktree with process-local longpaths
+- 2026-12-17 — impl-test entry 3: full suite passed 348/348 on C worktree with process-local longpaths
