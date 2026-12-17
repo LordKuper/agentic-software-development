@@ -39,13 +39,13 @@ Pre-strategy verification: `node tests/run.js contract-agents contract-rules con
 
 ## Suite run
 
-- Command: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing`
-- Scope: impacted
-- Scope evidence: Review fixes affect phase and agent contracts, the early-evidence template and routing, context and test-plan close checks.
-- Result: pass — exit 0, 154 passed, 0 failed, 0 skipped.
+- Command: `node tests/run.js`
+- Scope: full
+- Scope evidence: The review fixes changed the shared runtime, phase bundles and release-managed workflow surfaces. The safety valve selected the unscoped suite.
+- Result: pass — exit 0, 348 passed, 0 failed, 0 skipped. The account-hold case passed in 167 ms.
 - Lint / build: pass / pass
-- HEAD: 88cf54dfe830534cfd546444d06bc44d10944a69
-- Child Git preflight matched the original checkout and HEAD. Relevant paths were clean before and after.
+- HEAD: d0a8145cc725377d23b549b558ea2b7996e32a7c
+- Worktree: `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. Preflight returned the SHA above. The verification worktree was clean, and the original worktree had the same HEAD with no changed or untracked code, test or stub paths.
 
 Earlier runs:
 
@@ -53,6 +53,8 @@ Earlier runs:
 - Entry 2 in the original `D:` worktree: full gate at `c0e31c21` exited 1 with 346/347 and a repeat of migration `EPERM`. An independent direct full run at `016263c2` exited 1 with 345/347 and hit the same replacement error in both migration cases. The native Windows replacement probe also reproduced access denial in that worktree.
 - Entry 2 in the deep `C:` worktree at `016263c2`, with default Git settings: full gate exited 1 with 346/347. Git could not read the previous snapshot's long path. With the process-local long-path setting, the named `draft-snapshot and emit-manifest patch changed` selection then passed 1/1 before the full green gate.
 - Entry 2 full green gate: `node tests/run.js` passed 347/347 at `016263c2aae50e1b497481cfcb3aff8d19a76843` in `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. Both checkouts agreed on HEAD, relevant paths were clean, and lint and build passed.
+- Review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 154/154 with exit 0 at `88cf54dfe830534cfd546444d06bc44d10944a69` in the original checkout. Child Git preflight, lint and build passed; relevant paths were clean.
+- Entry 3 first full run at `d0a8145c` in the attached `C:` worktree, with the same process-local Git configuration: exit 1, 347/348. The sprint-041 AC-8 account-hold test took 8778 ms and reported `authentication-unavailable` instead of `negative-cache` with reason `account-hold`. The unchanged named test passed 30/30 separately. Delaying the second auth probe in isolation reproduced `ETIMEDOUT` and the same status with the account-hold entry intact. This supports a timeout explanation; the original child-process error was not captured.
 - Line delta: tests +100/−22 (net 78); other +263/−144 (net 119)
 
 ## Defects
