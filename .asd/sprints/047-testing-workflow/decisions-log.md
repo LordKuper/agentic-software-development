@@ -33,6 +33,7 @@
 - 2026-12-17 — design-promote skipped: no enabled persistent design documents or mockups in scope.
 - 2026-12-17 — cleanup checkpoint a906f71a.
 - 2026-12-17 — cleanup: removed none; reverted none; verified n/a: no removals.
+- 2026-12-17 — Retro complete: retrospective.html written and validated; 2 friction entries analysed, 1 framework action and 0 systemic proposals. Self-hosting skipped upstream publication.
 - 2026-12-17 — route impl-test entry 4: standard, dispatch HEAD e8bfb74a.
 - 2026-12-17 — route impl-test entry 4: runner, dispatch HEAD 84a314971ddfc15e8277ea4a51523c0f94ecf354.
 - 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.
