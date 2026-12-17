@@ -17,6 +17,7 @@ function installHook(tempRoot) {
 /** Runs a copy of the hook in a fresh temp repo root holding `sprints` (id to state object, or raw text) so the output never depends on the live sprint - whose branch name may itself contain `/asd-sprint` - and resolves its `additionalContext`. `git` writes a `.git/HEAD` or a `.git` file, `workflows` adds or overrides a definition, `definitions: false` installs the hook alone. Independent runs overlap under `Promise.all`; a non-zero exit rejects with its `code`. */
 async function hookContext(sprints, { provider = 'claude', git = {}, workflows = {}, definitions = true } = {}) {
   const tempRoot = mkTempDir();
+  writeFile(tempRoot, '.asd/runtime.js', readRepoFile('.asd/runtime.js'));
   if (definitions) installHook(tempRoot);
   else writeFile(tempRoot, HOOK_REL, readRepoFile(HOOK_REL));
   for (const [rel, state] of Object.entries(sprints)) writeFile(tempRoot, `.asd/sprints/${rel}/state.json`, typeof state === 'string' ? state : JSON.stringify(state));
@@ -159,20 +160,25 @@ test('sprint-013 AC-14: SessionStart reports "Next phase: plan" after audit exac
   assert.deepStrictEqual(observed, cases.map(label), 'the session hook must agree with the audit exit (sprint-lifecycle.md "Design/design-review/design-promote collapse"): plan only when every frozen design document is a bare false, whatever a legacy skip_design_phases says, and only while phase is audit - any other phase keeps its successor in the standard definition');
 });
 
-test('sprint-020 AC-1/AC-6: SessionStart takes its chain from the frozen workflow definition - an absent workflow reads standard, every phase of every definition reports its successor, the design collapse moves only a chain holding design, and a missing, unknown, invalid or malformed definition drops the Next phase line with exit 0 and the summary intact', async () => {
+test('sprint-020 AC-1/AC-6, sprint-047 AC-6: SessionStart shows the frozen revision successor and remains usable without a valid route', async () => {
   const definitions = readWorkflowDefinitions();
   const off = Object.fromEntries(Object.keys(JSON.parse(readRepoFile('.asd/templates/t_state.json')).documents).filter((name) => name !== 'audit').map((name) => [name, false]));
   const none = '<no Next phase line>';
+  const lite = definitions.find(({ name }) => name === 'lite');
+  const probe = { ...lite, name: 'probe', next: { ...lite.next, audit: ['impl'] } };
   const cases = [];
   for (const { name, phases } of definitions) {
     phases.slice(0, -1).forEach((phase, index) => {
-      cases.push([{ phase, workflow: name }, {}, true, phases[index + 1]]);
-      if (name === 'standard') cases.push([{ phase }, {}, true, phases[index + 1]]);
+      cases.push([{ phase, workflow: name, workflow_revision: 2 }, {}, true, phases[index + 1]]);
     });
     if (!phases.includes('design')) cases.push([{ phase: 'audit', workflow: name, documents: off }, {}, true, phases[phases.indexOf('audit') + 1]]);
   }
   cases.push(
-    [{ phase: 'audit', workflow: 'probe', documents: off }, { probe: JSON.stringify({ phases: ['scope', 'audit', 'impl', 'retro', 'pr'] }) }, true, 'impl'],
+    [{ phase: 'audit', workflow: probe.name, workflow_revision: 2, documents: off }, { probe: JSON.stringify(probe) }, true, 'impl'],
+    [{ phase: 'plan' }, {}, true, 'impl'],
+    [{ phase: 'plan', workflow: 'lite' }, {}, true, 'impl'],
+    [{ phase: 'plan', workflow: 'standard', workflow_revision: 1 }, {}, true, 'impl'],
+    [{ phase: 'plan', workflow: 'lite', workflow_revision: 3 }, {}, true, none],
     [{ phase: 'audit', workflow: 'nope' }, {}, true, none],
     [{ phase: 'audit', workflow: 'Lite' }, {}, true, none],
     [{ phase: 'audit', workflow: '../workflows/lite' }, {}, true, none],
@@ -193,7 +199,17 @@ test('sprint-020 AC-1/AC-6: SessionStart takes its chain from the frozen workflo
     return label([fields, overrides, withDefinitions, !text.includes('Active sprint: 999-fixture') ? `<no summary: ${text}>` : nextPhaseOf(text) || none]);
   }));
 
-  assert.deepStrictEqual(observed, cases.map(label), 'sprint-lifecycle.md "Workflows": the hook resolves .asd/workflows/<state.workflow || standard>.json and shows the successor in its phases - a sprint in flight before this field (sprint 020 itself) must still resolve standard, a lite sprint must never be told its next phase is a standard one, the collapse to plan is derived from a chain that holds design and never applied to one without it, and any unreadable definition must degrade to no chain info rather than a wrong phase, a throw or a lost summary (hooks must never block a session)');
+  assert.deepStrictEqual(observed, cases.map(label), 'SessionStart must show the effective route, including the legacy plan → impl fallback. Unknown or invalid routes must keep the summary and omit the successor.');
+});
+
+test('sprint-047 AC-6: SessionStart recovers an archived test-design entry only on revision 2', async () => {
+  const archived = `archived/${FIXTURE_SPRINT}`;
+  const recover = (revision) => hookContext({
+    [archived]: fixtureState('test-design', { workflow: 'lite', workflow_revision: revision }),
+  });
+  const [current, legacy] = await Promise.all([recover(2), recover(1)]);
+  assert.deepStrictEqual([current.includes(`Active sprint: ${FIXTURE_SPRINT}`), nextPhaseOf(current), nextPhaseOf(legacy)], [true, 'impl', undefined]);
+  assert.match(legacy, /No active sprint/);
 });
 
 test('sprint-028 AC-20 (D14): SessionStart reads an absent documents.design_system as the ux_spec value - a group frozen before the key existed collapses and expands the design block exactly as before - and an explicit design_system always counts', async () => {

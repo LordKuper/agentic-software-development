@@ -7,6 +7,53 @@ const { assert, fs, path, execFileSync, spawnSync, runtime, REPO_ROOT, tests, te
 /** A path to the host's node under a second spelling, so a fingerprint over the command differs while the same executable runs. */
 const NODE_ALTERNATE_SPELLING = `${path.dirname(process.execPath)}${path.sep}${path.sep}${path.basename(process.execPath)}`;
 
+test('sprint-047 AC-1/AC-6: active and scope-update-seeded workflow revisions keep their plan handoff', () => {
+  const seed = JSON.parse(readRepoFile('.asd/templates/t_state.json'));
+  const expected = {
+    standard: ['design', 'cleanup'],
+    lite: ['plan', 'design-promote'],
+  };
+  for (const [workflow, [afterAudit, afterReview]] of Object.entries(expected)) {
+    const active = { phase: 'plan', workflow };
+    const scope = { ...seed, phase: 'scope', workflow };
+    const currentRoute = runtime.resolveWorkflow(scope);
+    for (const legacyState of [active, { ...active, phase: 'scope' }, { ...active, workflow_revision: 1 }]) {
+      const legacy = runtime.resolveWorkflow(legacyState);
+      assert.deepStrictEqual(legacy.next.plan, ['impl'], `${workflow}: revision 1 plan exits directly to impl`);
+      assert.ok(!legacy.phases.includes('test-design') && !Object.hasOwn(legacy.next, 'test-design'));
+    }
+    const planIndex = currentRoute.phases.indexOf('plan');
+    assert.deepStrictEqual(currentRoute.phases.slice(planIndex, planIndex + 3), ['plan', 'test-design', 'impl']);
+    assert.deepStrictEqual([currentRoute.next.plan, currentRoute.next['test-design']], [['test-design'], ['impl']]);
+    assert.deepStrictEqual([currentRoute.next.audit[0], currentRoute.next['impl-review'][0]], [afterAudit, afterReview]);
+  }
+  assert.deepStrictEqual(runtime.resolveWorkflow({ phase: 'plan' }), runtime.resolveWorkflow({ workflow: 'standard', workflow_revision: 1 }));
+});
+
+test('sprint-047 AC-3/AC-6: rollback resets test-design only on revision 2 and preserves both fix loops', () => {
+  for (const workflow of ['standard', 'lite']) {
+    const legacy = runtime.resolveWorkflow({ workflow, workflow_revision: 1 });
+    const current = runtime.resolveWorkflow({ workflow, workflow_revision: 2 });
+    assert.ok(legacy.rollback_reset.impl.includes('plan'), `${workflow}: legacy rollback to plan resets impl review`);
+    assert.deepStrictEqual(current.rollback_reset.impl, [...legacy.rollback_reset.impl, 'test-design']);
+    assert.deepStrictEqual(current.rollback_reset.design, legacy.rollback_reset.design);
+    for (const route of [legacy, current]) {
+      assert.deepStrictEqual(route.next.impl, ['impl-test']);
+      assert.ok(route.next['impl-test'].includes('impl') && route.next['impl-review'].includes('impl'), `${workflow}: test and review defects route back to impl`);
+    }
+  }
+});
+
+test('sprint-047 AC-6: workflow-route CLI refuses an unknown revision without rewriting the active state', () => {
+  const state = JSON.stringify({ phase: 'impl', workflow: 'lite', workflow_revision: 3 });
+  const root = mkTempDir();
+  const file = path.join(root, 'state.json');
+  writeFile(root, 'state.json', state);
+  const route = runtimeCliResult(['workflow-route', '--state', file]);
+  assert.deepStrictEqual(route, { status: 2, stderr: 'unknown workflow revision: 3' });
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), state);
+});
+
 /** Runs `body` with every `node` spawned by it exiting 0 at once, so `process.execPath` stands in for a provider CLI whose version and auth probes both pass, without the PowerShell hop a `.cmd` stand-in pays on win32 (the `.cmd` route has its own test below). */
 function withExitZeroNode(body) {
   const preload = path.join(FIXTURE_ROOT, 'exit-zero.js');
@@ -414,7 +461,8 @@ test('sprint-024 AC-2/AC-3/AC-4/AC-5/AC-6/AC-8/AC-9: every reserved risk class h
   assert.deepStrictEqual(reserved.filter((name) => !declaration.includes(`\`${name}\` — `)), [], 'AC-2: "Plan file format" must define each reserved class (`name` — definition), or the class stays reserved by the file touched');
   const providers = sectionOf('.asd/rules/providers.md', 'Task-class variants and routing');
   const cite = 'Material risk declaration';
-  assert.ok(providers.includes(`"Plan file format" ${cite}`) && sectionOf('.asd/workflows/asd-phase-plan.md', 'Steps').includes('`sprint-lifecycle.md` "Plan file format" (declarations') && sectionOf('.asd/workflows/asd-phase-plan.md', 'Steps').includes('`Material risk` declaration'),`AC-2: providers.md must cite "Plan file format" ${cite} for the criteria, and asd-phase-plan.md must send the planner to the "Plan file format" declarations and note each Task's Material risk declaration`);
+  const plan = sectionOf('.asd/workflows/asd-phase-plan.md', 'Steps');
+  assert.ok(providers.includes(`"Plan file format" ${cite}`) && plan.includes('`sprint-lifecycle.md` "Plan file format" (declarations') && spans(plan).includes('Material risk'), `AC-2: providers.md must cite "Plan file format" ${cite} for the criteria, and asd-phase-plan.md must send the planner to that rule and name the Task's Material risk field`);
   const logLine = providers.split(/(?<=\.)\s/).find((sentence) => sentence.includes('decisions-log routing line')) || '';
   assert.ok(logLine.includes('ends `; risk <declaration>`') && logLine.includes('via <check>'), 'AC-3: the decisions-log routing line must end `; risk <declaration>` with `via <check>` after a none/artifact value');
   const suiteRule = providers.split(/(?<=\.)\s/).find((sentence) => spans(sentence).some((span) => span.startsWith('impl-review <id> suite')));
