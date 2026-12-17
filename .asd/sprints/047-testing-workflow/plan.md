@@ -17,11 +17,11 @@ Standing DoD applies (sprint-lifecycle.md "Plan file format").
 
 ### Task 1: Resolve versioned workflow routes
 AC-1, AC-6, AC-7.
-Material risk: change: active sprint routing and review rollback compatibility
+Material risk: change: broad-reasoning
 Reachability: scope seeds workflow revision; sprint resume, plan successor, NEXT validation and rollback read the same effective graph; interrupted after update, legacy state retains its original route
-- [ ] Update Standard and Lite graphs to insert test-design before initial impl and reset impl-review on explicit rollback to it; preserve fix loops.
-- [ ] Implement and expose one validated effective-graph resolver: new sprint state selects the new graph, missing revision selects legacy routing, unknown revisions fail closed. Keep existing in-flight and scope-update-seeded sprints on their prior route, including 047.
-- [ ] Update scope seeding, sprint orchestration and routing contracts to use the effective graph consistently, including resume, predecessors, allowed NEXT and rollback. Preserve provider-neutral source and generated-view ownership.
+- [x] Update Standard and Lite graphs to insert test-design before initial impl and reset impl-review on explicit rollback to it; preserve fix loops.
+- [x] Implement and expose one validated effective-graph resolver: new sprint state selects the new graph, missing revision selects legacy routing, unknown revisions fail closed. Keep existing in-flight and scope-update-seeded sprints on their prior route, including 047.
+- [x] Update scope seeding, sprint orchestration and routing contracts to use the effective graph consistently, including resume, predecessors, allowed NEXT and rollback. Preserve provider-neutral source and generated-view ownership.
 
 ### Task 2: Define test-design and phase handoffs
 AC-1, AC-2, AC-3, AC-6.
