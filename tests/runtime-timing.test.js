@@ -402,6 +402,15 @@ test('sprint-026 AC-14 (D11): the context CLI writes no file for an unresolved r
   assert.strictEqual(variant, base);
 });
 
+test('sprint-047 AC-3/AC-6: the impl-test Tester context includes the shared early verification authority', () => {
+  const out = path.join(mkTempDir(), 'context.md');
+  runtimeCli(['context', '--role', 'asd-tester', '--phase', 'impl-test', '--out', out], { stdio: 'pipe' });
+  const bundle = fs.readFileSync(out, 'utf8');
+  const ref = '.asd/workflows/asd-phase-impl-test.md#Early verification';
+  const section = bundle.split(`<!-- ${ref} -->\n`)[1]?.split('\n<!-- ')[0];
+  assert.ok(section?.includes('`inputs.accepted_debt`'), 'the emitted early-verification section must supply the accepted-debt authority input');
+});
+
 /** The distinct phases a role's grant rows name, with * expanded to every workflow phase. */
 function grantPhases(role, rows, workflowPhases) {
   const named = rows.filter((row) => row.role === role).map((row) => row.phase);
