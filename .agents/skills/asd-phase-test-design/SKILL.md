@@ -1,7 +1,7 @@
 ---
-# ASD generated. Edit .asd/skills/asd-phase-test-design/SKILL.md. source_digest=sha256:62bad63585ed76e37e05ce05f0533db43c88ce3cd762a98638415f7dee0cfcc8 content_digest=sha256:3ed8748e08d436d8c317e158cd62e03612d7ae2f85a4375f9b999927b93cc37e asd_version=14.14.3 schema=1
+# ASD generated. Edit .asd/skills/asd-phase-test-design/SKILL.md. source_digest=sha256:14bde0ad7813de88730c35368c0288fdba159b4aedd18dd38e82b14dd7d25a8f content_digest=sha256:508cb2e194381cbfde42799592176666486f213952d1ff205dcb4c2314e2d24a asd_version=14.14.3 schema=1
 name: asd-phase-test-design
-description: "Map material sprint risks to accepted behavior and design selective fail-first checks before implementation. Use on asd-sprint test-design dispatch or an explicit rerun of that phase."
+description: "Map material sprint risks to accepted behavior and design selective fail-first checks before implementation. Use on asd-sprint test-design dispatch or to resume the selected test-design round."
 ---
 
 Operation mapping: see `.asd/rules/providers.md`.

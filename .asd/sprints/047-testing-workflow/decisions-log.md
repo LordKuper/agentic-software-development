@@ -16,6 +16,7 @@
 - 2026-12-17 — route impl-test entry 1: standard, dispatch HEAD 8dd27c18.
 - 2026-12-17 — impl test-fix: D-1 fixed in ee82b9f7; D-2 fixed by context seed 0ebfbd60. Targeted areas passed 34/34. Full gate remains required; separate intermittent Windows EPERM recorded.
 - 2026-12-17 — Impl-review wave-1/iter-01: Combined CONCERNS. Findings 1–4 route to review-fix; pre-existing finding 5 verified unchanged at main and recorded as issue #161.
+- 2026-12-17 — route combined.md F-1, F-2, F-3, F-4: escalated, dispatch HEAD 44d424a74ad438b2f00d102d54fcbab1c6eeb194; risk change: broad-reasoning.
 - 2026-12-17 — route impl-test entry 2: standard, dispatch HEAD b6fa7b0b.
 - 2026-12-17 — route impl-test entry 2: runner, dispatch HEAD c0e31c21442aa0345f31c5d5b70e8a1b5bb1cc5c.
 - 2026-12-17 — impl-test: defects D-1, D-2 to impl test-fix
