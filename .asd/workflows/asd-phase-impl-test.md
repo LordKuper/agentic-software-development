@@ -9,7 +9,7 @@ Owner: inline orchestrator; dispatches `asd-tester` for strategy, `asd-tester-ru
 
 ## Inputs
 ```json
-[".asd/project/config.yaml", "<sprint>/state.json", "<sprint>/plan.md", "<sprint>/test-plan.md", "persistent docs per sprint-lifecycle.md 'Input sources' (requirements, ux, contracts)", ".asd/project/commands.yaml", "custom-common-rules.md, custom-coding-rules.md", "existing test sources"]
+[".asd/project/config.yaml", "<sprint>/state.json", "<sprint>/plan.md", "<sprint>/test-plan.md", "persistent docs per sprint-lifecycle.md 'Input sources' (requirements, ux, contracts)", ".asd/project/commands.yaml", ".asd/project/stubs.md and live/rotated decisions-log entries for applicable accepted debt", "custom-common-rules.md, custom-coding-rules.md", "existing test sources"]
 ```
 
 ## Steps
@@ -35,7 +35,7 @@ Tester owns strategy/authoring for one entry at a time, with one plan writer inc
    - commits per Conventional Commits; emits COMPLETED
 7a. **Memory fix** — before step 8, each hit in `.claude/agent-memory/<owner>/` the tester reports (step 4's leftover-term check, step 9's memory class) goes to its owner's memory-fix dispatch in this entry (`review-policy.md` "Memory-fix dispatch"), never a `D-N`.
 8. **Suite gate** — apply `sprint-lifecycle.md` "Impacted test set" (scope, safety valve and reuse). For eligible reuse, record the verified `HEAD` in `Suite run` and the decisions log. Otherwise, for a split first entry with impacted scope, recompute selection and run as in step 3 with separate `suite` rows. After all required area results are current, run lint/build and write the aggregate `Suite run` (commands, exits, `HEAD`). If full scope is required or split evidence is insufficient, run one suite. Use the base tester after test edits or a fresh `asd-tester-runner` otherwise. Send a failure to the base tester at step 9.
-    - Apply "Early verification". Route a failed automated check or AC deviation through step 9 even if the suite is green.
+    - Dispatch base Tester in `early-verification` mode to apply "Early verification" for applicable rows. Pass `inputs.accepted_debt` as specified there when a check has an applicable approved skip. Route a failed automated check or AC deviation through step 9 even if the suite is green.
 9. **Triage** on any failure:
    - **AC deviation with no failing test** (the tester found the implementation departing from an AC-N while no test fails) → a `D-N` row, `Failing test: none (AC-N)`, `Symptom` naming the AC and the deviation, never rated acceptable; routed as a code defect below
    - **test defect** (bad assertion, wrong fixture, flaky pattern) → re-dispatch step 7 for the offending tests, then step 8 again
@@ -57,6 +57,8 @@ Tester owns strategy/authoring for one entry at a time, with one plan writer inc
 For the selected completed round and its referenced unchanged rows, base Tester confirms each `red` test now passes by named run or identified execution in a current suite report, subject to the exact accepted-debt disposition below. Verify `keep` and `deferred` rows by their recorded checks. Link manual checks to `Manual verification` rows. Document equivalent checks and trace any revised oracle to accepted authority. Record implemented `HEAD`, check, outcome and relevant code, test, fixture and setup paths in `Implemented verification`. Reverify affected rows after relevant changes, including suite revision or in-place fixes. Reuse a passing result only with an ancestral revision and unchanged, clean relevant paths, including staged and untracked paths. Reverify when path coverage is uncertain.
 
 An exact check still skipped under step 9's accepted-debt decision has outcome `accepted-debt`. Verify its recorded authority in the live or rotated decisions log, matching `D-N` in `accepted-debt` status and registered stub, and the scoped skip on the current committed tree. Record the implemented `HEAD`, exact test and those references in its verification cell. Keep baseline evidence and verify other checks normally. At every re-entry, recheck the authority and skip; resume ordinary verification when they cease to apply. This outcome leaves every suite gate in force.
+
+For either verification dispatch, the orchestrator supplies each applicable skip in `inputs.accepted_debt` with the exact test path/name, decisions-log entry and digest, matching `D-N` row, and registered stub row. Tester reads those records and checks the current skip. A missing or mismatched reference cannot authorize an `accepted-debt` outcome.
 
 ## Rules
 - must: select tests against implemented changes, including `Test-only` paths. Apply `code-style.md` §17 for authoring, check selection, pruning and fail-first proof. If no test qualifies, record decision `none` with its reason in `test-plan.md`.
