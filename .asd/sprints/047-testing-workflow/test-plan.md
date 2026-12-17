@@ -26,6 +26,8 @@ The explicit fix hunks in `ee82b9f7` and `0ebfbd60` are included with the eviden
 
 Pre-strategy verification: `node tests/run.js contract-agents contract-workflows runtime-timing update` at `b6fa7b0bda5c7e712384dd6e631a1e19cf7f0781` → exit 0, 96/96.
 
+Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `git diff --no-index` and ignores its stderr. When Git could not open a 314-character prior-snapshot path, that exit produced no patch for the changed draft. The combined manifest still contained an addition hunk and was published without the changed draft. The process-local Git setting below enabled access to the snapshot and restored both hunks.
+
 ## Removed tests
 
 | Test | Reason | In change scope |
@@ -41,13 +43,16 @@ Pre-strategy verification: `node tests/run.js contract-agents contract-workflows
 - Command: `node tests/run.js`
 - Scope: full
 - Scope evidence: The impacted selection traces `.asd/runtime.js`, the shared `tests/lib.js` entry, SessionStart, workflow and template contracts, sync and migration consumers, and the changed AC tags. The safety valve widens the gate to all 15 areas because the shared runtime and its exported contracts load across the suite.
-- Result: fail — exit 1, 346 passed, 1 failed, 0 skipped. The sole failure was Windows `EPERM` while the unchanged 9.0.0 migration replaced a disposable config fixture. This test passed pre-strategy and on a direct filtered retry at `ee82b9f7` (1/1). The full run remains red.
+- Result: pass — exit 0, 347 passed, 0 failed, 0 skipped.
 - Lint / build: pass / pass
-- HEAD: c0e31c21442aa0345f31c5d5b70e8a1b5bb1cc5c
-- Child Git preflight: exit 0, checkout and HEAD matched in the runner's environment. Code, test and stub paths were clean before and after the gate.
-- Pre-strategy: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows hooks migrations runtime-html-assets runtime-review runtime-routing runtime-timing runtime-tools sync-cli sync-render update` at `8dd27c18` → exit 1, 342 passed and 3 failed. The stale test expectation was corrected in entry 1; the other two failures are D-1 and D-2.
-- Targeted fix verification: `node tests/run.js contract-agents runtime-timing` at `ee82b9f7dc69f8e98f0e6526bd8bc660789ffa33` → exit 0, 34/34, including the failing cases for D-1 and D-2.
-- Slowest tests: 1840 ms — sprint-023 AC-2 base-branch fast-forward and divergence; 1560 ms — sprint-019 AC-8 scoped commit; 1030 ms — sprint-043 AC-1–3 HTML asset promotion; 1027 ms — sprint-017 AC-8 draft review patch; 965 ms — sprint-014 AC-2 recover dispatch from trailer; 963 ms — sprint-033 AC-12/21 commit-check; 898 ms — sprint-038 AC-1/2 config-check; 895 ms — sprint-043 AC-4/6 HTML asset validation; 884 ms — sprint-020 AC-9 persist-review; 868 ms — sprint-023 AC-4 memory-check.
+- HEAD: 016263c2aae50e1b497481cfcb3aff8d19a76843
+- Worktree: `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. The Git preflight exited 0 at the SHA above. The verification checkout was clean before and after. The original checkout had the same HEAD and no staged, unstaged or untracked changes outside sprint bookkeeping when the result was transferred.
+
+Earlier runs:
+
+- Entry 1 in the original `D:` worktree: pre-strategy impacted run at `8dd27c18` exited 1 with 342/345. The full gate at `163c1ebb` exited 1 with 344/347, reproducing D-1 and D-2 and hitting Windows `EPERM` in the unchanged 9.0.0 migration's fixture replacement. The targeted D-1/D-2 verification at `ee82b9f7` passed 34/34.
+- Entry 2 in the original `D:` worktree: full gate at `c0e31c21` exited 1 with 346/347 and a repeat of migration `EPERM`. An independent direct full run at `016263c2` exited 1 with 345/347 and hit the same replacement error in both migration cases. The native Windows replacement probe also reproduced access denial in that worktree.
+- Entry 2 in the deep `C:` worktree at `016263c2`, with default Git settings: full gate exited 1 with 346/347. Git could not read the previous snapshot's long path. With the process-local long-path setting, the named `draft-snapshot and emit-manifest patch changed` selection then passed 1/1 before the full green gate.
 
 ## Defects
 
