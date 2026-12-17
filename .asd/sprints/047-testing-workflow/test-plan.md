@@ -14,7 +14,7 @@ responsibility:
 | 1 | dc36eecd | full change surface |
 | 2 | 1ead5d85 | delta since entry 1 |
 | 3 | c54fa341 | delta since entry 2 |
-| 4 | | delta since entry 3 |
+| 4 | f3a63007 | delta since entry 3 |
 
 ## Risk → check decisions
 
@@ -58,7 +58,7 @@ Earlier runs:
 - Entry 3 first full run at `d0a8145c` in the attached `C:` worktree, with the same process-local Git configuration: exit 1, 347/348. The sprint-041 AC-8 account-hold test took 8778 ms and reported `authentication-unavailable` instead of `negative-cache` with reason `account-hold`. The unchanged named test passed 30/30 separately. Delaying the second auth probe in isolation reproduced `ETIMEDOUT` and the same status with the account-hold entry intact. This supports a timeout explanation; the original child-process error was not captured.
 - Entry 3 full rerun: `node tests/run.js` passed 348/348 at `d0a8145cc725377d23b549b558ea2b7996e32a7c` in the same clean attached `C:` worktree with the same process-local Git configuration as entry 2. Child Git preflight returned that SHA. The account-hold case passed in 167 ms. Both worktrees agreed on HEAD, relevant paths were clean, and lint and build passed.
 - Iteration 2 review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 154/154 with exit 0 at `ff5d802eae8e1414a0736239e820ffefd341ad33` in the original checkout. Child Git preflight, lint and build passed, with relevant paths clean before and after the run.
-- Line delta: tests +151/−22 (net 129); other +314/−168 (net 146)
+- Line delta: tests +164/−22 (net 142); other +343/−175 (net 168)
 
 ## Defects
 
