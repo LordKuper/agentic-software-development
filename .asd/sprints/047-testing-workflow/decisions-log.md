@@ -34,6 +34,7 @@
 - 2026-12-17 — cleanup checkpoint a906f71a.
 - 2026-12-17 — cleanup: removed none; reverted none; verified n/a: no removals.
 - 2026-12-17 — Retro complete: retrospective.html written and validated; 2 friction entries analysed, 1 framework action and 0 systemic proposals. Self-hosting skipped upstream publication.
+- 2026-12-17 — PR preparation: v14.15.0 release commit 9209776e; full suite 349/349, exit 0 in clean C: worktree with process-local core.longpaths and same-environment Git preflight. Full stdout/stderr preserved in verification worktree scratch; earlier original-workspace EPERM and intermittent probe failure recorded in test-plan.md. Scope authority, green review and checks support adaptive PR publication.
 - 2026-12-17 — route impl-test entry 4: standard, dispatch HEAD e8bfb74a.
 - 2026-12-17 — route impl-test entry 4: runner, dispatch HEAD 84a314971ddfc15e8277ea4a51523c0f94ecf354.
 - 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.

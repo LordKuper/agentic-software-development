@@ -197,3 +197,4 @@
 {"op":"open","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-17T15:35:52.844Z","attrs":{}}
 {"op":"close","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-17T15:35:52.844Z","end":"2026-12-17T15:37:25.843Z","outcome":"done","attrs":{}}
 {"op":"open","id":"pr#1","kind":"phase","parent":null,"start":"2026-12-17T15:37:25.843Z","attrs":{}}
+{"op":"close","id":"pr#1","kind":"phase","parent":null,"start":"2026-12-17T15:37:25.843Z","end":"2026-12-17T15:40:48.951Z","outcome":"done","attrs":{}}
