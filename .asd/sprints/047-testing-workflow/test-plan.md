@@ -44,19 +44,20 @@ Review risk: the existing Git wrapper in `.asd/runtime.js` accepts exit 1 from `
 
 ## Suite run
 
-- Command: `node tests/run.js`
-- Scope: full
-- Scope evidence: The impacted selection traces `.asd/runtime.js`, the shared `tests/lib.js` entry, SessionStart, workflow and template contracts, sync and migration consumers, and the changed AC tags. The safety valve widens the gate to all 15 areas because the shared runtime and its exported contracts load across the suite.
-- Result: pass — exit 0, 347 passed, 0 failed, 0 skipped.
+- Command: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing`
+- Scope: impacted
+- Scope evidence: Review fixes affect phase and agent contracts, the early-evidence template and routing, context and test-plan close checks.
+- Result: pass — exit 0, 154 passed, 0 failed, 0 skipped.
 - Lint / build: pass / pass
-- HEAD: 016263c2aae50e1b497481cfcb3aff8d19a76843
-- Worktree: `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. The Git preflight exited 0 at the SHA above. The verification checkout was clean before and after. The original checkout had the same HEAD and no staged, unstaged or untracked changes outside sprint bookkeeping when the result was transferred.
+- HEAD: 88cf54dfe830534cfd546444d06bc44d10944a69
+- Child Git preflight matched the original checkout and HEAD. Relevant paths were clean before and after.
 
 Earlier runs:
 
 - Entry 1 in the original `D:` worktree: pre-strategy impacted run at `8dd27c18` exited 1 with 342/345. The full gate at `163c1ebb` exited 1 with 344/347, reproducing D-1 and D-2 and hitting Windows `EPERM` in the unchanged 9.0.0 migration's fixture replacement. The targeted D-1/D-2 verification at `ee82b9f7` passed 34/34.
 - Entry 2 in the original `D:` worktree: full gate at `c0e31c21` exited 1 with 346/347 and a repeat of migration `EPERM`. An independent direct full run at `016263c2` exited 1 with 345/347 and hit the same replacement error in both migration cases. The native Windows replacement probe also reproduced access denial in that worktree.
 - Entry 2 in the deep `C:` worktree at `016263c2`, with default Git settings: full gate exited 1 with 346/347. Git could not read the previous snapshot's long path. With the process-local long-path setting, the named `draft-snapshot and emit-manifest patch changed` selection then passed 1/1 before the full green gate.
+- Entry 2 full green gate: `node tests/run.js` passed 347/347 at `016263c2aae50e1b497481cfcb3aff8d19a76843` in `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. Both checkouts agreed on HEAD, relevant paths were clean, and lint and build passed.
 - Line delta: tests +100/−22 (net 78); other +263/−144 (net 119)
 
 ## Defects
