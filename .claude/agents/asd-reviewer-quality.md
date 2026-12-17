@@ -1,5 +1,5 @@
 ---
-# ASD generated. Edit .asd/agents/asd-reviewer-quality.md. source_digest=sha256:00a804f7df30a4823530728ac9af145f5d0c52f8a1bdd2f07585d566a2a25379 content_digest=sha256:c6526811be5c4b0943547ebe2604ab9cb9a9c0cfc29796b0ff582e03073b3dff asd_version=14.14.2 schema=1
+# ASD generated. Edit .asd/agents/asd-reviewer-quality.md. source_digest=sha256:c680e3c2728e0181d73e53a9c56139d770ef9e5db0e4fdddd6a5e0b5f0e97623 content_digest=sha256:d33baedddca16c9186534b20cb70f07356623d7c7e7ad6014cb0a9a87a62fd84 asd_version=14.14.3 schema=1
 name: asd-reviewer-quality
 description: "AC→code→test trace, bugs, security, contracts, test adequacy, documentation accuracy (SSoT, actuality, stubs), UI/accessibility; standard impl-review. Not: simplicity, perf, token cost → asd-reviewer-efficiency; design-review, lite → asd-reviewer-combined; fixing → asd-dev, asd-tester."
 tools: [Read, Glob, Grep, WebFetch, WebSearch]
@@ -90,13 +90,13 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
 - no code change without a traceable AC or plan Task
 
 ### AC → check coverage [impl-review]
-- every AC-N has a check asserting observable behaviour at some level
+- for every AC-N verify a check of observable behaviour. Trace the expected result to an independent accepted source. Verify changed matchers, values and snapshot content against it. Check implemented evidence for early checks where present (`review-policy.md` "Change-surface rule")
 
 ### Test check-ladder adequacy [impl-review]
 - each material risk has a check at a level that catches its defect, judged against `code-style.md` §17; an over-leveled, redundant or hypothetical-risk test is efficiency's Test-suite cost; a finding asking for a test is valid only per `review-policy.md` "Change-surface rule"
 
 ### Test removal validity [impl-review]
-- every `test-plan.md` removal carries a reason valid under `code-style.md` §17; an out-of-scope removal carries recorded user approval
+- every `test-plan.md` removal carries a reason valid under `code-style.md` §17, with surviving checks for each distinct risk or recorded authority to retire it. Check that out-of-scope removals carry recorded user approval
 
 ### No-test decision honesty [impl-review]
 - every `none` decision in `test-plan.md` is true: no material risk on the change surface left unchecked
@@ -105,7 +105,7 @@ Quality reviewer, dispatched in `standard` impl-review only; `asd-reviewer-combi
 - every fixed defect's regression test carries the fail-first record `code-style.md` §17 requires
 
 ### Test meaningfulness and determinism [impl-review]
-- tests assert observable behaviour, never implementation detail or mocks; no sleep, wall-clock, random seed or order reliance; a flaky pattern gets a `// flaky-pattern: <reason>` suggestion
+- tests assert observable behaviour. Check deterministic isolation for real I/O and the reason for any double against `code-style.md` §17. Flag assertions on implementation details, sleep, wall-clock timing, random seeds or test order. Suggest `// flaky-pattern: <reason>` for a flaky pattern
 
 ### Test edge cases [impl-review]
 - empty, single, many, boundary, invalid, concurrent — each present where it carries real risk on core paths

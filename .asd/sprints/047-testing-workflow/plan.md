@@ -33,10 +33,10 @@ Reachability: test-design records the accepted oracle, test and baseline evidenc
 
 ### Task 3: Update verification policy and delivery mirrors
 AC-3, AC-4, AC-7.
-Material risk: change: test oracle integrity and removal of unique coverage
-- [ ] Revise test and reviewer rules to trace material expectations to contracts, review assertions and snapshots, preserve distinct risk coverage and justify pruning.
-- [ ] Permit deterministic controlled real I/O for integration, choosing fakes and mocks when appropriate rather than a blanket prohibition; preserve isolation and applicable safety boundaries.
-- [ ] Update README, provider mappings, role descriptions, context grants, release-managed source metadata and required workflow mirrors. Orchestrator synchronizes generated views once per wave.
+Material risk: change: broad-reasoning
+- [x] Revise test and reviewer rules to trace material expectations to contracts, review assertions and snapshots, preserve distinct risk coverage and justify pruning.
+- [x] Permit deterministic controlled real I/O for integration, choosing fakes and mocks when appropriate rather than a blanket prohibition; preserve isolation and applicable safety boundaries.
+- [x] Update README, provider mappings, role descriptions, context grants, release-managed source metadata and required workflow mirrors. Orchestrator synchronizes generated views once per wave.
 
 ### Task 4: Validate workflows and bounded suite revision
 AC-1, AC-2, AC-3, AC-5, AC-6, AC-7.
