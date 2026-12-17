@@ -22,9 +22,9 @@
     "impl": { "wave": 1, "waves": [ { "iteration": 2, "verdicts": { "iter-01": { "combined": "CONCERNS" }, "iter-02": { "combined": "APPROVE" } }, "iteration_heads": { "iter-01": "fd33df923f12e9a6a66e76ec29d91adbc7102948", "iter-02": "8d2fab1bac4b85fa88edbbf0588533edfa2f417c" }, "latched": { "combined": 2 } } ] }
   },
   "created_at": "2026-12-15T09:09:37Z",
-  "updated_at": "2026-12-17T00:00:00Z",
+  "updated_at": "2026-12-17T11:02:18Z",
   "review_fixes_pending": null,
   "test_defects_pending": null,
   "pr": { "number": 160, "state": "merged", "merge_commit": "4ca89c51b81051865d07114e0ed8badb37cb29e6", "url": "https://github.com/LordKuper/agentic-software-development/pull/160" },
-  "archived_at": "2026-12-17T00:00:00Z"
+  "archived_at": "2026-12-17T11:02:18Z"
 }
