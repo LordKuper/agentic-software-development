@@ -25,11 +25,11 @@ Reachability: scope seeds workflow revision; sprint resume, plan successor, NEXT
 
 ### Task 2: Define test-design and phase handoffs
 AC-1, AC-2, AC-3, AC-6.
-Material risk: change: expected RED and recovery across phase boundaries
+Material risk: change: broad-reasoning
 Reachability: test-design records the accepted oracle, test and baseline evidence; impl and impl-test read it, verify final results and preserve it across interruption and rotation
-- [ ] Define the new canonical phase workflow and discovery skill, its orchestrator and Tester dispatch, inputs, outputs, no-op, interruption recovery and safe test-only commits or documented deferral when RED cannot be run.
-- [ ] Update plan, impl, impl-test, review, lifecycle, checkpoints and relevant templates to pass early evidence without treating expected RED as a passing suite; preserve legacy behavior and existing fix loops.
-- [ ] Permit Dev only a named selectable feedback check from the accepted handoff; Tester owns tests and all impacted/full-suite gates. Keep ordinary build, lint and configured-check gates.
+- [x] Define the new canonical phase workflow and discovery skill, its orchestrator and Tester dispatch, inputs, outputs, no-op, interruption recovery and safe test-only commits or documented deferral when RED cannot be run.
+- [x] Update plan, impl, impl-test, review, lifecycle, checkpoints and relevant templates to pass early evidence without treating expected RED as a passing suite; preserve legacy behavior and existing fix loops.
+- [x] Permit Dev only a named selectable feedback check from the accepted handoff; Tester owns tests and all impacted/full-suite gates. Keep ordinary build, lint and configured-check gates.
 
 ### Task 3: Update verification policy and delivery mirrors
 AC-3, AC-4, AC-7.
