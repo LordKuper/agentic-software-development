@@ -183,6 +183,10 @@ function loadWorkflow(name) {
   } catch (error) {
     malformed(error.message);
   }
+  return validateWorkflow(definition, name, malformed);
+}
+
+function validateWorkflow(definition, name, malformed) {
   const isMap = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
   const distinct = (value, what, allowed, empty) => {
     if (!Array.isArray(value) || (!empty && value.length === 0) || new Set(value).size !== value.length || value.some((item) => typeof item !== 'string' || !allowed(item))) malformed(`${what} must be a list of distinct valid names`);
@@ -203,6 +207,20 @@ function loadWorkflow(name) {
     distinct(definition.rollback_reset[node], `rollback_reset.${node}`, (phase) => phases.includes(phase), true);
   });
   return definition;
+}
+
+/** Resolves the frozen sprint route. Revision 1 predates test-design. */
+function resolveWorkflow(state) {
+  if (!state || typeof state !== 'object' || Array.isArray(state)) fail('workflow state must be an object');
+  const { workflow, workflow_revision: revision = 1 } = state;
+  if (revision !== 1 && revision !== 2) fail(`unknown workflow revision: ${JSON.stringify(revision)}`);
+  const definition = loadWorkflow(workflow ?? 'standard');
+  if (revision === 2) return definition;
+  definition.phases = definition.phases.filter((phase) => phase !== 'test-design');
+  delete definition.next['test-design'];
+  definition.next.plan = ['impl'];
+  definition.rollback_reset.impl = definition.rollback_reset.impl.filter((phase) => phase !== 'test-design');
+  return validateWorkflow(definition, definition.name, (what) => fail(`workflow ${definition.name} revision 1 malformed: ${what}`));
 }
 
 /** The name of every workflow definition. */
@@ -1725,7 +1743,7 @@ function verdictNode(file, reviews, phase) {
 function reviewStateCheck(flags) {
   if (typeof flags.state !== 'string') fail('--state <path> required');
   const { state } = readVerdictState(flags.state);
-  const { reviewers } = loadWorkflow(state.workflow ?? 'standard');
+  const { reviewers } = resolveWorkflow(state);
   const phases = REVIEW_NODES.filter((phase) => reviewers[phase].length > 0);
   phases.forEach((phase) => verdictNode(flags.state, state.reviews, phase));
   return { phases };
@@ -2951,6 +2969,7 @@ const COMMAND_FLAGS = {
   'retro-candidates': ['sprints', 'backlog', 'self-hosting'],
   'scratch-dir': [],
   'rotate-decisions': ['sprint', 'to'],
+  'workflow-route': ['state'],
   'review-state-check': ['state'],
   'record-verdicts': ['state', 'phase', 'iteration', 'verdict'],
   'latch-refresh': ['state', 'sprint-dir'],
@@ -3105,6 +3124,12 @@ async function main(argv) {
     process.stdout.write(JSON.stringify(rotateDecisions(flags)) + '\n');
     return 0;
   }
+  if (command === 'workflow-route') {
+    if (typeof flags.state !== 'string') fail('--state <path> required');
+    const state = JSON.parse(fs.readFileSync(flags.state, 'utf8'));
+    process.stdout.write(JSON.stringify(resolveWorkflow(state)) + '\n');
+    return 0;
+  }
   if (command === 'review-state-check') {
     process.stdout.write(JSON.stringify(reviewStateCheck(flags)) + '\n');
     return 0;
@@ -3154,11 +3179,11 @@ async function main(argv) {
     process.stdout.write(JSON.stringify({ checks }) + '\n');
     return checks === 'pass' || checks === 'none' ? 0 : 1;
   }
-  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, review-state-check, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
+  fail('usage: emit-manifest, manifest-digest, validate-ledger, persist-review, external-preflight, external-record-failure, route-task, defect-stalemate, memory-check, commit-check, attribution-check, impl-test-close, test-delta, stubs-due, config-check, design-tokens, html-assets, draft-snapshot, review-waves, wave-files, retro-candidates, scratch-dir, rotate-decisions, workflow-route, review-state-check, record-verdicts, latch-refresh, checklist-hits, section, context, context-check, agent-liveness, timing, timing-recover, timing-summary, suite-git-check, or checks-wait');
 }
 
 if (require.main === module) {
   main(process.argv).then((code) => { process.exitCode = code; }, (error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 2; });
 }
 
-module.exports = { AUDIT_BATCH_THRESHOLD_FILES, CAP_STANDALONE_SKILLS_BYTES, CHECKS_GRACE_MS, CHECKS_LIMIT_MS, CHECKS_POLL_MS, COMBINED_REVIEWER, EXTERNAL_REVIEWER, INTERNAL_REVIEWERS, LARGE_WAVE_FILES, LEDGER_NA_SHAPE, LEDGER_ROW_EXAMPLE, LEDGER_VOCABULARY, MAX_REVIEW_WAVES, NA_PREDICATES, SLOW_MINUTES, SLOW_TOP_N, WAVE_THRESHOLD_BYTES, WAVE_THRESHOLD_FILES, WAVE_THRESHOLD_LINES, agentLiveness, backlogRows, buildInvocation, configEntries, contextBundle, contextRefs, coverageManifestDigest, defectStalemate, draftSnapshot, emitCoverageManifest, externalPreflight, checklistHits, isDocumentation, isTest, latchRefresh, loadWorkflow, markdownSection, numstatLines, persistReview, projectConfigStat, recordExternalFailure, retroCandidates, readChecks, retroRows, reviewFindings, reviewWaveCount, reviewerFiles, reviewerKeys, routeTask, standaloneSkillBytes, standaloneSkillFiles, timingAppend, timingRecover, timingSummary, triggerMatches, validateCoverageLedger, validateWaveDivision, waitForChecks, waveFiles, fingerprint };
+module.exports = { AUDIT_BATCH_THRESHOLD_FILES, CAP_STANDALONE_SKILLS_BYTES, CHECKS_GRACE_MS, CHECKS_LIMIT_MS, CHECKS_POLL_MS, COMBINED_REVIEWER, EXTERNAL_REVIEWER, INTERNAL_REVIEWERS, LARGE_WAVE_FILES, LEDGER_NA_SHAPE, LEDGER_ROW_EXAMPLE, LEDGER_VOCABULARY, MAX_REVIEW_WAVES, NA_PREDICATES, SLOW_MINUTES, SLOW_TOP_N, WAVE_THRESHOLD_BYTES, WAVE_THRESHOLD_FILES, WAVE_THRESHOLD_LINES, agentLiveness, backlogRows, buildInvocation, configEntries, contextBundle, contextRefs, coverageManifestDigest, defectStalemate, draftSnapshot, emitCoverageManifest, externalPreflight, checklistHits, isDocumentation, isTest, latchRefresh, loadWorkflow, markdownSection, numstatLines, persistReview, projectConfigStat, recordExternalFailure, resolveWorkflow, retroCandidates, readChecks, retroRows, reviewFindings, reviewWaveCount, reviewerFiles, reviewerKeys, routeTask, standaloneSkillBytes, standaloneSkillFiles, timingAppend, timingRecover, timingSummary, triggerMatches, validateCoverageLedger, validateWaveDivision, waitForChecks, waveFiles, fingerprint };
