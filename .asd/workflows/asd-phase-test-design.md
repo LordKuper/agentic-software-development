@@ -5,7 +5,7 @@ Owner: inline orchestrator for routing and handoff verification; `asd-tester` fo
 ## Entry
 
 ```json
-{"requires": ["active sprint with an accepted plan.md", "effective workflow has plan → test-design → impl", "no review-fix or test-fix pending"], "ops": ["context: agent-protocol.md 'Orchestrator phase entry'; agent bundle per 'Dispatch payload'", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "timing: bracket each Tester dispatch and its named runs per sprint-lifecycle.md 'Operation timing'"]}
+{"requires": ["active sprint with an accepted plan.md", "effective workflow has plan → test-design → impl", "no review-fix or test-fix pending"], "ops": ["context: agent-protocol.md 'Orchestrator phase entry'; agent bundle per 'Dispatch payload'", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "append friction: F-N to <sprint>/friction-log.md per sprint-lifecycle.md 'Friction log'", "timing: bracket each Tester dispatch and its named runs per sprint-lifecycle.md 'Operation timing'"]}
 ```
 
 ## Inputs
@@ -32,7 +32,7 @@ Owner: inline orchestrator for routing and handoff verification; `asd-tester` fo
 ## Exit
 
 ```json
-{"writes": ["state.json (phase=test-design)", "<sprint>/test-plan.md (Early test evidence)", "authorized test paths (optional)", "decisions-log.md", "timing.jsonl"], "next": [{"if": "verified handoff or documented no-op", "next": "impl"}]}
+{"writes": ["state.json (phase=test-design)", "<sprint>/test-plan.md (Early test evidence)", "authorized test paths (optional)", "decisions-log.md", "friction-log.md", "timing.jsonl"], "next": [{"if": "verified handoff or documented no-op", "next": "impl"}]}
 ```
 
 ## Return
