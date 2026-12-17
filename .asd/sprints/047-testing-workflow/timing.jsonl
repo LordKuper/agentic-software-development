@@ -137,3 +137,13 @@
 {"op":"open","id":"impl#2","kind":"phase","parent":null,"start":"2026-12-17T14:49:25.368Z","attrs":{}}
 {"op":"open","id":"impl-review-fix2-dev","kind":"dispatch","parent":"impl#2","start":"2026-12-17T14:49:43.677Z","attrs":{"agent":"asd-dev-escalated","tier":"escalated","model":"sol","context_bytes":42648}}
 {"op":"close","id":"impl-review-fix2-dev","kind":"dispatch","parent":"impl#2","start":"2026-12-17T14:49:43.677Z","end":"2026-12-17T15:00:06.515Z","outcome":"done","attrs":{"agent":"asd-dev-escalated","tier":"escalated","model":"sol","context_bytes":42648}}
+{"op":"open","id":"impl-review-fix2-tester","kind":"dispatch","parent":"impl#2","start":"2026-12-17T15:00:24.970Z","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":51680}}
+{"op":"open","id":"impl-review-fix2-tester-old-localization-template","kind":"suite","parent":"impl-review-fix2-tester","start":"2026-12-17T15:03:00.042Z","attrs":{"scope":"named"}}
+{"op":"close","id":"impl-review-fix2-tester-old-localization-template","kind":"suite","parent":"impl-review-fix2-tester","start":"2026-12-17T15:03:00.042Z","end":"2026-12-17T15:03:00.884Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"impl-review-fix2-tester-localization-reword-control","kind":"suite","parent":"impl-review-fix2-tester","start":"2026-12-17T15:03:00.959Z","attrs":{"scope":"named"}}
+{"op":"close","id":"impl-review-fix2-tester-localization-reword-control","kind":"suite","parent":"impl-review-fix2-tester","start":"2026-12-17T15:03:00.959Z","end":"2026-12-17T15:03:01.687Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"impl-review-fix2-tester-impacted","kind":"suite","parent":"impl-review-fix2-tester","start":"2026-12-17T15:05:16.199Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"impl-review-fix2-tester-impacted","kind":"suite","parent":"impl-review-fix2-tester","start":"2026-12-17T15:05:16.199Z","end":"2026-12-17T15:05:50.358Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"impl-review-fix2-tester","kind":"dispatch","parent":"impl#2","start":"2026-12-17T15:00:24.970Z","end":"2026-12-17T15:07:03.367Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":51680}}
+{"op":"close","id":"impl#2","kind":"phase","parent":null,"start":"2026-12-17T14:49:25.368Z","end":"2026-12-17T15:07:03.367Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-test#2","kind":"phase","parent":null,"start":"2026-12-17T15:07:03.367Z","attrs":{}}
