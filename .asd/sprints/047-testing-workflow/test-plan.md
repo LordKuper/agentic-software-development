@@ -40,13 +40,13 @@ Pre-strategy verification: `node tests/run.js contract-agents contract-rules con
 
 ## Suite run
 
-- Command: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing`
-- Scope: impacted
-- Scope evidence: Iteration 3 fixes affect the completion allowlist, Tester context grant and dispatch contracts for early verification.
-- Result: pass — exit 0, 155 passed, 0 failed, 0 skipped.
+- Command: `node tests/run.js`
+- Scope: full
+- Scope evidence: Iteration 3 fixes change shared phase handoffs, the Tester context grant and release metadata. The safety valve selected the unscoped suite.
+- Result: pass — exit 0, 349 passed, 0 failed, 0 skipped.
 - Lint / build: pass / pass
-- HEAD: edabfa1ddb4f1c2f69e0cc1b192ab585c6ba17b5
-- Child Git preflight matched the original checkout and HEAD. Relevant paths were clean before and after the run.
+- HEAD: a5bd13c9e0c3154d9d0195c0ab2beb308275a0ce
+- Worktree: `C:/Users/Michieru/.codex/worktrees/047-verification/agentic-software-development`. The runner launched `suite-git-check` and the suite in the same environment with process-local `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` and `GIT_CONFIG_VALUE_0=true`. Preflight returned the SHA above. The verification worktree was clean. The original checkout had the same HEAD and no staged, unstaged or untracked code, test or stub changes when the result was transferred.
 
 Earlier runs:
 
@@ -59,6 +59,7 @@ Earlier runs:
 - Entry 3 full rerun: `node tests/run.js` passed 348/348 at `d0a8145cc725377d23b549b558ea2b7996e32a7c` in the same clean attached `C:` worktree with the same process-local Git configuration as entry 2. Child Git preflight returned that SHA. The account-hold case passed in 167 ms. Both worktrees agreed on HEAD, relevant paths were clean, and lint and build passed.
 - Iteration 2 review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 154/154 with exit 0 at `ff5d802eae8e1414a0736239e820ffefd341ad33` in the original checkout. Child Git preflight, lint and build passed, with relevant paths clean before and after the run.
 - Entry 4 full gate: `node tests/run.js` passed 348/348 at `84a314971ddfc15e8277ea4a51523c0f94ecf354` in the same clean attached `C:` worktree with the same process-local Git configuration as entry 2. Child Git preflight returned that SHA. Both worktrees agreed on HEAD, relevant paths were clean, and lint and build passed.
+- Iteration 3 review-fix impacted run: `node tests/run.js contract-agents contract-rules contract-templates contract-workflows runtime-routing runtime-tools runtime-timing` passed 155/155 with exit 0 at `edabfa1ddb4f1c2f69e0cc1b192ab585c6ba17b5` in the original checkout. Child Git preflight, lint and build passed, with relevant paths clean before and after the run.
 - Line delta: tests +164/−22 (net 142); other +343/−175 (net 168)
 
 ## Defects
