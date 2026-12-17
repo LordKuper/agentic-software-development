@@ -191,3 +191,7 @@
 {"op":"open","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-17T15:34:47.151Z","attrs":{}}
 {"op":"close","id":"design-promote#1","kind":"phase","parent":null,"start":"2026-12-17T15:34:47.151Z","end":"2026-12-17T15:35:02.401Z","outcome":"done","attrs":{}}
 {"op":"open","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-17T15:35:02.401Z","attrs":{}}
+{"op":"open","id":"cleanup-scan","kind":"dispatch","parent":"cleanup#1","start":"2026-12-17T15:35:16.936Z","attrs":{"agent":"asd-scout","tier":"standard","model":"luna","context_bytes":5863}}
+{"op":"close","id":"cleanup-scan","kind":"dispatch","parent":"cleanup#1","start":"2026-12-17T15:35:16.936Z","end":"2026-12-17T15:35:52.844Z","outcome":"done","attrs":{"agent":"asd-scout","tier":"standard","model":"luna","context_bytes":5863}}
+{"op":"close","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-17T15:35:02.401Z","end":"2026-12-17T15:35:52.844Z","outcome":"done","attrs":{}}
+{"op":"open","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-17T15:35:52.844Z","attrs":{}}
