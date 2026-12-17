@@ -673,12 +673,13 @@ test('sprint-040 AC-6: context-check allows the exact standalone byte cap, exclu
   assert.deepStrictEqual(check(), [1, { over: [{ key: 'standalone-skills', bytes: cap + 1, ceiling: cap }] }]);
 });
 
-test('sprint-040 AC-5: split recovery and plan grants reach only their consuming phases', () => {
+test('sprint-040 AC-5, sprint-047 AC-6: split recovery and plan grants reach only their consuming phases', () => {
   const providers = readRepoFile('.asd/rules/providers.md');
   const lifecycle = '.asd/rules/sprint-lifecycle.md';
   const phases = [...new Set(readWorkflowDefinitions().flatMap(({ phases }) => phases))];
   for (const [section, consumers] of [
-    ['Creator dispatch recovery', ['impl', 'impl-test']],
+    // Test-design step 3 resumes an interrupted Tester dispatch from its pending round.
+    ['Creator dispatch recovery', ['impl', 'impl-test', 'test-design']],
     ['Review verdict recovery', ['design-review', 'impl-review', 'pr']],
     ['Plan author checklist', ['plan']],
   ]) {
