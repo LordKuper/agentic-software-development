@@ -20,6 +20,7 @@
 - 2026-12-17 — route impl-review wave-1/iter-01 test coverage: standard, dispatch HEAD 48752f34f64237f410e5592a1ddb6f0e03637d8f.
 - 2026-12-17 — impl fix for wave-1/iter-01: findings 1–4 addressed in fb364378 and 88cf54df; targeted tests passed 154/154; build, lint, context and agnix checks passed.
 - 2026-12-17 — Impl-review wave-1/iter-02: Combined CONCERNS. Findings 1–3 route to review-fix: parser token translation, accepted debt and scope amendment handoffs.
+- 2026-12-17 — route wave-1/iter-02 combined.md F-1, F-2, F-3: escalated, dispatch HEAD e2c67076dc4b67bb1d20cc93c6c9a12fefbd01f9; risk change: broad-reasoning.
 - 2026-12-17 — route impl-test entry 3: standard, dispatch HEAD 8555f0b5.
 - 2026-12-17 — route impl-test entry 3: runner, dispatch HEAD d0a8145cc725377d23b549b558ea2b7996e32a7c.
 - 2026-12-17 — route impl-test entry 2: standard, dispatch HEAD b6fa7b0b.
