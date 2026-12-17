@@ -2649,24 +2649,33 @@ function planSection(lines, name, refuse = fail) {
   return { start: starts[0], end: next === -1 ? lines.length : next };
 }
 
-/** Fails unless the test plan's `lines` (named `source` in messages) hold an `Added tests` section whose every table, a run of lines from a line opening with a pipe to the next blank line, has a header and a well-formed separator, no line without a leading pipe, no row whose cell count differs from the header's, and, when it has a data row, a `Gap proof` column that is non-empty and opens with no `{{` template placeholder in every row; text outside a table is free. */
-function checkGapProof(lines, source, refuse) {
-  const section = planSection(lines, 'Added tests', refuse);
-  if (section === null) refuse(`${source} has no ## Added tests section`);
+/** Requires admission proof for each added test, including early RED rows when that optional section exists. */
+function checkGapProof(lines, source, refuse, name = 'Added tests') {
+  const section = planSection(lines, name, refuse);
+  const early = name === 'Early test evidence';
+  if (section === null) {
+    if (!early) refuse(`${source} has no ## ${name} section`);
+    return;
+  }
+  const label = `${source} ${name}`;
   lines.slice(section.start, section.end).join('\n').split(/\n[ \t]*\n/).forEach((paragraph) => {
     const paragraphLines = paragraph.trim().split('\n');
     const start = paragraphLines.findIndex((line) => line.trim().startsWith('|'));
     if (start === -1) return;
     const run = paragraphLines.slice(start);
-    if (run.some((line) => !line.trim().startsWith('|'))) refuse(`${source} Added tests table row lacks a leading pipe`);
+    if (run.some((line) => !line.trim().startsWith('|'))) refuse(`${label} table row lacks a leading pipe`);
     const [header, separator, ...rows] = run.map(tableCells);
-    if (separator === undefined || separator.length !== header.length || !separator.every((cell) => /^:?-+:?$/.test(cell))) refuse(`${source} Added tests table separator malformed`);
-    if (rows.some((cells) => cells.length !== header.length)) refuse(`${source} Added tests row cell count differs from the header's ${header.length}`);
+    if (separator === undefined || separator.length !== header.length || !separator.every((cell) => /^:?-+:?$/.test(cell))) refuse(`${label} table separator malformed`);
+    if (rows.some((cells) => cells.length !== header.length)) refuse(`${label} row cell count differs from the header's ${header.length}`);
     if (rows.length === 0) return;
+    const disposition = header.indexOf('Disposition');
+    if (early && rows.some((cells) => !['keep', 'red', 'deferred'].includes(cells[disposition]))) refuse(`${label} row must have a Disposition of keep, red or deferred`);
+    const additions = early ? rows.filter((cells) => cells[disposition] === 'red') : rows;
+    if (additions.length === 0) return;
     const column = header.indexOf('Gap proof');
-    if (column === -1) refuse(`${source} Added tests table has rows and no Gap proof column`);
-    if (rows.some((cells) => !cells[column])) refuse(`${source} Added tests row has an empty Gap proof cell`);
-    if (rows.some((cells) => cells[column].startsWith('{{'))) refuse(`${source} Added tests row has an unresolved {{…}} Gap proof placeholder`);
+    if (column === -1) refuse(`${label} table has rows and no Gap proof column`);
+    if (additions.some((cells) => !cells[column])) refuse(`${label} row has an empty Gap proof cell`);
+    if (additions.some((cells) => cells[column].startsWith('{{'))) refuse(`${label} row has an unresolved {{…}} Gap proof placeholder`);
   });
 }
 
@@ -2749,6 +2758,7 @@ function implTestClose(flags, now = new Date()) {
   const text = fs.readFileSync(file, 'utf8');
   const lines = fillHeadAnalysed(text.split(/\r?\n/), flags.entry, head, closeRefusal(file, 'Entry log'));
   checkGapProof(lines, path.basename(file), closeRefusal(file, 'Added tests'));
+  checkGapProof(lines, path.basename(file), closeRefusal(file, 'Early test evidence'), 'Early test evidence');
   if (Number(flags.entry) > 1) {
     const segment = `${file.replace(/\.md$/, '')}.entry-${String(Number(flags.entry) - 1).padStart(2, '0')}.md`;
     let previous;

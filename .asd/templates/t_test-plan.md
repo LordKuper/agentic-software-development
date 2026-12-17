@@ -16,7 +16,7 @@ Escape cell pipes as `\|`, even in code spans, and preserve escapes on rotation.
 
 ## Early test evidence
 
-Omit on the legacy route. Append a numbered round for an explicit rerun or rollback. Resume a pending round in place. Keep completed baseline evidence and give any accepted oracle change a dated, sourced supersession. Leave implemented verification empty until impl-test. For a no-op, replace the table with `No-op: <reason>`.
+Omit on the legacy route. Use the round and plan selected in state. Resume a pending round in place. Keep completed baseline evidence and give any accepted oracle change a dated, sourced supersession. A `red` row for an early addition or extension requires independent `Gap proof` per code-style.md §17. `keep` and `deferred` rows may leave it empty. Leave implemented verification empty until impl-test. For a no-op, replace the table with `No-op: <reason>`.
 
 ### Test-design round {{N}}
 
@@ -24,9 +24,9 @@ Omit on the legacy route. Append a numbered round for an explicit rerun or rollb
 - Accepted plan: {{commit}}
 - Baseline: {{production commit before this round's test changes}}
 
-| AC or Task and risk | Accepted source and expected observation | Check level and identity | Disposition | Early evidence | Implemented verification |
-|---|---|---|---|---|---|
-| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit and result, or documented disposition for non-automated verification}} |
+| AC or Task and risk | Accepted source and expected observation | Check level and identity | Disposition | Gap proof | Early evidence | Implemented verification |
+|---|---|---|---|---|---|---|
+| {{AC-N or Task N, material failure mode}} | {{path and anchor, observable result}} | {{level, exact test path/name or proposed check}} | {{keep \| red \| deferred}} | {{red: existing checks green against the same gap or search finding no check of the unit}} | {{keep: coverage rationale; red: test commit, command, nonzero exit, assertion or observation and missing behavior; deferred: reason and later verification}} | {{implemented HEAD, command/check, exit, result and relevant paths, or documented disposition for non-automated verification}} |
 
 ## Entry log
 

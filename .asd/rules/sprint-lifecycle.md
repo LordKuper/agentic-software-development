@@ -394,7 +394,13 @@ The closure write moves and closes the sprint together ("PR phase"), in place if
 
 **Test-only recovery**: reconstruct unticked subtasks on initial impl re-entry or a failed authoring/evidence dispatch. Across retries anchor at the first authoring `dispatch HEAD`. Recover commits and authorized leftovers per "Failed dispatch". A subtask is complete when its committed outcome is verified and its leftovers are resolved. Route per `asd-phase-impl.md` steps 5 and 7. The Task lands when all subtasks and required proof are verified.
 
-**Test-design recovery**: resume the recorded round per `asd-phase-test-design.md` steps 2–3. Recover from the dispatch anchor without treating a test-only commit as a completed handoff. A rollback to `test-design` resets impl-review through the effective graph's `rollback_reset.impl`; the next round preserves prior baseline evidence.
+### Test-design selection and recovery
+
+`state.json.plan_accepted_commit` names the full commit recording the accepted plan and its approval. A new accepted plan replaces it. Task completion ticks and fix-loop bookkeeping leave it intact.
+
+On `plan → test-design` or an explicit rerun or rollback to `test-design`, `asd-sprint` requires this accepted plan and no pending fix. In the same state update that sets `phase="test-design"`, persist `test_design: {round: N, plan: <plan_accepted_commit>}`, with N one greater than any recorded or already selected round (first: 1). An earlier-phase rollback applies the effective graph's review reset in that transition. Commit the selection before phase delegation. Resume keeps it, even if the corresponding round is absent from the ledger. A missing plan identity requires recovery from the recorded approval or re-entry through `plan` before selecting.
+
+Test-design and initial impl match the selected round number and its plan commit to `Early test evidence`. The selection's plan must equal `plan_accepted_commit`. Test-design can initialize a missing selected round or resume an interrupted one. Impl requires the selected round complete. Recover interrupted Tester dispatches from their anchor. Earlier rounds and their baseline evidence remain history even if their plan matches.
 
 Area-run dispatches reconstruct from committed `Area runs` evidence that still matches the current relevant paths (`asd-phase-impl-test.md` "Rules"). A route or trailer alone never completes an area or its entry.
 

@@ -17,7 +17,7 @@ Start a new sprint or resume the active one: dispatch the matching phase skill, 
 ## Preconditions
 
 ```json
-{"requires": ["at most 1 active sprint (Step 1)"], "else": "more than 1 active: Step 1 FAILED", "ops": ["read files: custom-common-rules.md", "run command: git branch --show-current; git fetch, git show, git log, git ls-remote --tags origin, gh release view, gh issue view (release retry check); git status --porcelain, git ls-files, git add/git commit only changed tracked attribution files (Attribution check)", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "run command: node .asd/runtime.js attribution-check (writes only attribution and its sync-state record per Attribution check below)", "no other writes: phase skills and their inline orchestrator own writes"]}
+{"requires": ["at most 1 active sprint (Step 1)"], "else": "more than 1 active: Step 1 FAILED", "ops": ["read files: custom-common-rules.md", "run command: git branch --show-current; git fetch, git show, git log, git ls-remote --tags origin, gh release view, gh issue view (release retry check); git status --porcelain, git ls-files, git add/git commit only changed tracked attribution files (Attribution check)", "run command: node .asd/runtime.js workflow-route --state <sprint>/state.json (read-only)", "run command: node .asd/runtime.js attribution-check (writes only attribution and its sync-state record per Attribution check below)", "commit <sprint>/state.json phase and test-design selection in Step 2B or 3 (rollback reset per lifecycle)", "other phase writes belong to the acting phase"]}
 ```
 
 ## Steps
@@ -48,6 +48,7 @@ Read `git-strategy.md` "Branch" and fast-forward local `git.base_branch`. Refusa
 2. Show sprint id, workflow, current phase and latest verdict if any. For design-review show `reviews.design.iteration`. For impl-review show `reviews.impl.wave`/`waves.length` and that wave's iteration (legacy flat record: 1/1). See `sprint-lifecycle.md` "Review iteration counters".
 3. Request user decision: resume (default) | re-run current phase | re-run earlier phase | abort sprint. Offer only phases from the effective graph's `phases`. Exclude `design`, `design-review` and `design-promote` only under the Standard collapse test (`sprint-lifecycle.md` "Design/design-review/design-promote collapse"), which includes the effective mockup format.
 4. Delegate to the matching phase skill. *resume* re-enters `phase`, except `phase="design-promote"` under the collapse test (`standard` only; `sprint-lifecycle.md` "Design/design-review/design-promote collapse"): then dispatch `plan`. *re-run earlier phase* = rollback: its inline state update applies **rollback reset** (`sprint-lifecycle.md` "Review iteration counters"), reading the effective graph's `rollback_reset`.
+   Before delegating a rerun or rollback to `test-design`, persist the fresh round and any rollback reset in the phase transition per `sprint-lifecycle.md` "Test-design selection and recovery". A resume keeps the saved selection.
 
 ### Attribution check
 Run on the sprint branch only (after scope COMPLETED in Step 2A, at Step 2B step 1), so its edit never reaches `git.base_branch` or Step 2A step 2's gate. Silent unless `git.ai_attribution: disabled`. First `git status --porcelain --untracked-files=no -- .claude/settings.json .claude/settings.local.json .asd/sync-state.json`: a listed file is a user change. Run `node .asd/runtime.js attribution-check [-- <listed settings files>]`, which skips those files with a commit-or-revert warning and still handles the rest and the Codex hint, and inserts the owned `attribution` value into `.claude/settings.json` and records it in `.asd/sync-state.json`; relay its fix, hint and warning lines (a warning never blocks). Commit as `chore(sprint): reset AI attribution` (`git-strategy.md` "Commit before review") only the files that were not listed, are tracked (`git ls-files --error-unmatch -- <file>` succeeds) and that a fix line names; an untracked or ignored file, `settings.local.json` typically, is edited but never staged.
@@ -58,6 +59,8 @@ After any phase skill returns:
 - `FAILED` → take the escalation consult (`agent-protocol.md` "Relay"), then relay with the Advisor line, halt
 - `QUESTION` → take the escalation consult, then relay per `agent-protocol.md` "Relay" `QUESTION` with the Advisor line; halt until the reply, then re-delegate the phase skill
 - `ABORT — precondition not met` → relay, halt
+
+On an allowed `plan → test-design` handoff, persist the selection and target phase together before delegating, per `sprint-lifecycle.md` "Test-design selection and recovery".
 
 ## Rules
 
@@ -75,7 +78,7 @@ After any phase skill returns:
 ## Outputs
 
 ```json
-["<sprint>/decisions-log.md rotation (artifact-layout.md Decisions log)", "<sprint>/timing.jsonl phase ops (runtime.js timing)"]
+["<sprint>/decisions-log.md rotation (artifact-layout.md Decisions log)", "<sprint>/timing.jsonl phase ops (runtime.js timing)", "<sprint>/state.json test-design phase selection (Step 2B or 3)"]
 ```
 
 ## Return

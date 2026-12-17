@@ -23,7 +23,7 @@ After dispatch, user contact is limited to blockers, validated manual steps (8) 
    |---|---|---|---|
    | `review_fixes_pending` = `<id>` | `review-fix` | `<sprint>/reviews/impl/<id>/`, else `ABORT — precondition not met: reviews/impl/<id> missing` | Dev chain, then Tester chain for test files. Orchestrator applies fixes outside Dev's allowlist (step 5). |
    | `test_defects_pending` set | `test-fix` | Pending `D-N` rows in `<sprint>/test-plan.md`, else `ABORT — precondition not met: test-plan.md defects missing` | Dev chain. |
-   | Both fix flags null or absent | `initial` | Approved `plan.md` and, when `next["test-design"]` contains `impl`, the latest completed `Early test evidence` round (including a documented no-op); otherwise the legacy `plan` predecessor. A missing handoff emits ABORT. | Dev per Task, Tester for `Test-only`. |
+   | Both fix flags null or absent | `initial` | Approved `plan.md` and, when `next["test-design"]` contains `impl`, the completed `Early test evidence` round and accepted plan matching state (including a documented no-op). See "Test-design selection and recovery". Otherwise use the legacy `plan` predecessor. A missing or mismatched handoff emits ABORT. | Dev per Task, Tester for `Test-only`. |
 
    At most one fix flag is set. Finish the pending round before routing, including the review-fix-to-initial continuation under `sprint-lifecycle.md` "Scope amendment" (step 11).
 3. **Build work set** per mode:

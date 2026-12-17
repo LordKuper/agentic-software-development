@@ -222,7 +222,7 @@ User-facing commands available at any time. Invocation form differs per provider
 | `/asd-update` | `$asd-update` | Update framework infrastructure, run pending release migrations, run `/asd-sync`, and offer missing settings via `/asd-init`. See [Updating ASD](#updating-asd) and [authorized settings writes](.asd/rules/core.md#invariants). Also available during `/asd-sprint`'s new-sprint version check. |
 | `/asd-sync` | `$asd-sync` | Reconcile generated provider views (`.claude/`, `.codex/`, `.agents/skills/`) with canonical `.asd/` sources — unedited files are regenerated with no question, a hand-edited one gets a per-file overwrite/keep/diff choice, never a silent overwrite; runs automatically after `/asd-update` |
 
-Phase skills (`asd-phase-*`) are dispatched by `/asd-sprint` or `$asd-sprint`. To rerun test design on the current workflow, use `/asd-phase-test-design` or `$asd-phase-test-design`.
+Phase skills (`asd-phase-*`) are dispatched by `/asd-sprint` or `$asd-sprint`. Use the sprint menu to start a fresh test-design round and to roll back from a later phase. Direct use of `asd-phase-test-design` resumes an already selected test-design round.
 
 ---
 
